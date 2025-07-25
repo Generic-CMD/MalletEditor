@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bn82cnabm7p0r"]
+
+[ext_resource type="Shader" uid="uid://dt8hq6n66slbu" path="res://StormworksMaterials/Shaders/Transparent.tres" id="1_7hf60"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7hf60")

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dn63ngkaoftwi"]
+
+[ext_resource type="Shader" uid="uid://cf2rk2s7l7nwn" path="res://StormworksMaterials/Shaders/Emissive.tres" id="1_f6ucm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_f6ucm")

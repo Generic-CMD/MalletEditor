@@ -1,0 +1,27 @@
+[gd_resource type="VisualShader" load_steps=2 format=3 uid="uid://cf2rk2s7l7nwn"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_npxxf"]
+input_name = "color"
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+
+
+
+
+void fragment() {
+// Input:2
+	vec4 n_out2p0 = COLOR;
+
+
+// Output:0
+	EMISSION = vec3(n_out2p0.xyz);
+
+
+}
+"
+nodes/fragment/0/position = Vector2(320, 180)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_npxxf")
+nodes/fragment/2/position = Vector2(0, 340)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 5)

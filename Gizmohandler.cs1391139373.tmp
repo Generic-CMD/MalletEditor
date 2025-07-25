@@ -1,0 +1,21 @@
+using Godot;
+using System;
+using System.Drawing.Text;
+
+public partial class Gizmohandler : Node3D
+{
+    private MeshInstance3D x_arrow;
+    private MeshInstance3D y_arrow;
+    private MeshInstance3D z_arrow;
+
+    public override void _Ready()
+    {
+        x_arrow = GetNode<MeshInstance3D>("x_arrow");
+        y_arrow = GetNode<MeshInstance3D>("y_arrow");
+        z_arrow = GetNode<MeshInstance3D>("z_arrow");
+    }
+    private void OnMouseEntered()
+    {
+        GD.Print("MouseEntered");
+    }
+}

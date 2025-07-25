@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://psw7uoumsoeo"]
+
+[ext_resource type="Shader" uid="uid://d0v0a30qv5ugv" path="res://StormworksMaterials/Shaders/Opaque.tres" id="1_xes78"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xes78")

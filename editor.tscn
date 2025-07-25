@@ -1,0 +1,178 @@
+[gd_scene load_steps=17 format=3 uid="uid://btuuhb8gqpxbe"]
+
+[ext_resource type="Theme" uid="uid://qnml5uoeru48" path="res://MenuBarTheme.tres" id="1_wlowb"]
+[ext_resource type="Script" uid="uid://c5vepu0swolc0" path="res://PropertiesTree.cs" id="2_q0a35"]
+[ext_resource type="Script" uid="uid://b2mmqak12swpt" path="res://Tileinitializer.cs" id="2_vjobr"]
+[ext_resource type="Script" uid="uid://4sax4wprrfey" path="res://Meshhandler.cs" id="5_1ys5w"]
+[ext_resource type="Script" uid="uid://djcqvlh4o0ehy" path="res://Flycamera.cs" id="5_4s0cy"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wlowb"]
+color = Color(0.776471, 0.776471, 0.776471, 1)
+grow_begin = 0.0
+vertical = true
+
+[sub_resource type="Theme" id="Theme_vjobr"]
+VSeparator/styles/separator = SubResource("StyleBoxLine_wlowb")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_vjobr"]
+color = Color(0.870588, 0.870588, 0.870588, 1)
+grow_begin = 2.0
+thickness = 32
+
+[sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
+radius = 0.75
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ys5w"]
+transparency = 1
+albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1ys5w"]
+top_radius = 37.141
+bottom_radius = 66.912
+height = 19.557
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4s0cy"]
+size = Vector3(148.525, 28.9764, 143.913)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
+
+[sub_resource type="Sky" id="Sky_q0a35"]
+sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
+
+[sub_resource type="Environment" id="Environment_wrb8p"]
+background_mode = 2
+background_color = Color(0.721569, 0.815686, 1, 0.0392157)
+sky = SubResource("Sky_q0a35")
+ambient_light_source = 3
+ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
+tonemap_mode = 2
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
+
+[node name="Root" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TitleBar" type="PanelContainer" parent="CanvasLayer"]
+offset_right = 1920.0
+offset_bottom = 32.0
+
+[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/TitleBar"]
+layout_mode = 2
+
+[node name="MenuBar" type="MenuBar" parent="CanvasLayer/TitleBar/HFlowContainer"]
+layout_mode = 2
+theme = ExtResource("1_wlowb")
+flat = true
+
+[node name="FileButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+title = "File"
+size = Vector2i(218, 100)
+item_count = 2
+item_0/text = "Save"
+item_0/id = 0
+item_1/text = "Import Stormworks Mesh"
+item_1/id = 1
+
+[node name="TileButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+auto_translate_mode = 1
+title = "Tile"
+size = Vector2i(109, 100)
+item_count = 1
+item_0/text = "Export XML"
+item_0/id = 0
+
+[node name="ProjectButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+auto_translate_mode = 1
+title = "Project"
+size = Vector2i(113, 100)
+item_count = 1
+item_0/text = "Asset Editor"
+item_0/id = 0
+
+[node name="AddButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+auto_translate_mode = 1
+title = "Add"
+size = Vector2i(113, 100)
+item_count = 9
+item_0/text = "Mesh"
+item_0/id = 0
+item_1/text = "Phys"
+item_1/id = 1
+item_2/text = "Interactable"
+item_2/id = 2
+item_3/text = "Omni Light"
+item_3/id = 3
+item_4/text = "Spot Light"
+item_4/id = 4
+item_5/text = "Tube Light"
+item_5/id = 5
+item_6/text = "Fire"
+item_6/id = 6
+item_7/text = "Logic Node"
+item_7/id = 7
+item_8/text = "Edit Zone"
+item_8/id = 8
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/TitleBar/HFlowContainer"]
+layout_mode = 2
+theme = SubResource("Theme_vjobr")
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_vjobr")
+
+[node name="editlabel" type="Label" parent="CanvasLayer/TitleBar/HFlowContainer"]
+layout_mode = 2
+text = "Editing: placeholder.xml"
+
+[node name="proppanel" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 1509.0
+offset_top = 31.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="propertiestree" type="Tree" parent="CanvasLayer/proppanel"]
+layout_mode = 2
+columns = 3
+script = ExtResource("2_q0a35")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="cameraMain" type="Node3D" parent="Environment"]
+
+[node name="target" type="MeshInstance3D" parent="Environment/cameraMain"]
+mesh = SubResource("SphereMesh_4s0cy")
+skeleton = NodePath("../cameraorbit/camera")
+surface_material_override/0 = SubResource("StandardMaterial3D_1ys5w")
+
+[node name="cameraorbit" type="Node3D" parent="Environment/cameraMain"]
+
+[node name="camera" type="Camera3D" parent="Environment/cameraMain/cameraorbit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
+script = ExtResource("5_4s0cy")
+
+[node name="Tiles" type="Node3D" parent="Environment"]
+script = ExtResource("2_vjobr")
+
+[node name="example_tile" type="Node3D" parent="Environment/Tiles"]
+
+[node name="example_mesh" type="StaticBody3D" parent="Environment/Tiles/example_tile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -127.096)
+script = ExtResource("5_1ys5w")
+
+[node name="mesh_body" type="MeshInstance3D" parent="Environment/Tiles/example_tile/example_mesh"]
+transform = Transform3D(1.12151, 0, 0, 0, 1.12151, 0, 0, 0, 1.12151, 0, 0, 0)
+mesh = SubResource("CylinderMesh_1ys5w")
+
+[node name="phys_body" type="CollisionShape3D" parent="Environment/Tiles/example_tile/example_mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.97446, -0.0871878, 1.14562)
+shape = SubResource("BoxShape3D_4s0cy")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_wrb8p")
+camera_attributes = SubResource("CameraAttributesPractical_q0a35")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
+light_energy = 1.035

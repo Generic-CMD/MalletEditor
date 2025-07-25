@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3 uid="uid://dubxas5vjhf3u"]
+
+[ext_resource type="Script" uid="uid://yjmeu4m2a2ap" path="res://Start.cs" id="1_ots34"]
+
+[node name="root" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ots34")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="Panel" parent="AspectRatioContainer"]
+layout_mode = 2
+
+[node name="projectselect" type="Button" parent="AspectRatioContainer/Panel"]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 355.0
+offset_right = 714.0
+offset_bottom = 484.0
+text = "Select Project
+"
+
+[node name="newproject" type="Button" parent="AspectRatioContainer/Panel"]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 515.0
+offset_right = 714.0
+offset_bottom = 644.0
+text = "Create New Project
+"
+
+[node name="projectname" type="LineEdit" parent="AspectRatioContainer/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 369.0
+offset_top = 656.0
+offset_right = 672.0
+offset_bottom = 690.0
+scale = Vector2(1.13986, 0.952604)
+placeholder_text = "Please Provide a Project Name!"
+
+[node name="namesubmit" type="Button" parent="AspectRatioContainer/Panel/projectname"]
+layout_mode = 0
+offset_top = 42.0
+offset_right = 303.0
+offset_bottom = 67.0
+text = "Submit"
+
+[node name="direxists" type="Label" parent="AspectRatioContainer/Panel/projectname"]
+visible = false
+layout_mode = 0
+offset_left = -2.6319
+offset_top = 83.9804
+offset_right = 303.368
+offset_bottom = 113.98
+theme_override_colors/font_color = Color(0.909804, 0, 0, 1)
+text = "Project already exists!"
+horizontal_alignment = 1
+
+[node name="projectselector" type="FileDialog" parent="AspectRatioContainer/Panel"]
+title = "Open a Directory"
+initial_position = 1
+ok_button_text = "Select Current Folder"
+file_mode = 2
+use_native_dialog = true
