@@ -29,10 +29,9 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-81, 108)
 nodes/fragment/0/position = Vector2(420, 160)
 nodes/fragment/2/node = SubResource("VisualShaderNodeInput_xk7l4")
-nodes/fragment/2/position = Vector2(100, 160)
+nodes/fragment/2/position = Vector2(-340, 160)
 nodes/fragment/3/node = SubResource("VisualShaderNodeFloatConstant_vym3x")
-nodes/fragment/3/position = Vector2(220, 240)
+nodes/fragment/3/position = Vector2(-220, 200)
 nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 3, 0, 0, 1)

@@ -10,18 +10,19 @@ using Mallet.src.Enum;
 
 namespace Mallet.src.Converters
 {
-    public class StormworksMeshConverter
+    public static class StormworksMeshConverter
     {
         private static readonly char[] MeshMarker = ['m', 'e', 's', 'h'];
         
-        public static ArrayMesh fromFile(string filename)
+        public static ArrayMesh FromFile(string filename)
         {
             ArgumentNullException.ThrowIfNullOrWhiteSpace(filename);
             var fs = File.OpenRead(filename);
-            return FromFileStream(fs);
+            return FromFile(fs);
         }
-        public static ArrayMesh FromFileStream(Stream fileStream)
+        public static ArrayMesh FromFile(Stream fileStream)
         {
+            //TODO: use overloading instead of function chaining
             //TODO: Make typecasts based on Convert class.
             ArgumentNullException.ThrowIfNull(fileStream, nameof(fileStream));
             var positions = new List<Vector3>();
@@ -35,7 +36,7 @@ namespace Mallet.src.Converters
                 char[] fileMarker = reader.ReadChars(4);
                 if (!fileMarker.SequenceEqual(MeshMarker))
                 {
-                    throw new NotAStormworksMeshException();
+                    throw new IncorrectFormatException(new string(MeshMarker));
                 }
                 //Seek past Header0 and Header1
                 reader.BaseStream.Seek(4, SeekOrigin.Current);
@@ -59,11 +60,10 @@ namespace Mallet.src.Converters
                     
                     if (index > vertexCount)
                     {
-                        throw new CorruptMeshException($"Mesh Index out of Bounds, {index} > {vertexCount}");
+                        throw new CorruptFormatException($"Mesh Index out of Bounds, {index} > {vertexCount}");
                     }
                     indices.Add((int)index);
                 }
-                GD.Print(indexCount);
                 //Build submeshes
                 UInt16 subMeshCount = reader.ReadUInt16();
                 subMeshes = new List<StormworksSubMesh>();
@@ -75,7 +75,7 @@ namespace Mallet.src.Converters
 
                     if ((float)indexBufferLength / 3 % 1 != 0)
                     {
-                        throw new CorruptMeshException($"index buffer length: {indexBufferLength} is not divisible by 3.");
+                        throw new CorruptFormatException($"index buffer length: {indexBufferLength} is not divisible by 3.");
                     }
 
                     //Header 2
@@ -85,7 +85,7 @@ namespace Mallet.src.Converters
                     ShaderType? shader = (ShaderType)shaderId;
                     if (!shader.HasValue)
                     {
-                        throw new CorruptMeshException($"ShaderId ${shaderId} was invalid.");
+                        throw new CorruptFormatException($"ShaderId ${shaderId} was invalid.");
                     }
 
                     //Misc headers
@@ -94,7 +94,7 @@ namespace Mallet.src.Converters
                     UInt16 nameLengthBytes = reader.ReadUInt16();
                     if (nameLengthBytes > 1000)
                     {
-                        throw new CorruptMeshException($"Submesh name length corrupt. Length {nameLengthBytes}");
+                        throw new CorruptFormatException($"Submesh name length corrupt. Length {nameLengthBytes}");
                     }
 
                     char[] nameBytes = reader.ReadChars(nameLengthBytes);
@@ -121,18 +121,16 @@ namespace Mallet.src.Converters
                     subMeshNormals.Add(normals[index]);
                     subMeshColors.Add(colors[index]);
                 }
+                //Todo: see if indices effect this..
                 subMeshData[(int)Mesh.ArrayType.Vertex] = subMeshPositions.ToArray();
                 subMeshData[(int)Mesh.ArrayType.Normal] = subMeshNormals.ToArray();
                 subMeshData[(int)Mesh.ArrayType.Color] = subMeshColors.ToArray();
-                GD.Print(subMeshColors.Count);
-                GD.Print(subMeshNormals.Count);
-                GD.Print(subMeshPositions.Count);
                 int surfaceId = arrayMesh.GetSurfaceCount();
                 arrayMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, subMeshData);
                 //yes I know this is bad.
                 //However Shader is garunteed good (hopefully) since we check if it has value.
                 //We can use ResourcePreloader on editor scene load to make sure this isnt as bad as it is here.
-                ShaderMaterial material = (ShaderMaterial)GD.Load($"res://StormworksMaterials/{subMesh.Shader.ToString()}.tres");
+                Material material = (Material)GD.Load($"res://StormworksMaterials/{subMesh.Shader.ToString()}.tres");
                 arrayMesh.SurfaceSetMaterial(surfaceId, material);
                 arrayMesh.SurfaceSetName(surfaceId, subMesh.Name);
             }

@@ -5,6 +5,7 @@
 	 <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="src\StormworksDataModels\" />
+    <Compile Remove="src\StormworksDataModels\**" />
+    <EmbeddedResource Remove="src\StormworksDataModels\**" />
   </ItemGroup>
 </Project>

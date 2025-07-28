@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dtscb68fw16ri"]
+
+[ext_resource type="Texture2D" uid="uid://dq8r5xe7tpq6f" path="res://StormworksMaterials/Lava_Albedo.png" id="1_gh0ru"]
+
+[resource]
+albedo_color = Color(1, 0.4, 0, 1)
+albedo_texture = ExtResource("1_gh0ru")
+rim_enabled = true
