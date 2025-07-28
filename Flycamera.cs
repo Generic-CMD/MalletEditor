@@ -12,7 +12,7 @@ public partial class Flycamera : Camera3D
 {
     //TileCacheGlobal GlobalVars;
     //Dictionary<Node, bool> SelectedMeshes;
-
+    private MeshInstance3D targetSphere;
     private GlobalSignals _globalSignals;
     private TileCacheGlobal tileCache;
     private float Zoom;
@@ -66,11 +66,11 @@ public partial class Flycamera : Camera3D
         if (Input.IsActionPressed("mouse_left"))
         {
             var rayCast = MouseRay();
-            if (rayCast.Count == 0)
-            {
-                _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection), "notarget");
-                return;
-            }
+            //if (rayCast.Count == 0)
+            //{
+            //    _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection), "notarget");
+            //    return;
+            //}
                 
             var collider = (Node)rayCast["collider"];
             GD.Print(collider.Name);
@@ -102,6 +102,7 @@ public partial class Flycamera : Camera3D
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         Zoom = tileCache.zoom;
         _globalSignals = GetNode<GlobalSignals>("/root/GlobalSignals");
+        targetSphere = (MeshInstance3D)cameramain.GetNode("target");
     }
 
     public override void _Process(double delta)
@@ -116,7 +117,7 @@ public partial class Flycamera : Camera3D
     private GodotCollections::Dictionary MouseRay()
     {
         var mousePos = GetViewport().GetMousePosition();
-        var rayLength = 1000;
+        var rayLength = 10000;
         var from = ProjectRayOrigin(mousePos);
         var to = from + ProjectRayNormal(mousePos) * rayLength;
         var space = GetWorld3D().DirectSpaceState;
