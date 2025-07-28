@@ -37,13 +37,13 @@ size = Vector3(148.525, 28.9764, 143.913)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
 
-[sub_resource type="Sky" id="Sky_q0a35"]
+[sub_resource type="Sky" id="Sky_4s0cy"]
 sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
 
 [sub_resource type="Environment" id="Environment_wrb8p"]
 background_mode = 2
 background_color = Color(0.721569, 0.815686, 1, 0.0392157)
-sky = SubResource("Sky_q0a35")
+sky = SubResource("Sky_4s0cy")
 ambient_light_source = 3
 ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
 tonemap_mode = 2
