@@ -1,61 +1,87 @@
-[gd_scene load_steps=2 format=3 uid="uid://dubxas5vjhf3u"]
+[gd_scene load_steps=8 format=3 uid="uid://dubxas5vjhf3u"]
 
 [ext_resource type="Script" uid="uid://yjmeu4m2a2ap" path="res://Start.cs" id="1_ots34"]
+[ext_resource type="Texture2D" uid="uid://d02au041gr4sj" path="res://mallet_big.png" id="2_qn1rc"]
+[ext_resource type="Script" uid="uid://buy5u4ksl7n85" path="res://Settingsctrl.cs" id="3_1n0d2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
+sky_top_color = Color(0.171492, 0.211955, 0.268227, 1)
+
+[sub_resource type="Sky" id="Sky_4s0cy"]
+sky_material = SubResource("ProceduralSkyMaterial_qn1rc")
+
+[sub_resource type="Environment" id="Environment_1n0d2"]
+background_mode = 2
+background_color = Color(0.721569, 0.815686, 1, 0.0392157)
+sky = SubResource("Sky_4s0cy")
+ambient_light_source = 3
+ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
+tonemap_mode = 2
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_y5hus"]
 
 [node name="root" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ots34")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Panel" type="Panel" parent="AspectRatioContainer"]
-layout_mode = 2
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -239.0
+offset_right = 133.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="projectselect" type="Button" parent="AspectRatioContainer/Panel"]
+[node name="projectselect" type="Button" parent="CanvasLayer/Panel"]
 layout_mode = 0
-offset_left = 368.0
-offset_top = 355.0
-offset_right = 714.0
-offset_bottom = 484.0
-text = "Select Project
+offset_left = 23.0
+offset_top = 267.0
+offset_right = 238.0
+offset_bottom = 298.0
+text = "Open Project
 "
 
-[node name="newproject" type="Button" parent="AspectRatioContainer/Panel"]
-layout_mode = 0
-offset_left = 368.0
-offset_top = 515.0
-offset_right = 714.0
-offset_bottom = 644.0
+[node name="newproject" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 1
+offset_left = 23.0
+offset_top = 307.0
+offset_right = 238.0
+offset_bottom = 338.0
 text = "Create New Project
 "
 
-[node name="projectname" type="LineEdit" parent="AspectRatioContainer/Panel"]
+[node name="projectname" type="LineEdit" parent="CanvasLayer/Panel"]
 visible = false
 layout_mode = 0
-offset_left = 369.0
-offset_top = 656.0
-offset_right = 672.0
-offset_bottom = 690.0
+offset_left = 282.0
+offset_top = 307.0
+offset_right = 585.0
+offset_bottom = 341.0
 scale = Vector2(1.13986, 0.952604)
 placeholder_text = "Please Provide a Project Name!"
 
-[node name="namesubmit" type="Button" parent="AspectRatioContainer/Panel/projectname"]
+[node name="namesubmit" type="Button" parent="CanvasLayer/Panel/projectname"]
 layout_mode = 0
 offset_top = 42.0
 offset_right = 303.0
 offset_bottom = 67.0
 text = "Submit"
 
-[node name="direxists" type="Label" parent="AspectRatioContainer/Panel/projectname"]
+[node name="direxists" type="Label" parent="CanvasLayer/Panel/projectname"]
 visible = false
 layout_mode = 0
 offset_left = -2.6319
@@ -66,9 +92,165 @@ theme_override_colors/font_color = Color(0.909804, 0, 0, 1)
 text = "Project already exists!"
 horizontal_alignment = 1
 
-[node name="projectselector" type="FileDialog" parent="AspectRatioContainer/Panel"]
+[node name="projectselector" type="FileDialog" parent="CanvasLayer/Panel"]
 title = "Open a Directory"
 initial_position = 1
 ok_button_text = "Select Current Folder"
 file_mode = 2
+access = 1
+show_hidden_files = true
 use_native_dialog = true
+
+[node name="preferences" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 347.0
+offset_right = 238.0
+offset_bottom = 378.0
+text = "Preferences
+"
+
+[node name="repository" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 387.0
+offset_right = 238.0
+offset_bottom = 418.0
+text = "Repository
+"
+
+[node name="texture" type="TextureRect" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.5
+offset_top = 16.0
+offset_right = 68.5
+offset_bottom = 153.0
+grow_horizontal = 2
+texture = ExtResource("2_qn1rc")
+expand_mode = 1
+
+[node name="title" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -53.0
+offset_right = 93.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Mallet Editor"
+
+[node name="Settings" type="Panel" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -329.5
+offset_right = 540.0
+offset_bottom = 329.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("3_1n0d2")
+
+[node name="adata_label" type="Label" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 85.0
+offset_right = 120.0
+offset_bottom = 108.0
+grow_horizontal = 2
+text = "Stormworks Appdata Directory"
+
+[node name="adata_edit" type="LineEdit" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -357.0
+offset_top = -210.5
+offset_right = 357.0
+offset_bottom = -179.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="stdata_label" type="Label" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -121.5
+offset_right = 120.0
+offset_bottom = -98.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Stormworks Steam Directory"
+
+[node name="stdata_edit" type="LineEdit" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -357.0
+offset_top = -88.5
+offset_right = 357.0
+offset_bottom = -57.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="save" type="Button" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = 196.5
+offset_right = 85.0
+offset_bottom = 227.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save Changes & Exit"
+
+[node name="discard" type="Button" parent="CanvasLayer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = 245.5
+offset_right = 85.0
+offset_bottom = 276.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Discard & Exit"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1n0d2")
+camera_attributes = SubResource("CameraAttributesPractical_y5hus")
+
+[node name="Camera3D" type="Camera3D" parent="."]

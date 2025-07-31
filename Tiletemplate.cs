@@ -3,7 +3,8 @@ using System;
 using System.Collections.Generic;
 
 public partial class Tiletemplate : Panel
-{
+{   
+    
     Button button;
     ColorRect selectedrect;
     private TileCacheGlobal tileCache;
@@ -18,9 +19,11 @@ public partial class Tiletemplate : Panel
         
         button.Pressed += buttonpressed;
 
+
+
         //button. += buttonpressed;
     }
-    private void buttonpressed()
+    public void buttonpressed()
     {
         GD.Print("Checkbox Pressed");
         if (selectedrect.Visible == true)
@@ -34,6 +37,11 @@ public partial class Tiletemplate : Panel
             tilesSelected.Add(Name);
         }
         button.Disabled = false;
+    }
+    public void ApplySVG(ImageTexture texture)
+    {
+        TextureRect tileSVG = GetNode<TextureRect>("tilesvg");
+        tileSVG.Texture = texture;
     }
 
 }

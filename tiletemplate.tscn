@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dfhbfkgdce75t"]
+[gd_scene load_steps=5 format=3 uid="uid://dfhbfkgdce75t"]
 
 [ext_resource type="Script" uid="uid://dl3apql53b0mb" path="res://Tiletemplate.cs" id="1_3gmuj"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_3gmuj"]
 
 [sub_resource type="FontFile" id="FontFile_vja77"]
 cache/0/16/0/ascent = 0.0
@@ -102,12 +104,29 @@ offset_right = -0.920002
 offset_bottom = 0.399998
 script = ExtResource("1_3gmuj")
 
+[node name="tilesvg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 18.0
+offset_bottom = 18.0
+scale = Vector2(0.733092, 0.733092)
+texture = SubResource("ImageTexture_3gmuj")
+expand_mode = 2
+stretch_mode = 3
+
 [node name="checkbutton" type="CheckButton" parent="."]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 10.0
-offset_right = 46.0
-offset_bottom = 34.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.041
+anchor_top = 0.204
+anchor_right = 0.939
+anchor_bottom = 0.694
+offset_left = -0.00900006
+offset_top = 0.00399971
+offset_right = -0.0110016
+offset_bottom = -0.00600052
 action_mode = 0
 alignment = 1
 icon_alignment = 1
@@ -128,18 +147,6 @@ text = "TIle Name"
 label_settings = SubResource("LabelSettings_3gmuj")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="tilesvg" type="TextureRect" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 2.0
-offset_right = 6.0
-offset_bottom = 2.0
-scale = Vector2(0.733092, 0.733092)
 
 [node name="selectedrect" type="ColorRect" parent="."]
 visible = false

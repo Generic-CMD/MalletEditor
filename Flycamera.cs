@@ -4,6 +4,7 @@ using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
+using Gizmo3DPlugin;
 using Godot;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using GodotCollections = Godot.Collections;
@@ -15,6 +16,7 @@ public partial class Flycamera : Camera3D
     private MeshInstance3D targetSphere;
     private GlobalSignals _globalSignals;
     private TileCacheGlobal tileCache;
+    Gizmo3D GizmoInstance;
     private float Zoom;
     Node3D cameraorbit;
     Node3D cameramain;
@@ -25,25 +27,30 @@ public partial class Flycamera : Camera3D
     {
         var rot_x = 0.0f;
         var rot_y = 0.0f;
-
+        float zoomSpeed = 9.0f * (Zoom/80);
         if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
         {
             switch (mouseEvent.ButtonIndex)
             {
                 case MouseButton.WheelUp:
-                    Position += new Vector3(0, 0, -9.0f);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5,2000));
+                    targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
+                    Position += new Vector3(0, 0,-zoomSpeed);
+                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5,6000));
                     Zoom = Position.Z;
                     break;
                 case MouseButton.WheelDown:
-                    Position += new Vector3(0,0,9.0f);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5, 2000));
+                    targetSphere.Scale = new Vector3(zoomSpeed/ 10, zoomSpeed / 10, zoomSpeed / 10);
+                    Position += new Vector3(0,0, zoomSpeed);
+                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5, 6000));
                     Zoom = Position.Z;
                     break;
             }
         }
-
-        if (Input.IsActionPressed("mouse_right"))
+        if (Input.IsActionJustPressed("center_camera"))
+        {
+            cameramain.Position = GizmoInstance.Position;
+        }
+        if (Input.IsActionJustPressed("mouse_right"))
         {
             var raycastPrint = MouseRay();
             if (raycastPrint.Count != 0)
@@ -66,32 +73,21 @@ public partial class Flycamera : Camera3D
         if (Input.IsActionPressed("mouse_left"))
         {
             var rayCast = MouseRay();
-            //if (rayCast.Count == 0)
-            //{
-            //    _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection), "notarget");
-            //    return;
-            //}
-                
+            if (rayCast.Count == 0)
+            {
+                _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection), "notarget", GetParent());
+                return;
+            }
             var collider = (Node)rayCast["collider"];
+
             GD.Print(collider.Name);
             //var meshObject = collider.GetNode("mesh_body");
             if (!collider.HasMeta("Selected"))
             {
                 return;
             }
-            if ((bool)collider.GetMeta("Selected"))
-            {
-                //collider.SetMeta("Selected", false);
-            }
-            else
-            {
-                collider.SetMeta("Selected", true);
-            }
-            _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection),collider.Name);
-
             
-
-
+            _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection),collider.Name, collider.GetParent());
         }
     } 
 
@@ -99,6 +95,9 @@ public partial class Flycamera : Camera3D
     {
         cameraorbit = GetParent<Node3D>();
         cameramain = cameraorbit.GetParent<Node3D>();
+        GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
+
+
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         Zoom = tileCache.zoom;
         _globalSignals = GetNode<GlobalSignals>("/root/GlobalSignals");
@@ -108,6 +107,7 @@ public partial class Flycamera : Camera3D
     public override void _Process(double delta)
     {
         float fdelta = (float)delta;
+       
     }
 
     private void OrbitCameraMode()

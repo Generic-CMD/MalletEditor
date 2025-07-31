@@ -1,7 +1,11 @@
-using Godot;
 using System;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+using System.Windows.Forms.Design;
+using Godot;
 using static System.IO.Directory;
-using static System.IO.DirectoryInfo;
+
 public partial class Start : Control
 {
     Panel root;
@@ -10,29 +14,78 @@ public partial class Start : Control
     LineEdit nameEdit;
     Button submitbutton;
     Label existsText;
+    Button repoButton;
+    Button prefButton;
+    Panel prefPanel;
+    string AppDataDirectory;
     public FileDialog GlobalSelector;
     public string GlobalProjectPath;
 
-    public string ProjectsDir = @"Projects\";
+    private TileCacheGlobal tileCache;
+
+    private string ProjectsDir = ProjectSettings.GlobalizePath("user://projects//");
+    private string configDir = ProjectSettings.GlobalizePath("user://config.json");
     public override void _Ready()
     {
         // ScreenSize = GetViewportRect().Size;
+
+        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         root = (Panel)FindChild("Panel", true, true);
-        projbutton = (Button)root.GetNode("projectselect");
+        projbutton = root.GetNode<Button>("projectselect");
         newbutton = (Button)root.GetNode("newproject");
         nameEdit = (LineEdit)root.GetNode("projectname");
         submitbutton = (Button)nameEdit.GetNode("namesubmit");
         existsText = (Label)nameEdit.GetNode("direxists");
         GlobalSelector = (FileDialog)root.GetNode("projectselector");
+
+        repoButton = (Button)root.GetNode("repository");
+        prefButton = (Button)root.GetNode("preferences");
+
         projbutton.Pressed += ProjectPressed;
         newbutton.Pressed += NewProject;
         submitbutton.Pressed += SubmitName;
         GlobalSelector.DirSelected += ProjectSelected;
+
+        prefPanel = (Panel)FindChild("Settings",true,true);
+        if (!Exists(ProjectsDir))
+        {
+            CreateDirectory(ProjectsDir);
+        }
+        if (!File.Exists(configDir))
+        {
+            GetTree().ChangeSceneToFile("firststart.tscn");
+        }
+        else
+        {
+            var rawJson = File.ReadAllText(configDir);
+            var JSONread = JsonSerializer.Deserialize<ConfigJSON>(rawJson);
+            AppDataDirectory = JSONread.swappdata;
+            tileCache.SteamAppFilepath = JSONread.swsteamdata;
+        }
+
+        repoButton.Pressed += openRepo;
+        prefButton.Pressed += openPref;
         GD.Print("Run");
     }
 
+    private void openRepo()
+    {
+        OS.ShellOpen("https://github.com/Generic-CMD/MalletEditor");
+    }
+
+    private void openPref()
+    {
+        root.Visible = false;
+        prefPanel.Visible = true;
+    }
     private void ProjectSelected(string path)
     {
+        GD.Print("Selected Project Path" + path);
+        string dirName = Path.GetFileName(path);
+        GD.Print($"Project Selected: {dirName}");
+
+        tileCache.ActiveProjectName = dirName;
+
         GetTree().ChangeSceneToFile("selector.tscn");
     }
 
@@ -41,8 +94,9 @@ public partial class Start : Control
     }
     private void ProjectPressed()
     {
-        GlobalSelector.Visible = true;
+        GD.Print("Project Press File Path" + ProjectsDir);
         GlobalSelector.SetCurrentDir(ProjectsDir);
+        GlobalSelector.Visible = true;
     }
     private void NewProject()
     {
@@ -68,7 +122,35 @@ public partial class Start : Control
         try
         {
             CreateDirectory(ProjectDir);
+            var NewProjJson = File.Create(@$"{ProjectDir}\project.json");
+            NewProjJson.Close();
+            var newJsonTemplate = new ProjectJSONProperties()
+            {
+                LastSelectedTiles = [],
+                TilesSelectedEver = [],
+                FirstLaunch = false
+            };
+
+            File.WriteAllText(@$"{ProjectDir}\project.json",JsonSerializer.Serialize(newJsonTemplate));
+
+            string SwModPath = $@"{AppDataDirectory}\data\mods\{ProjectName}";
+
+            CreateDirectory(SwModPath);
+            CreateDirectory($@"{SwModPath}\data");
+            CreateDirectory($@"{SwModPath}\data\tiles");
+            CreateDirectory($@"{SwModPath}\meshes");
+            FileStream ModXMLConfig = File.Create(@$"{SwModPath}\mod.xml");
+
+            string xmlFormat = $"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<mod name=\"{ProjectName}\" author=\"None\" desc=\"Created by Mallet Editor\" />";
+
+            ModXMLConfig.Write(Encoding.ASCII.GetBytes(xmlFormat));
+            
+            string dirName =  ProjectName;
+            GD.Print("Directory Name B" + dirName);
+            tileCache.ActiveProjectName = dirName;
+
             GetTree().ChangeSceneToFile("selector.tscn");
+            
             GD.Print("Success");
         }
         catch (UnauthorizedAccessException e)

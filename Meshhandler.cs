@@ -15,94 +15,89 @@ public partial class Meshhandler : StaticBody3D
     private float CameraZoom;
     public override void _Ready()
     {
+        init();
+    }
+    public void init()
+    {
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
-
+        GD.Print("Ready HAS RUN!!");
         CameraZoom = tileCache.zoom;
         SetMeta("Selected", false);
+        SetMeta("IsTerrain", false);
         SetMeta("BeingMoved", false);
         _globalSignals = GetNode<GlobalSignals>("/root/GlobalSignals");
         GizmoScene = GD.Load<PackedScene>("res://gizmo.tscn");
         _globalSignals.NewSelection += NewMeshSelected;
         propertiesPanel = GetNode<PanelContainer>("/root/Root/CanvasLayer/proppanel");
-    }
 
-    public override void _Process(double delta)
-    {
-        if ((bool)GetMeta("Selected"))
+        if (Name == "mesh0")
         {
-            //GizmoInstance.Scale = new Vector3(CameraZoom * 100, CameraZoom * 100, CameraZoom * 100); 
-            // GizmoInstance.Scale = new Vector3(100, 100, 100);
+            SetMeta("IsTerrain", true);
         }
-
+        else
+        {
+            SetMeta("IsTerrain", false);
+        }
     }
-    private void NewMeshSelected(string name)
+
+    private void NewMeshSelected(string name, Node parent)
     {
-        var mesh = GetNode<MeshInstance3D>("mesh_body");
-        if (tileCache.GlobalDragging)
+
+        if (GizmoInstance.Editing || GizmoInstance.Hovering)
         {
             return;
         }
-        if (Name == name)
+        else if (name == "notarget")
         {
-            if ((bool)GetMeta("Selected"))
-            {
-                var highlightedMat = GD.Load<Shader>("res://outline.gdshader");
-
-                ShaderMaterial outlineMaterial = new ShaderMaterial();
-                outlineMaterial.Shader = highlightedMat;
-                mesh.MaterialOverlay = outlineMaterial;
-                GizmoInstance.Select(this);
-                
-                AppearPropertyMenu();
-            }
-            else
-            {
-                SetMeta("Selected", false);
-                mesh.MaterialOverlay = null;
-                GizmoInstance.Deselect(this);
-                DetachPropertyMenu();
-            }
+            GizmoInstance.ClearSelection();
+            propertiesPanel.Visible = false;
+            DetachPropertyMenu();
+            return;
         }
-        //else if (name == "notarget")
-        //{
-        //    SetMeta("Selected", false);
-        //    mesh.MaterialOverlay = null;
-        //    DetachPropertyMenu();
-        //}
 
+        var meshBody = parent.GetNode(name);
+        if (((bool)meshBody.GetMeta("IsTerrain") && !tileCache.EditTerrain))
+        {
+            return; 
+        }
+
+        else if (Name != name && !Input.IsActionPressed("group_select"))
+        {
+            DetachPropertyMenu();
+            return;
+        }
+        else if (Name == name && GetParent() == parent)
+        {
+            if (!Input.IsActionPressed("group_select"))
+            {
+                GizmoInstance.ClearSelection();
+            }
+
+            AppearPropertyMenu();
+        }
     }
     private void AppearPropertyMenu()
     {
-        //try
-        //{
-        //    var thing = GetNode("posgizmo");
-        //    if (thing != null)
-        //    {
-        //        return;
-        //    }
-        //}
-        //catch (Exception e)
-        //{
-        //    return;
-        //}
-
-        propertiesPanel.Visible = true;
-        //GizmoInstance = (Node3D)GizmoScene.Instantiate();
-        //AddChild(GizmoInstance);
-        //GizmoInstance.Visible = true;
-        //GD.Print($"Camera Zoom {CameraZoom}");
-        //GD.Print(GizmoInstance);
+        GizmoInstance.Select(this);
+        if (!(bool)GetMeta("Selected"))
+        {
+            propertiesPanel.Visible = true;
+            GD.Print("Past Prop Panel");
+            SetMeta("Selected", true);
         }
+    }
 
     private void DetachPropertyMenu()
     {
-
-        propertiesPanel.Visible = false;
-
-        GizmoInstance.Visible = false;
-        RemoveChild(GizmoInstance);
-        GizmoInstance.QueueFree();
+        GizmoInstance.Deselect(this);
+        if ((bool)GetMeta("Selected"))
+        {
+            SetMeta("Selected", false);
+        }
+        
+        GD.Print("Past Prop Panel B");
     }
 
 }
+    
