@@ -2,6 +2,7 @@ using System;
 using Godot;
 using Mallet.src.Converters;
 using System.Xml.Linq;
+using System.IO;
 using System.Collections.Generic;
 using System.Windows.Forms.Design;
 
@@ -165,9 +166,9 @@ namespace Mallet.src.Abstract
             string CompletePathToTileXML = @$"{SteamAppDirectory}\rom\data\tiles\{FileNameOfTile}.xml";
             XDocument Xdoc = IntermediateTileXMLConverter.fromStormworksRepresentation(CompletePathToTileXML);
             var OmniLights = Xdoc.Descendants("lights_omni").Elements("light");
-            var SpotLights = Xdoc.Descendants("light_spot").Elements("light");
+            var SpotLights = Xdoc.Descendants("lights_spot").Elements("light");
             var TubeLights = Xdoc.Descendants("lights_tube").Elements("light");
-
+            #region OmniLightHandling
             foreach (var light in OmniLights)
             {
                 Color LightColor;
@@ -197,8 +198,6 @@ namespace Mallet.src.Abstract
 
                     },
                     MaterialOverride = newMaterial
-
-
                 };
                 
                 
@@ -208,7 +207,7 @@ namespace Mallet.src.Abstract
                 };
                 OmniLight3D LightObject = new OmniLight3D();
                 LightObject.OmniRange = LightRange*40;
-                LightObject.LightEnergy = 10;
+                LightObject.LightEnergy = 2;
                
                 XElement LightTransformObject = light.Element("Transform");
                 LightParent.AddChild(LightCollider);
@@ -227,8 +226,129 @@ namespace Mallet.src.Abstract
                 
                 LightParentScript.init();
             }
-        }
+            #endregion
 
+            #region SpotLightHandling
+            foreach (var light in SpotLights)
+            {
+                Color LightColor;
+                StaticBody3D LightParent = new StaticBody3D()
+                {
+                    Name = "slight_" + (string)light.Attribute("id")
+                };
+                CollisionShape3D LightCollider = new CollisionShape3D();
+                float LightRange = (float)light.Attribute("range");
+                float FOVRange = (float)light.Attribute("fov");
+
+                var LightColorElement = light?.Element("color");
+
+                LightColor = new Color(
+                    Mathf.Clamp(float.Parse(LightColorElement.Attribute("x")?.Value ?? "0"), 0f, 1f),
+                    Mathf.Clamp(float.Parse(LightColorElement.Attribute("y")?.Value ?? "0"), 0f, 1f),
+                    Mathf.Clamp(float.Parse(LightColorElement.Attribute("z")?.Value ?? "0"), 0f, 1f)
+                );
+                var newMaterial = (ShaderMaterial)GD.Load<Material>("res://StormworksMaterials//Wireframe.tres").Duplicate();
+                newMaterial.SetShaderParameter("albedo", new Color(LightColor, 1));
+
+                MeshInstance3D LightSurrogate = new MeshInstance3D()
+                {
+                    Name = "lightmesh",
+                    Mesh = new CylinderMesh()
+                    {
+                        TopRadius = FOVRange*100,
+                        BottomRadius = 0f,
+                        Height = LightRange,
+
+                    },
+                    MaterialOverride = newMaterial
+                };
+
+
+                LightCollider.Shape = new CylinderShape3D()
+                {
+                    Radius = FOVRange * 100,
+                    Height = LightRange
+                };
+                SpotLight3D LightObject = new SpotLight3D();
+                LightObject.SpotRange = LightRange;
+                LightObject.SpotAngle = Mathf.RadToDeg(FOVRange);
+                LightObject.LightEnergy = 10;
+
+                XElement LightTransformObject = light.Element("Transform");
+                LightParent.AddChild(LightCollider);
+                LightParent.AddChild(LightSurrogate);
+                LightParent.AddChild(LightObject);
+                LightObject.LightColor = LightColor;
+                LightParent.Transform = ConvertXMLTransformElements(light);
+                string ParentName = LightParent.Name;
+
+                TileNode.AddChild(LightParent);
+
+                Script script_resource = GD.Load<Script>("res://Meshhandler.cs");
+                LightParent.SetScript(script_resource);
+                Meshhandler LightParentScript = TileNode.GetNode<Meshhandler>(ParentName);
+
+
+                LightParentScript.init();
+            }
+            #endregion
+        }
+        public static void InitializeTrees(Node parent, string FileNameOfTile, string SteamAppDirectory)
+        {
+            var i = 0;
+            FileNameOfTile = FileNameOfTile.Replace("\n", "");
+            FileNameOfTile = FileNameOfTile.Replace(".xml", "");
+            string AttributeFileName = FileNameOfTile + "_instances.xml";
+            string InstancesFilePath = @$"{SteamAppDirectory}\\rom\\data\\tiles\\{AttributeFileName}";
+            if (!File.Exists(InstancesFilePath))
+            {
+                return;
+            }
+
+            var TileParent = parent.GetNode(FileNameOfTile);
+
+            var TreeInstance = StormworksMeshConverter.FromFile(SteamAppDirectory + "\\rom\\meshes\\trees\\fir_tree.mesh");
+            //var TreeLODInstance = StormworksMeshConverter.FromFile(SteamAppDirectory + "\\rom\\meshes\\trees\\fir_tree_lod2.mesh");
+            //var TreeInstance = new BoxMesh()
+            //{
+            //    Size = new Vector3(3.5f, 12, 3.5f),
+            //};
+            var TreeTiles = IntermediateTileXMLConverter.fromStormworksRepresentation(InstancesFilePath).Descendants("Trees").Elements("T");
+            MultiMeshInstance3D TreeMesh = new MultiMeshInstance3D();
+            MultiMesh TreeMultiMesh = new MultiMesh();
+            TreeMultiMesh.Mesh = TreeInstance;
+            TreeMultiMesh.TransformFormat = MultiMesh.TransformFormatEnum.Transform3D;
+            // Then resize (otherwise, changing the format is not al lowed)
+            TreeMultiMesh.InstanceCount = 10000;
+            // Maybe not all of them should be visible at first.
+            TreeMultiMesh.VisibleInstanceCount = 10000;
+
+            // Set the transform of the instances.
+            foreach (var tree in TreeTiles)
+            {
+                i = i + 1;
+                var PositionAttribute = tree.Element("p");
+                Vector4 TreePosition = new Vector4(
+                    float.Parse(PositionAttribute.Attribute("x")?.Value ?? "0"), 
+                    float.Parse(PositionAttribute.Attribute("y")?.Value ?? "0"), 
+                    float.Parse(PositionAttribute.Attribute("z")?.Value ?? "0"),
+                    float.Parse(PositionAttribute.Attribute("w")?.Value ?? "0")
+                );
+
+                TreeMultiMesh.SetInstanceTransform(i, new Transform3D(Basis.Identity, new Vector3(TreePosition.X, TreePosition.Y, TreePosition.Z)));
+                
+            };
+            
+            TreeMesh.Multimesh = TreeMultiMesh;
+            TreeMesh.LodBias = 0.3f;
+            TreeMesh.VisibilityRangeEnd = 1500;
+            TreeMesh.MaterialOverride = new StandardMaterial3D()
+            {
+                AlbedoColor = new Color(0, 0.2f, 0)
+            };
+            TreeMesh.Name = "CurrentlyRenderedTrees";
+            TileParent.AddChild(TreeMesh);
+        }
         public static void InitializeInteractables()
         {
 

@@ -28,7 +28,9 @@ public partial class Tileinitializer : Node3D
         foreach (string filename in tilesSelected)
         {
             InternalStateInitializers.InitializeTileandMeshes(this, filename,tileCache.SteamAppFilepath);
+            InternalStateInitializers.InitializeTrees(this,filename,tileCache.SteamAppFilepath);
             InternalStateInitializers.InitializeLights(this, filename, tileCache.SteamAppFilepath);
+            
             var length = tilesSelected.Count();
             
         }

@@ -11,6 +11,7 @@ public partial class TileCacheGlobal : Node
     public bool GlobalDragging;
     public string ActiveProjectName;
     public string SteamAppFilepath;
+    public string SingleTileSelected;
     public override void _Ready()
     {
         // for future, check if active save file (if world new, global singleton for later) and if not then get list from save.json

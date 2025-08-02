@@ -6,6 +6,7 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using Gizmo3DPlugin;
 using Godot;
+using Mallet.src.Abstract;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using GodotCollections = Godot.Collections;
 
@@ -35,13 +36,13 @@ public partial class Flycamera : Camera3D
                 case MouseButton.WheelUp:
                     targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
                     Position += new Vector3(0, 0,-zoomSpeed);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5,6000));
+                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 1,6000));
                     Zoom = Position.Z;
                     break;
                 case MouseButton.WheelDown:
                     targetSphere.Scale = new Vector3(zoomSpeed/ 10, zoomSpeed / 10, zoomSpeed / 10);
                     Position += new Vector3(0,0, zoomSpeed);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 5, 6000));
+                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 1, 6000));
                     Zoom = Position.Z;
                     break;
             }
@@ -56,6 +57,15 @@ public partial class Flycamera : Camera3D
             if (raycastPrint.Count != 0)
             {
                 cameramain.Position = (Vector3)raycastPrint["position"];
+                //var colliderNode = (Node)raycastPrint["collider"];
+                //tileCache.SingleTileSelected = colliderNode.GetParent().Name;
+                //var TileRoot = GetNode("/root/Root/Environment/Tiles/");
+                //var FindTrees = TileRoot.FindChild("CurrentlyRenderedTrees", true, true);
+                //if (FindTrees != null)
+                //{
+                //    FindTrees.QueueFree();
+                //}
+                //InternalStateInitializers.InitializeTrees(TileRoot, tileCache.SingleTileSelected, tileCache.SteamAppFilepath);
             }
         }
         if (Input.IsActionPressed("camera_pan") && (@event is InputEventMouseMotion motionEvent))

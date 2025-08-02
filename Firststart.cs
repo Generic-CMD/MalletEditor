@@ -39,7 +39,7 @@ public partial class Firststart : Control
 
         appdataEdit.Text = @$"{MSenv.GetFolderPath(MSenv.SpecialFolder.ApplicationData)}\Stormworks";
         foreach (string s in potentialSWpaths)
-        {
+        {   
             if (Directory.Exists(s))
             {
                 steamdataEdit.Text = s;
