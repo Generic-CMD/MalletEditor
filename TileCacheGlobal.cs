@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+//TODO: Change name
 public partial class TileCacheGlobal : Node
 {
     public List<String> tilesCache;

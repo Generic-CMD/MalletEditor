@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml;
+using System.Xml.Linq;
 
 namespace Mallet.src.Abstract
 {
-    interface IStormworksSerializable {
-        public void SerializeToXML(XmlDocument tileXml);
+    public interface IStormworksSerializable {
+        public XElement SerializeToXML();
     }
 }
