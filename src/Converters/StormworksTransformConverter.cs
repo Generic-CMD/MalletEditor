@@ -36,7 +36,20 @@ namespace Mallet.src.Converters
             Vector3 xAxis = new Vector3(m00, m01, m02);
             Vector3 yAxis = new Vector3(m10, m11, m12);
             Vector3 zAxis = new Vector3(m20, m21, m22);
-            
+            #region VectorInsurance
+            if (xAxis == Vector3.Zero)
+            {
+                xAxis = Vector3.Right;
+            }
+            if (yAxis == Vector3.Zero)
+            {
+                yAxis = Vector3.Up;
+            }
+            if (zAxis == Vector3.Zero)
+            {
+                zAxis = Vector3.Back;
+            }
+            #endregion
             Basis basis = new Basis(xAxis, yAxis, zAxis);
             if (basis.Determinant() == 0)
             {

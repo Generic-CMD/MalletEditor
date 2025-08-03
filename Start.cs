@@ -89,9 +89,6 @@ public partial class Start : Control
         GetTree().ChangeSceneToFile("selector.tscn");
     }
 
-    public override void _Process(double delta)
-    {
-    }
     private void ProjectPressed()
     {
         GD.Print("Project Press File Path" + ProjectsDir);

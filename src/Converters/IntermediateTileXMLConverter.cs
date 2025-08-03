@@ -32,7 +32,7 @@ namespace Mallet.src.Converters
             rawXml = rawXml.Replace("12=", "m12=");
             rawXml = rawXml.Replace("20=", "m20=");
             rawXml = rawXml.Replace("21=", "m21=");
-            rawXml = rawXml.Replace("22=", "m22=");
+            rawXml = rawXml.Replace("22=", "m22="); 
 
             XDocument Xdoc = XDocument.Parse(rawXml);
 

@@ -15,11 +15,12 @@ namespace Mallet.src.Classes.ObjectModels
     {
         private TileCacheGlobal globalData;
         public string FilePath { set; get; }
-        StormworksMesh()
+        public StormworksMesh()
         {
             SetNotifyLocalTransform(true);
         }
         public override void _Ready() {
+
             globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         }
         public XElement SerializeToXML()
@@ -45,12 +46,17 @@ namespace Mallet.src.Classes.ObjectModels
 
             XAttribute pathAttribute = meshXML.Attribute("file_name");
             FilePath = pathAttribute.Value;
-
-            LoadMesh($"{globalData.SteamAppFilepath}/${FilePath}");
+  
+            LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
 
             XElement transformElement = meshXML.Element("transform");
-            Transform3D transform = StormworksTransformConverter.FromTransformElement(transformElement);
-            Transform = transform;
+            Transform = StormworksTransformConverter.FromTransformElement(transformElement);
+        }
+        public void GenerateColliderFromMesh()
+        {
+            CollisionShape3D MeshCollider = new CollisionShape3D();
+            MeshCollider.Shape = Mesh.CreateTrimeshShape();
+            AddChild(MeshCollider);
         }
         public Tree GetPropertyTree()
         {

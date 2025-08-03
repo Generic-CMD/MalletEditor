@@ -303,7 +303,7 @@ public partial class Selector : Control
         var tempButton = TileTemplate.Instantiate();
         parent.AddChild(tempButton);
 
-        tempButton.Name = $"{fileName}\n";
+        tempButton.Name = $"{fileName}";
         Label tilelabel = (Label)tempButton.GetNode("tilename");
         Panel tileRoot = (Panel)tempButton;
 
