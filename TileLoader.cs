@@ -33,7 +33,6 @@ public partial class TileLoader : Node3D
             
             foreach (XElement MeshElement in AllMeshElements)
             {
-                GD.Print("shi running twin" + MeshElement);
                 StormworksMesh NewMesh = new();
                 TileParentNode.AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);

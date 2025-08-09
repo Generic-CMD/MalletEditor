@@ -10,52 +10,85 @@ using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksOmniLight : OmniLight3D//, // IStormworksSerializable, IStormworksLoadable, IPropertyMenu
+    public partial class StormworksOmniLight : OmniLight3D, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
     {
         TileCacheGlobal globalData;
         ShaderMaterial WireframeMaterial;
+        public event EventHandler LocalTransformChanged;
+        public string ElementType { set; get; }
+        public float Radius {get; set;}
+        public string ID { get; set; }
+        public Color Color { get; set;}
+        public override void _Notification(int what)
+        {
+            if (what == NotificationLocalTransformChanged)
+            {
+                LocalTransformChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
         public StormworksOmniLight()
         {
             SetNotifyLocalTransform(true);
+            ElementType = "lights_omni";
         }
-
+        public XElement SerializeToXML()
+        {
+            return new XElement("light",
+                new XAttribute("id", Name),
+                ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+                SeasonalFlag != null ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+                new XAttribute("file_name", FilePath),
+                StormworksTransformConverter.ToTransformElement(this)
+            );
+        }
         public override void _Ready()
         {
             globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
             WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
         }
-
-        public void LoadFromXML(XElement LightElement)
+        public MeshInstance3D CreateLightRepresenation(float radius, Color MeshColor)
         {
-            XElement TransformElement = LightElement.Element("transform");
-            //define position of light - refer to StormworksTransformConverter, but basically just creating a basis 
-            Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
-            Name = LightElement.Attribute("id").Value;
-
-            XElement ColorElement = LightElement.Element("color");
-            // Take color as an overbright -- considering a brightness reduction factor at a later point.
-            LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
-
-            // this gets a little odd, but the goal here is to color the wireframe material as the light
             MeshInstance3D RepresentitiveMesh = new MeshInstance3D();
 
             ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
-            CustomColoredWireframe.SetShaderParameter("albedo", LightColor);
+            CustomColoredWireframe.SetShaderParameter("albedo", MeshColor);
 
             //set size of light to radius, need to see later what kind of effect this even has
-            LightSize = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
-                
+            
+
+            Radius = radius;
 
             RepresentitiveMesh.Mesh = new SphereMesh()
             {
-                Height = LightSize/2,
-                Radius = LightSize /4,
+                Height = radius / 2,
+                Radius = radius / 4,
                 //attempt to reduce polys on mesh for sake of visiblity (wireframe texture gets crowded quickly)
                 RadialSegments = 8,
                 Rings = 4
             };
             RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
-            AddChild(RepresentitiveMesh);  
+            AddChild(RepresentitiveMesh);
+            return RepresentitiveMesh;
+        }
+        public void LoadFromXML(XElement LightElement)
+        {
+            XElement TransformElement = LightElement.Element("transform");
+            
+            Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
+            Name = LightElement.Attribute("id").Value;
+            ID = Name;
+            LightSize = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
+            XElement ColorElement = LightElement.Element("color");
+            // Take color as an overbright -- considering a brightness reduction factor at a later point.
+
+            LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
+            Color = LightColor;
+            var LightMesh = CreateLightRepresenation(LightSize, LightColor);
+           
+        }
+        public void GetPropertyTree(TreeItem root)
+        {
+
         }
 
     }
