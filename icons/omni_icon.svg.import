@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tdtxjfqbl36h"
-path="res://.godot/imported/scale1.png-7ee4b6969996f5d8b8d68ed0e4800fad.ctex"
+uid="uid://5gabrq7ond7w"
+path="res://.godot/imported/omni_icon.svg-0bd826ea98c1029a3c7c4e43dbe37b3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icons/scale1.png"
-dest_files=["res://.godot/imported/scale1.png-7ee4b6969996f5d8b8d68ed0e4800fad.ctex"]
+source_file="res://icons/omni_icon.svg"
+dest_files=["res://.godot/imported/omni_icon.svg-0bd826ea98c1029a3c7c4e43dbe37b3f.ctex"]
 
 [params]
 
@@ -32,3 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

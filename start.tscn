@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dubxas5vjhf3u"]
 
 [ext_resource type="Script" uid="uid://yjmeu4m2a2ap" path="res://Start.cs" id="1_ots34"]
-[ext_resource type="Texture2D" uid="uid://d02au041gr4sj" path="res://mallet_big.png" id="2_qn1rc"]
+[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_qn1rc"]
 [ext_resource type="Script" uid="uid://buy5u4ksl7n85" path="res://Settingsctrl.cs" id="3_1n0d2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]

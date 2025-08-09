@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uouurna7erwl"
-path="res://.godot/imported/rotate.png-e27d087410d4708bc801aeaa9f78a25a.ctex"
+uid="uid://dauh1bo7hnolw"
+path="res://.godot/imported/phys_icon.svg-cb5c51f95ff9deebeef36c86dff1055b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icons/rotate.png"
-dest_files=["res://.godot/imported/rotate.png-e27d087410d4708bc801aeaa9f78a25a.ctex"]
+source_file="res://icons/phys_icon.svg"
+dest_files=["res://.godot/imported/phys_icon.svg-cb5c51f95ff9deebeef36c86dff1055b.ctex"]
 
 [params]
 
@@ -32,3 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

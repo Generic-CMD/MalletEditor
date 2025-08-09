@@ -1,30 +1,49 @@
-[gd_scene load_steps=22 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=43 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
-[ext_resource type="Theme" uid="uid://qnml5uoeru48" path="res://MenuBarTheme.tres" id="1_wlowb"]
-[ext_resource type="Script" uid="uid://c5vepu0swolc0" path="res://PropertiesTree.cs" id="2_q0a35"]
-[ext_resource type="Script" uid="uid://b2mwwdixi226h" path="res://Toolbar.cs" id="3_8yjtx"]
-[ext_resource type="Texture2D" uid="uid://4vdpgwypk5kf" path="res://icons/move.png" id="3_gbsbp"]
-[ext_resource type="Script" uid="uid://lli24xntpnpe" path="res://MenuBarHandler.cs" id="4_7py46"]
-[ext_resource type="Texture2D" uid="uid://uouurna7erwl" path="res://icons/rotate.png" id="4_k4288"]
+[ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
 [ext_resource type="Script" uid="uid://djcqvlh4o0ehy" path="res://Flycamera.cs" id="5_4s0cy"]
-[ext_resource type="Texture2D" uid="uid://tdtxjfqbl36h" path="res://icons/scale1.png" id="5_8yjtx"]
+[ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="5_4vdhj"]
 [ext_resource type="Script" uid="uid://cqcskock8m7ht" path="res://addons/Gizmo3DSharp/Gizmo3D.cs" id="6_1ys5w"]
+[ext_resource type="Theme" uid="uid://8a1vbiebe1y4" path="res://custompopup.tres" id="6_3v1c7"]
+[ext_resource type="Texture2D" uid="uid://cxu01uh8ncb5i" path="res://icons/mesh_icon.svg" id="7_xr2sj"]
+[ext_resource type="Texture2D" uid="uid://dauh1bo7hnolw" path="res://icons/phys_icon.svg" id="8_2ok6a"]
+[ext_resource type="Texture2D" uid="uid://5gabrq7ond7w" path="res://icons/omni_icon.svg" id="9_00gtv"]
+[ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://mallet_dark.png" id="9_7py46"]
 [ext_resource type="Script" uid="uid://ci2cpcg20xl3u" path="res://TileLoader.cs" id="10_3btpq"]
+[ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="10_4vdhj"]
+[ext_resource type="Texture2D" uid="uid://7m00nm0ygvno" path="res://icons/tube_icon.svg" id="11_x4q4l"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="12_7py46"]
+[ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="12_f2bxa"]
+[ext_resource type="Texture2D" uid="uid://w5iajnvwkrxu" path="res://icons/interactable_icon.svg" id="13_iur40"]
+[ext_resource type="Texture2D" uid="uid://bawb6gd4gakue" path="res://icons/logic_icon.svg" id="14_p2lj5"]
+[ext_resource type="StyleBox" uid="uid://bj1p8ub7ax5n1" path="res://BUTTONCORNER.tres" id="14_rn3w2"]
+[ext_resource type="Texture2D" uid="uid://bo7llwqr754or" path="res://icons/marker_icon.svg" id="15_jhv33"]
+[ext_resource type="Texture2D" uid="uid://dhdkpu53hbh75" path="res://icons/ladder_icon.svg" id="16_6i2yb"]
+[ext_resource type="Texture2D" uid="uid://c2thcbb5n8uq6" path="res://icons/perch_icon.svg" id="17_5kx52"]
+[ext_resource type="Texture2D" uid="uid://btuh4jm40kpaq" path="res://icons/fire_icon.svg" id="18_w1ip7"]
+[ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="19_dmum5"]
+[ext_resource type="Texture2D" uid="uid://d21tv22rt3bwh" path="res://icons/mineral_icon.svg" id="20_p8rao"]
+[ext_resource type="Texture2D" uid="uid://djyrph2p4fqky" path="res://icons/local_arrows.svg" id="22_2ok6a"]
+[ext_resource type="Texture2D" uid="uid://lsmdvm5qmhn5" path="res://icons/global_move.svg" id="24_00gtv"]
+[ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="25_4vdhj"]
+[ext_resource type="Texture2D" uid="uid://br7wccsgfmq27" path="res://icons/scale_icon.svg" id="26_x4q4l"]
+[ext_resource type="Texture2D" uid="uid://sekqdyngujl3" path="res://icons/draw.svg" id="27_f2bxa"]
+[ext_resource type="Texture2D" uid="uid://c2w8n8wgjwqp6" path="res://icons/tree.svg" id="28_iur40"]
+[ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="29_p2lj5"]
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_wlowb"]
-color = Color(0.776471, 0.776471, 0.776471, 1)
-grow_begin = 0.0
-vertical = true
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
+bg_color = Color(0.165657, 0.165656, 0.165656, 1)
 
-[sub_resource type="Theme" id="Theme_vjobr"]
-VSeparator/styles/separator = SubResource("StyleBoxLine_wlowb")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kwc7g"]
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_vjobr"]
-color = Color(0.870588, 0.870588, 0.870588, 1)
-grow_begin = 2.0
-thickness = 32
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7py46"]
+bg_color = Color(0.241156, 0.241156, 0.241156, 1)
+
+[sub_resource type="Theme" id="Theme_kxsle"]
+PopupMenu/constants/icon_max_width = 24
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxsle"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
@@ -58,121 +77,238 @@ script = ExtResource("6_1ys5w")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TitleBar" type="PanelContainer" parent="CanvasLayer"]
+[node name="Bar1" type="PanelContainer" parent="CanvasLayer"]
 offset_right = 1920.0
-offset_bottom = 32.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/TitleBar"]
+[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/Bar1"]
 layout_mode = 2
+size_flags_vertical = 4
 
-[node name="MenuBar" type="MenuBar" parent="CanvasLayer/TitleBar/HFlowContainer"]
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/Bar1/HFlowContainer"]
+clip_contents = true
 layout_mode = 2
-theme = ExtResource("1_wlowb")
+theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Bar1/HFlowContainer"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("9_7py46")
+expand_mode = 2
+
+[node name="MenuBar" type="MenuBar" parent="CanvasLayer/Bar1/HFlowContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 4
 flat = true
-script = ExtResource("4_7py46")
 
-[node name="FileButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
-title = "File"
-size = Vector2i(218, 100)
-item_count = 1
-item_0/text = "Save"
-item_0/id = 1
+[node name="File" type="PopupMenu" parent="CanvasLayer/Bar1/HFlowContainer/MenuBar"]
 
-[node name="TileButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+[node name="Edit" type="PopupMenu" parent="CanvasLayer/Bar1/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
-title = "Tile"
-size = Vector2i(109, 100)
-item_count = 1
-item_0/text = "Export XML"
-item_0/id = 0
 
-[node name="ProjectButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+[node name="Help" type="PopupMenu" parent="CanvasLayer/Bar1/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
-title = "Project"
-size = Vector2i(113, 100)
-item_count = 1
-item_0/text = "Asset Editor"
-item_0/id = 0
 
-[node name="AddButton" type="PopupMenu" parent="CanvasLayer/TitleBar/HFlowContainer/MenuBar"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Bar1"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Selected Project:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar2" type="PanelContainer" parent="CanvasLayer"]
+offset_top = 39.0
+offset_right = 1919.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7py46")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/Bar2"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/Bar2/HFlowContainer"]
+clip_contents = true
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
+
+[node name="Scene" type="OptionButton" parent="CanvasLayer/Bar2/HFlowContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(162, 0)
+layout_mode = 2
+theme = SubResource("Theme_kxsle")
+expand_icon = true
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "  Main Scene"
+popup/item_0/icon = ExtResource("4_00gtv")
+popup/item_0/id = 0
+popup/item_1/text = " Asset Editor"
+popup/item_1/icon = ExtResource("5_4vdhj")
+popup/item_1/id = 1
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/Bar2/HFlowContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_kxsle")
+
+[node name="MenuBar" type="MenuBar" parent="CanvasLayer/Bar2/HFlowContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("6_3v1c7")
+flat = true
+
+[node name="View" type="PopupMenu" parent="CanvasLayer/Bar2/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
-title = "Add"
-size = Vector2i(113, 100)
-item_count = 9
-item_0/text = "Mesh"
+size = Vector2i(151, 113)
+item_count = 5
+item_0/text = "Toolbar"
 item_0/id = 0
-item_1/text = "Phys"
+item_1/text = "Frame Selected"
 item_1/id = 1
-item_2/text = "Interactable"
 item_2/id = 2
-item_3/text = "Omni Light"
+item_2/separator = true
+item_3/text = "Orbit Camera"
+item_3/checkable = 1
+item_3/checked = true
 item_3/id = 3
-item_4/text = "Spot Light"
+item_4/text = "Free Camera"
+item_4/checkable = 1
 item_4/id = 4
-item_5/text = "Tube Light"
+
+[node name="Add" type="PopupMenu" parent="CanvasLayer/Bar2/HFlowContainer/MenuBar"]
+auto_translate_mode = 1
+size = Vector2i(176, 378)
+theme_override_constants/icon_max_width = 17
+item_count = 14
+item_0/text = "Mesh"
+item_0/icon = ExtResource("7_xr2sj")
+item_0/id = 0
+item_1/text = "Physics Mesh"
+item_1/icon = ExtResource("8_2ok6a")
+item_1/id = 1
+item_2/text = "Omni Light"
+item_2/icon = ExtResource("9_00gtv")
+item_2/id = 2
+item_3/text = "Spot Light"
+item_3/icon = ExtResource("10_4vdhj")
+item_3/id = 3
+item_4/text = "Tube Light"
+item_4/icon = ExtResource("11_x4q4l")
+item_4/id = 4
+item_5/text = "Edit Area"
+item_5/icon = ExtResource("12_f2bxa")
 item_5/id = 5
-item_6/text = "Fire"
+item_6/text = "Interactable"
+item_6/icon = ExtResource("13_iur40")
 item_6/id = 6
 item_7/text = "Logic Node"
+item_7/icon = ExtResource("14_p2lj5")
 item_7/id = 7
-item_8/text = "Edit Zone"
+item_8/text = "Tile Marker"
+item_8/icon = ExtResource("15_jhv33")
 item_8/id = 8
+item_9/text = "Ladder"
+item_9/icon = ExtResource("16_6i2yb")
+item_9/id = 9
+item_10/text = "Perch"
+item_10/icon = ExtResource("17_5kx52")
+item_10/id = 10
+item_11/text = "Fire"
+item_11/icon = ExtResource("18_w1ip7")
+item_11/id = 11
+item_12/text = "Train Tracks Group"
+item_12/icon = ExtResource("19_dmum5")
+item_12/id = 12
+item_13/text = "Mineral Rocks"
+item_13/icon = ExtResource("20_p8rao")
+item_13/id = 13
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/TitleBar/HFlowContainer"]
+[node name="Object" type="PopupMenu" parent="CanvasLayer/Bar2/HFlowContainer/MenuBar"]
+auto_translate_mode = 1
+size = Vector2i(200, 200)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Bar2"]
 layout_mode = 2
-theme = SubResource("Theme_vjobr")
-theme_override_constants/separation = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_vjobr")
+mouse_filter = 2
 
-[node name="editlabel" type="Label" parent="CanvasLayer/TitleBar/HFlowContainer"]
+[node name="Transform" type="OptionButton" parent="CanvasLayer/Bar2/CenterContainer"]
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "Editing: placeholder.xml"
+theme = SubResource("Theme_kxsle")
+alignment = 1
+expand_icon = true
+selected = 0
+allow_reselect = true
+item_count = 2
+popup/item_0/text = "Global"
+popup/item_0/icon = ExtResource("24_00gtv")
+popup/item_0/id = 0
+popup/item_1/text = "Local"
+popup/item_1/icon = ExtResource("22_2ok6a")
+popup/item_1/id = 1
 
-[node name="proppanel" type="PanelContainer" parent="CanvasLayer"]
-visible = false
-offset_left = 1509.0
-offset_top = 31.0
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="VFlowContainer" type="VFlowContainer" parent="CanvasLayer"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -161.0
+offset_right = 51.0
+offset_bottom = 161.0
+grow_vertical = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
 
-[node name="propertiestree" type="Tree" parent="CanvasLayer/proppanel"]
-layout_mode = 2
-columns = 3
-script = ExtResource("2_q0a35")
-
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
-offset_top = 260.0
-offset_right = 50.0
-offset_bottom = 888.0
-scale = Vector2(0.654142, 0.639999)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
-layout_mode = 2
-script = ExtResource("3_8yjtx")
-
-[node name="move_button" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="move" type="Button" parent="CanvasLayer/VFlowContainer"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-toggle_mode = true
-texture_normal = ExtResource("3_gbsbp")
-ignore_texture_size = true
-stretch_mode = 3
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("24_00gtv")
+icon_alignment = 1
+expand_icon = true
 
-[node name="rotate_button" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="rotate" type="Button" parent="CanvasLayer/VFlowContainer"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-toggle_mode = true
-texture_normal = ExtResource("4_k4288")
-ignore_texture_size = true
-stretch_mode = 3
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("25_4vdhj")
+icon_alignment = 1
+expand_icon = true
 
-[node name="scale_button" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="scale" type="Button" parent="CanvasLayer/VFlowContainer"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-toggle_mode = true
-texture_normal = ExtResource("5_8yjtx")
-ignore_texture_size = true
-stretch_mode = 3
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("26_x4q4l")
+icon_alignment = 1
+expand_icon = true
+
+[node name="pen" type="Button" parent="CanvasLayer/VFlowContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("27_f2bxa")
+icon_alignment = 1
+expand_icon = true
+
+[node name="tree" type="Button" parent="CanvasLayer/VFlowContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("28_iur40")
+icon_alignment = 1
+expand_icon = true
+
+[node name="array" type="Button" parent="CanvasLayer/VFlowContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("14_rn3w2")
+icon = ExtResource("29_p2lj5")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Environment" type="Node3D" parent="."]
 
