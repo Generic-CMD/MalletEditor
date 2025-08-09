@@ -51,7 +51,6 @@ public partial class TileLoader : Node3D
                 StormworksOmniLight NewOmniLight = new();
                 TileParentNode.AddChild(NewOmniLight);
                 NewOmniLight.LoadFromXML(OmniElement);
- 
             }
             //Spot Lights
 
