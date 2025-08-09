@@ -15,10 +15,14 @@ namespace Mallet.src.Classes.ObjectModels
     {
         private TileCacheGlobal globalData;
         public string FilePath { set; get; }
-        public event EventHandler LocalTransformChanged;
+        public string ParentID { set; get; }
+        public string SeasonalFlag { set; get; }
+        public string ElementType { set; get; }
         public StormworksMesh()
         {
             SetNotifyLocalTransform(true);
+            ElementType = "meshes";
+
         }
         public override void _Notification(int what)
         {
@@ -29,7 +33,13 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public XElement SerializeToXML()
         {
-            return XElement.Parse("aaa");
+            return new XElement("mesh",
+                new XAttribute("id",Name),
+                ParentID != null ? new XAttribute("parent_id",ParentID) : null,
+                SeasonalFlag != null ? new XAttribute("seasonal_flags",SeasonalFlag) : null,
+                new XAttribute("file_name", FilePath),
+                StormworksTransformConverter.ToTransformElement(this)
+            );
         }
         public void LoadMesh(string filePath)
         {
@@ -52,6 +62,12 @@ namespace Mallet.src.Classes.ObjectModels
 
             XAttribute pathAttribute = meshXML.Attribute("file_name");
             FilePath = pathAttribute.Value;
+
+            XAttribute parent_id = meshXML.Attribute("parent_id");
+            ParentID = parent_id?.Value ?? null;
+
+            XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
+            SeasonalFlag = seasonalFlagAttribute?.Value ?? null;
   
             LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
 
@@ -64,7 +80,8 @@ namespace Mallet.src.Classes.ObjectModels
             MeshCollider.Shape = Mesh.CreateTrimeshShape();
             AddChild(MeshCollider);
         }
-        public void GetPropertyTree(TreeItem root)
+
+        public Tree GetPropertyTree()
         {
             var meshRoot = root.CreateChild();
             meshRoot.SetText(0,"Mesh");

@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using System.IO;
 using Godot;
 
 namespace Mallet.src.Converters
@@ -32,7 +33,7 @@ namespace Mallet.src.Converters
             rawXml = rawXml.Replace("12=", "m12=");
             rawXml = rawXml.Replace("20=", "m20=");
             rawXml = rawXml.Replace("21=", "m21=");
-            rawXml = rawXml.Replace("22=", "m22="); 
+            rawXml = rawXml.Replace("22=", "m22=");
 
             XDocument Xdoc = XDocument.Parse(rawXml);
 
@@ -49,11 +50,26 @@ namespace Mallet.src.Converters
             //doc.LoadXml(convertedTileString);
 
         }
-        public void toStormworksRepresentation(Node tile, string filepath)
+        public static string toStormworksRepresentation(XDocument InputDocument)
         {
+            //todo: this is naive and will explode if the user includes anything of this naming convention in their files.
+            //good enough for e3.
 
+            string rawXml = InputDocument.ToString();
+            rawXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + rawXml;
+            rawXml = rawXml.Replace("m30=", "30=").Replace("m31=", "31=").Replace("m32=", "32=");
+            rawXml = rawXml.Replace("m00=", "00=");
+            rawXml = rawXml.Replace("m01=", "01=");
+            rawXml = rawXml.Replace("m02=", "02=");
+            rawXml = rawXml.Replace("m10=", "10=");
+            rawXml = rawXml.Replace("m11=", "11=");
+            rawXml = rawXml.Replace("m12=", "12=");
+            rawXml = rawXml.Replace("m20=", "20=");
+            rawXml = rawXml.Replace("m21=", "21=");
+            rawXml = rawXml.Replace("m22=", "22=");
+            rawXml = rawXml.Replace("transform 00 = \"1\" 11 = \"1\" 22 = \"1\"", "transform");
 
-            
+            return rawXml;
         }
     }
 }

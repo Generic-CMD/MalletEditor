@@ -57,15 +57,6 @@ public partial class Flycamera : Camera3D
             if (raycastPrint.Count != 0)
             {
                 cameramain.Position = (Vector3)raycastPrint["position"];
-                //var colliderNode = (Node)raycastPrint["collider"];
-                //tileCache.SingleTileSelected = colliderNode.GetParent().Name;
-                //var TileRoot = GetNode("/root/Root/Environment/Tiles/");
-                //var FindTrees = TileRoot.FindChild("CurrentlyRenderedTrees", true, true);
-                //if (FindTrees != null)
-                //{
-                //    FindTrees.QueueFree();
-                //}
-                //InternalStateInitializers.InitializeTrees(TileRoot, tileCache.SingleTileSelected, tileCache.SteamAppFilepath);
             }
         }
         if (Input.IsActionPressed("camera_pan") && (@event is InputEventMouseMotion motionEvent))

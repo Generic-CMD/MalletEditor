@@ -61,6 +61,7 @@ public partial class Start : Control
             var JSONread = JsonSerializer.Deserialize<ConfigJSON>(rawJson);
             AppDataDirectory = JSONread.swappdata;
             tileCache.SteamAppFilepath = JSONread.swsteamdata;
+            tileCache.UserAppdataFilepath = AppDataDirectory;
         }
 
         repoButton.Pressed += openRepo;

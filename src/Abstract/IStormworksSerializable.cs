@@ -10,5 +10,6 @@ namespace Mallet.src.Abstract
 {
     public interface IStormworksSerializable {
         public XElement SerializeToXML();
+        public string ElementType { get; set; }
     }
 }

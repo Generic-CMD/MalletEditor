@@ -12,6 +12,7 @@ public partial class TileCacheGlobal : Node
     public bool GlobalDragging;
     public string ActiveProjectName;
     public string SteamAppFilepath;
+    public string UserAppdataFilepath;
     public string SingleTileSelected;
     public override void _Ready()
     {
