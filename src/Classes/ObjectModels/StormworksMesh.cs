@@ -13,7 +13,9 @@ namespace Mallet.src.Classes.ObjectModels
 {
     public partial class StormworksMesh : MeshInstance3d, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
     {
-        private TileCacheGlobal globalData;
+         private TileCacheGlobal globalData;
+
+        public event EventHandler LocalTransformChanged;
         public string FilePath { set; get; }
         public string ParentID { set; get; }
         public string SeasonalFlag { set; get; }
@@ -35,7 +37,7 @@ namespace Mallet.src.Classes.ObjectModels
         {
             return new XElement("mesh",
                 new XAttribute("id",Name),
-                ParentID != null ? new XAttribute("parent_id",ParentID) : null,
+                ParentID != null? new XAttribute("parent_id",ParentID) : null,
                 SeasonalFlag != null ? new XAttribute("seasonal_flags",SeasonalFlag) : null,
                 new XAttribute("file_name", FilePath),
                 StormworksTransformConverter.ToTransformElement(this)
@@ -81,7 +83,7 @@ namespace Mallet.src.Classes.ObjectModels
             AddChild(MeshCollider);
         }
 
-        public Tree GetPropertyTree()
+        public void GetPropertyTree(TreeItem root)
         {
             var meshRoot = root.CreateChild();
             meshRoot.SetText(0,"Mesh");
