@@ -15,9 +15,10 @@ namespace Mallet.src.Converters
 {
     public static class StormworksMapBinConverter
     {
-        private static int VertexLayerAmount = 11;
-        private static int TextureLayerAmount = 10;
-        private static string[] VertexLayerColors = [
+        private static readonly string BinMarker = "bin"; 
+        private static readonly int VertexLayerAmount = 11;
+        private static readonly int TextureLayerAmount = 10;
+        private static readonly string[] VertexLayerColors = [
             "#d0d0c5", // Light gray
             "#a4b874", // Grass
             "#e3d08c", //Sand
@@ -30,7 +31,7 @@ namespace Mallet.src.Converters
             "#3d8d9f", //blue 2nd darker shade
             "#327985" //blue 3rd darker shade
         ];
-        private static VertexLayerType[] RenderOrder = [
+        private readonly static VertexLayerType[] RenderOrder = [
             VertexLayerType.SeaShade0,
             VertexLayerType.SeaShade1,
             VertexLayerType.SeaShade2,
@@ -75,7 +76,7 @@ namespace Mallet.src.Converters
                     UInt16 indexCount = reader.ReadUInt16();
                     if ((float)indexCount / 3 % 1 != 0)
                     {
-                        throw new CorruptFormatException("index count is not divisible by 3. (bin)");
+                        throw new CorruptFormatException(BinMarker,"index count is not divisible by 3. (bin)");
                     }
                     int triangleCount = indexCount / 3;
                     var triangles = new List<MapBinTriangle>();

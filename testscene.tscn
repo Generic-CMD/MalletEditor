@@ -1,9 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://d1gfnkp7n8y0q"]
+[gd_scene load_steps=10 format=3 uid="uid://d1gfnkp7n8y0q"]
 
+[ext_resource type="Script" uid="uid://da81jugqf1bbf" path="res://Testscene.cs" id="1_b56k5"]
 [ext_resource type="Script" uid="uid://b0yy7dwmn7i4f" path="res://teastloader.cs" id="1_jotil"]
 [ext_resource type="Script" uid="uid://cte4jalives85" path="res://GeneriAssets/addons/sk_fly_camera/src/fly_camera.gd" id="2_44gc5"]
 [ext_resource type="Script" uid="uid://cc78yqxe8qikw" path="res://teastloader2.cs" id="2_612pj"]
-[ext_resource type="Script" uid="uid://dd20761t2ucrt" path="res://Button.cs" id="4_asog6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_44gc5"]
 
@@ -20,7 +20,16 @@ tonemap_mode = 2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_asog6"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_mawog"]
+
 [node name="Node3D" type="Node3D"]
+script = ExtResource("1_b56k5")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 script = ExtResource("1_jotil")
@@ -40,16 +49,6 @@ camera_attributes = SubResource("CameraAttributesPractical_asog6")
 transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
 light_energy = 1.035
 
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Button" type="Button" parent="Control"]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 0
-offset_right = 1008.0
-offset_bottom = 1008.0
-scale = Vector2(0.065, 0.065)
-script = ExtResource("4_asog6")
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0133886, 0.0273304, -0.00392723)
+mesh = SubResource("SphereMesh_mawog")

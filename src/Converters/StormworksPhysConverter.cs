@@ -10,7 +10,7 @@ namespace Mallet.src.Converters
 {
     public static class StormworksPhysConverter
     {
-        private static readonly char[] PhysMarker = ['p', 'h', 'y', 's'];
+        private static readonly string PhysMarker = "phys";
         public static ArrayMesh FromFile(string filename)
         {
             FileStream fs = File.OpenRead(filename);
@@ -23,9 +23,9 @@ namespace Mallet.src.Converters
             using (BinaryReader binaryReader = new BinaryReader(fs))
             {
                 char[] fileTypeMarker = binaryReader.ReadChars(4);
-                if (!fileTypeMarker.SequenceEqual(PhysMarker))
+                if (!fileTypeMarker.SequenceEqual(PhysMarker.ToCharArray()))
                 {
-                    throw new IncorrectFormatException(new string(PhysMarker));
+                    throw new IncorrectFormatException(PhysMarker);
                 }
 
                 //Header 0
@@ -47,7 +47,7 @@ namespace Mallet.src.Converters
                         int index = (int)binaryReader.ReadUInt32();
                         if (index > vertexCount)
                         {
-                            throw new CorruptFormatException($"Invalid index ({index} > {vertexCount}) for phys.");
+                            throw new CorruptFormatException(PhysMarker,$"Invalid index ({index} > {vertexCount}) for phys.");
                         }
                         indices.Add(index);
                     }

@@ -4,6 +4,6 @@ namespace Mallet.src.Exceptions
 {
     public class CorruptFormatException : Exception
     {
-        public CorruptFormatException(string reason) : base($"The supplied file is corrupt and contains invalid attributes. ${reason}") { }
+        public CorruptFormatException(string format, string reason) : base($"The supplied \"${format}\" is corrupt and contains invalid attributes. ${reason}") { }
     }
 }

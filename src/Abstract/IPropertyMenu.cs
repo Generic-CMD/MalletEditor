@@ -5,6 +5,7 @@ namespace Mallet.src.Abstract
 {
     public interface IPropertyMenu
     {
-        public Tree GetPropertyTree();
+        public event EventHandler LocalTransformChanged;
+        public void GetPropertyTree(TreeItem root);
     }
 }
