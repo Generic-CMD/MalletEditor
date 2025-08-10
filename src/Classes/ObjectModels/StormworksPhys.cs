@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    internal class StormworksPhys
+    public class StormworksPhys
     {
     }
 }

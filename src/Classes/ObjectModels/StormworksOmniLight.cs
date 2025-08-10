@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
+using Mallet.src.Enum;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -17,7 +18,7 @@ namespace Mallet.src.Classes.ObjectModels
         public event EventHandler LocalTransformChanged;
         public string ElementType { set; get; }
         public string ParentID { set; get; }
-        public string SeasonalFlag { set; get; }
+        public SeasonalFlagType SeasonalFlag { set; get; }
 
         public float Radius {get; set;}
         public string ID { get; set; }
@@ -41,7 +42,7 @@ namespace Mallet.src.Classes.ObjectModels
                 new XAttribute("radius", Radius),
                 new XAttribute("is_render_halo", false),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-                SeasonalFlag != null ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
                 StormworksTransformConverter.ToTransformElement(this),
                 new XElement("color",
                     new XAttribute("x", Color.R),
@@ -90,7 +91,7 @@ namespace Mallet.src.Classes.ObjectModels
             ParentID = parent_id?.Value ?? null;
 
             XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
-            SeasonalFlag = seasonalFlagAttribute?.Value ?? null;
+            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute.Value);
 
             ID = Name;
             LightSize = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");

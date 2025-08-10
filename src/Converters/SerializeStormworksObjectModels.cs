@@ -59,7 +59,7 @@ namespace Mallet.src.Converters
             var TileObjects = TileNode.GetChildren();
             foreach (Node3D Object in TileObjects)
             {
-                if (Object is IStormworksSerializable SerializableObject)
+                if (Object is IStormworksLike SerializableObject)
                 {
                     //serialize meshes 
                     WorkingTileDefinition.Root.Element(SerializableObject.ElementType).Add(SerializableObject.SerializeToXML());
