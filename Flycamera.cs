@@ -71,7 +71,10 @@ public partial class Flycamera : Camera3D
 
         }
 
-        if (Input.IsActionPressed("mouse_left"))
+        bool GroupSelect = Input.IsActionPressed("group_select", true);
+        bool SingleSelect = Input.IsActionJustPressed("mouse_left",true);
+        
+        if (SingleSelect || GroupSelect)
         {
             var rayCast = MouseRay();
 
@@ -79,7 +82,7 @@ public partial class Flycamera : Camera3D
             {
                 return;
             }
-            if (rayCast.Count == 0)
+            if (rayCast.Count == 0 && SingleSelect)
             {
                 DeselectAllObjects();
                 return;
@@ -96,13 +99,24 @@ public partial class Flycamera : Camera3D
                 //which is then passed to each
                 if (!SelectedObjects.Contains(StormworksObject))
                 {
-                    
-                    DeselectAllObjects();
+                    if (SingleSelect)
+                    {
+                        DeselectAllObjects();
+                    }
 
                     PropertyMenu.Select(StormworksObject);
                     GizmoInstance.Select(StormworksObject);
                     SelectedObjects.Add(StormworksObject);
                     GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");
+                }
+                else
+                {
+                    if (GroupSelect)
+                    {
+                        //    PropertyMenu.Deselect();
+                        GizmoInstance.Deselect(StormworksObject);
+                        SelectedObjects.Remove(StormworksObject);
+                    }
                 }
                 //else
                 //{
