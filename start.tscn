@@ -1,8 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dubxas5vjhf3u"]
+[gd_scene load_steps=14 format=3 uid="uid://dubxas5vjhf3u"]
 
 [ext_resource type="Script" uid="uid://yjmeu4m2a2ap" path="res://Start.cs" id="1_ots34"]
 [ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_qn1rc"]
 [ext_resource type="Script" uid="uid://buy5u4ksl7n85" path="res://Settingsctrl.cs" id="3_1n0d2"]
+[ext_resource type="Script" uid="uid://onrsd6haqerj" path="res://StartScreenOrbit.cs" id="4_y5hus"]
+[ext_resource type="Script" uid="uid://nwksmbdner52" path="res://RandomTileSelector.cs" id="5_oiuna"]
+[ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_4a3qj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
 sky_top_color = Color(0.171492, 0.211955, 0.268227, 1)
@@ -19,6 +22,17 @@ ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
 tonemap_mode = 2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_y5hus"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1n0d2"]
+radius = 0.75
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y5hus"]
+transparency = 1
+albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
+size = Vector2(20000, 20000)
 
 [node name="root" type="Control"]
 layout_mode = 3
@@ -263,4 +277,27 @@ text = "[color=#FF0000]FOR INTERNAL USE ONLY - NOT FOR PUBLIC RELEASE[/color]"
 environment = SubResource("Environment_1n0d2")
 camera_attributes = SubResource("CameraAttributesPractical_y5hus")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="cameraMain" type="Node3D" parent="."]
+
+[node name="target" type="MeshInstance3D" parent="cameraMain"]
+visible = false
+mesh = SubResource("SphereMesh_1n0d2")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_y5hus")
+
+[node name="cameraorbit" type="Node3D" parent="cameraMain"]
+
+[node name="Camera3D" type="Camera3D" parent="cameraMain/cameraorbit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1500)
+script = ExtResource("4_y5hus")
+
+[node name="RNGTile" type="Node3D" parent="."]
+script = ExtResource("5_oiuna")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RNGTile"]
+material_override = ExtResource("6_4a3qj")
+mesh = SubResource("PlaneMesh_g38d0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
+light_energy = 1.035

@@ -7,65 +7,27 @@ using Mallet.src.Classes.ObjectModels;
 public partial class TileLoader : Node3D
 {
     TileCacheGlobal globalVars;
-    float minX = float.MaxValue, maxX = float.MinValue;
-    float minZ = float.MaxValue, maxZ = float.MinValue; 
+    private float minX = float.MaxValue, maxX = float.MinValue;
+    private float minZ = float.MaxValue, maxZ = float.MinValue;
     public override void _Ready()
     {
         globalVars = GetNode <TileCacheGlobal> ("/root/TileCacheGlobal");
-        LoadSelectedTiles();
-    }
-    private void LoadSelectedTiles()
-    {
         List<string> SelectedTiles = globalVars.tilesCache;
+
         foreach (string tile in SelectedTiles)
         {
-            //(Obvious probably) getting a sane XDocument from filepath
-            XDocument TileXML = IntermediateTileXMLConverter.fromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{tile}.xml"));
-           
-            //create parent node
-            StormworksTile TileParentNode = new();
-            TileParentNode.Name = tile;
-            AddChild(TileParentNode);
-            TileParentNode.PositionTileByFile(tile);
 
-            #region Load Tile Meshes
-            var AllMeshElements = TileXML.Descendants("meshes").Elements("mesh");
-            
-            foreach (XElement MeshElement in AllMeshElements)
-            {
-                StormworksMesh NewMesh = new();
-                TileParentNode.AddChild(NewMesh);
-                NewMesh.LoadFromXML(MeshElement);
-                NewMesh.GenerateColliderFromMesh();
-                
-            }
-            #endregion
+            StormworksTile NewTile = new StormworksTile();
+            NewTile.FileName = tile;
 
-            #region Load Lights in Tile
-            //Omni Lights
-            var AllOmniElements = TileXML.Descendants("lights_omni").Elements("light");
-
-            foreach (XElement OmniElement in AllOmniElements)
-            {
-                StormworksOmniLight NewOmniLight = new();
-                TileParentNode.AddChild(NewOmniLight);
-                NewOmniLight.LoadFromXML(OmniElement);
-            }
-            //Spot Lights
-
-            var AllSpotElements = TileXML.Descendants("lights_spot").Elements("light");
-
-            foreach (XElement SpotElement in AllSpotElements)
-            {
-                StormworksSpotLight NewSpotLight = new();
-                TileParentNode.AddChild(NewSpotLight);
-                NewSpotLight.LoadFromXML(SpotElement);
-
-            }
-            #endregion
+            AddChild(NewTile);
+            NewTile.LoadTile();
+            NewTile.PositionTileByFile();
+            PositionTileParent();
         }
-
-        //OFFSET TILES PARENT TO CENTER WORKSPACE IN EDITORSPACE
+    }
+    private void PositionTileParent()
+    {
         var LoadedTiles = GetChildren();
         foreach (Node3D Tile in LoadedTiles)
         {
@@ -82,8 +44,8 @@ public partial class TileLoader : Node3D
             maxZ = Mathf.Max(Tile.Position.Z, maxZ);
         }
 
-        Position = new Vector3(-(minX + maxX)/2,0,-(minZ+maxZ)/2);
-        MeshInstance3D OceanMesh = GetNode<MeshInstance3D>("ocean");
+        Position = new Vector3(-(minX + maxX) / 2, 0, -(minZ + maxZ) / 2);
+        MeshInstance3D OceanMesh = GetNode<MeshInstance3D>("/root/Root/Environment/Tiles/ocean");
 
         OceanMesh.Mesh = new PlaneMesh()
         {
@@ -94,3 +56,4 @@ public partial class TileLoader : Node3D
 }
 
 
+    

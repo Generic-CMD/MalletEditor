@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 TileCacheGlobal="*res://TileCacheGlobal.cs"
-GlobalSignals="*res://GlobalSignals.cs"
 
 [debug]
 

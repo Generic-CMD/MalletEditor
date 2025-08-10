@@ -7,42 +7,44 @@ using System.Security.Cryptography.X509Certificates;
 using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Editor;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 using GodotCollections = Godot.Collections;
 
 public partial class Flycamera : Camera3D
 {
-    //TileCacheGlobal GlobalVars;
-    //Dictionary<Node, bool> SelectedMeshes;
+    private PropertyMenu PropertyMenu;
     private MeshInstance3D targetSphere;
-    private GlobalSignals _globalSignals;
+    private List<Node3D> SelectedObjects;
     private TileCacheGlobal tileCache;
+
     Gizmo3D GizmoInstance;
+
     private float Zoom;
     Node3D cameraorbit;
     Node3D cameramain;
     float CameraSpeed = 0.02f;
     private Vector2 _rotation = Vector2.Zero;
     Vector2 mouseDelta;
-    public override void _Input(InputEvent @event)
+    public override void _UnhandledInput(InputEvent @event)
     {
         var rot_x = 0.0f;
         var rot_y = 0.0f;
-        float zoomSpeed = 9.0f * (Zoom/80);
+        float zoomSpeed = 9.0f * (Zoom / 80);
         if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
         {
             switch (mouseEvent.ButtonIndex)
             {
                 case MouseButton.WheelUp:
                     targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
-                    Position += new Vector3(0, 0,-zoomSpeed);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 1,6000));
+                    Position += new Vector3(0, 0, -zoomSpeed);
+                    Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 6000));
                     Zoom = Position.Z;
                     break;
                 case MouseButton.WheelDown:
-                    targetSphere.Scale = new Vector3(zoomSpeed/ 10, zoomSpeed / 10, zoomSpeed / 10);
-                    Position += new Vector3(0,0, zoomSpeed);
-                    Position = new Vector3(0,0,Mathf.Clamp(Position.Z, 1, 6000));
+                    targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
+                    Position += new Vector3(0, 0, zoomSpeed);
+                    Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 6000));
                     Zoom = Position.Z;
                     break;
             }
@@ -61,14 +63,12 @@ public partial class Flycamera : Camera3D
         }
         if (Input.IsActionPressed("camera_pan") && (@event is InputEventMouseMotion motionEvent))
         {
-            // modify accumulated mouse rotation
             rot_x = motionEvent.Relative.X * CameraSpeed;
             rot_y = motionEvent.Relative.Y * CameraSpeed;
 
-           // cameraorbit.Basis = Basis();
             cameramain.RotateObjectLocal(Vector3.Down, rot_x);
             cameraorbit.RotateObjectLocal(Vector3.Left, rot_y);
-            
+
         }
 
         if (Input.IsActionPressed("mouse_left"))
@@ -76,21 +76,33 @@ public partial class Flycamera : Camera3D
             var rayCast = MouseRay();
             if (rayCast.Count == 0)
             {
-                _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection), "notarget", GetParent());
                 return;
             }
-            var collider = (Node)rayCast["collider"];
 
-            GD.Print(collider.Name);
-            //var meshObject = collider.GetNode("mesh_body");
-            if (!collider.HasMeta("Selected"))
+            var collider = (Node3D)rayCast["collider"];
+            var StormworksObject = collider.GetParent<Node3D>();
+            if (GizmoInstance.Hovering || GizmoInstance.Editing)
             {
                 return;
             }
-            
-            _globalSignals.EmitSignal(nameof(GlobalSignals.NewSelection),collider.Name, collider.GetParent());
+            if (StormworksObject is ISelectable SelectableObject)
+            {
+                if (!GizmoInstance.IsSelected(StormworksObject))
+                {
+                    //PropertyMenu.SetSelected(StormworksObject);
+                    GizmoInstance.Select(StormworksObject);
+                    SelectedObjects.Add(StormworksObject);
+                }
+                else
+                {
+                    GizmoInstance.Deselect(StormworksObject);
+                    SelectedObjects.Remove(StormworksObject);
+                }
+
+            }
+
         }
-    } 
+    }
 
     public override void _Ready()
     {
@@ -101,15 +113,11 @@ public partial class Flycamera : Camera3D
 
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         Zoom = tileCache.zoom;
-        _globalSignals = GetNode<GlobalSignals>("/root/GlobalSignals");
         targetSphere = (MeshInstance3D)cameramain.GetNode("target");
+
+        PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
     }
 
-    public override void _Process(double delta)
-    {
-        float fdelta = (float)delta;
-       
-    }
 
     private void OrbitCameraMode()
     {

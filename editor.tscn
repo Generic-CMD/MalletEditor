@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=63 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://btuh4jm40kpaq" path="res://icons/fire_icon.svg" id="18_w1ip7"]
 [ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="19_dmum5"]
 [ext_resource type="Texture2D" uid="uid://d21tv22rt3bwh" path="res://icons/mineral_icon.svg" id="20_p8rao"]
-[ext_resource type="Script" path="res://AddHandler.cs" id="21_00gtv"]
+[ext_resource type="Script" uid="uid://c1035q2uks0hx" path="res://AddHandler.cs" id="21_00gtv"]
 [ext_resource type="Texture2D" uid="uid://djyrph2p4fqky" path="res://icons/local_arrows.svg" id="22_2ok6a"]
 [ext_resource type="Texture2D" uid="uid://lsmdvm5qmhn5" path="res://icons/global_move.svg" id="24_00gtv"]
 [ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="25_4vdhj"]
@@ -43,7 +43,8 @@
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="29_p2lj5"]
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
-[ext_resource type="ButtonGroup" path="res://ToolbarButtons.tres" id="36_k4ldk"]
+[ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
+[ext_resource type="Script" uid="uid://d0oguw53dns7r" path="res://src/Classes/Editor/PropertyMenu.cs" id="42_jlrdv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.165657, 0.165656, 0.165656, 1)
@@ -402,6 +403,24 @@ icon = ExtResource("29_p2lj5")
 icon_alignment = 1
 expand_icon = true
 
+[node name="PropertyContainer" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -379.0
+offset_top = -442.0
+offset_bottom = 540.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="PropertyMenu" type="Tree" parent="CanvasLayer/PropertyContainer"]
+layout_mode = 2
+script = ExtResource("42_jlrdv")
+metadata/_custom_type_script = "uid://d0oguw53dns7r"
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="cameraMain" type="Node3D" parent="Environment"]
@@ -434,5 +453,3 @@ transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 
 light_energy = 1.035
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

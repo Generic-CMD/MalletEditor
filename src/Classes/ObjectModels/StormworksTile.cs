@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -12,17 +14,20 @@ namespace Mallet.src.Classes.ObjectModels
     /// Creates a new tile. This has special handling because its position is relative to the world.
     /// </summary>
     public partial class StormworksTile : Node3D
-    {    
+    {
+
+        public string FileName { get; set; }
+        private TileCacheGlobal globalVars;
         public StormworksTile()
         {
             SetNotifyLocalTransform(true);
         }
 
-        public void PositionTileByFile(string Filename)
+        public void PositionTileByFile()
         {
             int TileLocationBaseIndex; // will help to parse positions when placing tile (assuming there is no manual override)
             //Edgecase handling since the devs naming conventions are difficult to parse consistantly, if at all:
-            if (Filename.Contains("Volcanic"))
+            if (FileName.Contains("Volcanic"))
             {
                 TileLocationBaseIndex = 1;
             }
@@ -31,11 +36,59 @@ namespace Mallet.src.Classes.ObjectModels
                 TileLocationBaseIndex = 2;
             }
 
-            string[] TilePositionInfo = Filename.Split("_");
+            string[] TilePositionInfo = FileName.Split("_");
             Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex+1] ?? "0"));
             Position = new Vector3(RelativeTileOffset.X*1000,0, RelativeTileOffset.Y*1000);
         }
+        public void LoadTile()
+        {
+            globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+            XDocument TileXML = IntermediateTileXMLConverter.fromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml"));
+
+            //create parent node
+           
+            Name = FileName;
+            
+
+            #region Load Tile Meshes
+            var AllMeshElements = TileXML.Descendants("meshes").Elements("mesh");
+
+            foreach (XElement MeshElement in AllMeshElements)
+            {
+                StormworksMesh NewMesh = new();
+                AddChild(NewMesh);
+                NewMesh.LoadFromXML(MeshElement);
+                NewMesh.GenerateColliderFromMesh();
+
+            }
+            #endregion
+
+            #region Load Lights in Tile
+            //Omni Lights
+            var AllOmniElements = TileXML.Descendants("lights_omni").Elements("light");
+
+            foreach (XElement OmniElement in AllOmniElements)
+            {
+                StormworksOmniLight NewOmniLight = new();
+                AddChild(NewOmniLight);
+                NewOmniLight.LoadFromXML(OmniElement);
+            }
+            //Spot Lights
+
+            var AllSpotElements = TileXML.Descendants("lights_spot").Elements("light");
+
+            foreach (XElement SpotElement in AllSpotElements)
+            {
+                StormworksSpotLight NewSpotLight = new();
+                AddChild(NewSpotLight);
+                NewSpotLight.LoadFromXML(SpotElement);
+
+            }
+            #endregion
+        
+        }
     }
+}
 
     
-}
+

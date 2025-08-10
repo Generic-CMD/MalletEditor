@@ -67,6 +67,8 @@ public partial class Start : Control
         repoButton.Pressed += openRepo;
         prefButton.Pressed += openPref;
         GD.Print("Run");
+        RandomTileSelector TileOrbitObject = GetNode<RandomTileSelector>("RNGTile");
+        TileOrbitObject.SelectRandomTile();
     }
 
     private void openRepo()

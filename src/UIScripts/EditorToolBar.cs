@@ -30,6 +30,8 @@ public partial class EditorToolBar : VFlowContainer
         pen.Pressed += PenSelected;
         tree.Pressed += TreeSelected;
         array.Pressed += ArraySelected;
+
+        gizmo.Mode = Gizmo3D.ToolMode.Move;
     }
 
     private void MoveSelected()
