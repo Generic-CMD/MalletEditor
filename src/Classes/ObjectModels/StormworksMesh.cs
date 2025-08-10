@@ -12,7 +12,7 @@ using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksMesh : MeshInstance3d, IStormworksLike, ISelectable
+    public partial class StormworksMesh : MeshInstance3D, IStormworksLike, ISelectable
     {
         private TileCacheGlobal globalData;
 

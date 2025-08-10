@@ -11,7 +11,7 @@ using static Godot.ENetConnection;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksSpotLight : SpotLight3D, IStormworksSerializable, IStormworksLoadable, ISelectable
+    public partial class StormworksSpotLight : SpotLight3D, IStormworksLike, ISelectable
     {
         TileCacheGlobal globalData;
         ShaderMaterial WireframeMaterial;
