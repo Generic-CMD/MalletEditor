@@ -8,8 +8,8 @@ using Mallet.src.Abstract;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    internal class StormworksTubeLight : OmniLight3D, IStormworksSerializable, IStormworksLoadable, ISelectable
-    {
+    //internal class StormworksTubeLight : OmniLight3D, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
+    //{
 
-    }
+    //}
 }

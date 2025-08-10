@@ -16,6 +16,9 @@ namespace Mallet.src.Classes.ObjectModels
         ShaderMaterial WireframeMaterial;
         public event EventHandler LocalTransformChanged;
         public string ElementType { set; get; }
+        public string ParentID { set; get; }
+        public string SeasonalFlag { set; get; }
+
         public float Radius {get; set;}
         public string ID { get; set; }
         public Color Color { get; set;}
@@ -35,10 +38,16 @@ namespace Mallet.src.Classes.ObjectModels
         {
             return new XElement("light",
                 new XAttribute("id", Name),
+                new XAttribute("radius", Radius),
+                new XAttribute("is_render_halo", false),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
                 SeasonalFlag != null ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
-                new XAttribute("file_name", FilePath),
-                StormworksTransformConverter.ToTransformElement(this)
+                StormworksTransformConverter.ToTransformElement(this),
+                new XElement("color",
+                    new XAttribute("x", Color.R),
+                    new XAttribute("y", Color.G),
+                    new XAttribute("z", Color.B)
+                )
             );
         }
         public override void _Ready()
@@ -76,6 +85,13 @@ namespace Mallet.src.Classes.ObjectModels
             
             Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
             Name = LightElement.Attribute("id").Value;
+
+            XAttribute parent_id = LightElement.Attribute("parent_id");
+            ParentID = parent_id?.Value ?? null;
+
+            XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
+            SeasonalFlag = seasonalFlagAttribute?.Value ?? null;
+
             ID = Name;
             LightSize = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
             XElement ColorElement = LightElement.Element("color");

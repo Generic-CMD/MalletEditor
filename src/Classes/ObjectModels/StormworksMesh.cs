@@ -14,7 +14,7 @@ namespace Mallet.src.Classes.ObjectModels
 {
     public partial class StormworksMesh : MeshInstance3d, IStormworksLike, ISelectable
     {
-         private TileCacheGlobal globalData;
+        private TileCacheGlobal globalData;
 
         public event EventHandler LocalTransformChanged;
         public string FilePath { set; get; }
