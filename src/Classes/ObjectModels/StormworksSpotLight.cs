@@ -74,7 +74,7 @@ namespace Mallet.src.Classes.ObjectModels
             ParentID = parent_id?.Value ?? null;
 
             XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
-            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute.Value);
+            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
             LightRange = SpotRange;
             LightFOV = SpotFOV;

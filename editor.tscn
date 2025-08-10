@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://btuh4jm40kpaq" path="res://icons/fire_icon.svg" id="18_w1ip7"]
 [ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="19_dmum5"]
 [ext_resource type="Texture2D" uid="uid://d21tv22rt3bwh" path="res://icons/mineral_icon.svg" id="20_p8rao"]
-[ext_resource type="Script" uid="uid://c1035q2uks0hx" path="res://AddHandler.cs" id="21_00gtv"]
+[ext_resource type="Script" path="res://AddHandler.cs" id="21_00gtv"]
 [ext_resource type="Texture2D" uid="uid://djyrph2p4fqky" path="res://icons/local_arrows.svg" id="22_2ok6a"]
 [ext_resource type="Texture2D" uid="uid://lsmdvm5qmhn5" path="res://icons/global_move.svg" id="24_00gtv"]
 [ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="25_4vdhj"]
@@ -43,7 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="29_p2lj5"]
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
-[ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
+[ext_resource type="ButtonGroup" path="res://ToolbarButtons.tres" id="36_k4ldk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.165657, 0.165656, 0.165656, 1)

@@ -70,7 +70,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 
             XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
-            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute.Value);
+            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
   
             LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
 
