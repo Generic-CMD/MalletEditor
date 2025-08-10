@@ -6,7 +6,7 @@ using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using System;
 
-public partial class teastloader : MeshInstance3D, IPropertyMenu
+public partial class teastloader : MeshInstance3D, ISelectable
 {
     // Called when the node enters the scene tree for the first time.
     public event EventHandler LocalTransformChanged;

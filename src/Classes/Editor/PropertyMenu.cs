@@ -59,7 +59,7 @@ namespace Mallet.src.Classes.Editor
         }
         public override void _ExitTree()
         {
-            IPropertyMenu selected = Selected as IPropertyMenu;
+            ISelectable selected = Selected as ISelectable;
             selected.LocalTransformChanged -= HandleLocalTransformUpdate;
         }
         public void SetSelected(Node3D selectedObject)
@@ -71,10 +71,10 @@ namespace Mallet.src.Classes.Editor
                 var root = GetRoot();
                 var specificRoot = root.GetChild(1);
                 root.RemoveChild(specificRoot);
-                IPropertyMenu previousSelected = Selected as IPropertyMenu;
+                ISelectable previousSelected = Selected as ISelectable;
                 previousSelected.LocalTransformChanged -= HandleLocalTransformUpdate;
             }
-            if (selectedObject is IPropertyMenu selected)
+            if (selectedObject is ISelectable selected)
             {
                 GD.Print(selectedObject.Name);
                 selected.LocalTransformChanged += HandleLocalTransformUpdate;

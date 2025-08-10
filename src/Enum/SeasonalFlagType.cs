@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Mallet.src.Enum
 {
-    enum SeasonalFlagType
+    public enum SeasonalFlagType
     {
         None = 0,
         Christmas = 1,

@@ -5,5 +5,6 @@ namespace Mallet.src.Abstract
         public string Name { get; }
         public void Perform();
         public void Restore();
+        public void Clear();
     }
 }

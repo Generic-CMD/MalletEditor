@@ -10,7 +10,7 @@ using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksOmniLight : OmniLight3D, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
+    public partial class StormworksOmniLight : OmniLight3D, IStormworksLike, ISelectable
     {
         TileCacheGlobal globalData;
         ShaderMaterial WireframeMaterial;

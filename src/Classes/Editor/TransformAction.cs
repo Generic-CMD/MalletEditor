@@ -29,5 +29,6 @@ namespace Mallet.src.Classes.Editor
         {
             MovedObject.Transform = OldTransform;
         }
+        public void Clear() { }
     }
 }

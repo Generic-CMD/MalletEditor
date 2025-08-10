@@ -1,6 +1,7 @@
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
+using Mallet.src.Enum;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,14 +12,14 @@ using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksMesh : MeshInstance3d, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
+    public partial class StormworksMesh : MeshInstance3d, IStormworksLike, ISelectable
     {
          private TileCacheGlobal globalData;
 
         public event EventHandler LocalTransformChanged;
         public string FilePath { set; get; }
         public string ParentID { set; get; }
-        public string SeasonalFlag { set; get; }
+        public SeasonalFlagType SeasonalFlag { set; get; }
         public string ElementType { set; get; }
         public StormworksMesh()
         {
@@ -37,7 +38,7 @@ namespace Mallet.src.Classes.ObjectModels
             return new XElement("mesh",
                 new XAttribute("id",Name),
                 ParentID != null? new XAttribute("parent_id",ParentID) : null,
-                SeasonalFlag != null ? new XAttribute("seasonal_flags",SeasonalFlag) : null,
+                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags",SeasonalFlag) : null,
                 new XAttribute("file_name", FilePath),
                 StormworksTransformConverter.ToTransformElement(this)
             );
@@ -67,8 +68,9 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute parent_id = meshXML.Attribute("parent_id");
             ParentID = parent_id?.Value ?? null;
 
+
             XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
-            SeasonalFlag = seasonalFlagAttribute?.Value ?? null;
+            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute.Value);
   
             LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
 
@@ -83,7 +85,6 @@ namespace Mallet.src.Classes.ObjectModels
             AddChild(StaticBody3D);
             StaticBody3D.AddChild(MeshCollider);
         }
-
         public void GetPropertyTree(TreeItem root)
         {
             var meshRoot = root.CreateChild();
