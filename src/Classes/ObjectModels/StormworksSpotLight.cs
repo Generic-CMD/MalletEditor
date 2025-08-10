@@ -17,6 +17,12 @@ namespace Mallet.src.Classes.ObjectModels
         ShaderMaterial WireframeMaterial;
         public event EventHandler LocalTransformChanged;
         public string ElementType { set; get; }
+        public string ParentID { set; get; }
+        public string SeasonalFlag { set; get; }
+        public float LightRange {  set; get; }
+        public float LightFOV { set; get; } 
+        public Color Color { set; get; }
+
         public StormworksSpotLight()
         {
             SetNotifyLocalTransform(true);
@@ -36,7 +42,21 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public XElement SerializeToXML()
         {
-
+            return new XElement("light",
+            new XAttribute("id", Name),
+            ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+            SeasonalFlag != null ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+            new XAttribute("range", LightRange),
+            new XAttribute("fov", LightFOV),
+            new XAttribute("texture", "graphics/ies/ies_default.txtr"),
+            new XAttribute("is_render_halo", false),
+                StormworksTransformConverter.ToTransformElement(this),
+                new XElement("color",
+                    new XAttribute("x", Color.R),
+                    new XAttribute("y", Color.G),
+                    new XAttribute("z", Color.B)
+                )
+            );
         }
 
         public void LoadFromXML(XElement LightElement)
@@ -49,10 +69,18 @@ namespace Mallet.src.Classes.ObjectModels
             float SpotRange = float.Parse(LightElement.Attribute("range")?.Value ?? "0");
             float SpotFOV = float.Parse(LightElement.Attribute("fov")?.Value ?? "0");
 
+            XAttribute parent_id = LightElement.Attribute("parent_id");
+            ParentID = parent_id?.Value ?? null;
+
+            XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
+            SeasonalFlag = seasonalFlagAttribute?.Value ?? null;
+
+            LightRange = SpotRange;
+            LightFOV = SpotFOV;
             XElement ColorElement = LightElement.Element("color");
             // Take color as an overbright -- considering a brightness reduction factor at a later point.
             LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
-
+            Color = LightColor;
             // this gets a little odd, but the goal here is to color the wireframe material as the light
             CreateLightRepresentation(LightColor, SpotRange, SpotFOV);
 

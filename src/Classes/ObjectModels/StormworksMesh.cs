@@ -11,7 +11,7 @@ using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksMesh : MeshInstance3d, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
+    public partial class StormworksMesh : MeshInstance3D, IStormworksSerializable, IStormworksLoadable, IPropertyMenu
     {
          private TileCacheGlobal globalData;
 

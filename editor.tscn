@@ -1,23 +1,32 @@
-[gd_scene load_steps=44 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=62 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
 [ext_resource type="Script" uid="uid://djcqvlh4o0ehy" path="res://Flycamera.cs" id="5_4s0cy"]
 [ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="5_4vdhj"]
+[ext_resource type="Texture2D" uid="uid://5seoh277tlju" path="res://icons/save_icon.svg" id="5_f2bxa"]
 [ext_resource type="Script" uid="uid://cqcskock8m7ht" path="res://addons/Gizmo3DSharp/Gizmo3D.cs" id="6_1ys5w"]
 [ext_resource type="Theme" uid="uid://8a1vbiebe1y4" path="res://custompopup.tres" id="6_3v1c7"]
+[ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="6_iur40"]
+[ext_resource type="Texture2D" uid="uid://b6wn0vx6e4gci" path="res://icons/return_icon.svg" id="7_p2lj5"]
 [ext_resource type="Texture2D" uid="uid://cxu01uh8ncb5i" path="res://icons/mesh_icon.svg" id="7_xr2sj"]
 [ext_resource type="Texture2D" uid="uid://dauh1bo7hnolw" path="res://icons/phys_icon.svg" id="8_2ok6a"]
+[ext_resource type="Script" uid="uid://de34py30agfqv" path="res://src/UIScripts/FileHander.cs" id="8_6i2yb"]
+[ext_resource type="Texture2D" uid="uid://4c2phedqgrsf" path="res://icons/undo_icon.svg" id="8_jhv33"]
 [ext_resource type="Texture2D" uid="uid://5gabrq7ond7w" path="res://icons/omni_icon.svg" id="9_00gtv"]
+[ext_resource type="Texture2D" uid="uid://cr0tm1alc4vxl" path="res://icons/redo_icon.svg" id="9_6i2yb"]
 [ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://mallet_dark.png" id="9_7py46"]
 [ext_resource type="Script" uid="uid://ci2cpcg20xl3u" path="res://TileLoader.cs" id="10_3btpq"]
 [ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="10_4vdhj"]
+[ext_resource type="Texture2D" uid="uid://dr5q7gneds2lw" path="res://icons/history_icon.svg" id="10_5kx52"]
 [ext_resource type="Texture2D" uid="uid://7m00nm0ygvno" path="res://icons/tube_icon.svg" id="11_x4q4l"]
+[ext_resource type="Script" uid="uid://cuv6owhbml3m3" path="res://src/UIScripts/SelectedProjectHeader.cs" id="12_5kx52"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="12_7py46"]
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="12_f2bxa"]
 [ext_resource type="Texture2D" uid="uid://w5iajnvwkrxu" path="res://icons/interactable_icon.svg" id="13_iur40"]
 [ext_resource type="Texture2D" uid="uid://bawb6gd4gakue" path="res://icons/logic_icon.svg" id="14_p2lj5"]
 [ext_resource type="StyleBox" uid="uid://bj1p8ub7ax5n1" path="res://BUTTONCORNER.tres" id="14_rn3w2"]
+[ext_resource type="Script" uid="uid://dd5hjep7ou4bi" path="res://src/UIScripts/EditorSceneController.cs" id="15_dmum5"]
 [ext_resource type="Texture2D" uid="uid://bo7llwqr754or" path="res://icons/marker_icon.svg" id="15_jhv33"]
 [ext_resource type="Texture2D" uid="uid://dhdkpu53hbh75" path="res://icons/ladder_icon.svg" id="16_6i2yb"]
 [ext_resource type="Texture2D" uid="uid://c2thcbb5n8uq6" path="res://icons/perch_icon.svg" id="17_5kx52"]
@@ -32,6 +41,9 @@
 [ext_resource type="Texture2D" uid="uid://sekqdyngujl3" path="res://icons/draw.svg" id="27_f2bxa"]
 [ext_resource type="Texture2D" uid="uid://c2w8n8wgjwqp6" path="res://icons/tree.svg" id="28_iur40"]
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="29_p2lj5"]
+[ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
+[ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
+[ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.165657, 0.165656, 0.165656, 1)
@@ -45,6 +57,28 @@ bg_color = Color(0.241156, 0.241156, 0.241156, 1)
 PopupMenu/constants/icon_max_width = 24
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxsle"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_p8rao"]
+keycode = 71
+
+[sub_resource type="Shortcut" id="Shortcut_k4ldk"]
+events = [SubResource("InputEventKey_p8rao")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_k4ldk"]
+device = -1
+keycode = 82
+unicode = 82
+
+[sub_resource type="Shortcut" id="Shortcut_jlrdv"]
+events = [SubResource("InputEventKey_k4ldk")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_jlrdv"]
+device = -1
+keycode = 83
+unicode = 83
+
+[sub_resource type="Shortcut" id="Shortcut_ppjb3"]
+events = [SubResource("InputEventKey_jlrdv")]
 
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
@@ -102,22 +136,59 @@ expand_mode = 2
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("6_3v1c7")
 flat = true
 
 [node name="File" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
+size = Vector2i(242, 100)
+theme_override_constants/icon_max_width = 17
+item_count = 3
+item_0/text = "Save"
+item_0/icon = ExtResource("5_f2bxa")
+item_0/id = 0
+item_1/text = "Discard Changes and Reset"
+item_1/icon = ExtResource("6_iur40")
+item_1/id = 1
+item_2/text = "Return to Selector"
+item_2/icon = ExtResource("7_p2lj5")
+item_2/id = 2
+script = ExtResource("8_6i2yb")
 
 [node name="Edit" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
+size = Vector2i(162, 108)
+theme_override_constants/icon_max_width = 17
+item_count = 3
+item_0/text = "Undo"
+item_0/icon = ExtResource("8_jhv33")
+item_0/id = 0
+item_1/text = "Redo"
+item_1/icon = ExtResource("9_6i2yb")
+item_1/id = 1
+item_2/text = "Undo History"
+item_2/icon = ExtResource("10_5kx52")
+item_2/id = 2
 
 [node name="Help" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
+size = Vector2i(135, 100)
+theme_override_constants/icon_max_width = 17
+item_count = 3
+item_0/text = "Keybinds"
+item_0/id = 0
+item_1/text = "Common Issues"
+item_1/id = 1
+item_2/text = "Other"
+item_2/id = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HeaderBar"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+mouse_filter = 2
 text = "Selected Project:"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("12_5kx52")
 
 [node name="EditorBar" type="PanelContainer" parent="CanvasLayer"]
 offset_top = 39.0
@@ -149,6 +220,7 @@ popup/item_0/id = 0
 popup/item_1/text = " Asset Editor"
 popup/item_1/icon = ExtResource("5_4vdhj")
 popup/item_1/id = 1
+script = ExtResource("15_dmum5")
 
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/EditorBar/HFlowContainer"]
 custom_minimum_size = Vector2(5, 0)
@@ -252,6 +324,7 @@ popup/item_0/id = 0
 popup/item_1/text = "Local"
 popup/item_1/icon = ExtResource("22_2ok6a")
 popup/item_1/id = 1
+script = ExtResource("32_w1ip7")
 
 [node name="Toolbar" type="VFlowContainer" parent="CanvasLayer"]
 anchors_preset = 4
@@ -263,11 +336,16 @@ offset_bottom = 161.0
 grow_vertical = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
+script = ExtResource("34_p8rao")
 
 [node name="move" type="Button" parent="CanvasLayer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("36_k4ldk")
+shortcut = SubResource("Shortcut_k4ldk")
 icon = ExtResource("24_00gtv")
 icon_alignment = 1
 expand_icon = true
@@ -276,6 +354,9 @@ expand_icon = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_group = ExtResource("36_k4ldk")
+shortcut = SubResource("Shortcut_jlrdv")
 icon = ExtResource("25_4vdhj")
 icon_alignment = 1
 expand_icon = true
@@ -284,6 +365,9 @@ expand_icon = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_group = ExtResource("36_k4ldk")
+shortcut = SubResource("Shortcut_ppjb3")
 icon = ExtResource("26_x4q4l")
 icon_alignment = 1
 expand_icon = true
@@ -292,6 +376,8 @@ expand_icon = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_group = ExtResource("36_k4ldk")
 icon = ExtResource("27_f2bxa")
 icon_alignment = 1
 expand_icon = true
@@ -300,6 +386,8 @@ expand_icon = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_group = ExtResource("36_k4ldk")
 icon = ExtResource("28_iur40")
 icon_alignment = 1
 expand_icon = true
@@ -308,6 +396,8 @@ expand_icon = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
+toggle_mode = true
+button_group = ExtResource("36_k4ldk")
 icon = ExtResource("29_p2lj5")
 icon_alignment = 1
 expand_icon = true

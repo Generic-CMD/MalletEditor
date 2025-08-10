@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3ncirquqd5jb"]
+
+[ext_resource type="Texture2D" uid="uid://bgfom2rba38pn" path="res://icons/wip_icon.jpg" id="1_vsdwp"]
+[ext_resource type="Texture2D" uid="uid://f3xka1hui3ra" path="res://icons/helloworld-print-v0-ex7ko2v6jj3f1.png" id="2_xbrmg"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("1_vsdwp")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("2_xbrmg")
+stretch_mode = 2
