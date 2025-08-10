@@ -13,6 +13,8 @@ namespace Mallet.src.Classes.ObjectModels
     /// <summary>
     /// Creates a new tile. This has special handling because its position is relative to the world.
     /// </summary>
+    
+    //TODO: THIS SHOULD IMPLEMENT IStormworksLike
     public partial class StormworksTile : Node3D
     {
 
@@ -43,7 +45,7 @@ namespace Mallet.src.Classes.ObjectModels
         public void LoadTile()
         {
             globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-            XDocument TileXML = IntermediateTileXMLConverter.fromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml"));
+            XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml"));
 
             //create parent node
            
@@ -58,8 +60,7 @@ namespace Mallet.src.Classes.ObjectModels
                 StormworksMesh NewMesh = new();
                 AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);
-                NewMesh.GenerateColliderFromMesh();
-
+                NewMesh.CreateCollider();
             }
             #endregion
 

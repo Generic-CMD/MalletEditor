@@ -17,9 +17,9 @@ namespace Mallet.src.Converters
     //works with Xdocument because it easier to use than XMLdoc..
     public class IntermediateTileXMLConverter
     {
-        public static XDocument fromStormworksRepresentation(String filepath)
+        public static XDocument FromStormworksRepresentation(String filepath)
         {
-            //todo: this is naive and will explode if the user includes anything of this naming convention in their files.
+            //TODO: this is naive and will explode if the user includes anything of this naming convention in their files.
             //good enough for e3.
 
             string rawXml = File.ReadAllText(filepath);
@@ -50,7 +50,7 @@ namespace Mallet.src.Converters
             //doc.LoadXml(convertedTileString);
 
         }
-        public static string toStormworksRepresentation(XDocument InputDocument)
+        public static string ToStormworksRepresentation(XDocument InputDocument)
         {
             //todo: this is naive and will explode if the user includes anything of this naming convention in their files.
             //good enough for e3.

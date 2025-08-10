@@ -8,10 +8,22 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using static Godot.ENetConnection;
 
 namespace Mallet.src.Classes.ObjectModels
 {
+    internal partial class SpotLightMeshRepresentation : CylinderMesh
+    {
+        //TODO: Might want to change this out for just a sphere, since really big spotlights can be accidentally selected(?).
+        internal SpotLightMeshRepresentation(float lightRange,float spotFov)
+        {
+            Height = lightRange;
+            BottomRadius = 0;
+            TopRadius = spotFov * 10;
+            //attempt to reduce polys on mesh for sake of visiblity (wireframe texture gets crowded quickly)
+            Rings = 4;
+            RadialSegments = 8;
+        }
+    }
     public partial class StormworksSpotLight : SpotLight3D, IStormworksLike, ISelectable
     {
         TileCacheGlobal globalData;
@@ -20,9 +32,9 @@ namespace Mallet.src.Classes.ObjectModels
         public string ElementType { set; get; }
         public string ParentID { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
-        public float LightRange {  set; get; }
-        public float LightFOV { set; get; } 
-        public Color Color { set; get; }
+        public float LightRange { set; get; } = 0.2f;
+        public float LightFOV { set; get; } = 2.0f;
+        public Color Color { set; get; } = new Color(1, 1, 1, 1);
 
         public StormworksSpotLight()
         {
@@ -59,7 +71,16 @@ namespace Mallet.src.Classes.ObjectModels
                 )
             );
         }
-
+        public CollisionShape3D CreateCollider()
+        {
+            StaticBody3D StaticBody3D = new StaticBody3D();
+            CollisionShape3D MeshCollider = new CollisionShape3D();
+            CylinderMesh colliderShape = new SpotLightMeshRepresentation(LightRange,LightFOV);
+            MeshCollider.Shape = colliderShape.CreateTrimeshShape();
+            AddChild(StaticBody3D);
+            StaticBody3D.AddChild(MeshCollider);
+            return MeshCollider;
+        }
         public void LoadFromXML(XElement LightElement)
         {
             XElement TransformElement = LightElement.Element("transform");
@@ -67,8 +88,8 @@ namespace Mallet.src.Classes.ObjectModels
             Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
             Name = LightElement.Attribute("id").Value;
 
-            float SpotRange = float.Parse(LightElement.Attribute("range")?.Value ?? "0");
-            float SpotFOV = float.Parse(LightElement.Attribute("fov")?.Value ?? "0");
+            float range = float.Parse(LightElement.Attribute("range")?.Value ?? "0");
+            float fov = float.Parse(LightElement.Attribute("fov")?.Value ?? "0");
 
             XAttribute parent_id = LightElement.Attribute("parent_id");
             ParentID = parent_id?.Value ?? null;
@@ -76,32 +97,25 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-            LightRange = SpotRange;
-            LightFOV = SpotFOV;
+            LightRange = range;
+            LightFOV = fov;
             XElement ColorElement = LightElement.Element("color");
             // Take color as an overbright -- considering a brightness reduction factor at a later point.
             LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
             Color = LightColor;
             // this gets a little odd, but the goal here is to color the wireframe material as the light
-            CreateLightRepresentation(LightColor, SpotRange, SpotFOV);
+            CreateLightRepresentation();
 
         }
-        public void CreateLightRepresentation(Color color, float SpotRange, float SpotFOV)
+        public void CreateLightRepresentation()
         {
             MeshInstance3D RepresentitiveMesh = new MeshInstance3D();
             ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
-            CustomColoredWireframe.SetShaderParameter("albedo", color);
+            CustomColoredWireframe.SetShaderParameter("albedo", Color);
 
-            RepresentitiveMesh.Mesh = new CylinderMesh()
-            {
-                Height = SpotRange,
-                BottomRadius = 0,
-                TopRadius = SpotFOV * 10,
-                //attempt to reduce polys on mesh for sake of visiblity (wireframe texture gets crowded quickly)
-                Rings = 4,
-                RadialSegments = 8
-            };
+            RepresentitiveMesh.Mesh = new SpotLightMeshRepresentation(LightRange,LightFOV);
             RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
+
             AddChild(RepresentitiveMesh);
         }
         public void GetPropertyTree(TreeItem root)

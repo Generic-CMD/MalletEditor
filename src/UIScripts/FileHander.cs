@@ -34,7 +34,7 @@ public partial class FileHander : PopupMenu
                         continue;
                     }
                     XDocument GeneratedXDocument = SerializeStormworksObjectModels.SerializeTileToDefinition(Tile);
-                    File.WriteAllText($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/data/tiles/{Tile.Name}.xml", IntermediateTileXMLConverter.toStormworksRepresentation(GeneratedXDocument));
+                    File.WriteAllText($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/data/tiles/{Tile.Name}.xml", IntermediateTileXMLConverter.ToStormworksRepresentation(GeneratedXDocument));
                 }
                 return;
             case (int)FileMenuTabs.discard:

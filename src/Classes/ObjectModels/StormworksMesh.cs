@@ -76,19 +76,20 @@ namespace Mallet.src.Classes.ObjectModels
 
             XElement transformElement = meshXML.Element("transform");
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
+            CreateCollider();
         }
-        public void GenerateColliderFromMesh()
+        public CollisionShape3D CreateCollider()
         {
             StaticBody3D StaticBody3D = new StaticBody3D();   
             CollisionShape3D MeshCollider = new CollisionShape3D();
             MeshCollider.Shape = Mesh.CreateTrimeshShape();
             AddChild(StaticBody3D);
             StaticBody3D.AddChild(MeshCollider);
+            return MeshCollider;
         }
-        public void GetPropertyTree(TreeItem root)
+        public void GetPropertyTree(TreeItem specificRoot)
         {
-            var meshRoot = root.CreateChild();
-            meshRoot.SetText(0,"Mesh");
+            specificRoot.SetText(0,"Mesh");
         }
     }
     

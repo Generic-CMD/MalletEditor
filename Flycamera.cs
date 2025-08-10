@@ -87,14 +87,19 @@ public partial class Flycamera : Camera3D
             }
             if (StormworksObject is ISelectable SelectableObject)
             {
+                //TODO: We are keeping track of the selected objects
+                //over 3 classes, we should probably unify these into one
+                //or at least one reference of the list of the selected objects
+                //which is then passed to each
                 if (!GizmoInstance.IsSelected(StormworksObject))
                 {
-                    //PropertyMenu.SetSelected(StormworksObject);
+                    PropertyMenu.Select(StormworksObject);
                     GizmoInstance.Select(StormworksObject);
                     SelectedObjects.Add(StormworksObject);
                 }
                 else
                 {
+                    PropertyMenu.Deselect();
                     GizmoInstance.Deselect(StormworksObject);
                     SelectedObjects.Remove(StormworksObject);
                 }

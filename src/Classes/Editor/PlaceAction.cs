@@ -1,15 +1,11 @@
 using Godot;
 using Mallet.src.Abstract;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.Editor
 {
     public class PlaceAction : IEditorAction
     {
+        //TODO: THIS NEEDS TO TAKE IENUMERABLE
         public string Name { get; }
         private Node3D PlacedObject;
         private Node3D PlacedObjectParent;
@@ -31,7 +27,10 @@ namespace Mallet.src.Classes.Editor
         }
         public void Clear()
         {
-            PlacedObject.Free();
+            if (PlacedObject.GetParent() is null)
+            {
+                PlacedObject.QueueFree();
+            }
         }
     }
 }

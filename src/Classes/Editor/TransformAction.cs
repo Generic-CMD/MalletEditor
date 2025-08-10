@@ -10,6 +10,7 @@ namespace Mallet.src.Classes.Editor
 {
     public class TransformAction : IEditorAction
     {
+        //TODO: THIS NEEDS TO TAKE IENUMERABLE (FOR MULTISELECT)
         public string Name { get; }
         private Node3D MovedObject;
         private Transform3D NewTransform;

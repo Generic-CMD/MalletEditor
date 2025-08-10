@@ -74,16 +74,15 @@ public partial class AddHandler : PopupMenu
             case (int)AddType.OmniLight:
                 StormworksOmniLight NewLight = new();
                 SubjectTile.AddChild(NewLight);
-                NewLight.CreateLightRepresenation(1.0f, new Color(1,1,1,1));
+                NewLight.CreateLightRepresenation();
                 NewLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
             case (int)AddType.SpotLight:
                 StormworksSpotLight NewSpotLight = new();
                 SubjectTile.AddChild(NewSpotLight);
-                NewSpotLight.CreateLightRepresentation(new Color(1, 1, 1, 1),2.0f, 0.2f);
+                NewSpotLight.CreateLightRepresentation();
                 NewSpotLight.GlobalPosition = CameraTarget.GlobalPosition;
-
                 break;
 
             case (int)AddType.TubeLight:
@@ -126,7 +125,7 @@ public partial class AddHandler : PopupMenu
                 StormworksMesh NewMesh = new();
                 SubjectTile.AddChild(NewMesh);
                 NewMesh.LoadMesh(path);
-                NewMesh.GenerateColliderFromMesh();
+                NewMesh.CreateCollider();
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 

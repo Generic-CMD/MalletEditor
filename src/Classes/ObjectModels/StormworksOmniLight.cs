@@ -11,6 +11,17 @@ using Mallet.src.Enum;
 
 namespace Mallet.src.Classes.ObjectModels
 {
+    internal partial class OmniLightRepresentationMesh : SphereMesh
+    {
+        //Originally i was going to reuse this for the collider but then I didnt so here it stays.
+        internal OmniLightRepresentationMesh(float radius)
+        {
+            Height = radius / 2;
+            Radius = radius / 4;
+            RadialSegments = 8;
+            Rings = 4;
+        }
+    }
     public partial class StormworksOmniLight : OmniLight3D, IStormworksLike, ISelectable
     {
         TileCacheGlobal globalData;
@@ -19,10 +30,9 @@ namespace Mallet.src.Classes.ObjectModels
         public string ElementType { set; get; }
         public string ParentID { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
-
-        public float Radius {get; set;}
+        public float Radius { get; set; } = 1.0f;
         public string ID { get; set; }
-        public Color Color { get; set;}
+        public Color Color { get; set; } = new Color(1, 1, 1, 1);
         public override void _Notification(int what)
         {
             if (what == NotificationLocalTransformChanged)
@@ -56,26 +66,26 @@ namespace Mallet.src.Classes.ObjectModels
             globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
             WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
         }
-        public MeshInstance3D CreateLightRepresenation(float radius, Color MeshColor)
+        public CollisionShape3D CreateCollider()
+        {
+            SphereShape3D colliderShape = new SphereShape3D()
+            {
+                Radius = Radius
+            };
+            CollisionShape3D collider = new CollisionShape3D();
+            collider.Shape = colliderShape;
+            StaticBody3D StaticBody3D = new StaticBody3D();
+            AddChild(StaticBody3D);
+            StaticBody3D.AddChild(collider);
+            return collider;
+        }
+        public MeshInstance3D CreateLightRepresenation()
         {
             MeshInstance3D RepresentitiveMesh = new MeshInstance3D();
-
-            ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
-            CustomColoredWireframe.SetShaderParameter("albedo", MeshColor);
-
-            //set size of light to radius, need to see later what kind of effect this even has
             
-
-            Radius = radius;
-
-            RepresentitiveMesh.Mesh = new SphereMesh()
-            {
-                Height = radius / 2,
-                Radius = radius / 4,
-                //attempt to reduce polys on mesh for sake of visiblity (wireframe texture gets crowded quickly)
-                RadialSegments = 8,
-                Rings = 4
-            };
+            ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
+            CustomColoredWireframe.SetShaderParameter("albedo", Color);      
+            RepresentitiveMesh.Mesh = new OmniLightRepresentationMesh(Radius);
             RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
             AddChild(RepresentitiveMesh);
             return RepresentitiveMesh;
@@ -100,14 +110,13 @@ namespace Mallet.src.Classes.ObjectModels
 
             LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
             Color = LightColor;
-            var LightMesh = CreateLightRepresenation(LightSize, LightColor);
-           
+            CreateLightRepresenation();
+            CreateCollider();
         }
         public void GetPropertyTree(TreeItem root)
         {
 
         }
-
     }
 }
     
