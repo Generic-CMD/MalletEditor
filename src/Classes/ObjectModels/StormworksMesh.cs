@@ -77,9 +77,11 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void GenerateColliderFromMesh()
         {
+            StaticBody3D StaticBody3D = new StaticBody3D();   
             CollisionShape3D MeshCollider = new CollisionShape3D();
             MeshCollider.Shape = Mesh.CreateTrimeshShape();
-            AddChild(MeshCollider);
+            AddChild(StaticBody3D);
+            StaticBody3D.AddChild(MeshCollider);
         }
 
         public void GetPropertyTree(TreeItem root)
