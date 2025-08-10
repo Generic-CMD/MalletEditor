@@ -24,7 +24,6 @@ namespace Mallet.src.Classes.ObjectModels
         {
             SetNotifyLocalTransform(true);
             ElementType = "meshes";
-
         }
         public override void _Notification(int what)
         {

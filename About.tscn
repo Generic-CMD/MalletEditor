@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5kbkbd7ih6hs"]
+
+[ext_resource type="Script" uid="uid://bpfoxdkbio0q7" path="res://About.cs" id="1_ctblf"]
+
+[node name="AboutRoot" type="Window"]
+position = Vector2i(0, 36)
+size = Vector2i(300, 300)
+script = ExtResource("1_ctblf")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
