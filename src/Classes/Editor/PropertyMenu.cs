@@ -73,6 +73,7 @@ namespace Mallet.src.Classes.Editor
 		{
 			var root = GetRoot();
 			var specificRoot = root.GetChild(1);
+			GD.Print($"Specific root is {specificRoot}");
 			root.RemoveChild(specificRoot);
 			ISelectable previousSelected = Selected as ISelectable;
 			previousSelected.LocalTransformChanged -= HandleLocalTransformUpdate;

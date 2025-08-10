@@ -20,7 +20,7 @@ public partial class RandomTileSelector : Node3D
         Random RandomClass = new Random();
     SKIPMOON:
         var RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
-        if (RandomSelection.Contains("moon"))
+        if (RandomSelection.Contains("moon") || RandomSelection.Contains("island_33") || RandomSelection.Contains("mega_island") || RandomSelection.Contains("arid_island") || RandomSelection.Contains("arctic"))
         {
             goto SKIPMOON;
         }

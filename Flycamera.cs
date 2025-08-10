@@ -74,39 +74,56 @@ public partial class Flycamera : Camera3D
         if (Input.IsActionPressed("mouse_left"))
         {
             var rayCast = MouseRay();
+
+            if (GizmoInstance.Hovering || GizmoInstance.Editing)
+            {
+                return;
+            }
             if (rayCast.Count == 0)
             {
+                DeselectAllObjects();
                 return;
             }
 
             var collider = (Node3D)rayCast["collider"];
             var StormworksObject = collider.GetParent<Node3D>();
-            if (GizmoInstance.Hovering || GizmoInstance.Editing)
-            {
-                return;
-            }
+
             if (StormworksObject is ISelectable SelectableObject)
             {
                 //TODO: We are keeping track of the selected objects
                 //over 3 classes, we should probably unify these into one
                 //or at least one reference of the list of the selected objects
                 //which is then passed to each
-                if (!GizmoInstance.IsSelected(StormworksObject))
+                if (!SelectedObjects.Contains(StormworksObject))
                 {
+                    
+                    DeselectAllObjects();
+
                     PropertyMenu.Select(StormworksObject);
                     GizmoInstance.Select(StormworksObject);
                     SelectedObjects.Add(StormworksObject);
+                    GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");
                 }
-                else
-                {
-                    PropertyMenu.Deselect();
-                    GizmoInstance.Deselect(StormworksObject);
-                    SelectedObjects.Remove(StormworksObject);
-                }
+                //else
+                //{
+                //    GizmoInstance.Deselect(StormworksObject);
+                //    SelectedObjects.Remove(StormworksObject);
+                //    PropertyMenu.Deselect();
+                //    GD.Print($"Deselected Object {StormworksObject} new Selected List is {SelectedObjects}");
+                //}
 
             }
 
         }
+    }
+    private void DeselectAllObjects()
+    {
+        foreach (Node3D Object in SelectedObjects)
+        {
+            GizmoInstance.Deselect(Object);
+            //PropertyMenu.Deselect();
+        }
+        SelectedObjects.RemoveAll(x => x != null);
     }
 
     public override void _Ready()
@@ -115,7 +132,7 @@ public partial class Flycamera : Camera3D
         cameramain = cameraorbit.GetParent<Node3D>();
         GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
 
-
+        SelectedObjects = new List<Node3D>();
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         Zoom = tileCache.zoom;
         targetSphere = (MeshInstance3D)cameramain.GetNode("target");
