@@ -21,6 +21,7 @@ namespace Mallet.src.Classes.ObjectModels
         public string FilePath { set; get; }
         public string PhysFilePath { set; get; }
         public string PhysElement { set; get; }
+        public StormworksPhys ChildPhysicsObject { set; get; }
         public string ParentID { set; get; }
         public bool HasPhys { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
@@ -83,13 +84,18 @@ namespace Mallet.src.Classes.ObjectModels
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
             CreateCollider();
         }
-        public void CreateAssociatedPhys(XElement MatchedElement)
+        public void CreateAssociatedPhys(XElement MatchedElement, StormworksPhys PhysObject)
+        {
+            PhysObject.LoadFromXML(MatchedElement);
+        }
+        public StormworksPhys CreateNewPhys()
         {
             StormworksPhys PhysObject = new StormworksPhys();
             AddChild(PhysObject);
-            PhysObject.LoadFromXML(MatchedElement);
             PhysObject.Visible = false;
+            ChildPhysicsObject = PhysObject;
             HasPhys = true;
+            return PhysObject;
         }
         public CollisionShape3D CreateCollider()
         {
@@ -104,6 +110,10 @@ namespace Mallet.src.Classes.ObjectModels
         {
             specificRoot.SetText(0,"Mesh");
 
+            TreeItem MeshIdentifier = specificRoot.CreateChild(2);
+            MeshIdentifier.SetText(0, "ID");
+            MeshIdentifier.SetText(1, Name);
+            MeshIdentifier.SetEditable(1, true);
 
             TreeItem MeshPather = specificRoot.CreateChild(3);
             MeshPather.SetText(0, "Mesh Filepath");
@@ -122,27 +132,61 @@ namespace Mallet.src.Classes.ObjectModels
             PhysSettings.SetEditable(1, true);
             PhysSettings.SetChecked(1, HasPhys);
 
+            TreeItem ParentIDSettings = specificRoot.CreateChild(6);
+            ParentIDSettings.SetText(0, "Parent ID");
+            ParentIDSettings.SetText(1, ParentID);
+            ParentIDSettings.SetEditable(1, true);
+
             //PhysSettings.IsChecked(1);
             PropertyTree = specificRoot.GetTree();
 
         }
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
-            GD.Print("EDIT");
+            
             TreeItem editedItem = editedItemObject as TreeItem;
-            if (editedItem.GetIndex() == 5)
+            if (editedItem.GetIndex() == 0)
             {
-                bool isChecked = editedItem.IsChecked(1);
-                HasPhys = isChecked;
+                Name = editedItem.GetText(1);
+            }
+            else if (editedItem.GetIndex() == 1)
+            {
+                FilePath = editedItem.GetText(1);
+
+                LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
+            }
+            else if (editedItem.GetIndex() == 2)
+            {
+                PhysFilePath = editedItem.GetText(1);
+                if (ChildPhysicsObject != null)
+                {
+                    RemoveChild(ChildPhysicsObject);
+                }
+
+                ChildPhysicsObject = CreateNewPhys();
+                ChildPhysicsObject.LoadPhys($"{globalData.SteamAppFilepath}/rom/{PhysFilePath}");
+
             }
             else if (editedItem.GetIndex() == 3)
             {
-                FilePath = editedItem.GetText(1);
-                LoadMesh(FilePath);
+                bool isChecked = editedItem.IsChecked(1);
+                HasPhys = isChecked;
+                if (!HasPhys)
+                {
+                    if (ChildPhysicsObject != null)
+                    {
+                        RemoveChild(ChildPhysicsObject);
+                    }
+                }
+                else
+                {
+                    ChildPhysicsObject = CreateNewPhys();
+                    ChildPhysicsObject.LoadPhys($"{globalData.SteamAppFilepath}/rom/{PhysFilePath}");
+                }
             }
             else if (editedItem.GetIndex() == 4)
             {
-                PhysFilePath = editedItem.GetText(1);
+                ParentID = editedItem.GetText(1);
             }
 
         }

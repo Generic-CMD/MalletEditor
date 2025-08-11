@@ -29,7 +29,24 @@ namespace Mallet.src.Classes.ObjectModels
         public override void _Ready()
         {
             ElementType = "physics_meshes";
+            var viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+
+            viewMenuHandler.ShowPhysChanged += PhysViewChanged;
         }
+
+        private void PhysViewChanged(object sender, ViewMenuEventArgs e)
+        {
+            if (e.ShowPhys)
+            {
+                Visible = true;
+            }
+            else
+            {
+                Visible = false;
+            }
+        }
+
+
         public CollisionShape3D CreateCollider()
         {
             StaticBody3D StaticBody3D = new StaticBody3D();

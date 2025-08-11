@@ -14,7 +14,7 @@ namespace Mallet.src.Classes.ObjectModels
     /// <summary>
     /// Creates a new tile. This has special handling because its position is relative to the world.
     /// </summary>
-    
+
     public partial class StormworksTile : Node3D
     {
 
@@ -39,8 +39,8 @@ namespace Mallet.src.Classes.ObjectModels
             }
 
             string[] TilePositionInfo = FileName.Split("_");
-            Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex+1] ?? "0"));
-            Position = new Vector3(RelativeTileOffset.X*1000,0, RelativeTileOffset.Y*1000);
+            Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
+            Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
         }
         public void LoadTile()
         {
@@ -48,9 +48,9 @@ namespace Mallet.src.Classes.ObjectModels
             XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml"));
 
             //create parent node
-           
+
             Name = FileName;
-            
+
 
             #region Load Tile Meshes
             var AllMeshElements = TileXML.Descendants("meshes").Elements("mesh");
@@ -62,14 +62,14 @@ namespace Mallet.src.Classes.ObjectModels
                 AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);
                 NewMesh.CreateCollider();
-                foreach (XElement PhysElement in PrematurePhysElements) 
+                foreach (XElement PhysElement in PrematurePhysElements)
                 {
                     string PhysID = Path.GetFileNameWithoutExtension(PhysElement.Attribute("file_name").Value);
                     string MeshPath = Path.GetFileNameWithoutExtension(NewMesh.FilePath);
-                    if (PhysID == MeshPath || PhysID == MeshPath + "_phys")
+                    if (PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(MeshElement, PhysElement))
                     {
                         GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
-                        NewMesh.CreateAssociatedPhys(PhysElement);
+                        NewMesh.CreateAssociatedPhys(PhysElement, NewMesh.CreateNewPhys());
                         NewMesh.PhysFilePath = PhysElement.Attribute("file_name").Value;
                         AllPhysElements.Remove(PhysElement);
                     }
@@ -109,10 +109,26 @@ namespace Mallet.src.Classes.ObjectModels
 
             }
             #endregion
-        
+
+        }
+        private bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
+        {
+            Transform3D MeshTransform = StormworksTransformConverter.FromTransformElement(MeshInstance.Element("transform"));
+            GD.Print($"Mesh Transform {MeshTransform}");
+            Transform3D PhysTransform = StormworksTransformConverter.FromTransformElement(PhysInstance.Element("transform"));
+            GD.Print($"Phys Transform {PhysTransform}");
+            if (MeshTransform == PhysTransform)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }
 
-    
+
+
 
