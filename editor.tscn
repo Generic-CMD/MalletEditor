@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=65 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
@@ -80,6 +80,11 @@ unicode = 83
 
 [sub_resource type="Shortcut" id="Shortcut_ppjb3"]
 events = [SubResource("InputEventKey_jlrdv")]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjb3"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
@@ -237,8 +242,8 @@ flat = true
 
 [node name="View" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
-size = Vector2i(151, 113)
-item_count = 5
+size = Vector2i(221, 140)
+item_count = 6
 item_0/text = "Toolbar"
 item_0/id = 0
 item_1/text = "Frame Selected"
@@ -252,6 +257,9 @@ item_3/id = 3
 item_4/text = "Free Camera"
 item_4/checkable = 1
 item_4/id = 4
+item_5/text = "Show Physics Wireframe"
+item_5/checkable = 1
+item_5/id = 5
 
 [node name="Add" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
@@ -414,10 +422,12 @@ offset_top = -462.0
 offset_bottom = 540.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
 
 [node name="PropertyMenu" type="Tree" parent="CanvasLayer/PropertyContainer"]
 visible = false
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
 script = ExtResource("42_jlrdv")
 metadata/_custom_type_script = "uid://d0oguw53dns7r"
 

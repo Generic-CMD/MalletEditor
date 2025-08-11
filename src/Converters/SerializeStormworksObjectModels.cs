@@ -61,7 +61,6 @@ namespace Mallet.src.Converters
             {
                 if (Object is IStormworksLike SerializableObject)
                 {
-                    //serialize meshes 
                     WorkingTileDefinition.Root.Element(SerializableObject.ElementType).Add(SerializableObject.SerializeToXML());
                 }
             }

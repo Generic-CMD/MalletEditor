@@ -13,7 +13,7 @@ config_version=5
 config/name="Mallet Editor"
 run/main_scene="uid://dubxas5vjhf3u"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bubxm8rxig4xe"
 
 [autoload]
 
