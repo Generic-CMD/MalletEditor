@@ -124,7 +124,6 @@ namespace Mallet.src.Classes.ObjectModels
 
             //PhysSettings.IsChecked(1);
             PropertyTree = specificRoot.GetTree();
-            PropertyTree
 
         }
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
