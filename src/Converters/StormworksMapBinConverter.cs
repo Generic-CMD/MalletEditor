@@ -60,7 +60,6 @@ namespace Mallet.src.Converters
                 for (int layerId = 0; layerId < VertexLayerAmount; layerId++)
                 {
                     VertexLayerType vertexLayerType = (VertexLayerType)layerId;
-                    GD.Print(vertexLayerType);
                     UInt16 vertexCount = reader.ReadUInt16();
                     tVertex = tVertex + vertexCount;
                     var vertices = new List<Vector2>();
@@ -72,7 +71,6 @@ namespace Mallet.src.Converters
                         float y = reader.ReadSingle();
                         vertices.Add(new Vector2(x,y));
                     }
-                    GD.Print(vertices.Count);
                     UInt16 indexCount = reader.ReadUInt16();
                     if ((float)indexCount / 3 % 1 != 0)
                     {
@@ -87,7 +85,6 @@ namespace Mallet.src.Converters
                         UInt16 point3 = reader.ReadUInt16();
                         triangles.Add(new MapBinTriangle(point1, point2, point3));
                     }
-                    GD.Print(triangles.Count);
                     vertexLayers.Add(new VertexLayer(vertices,vertexLayerType,triangles));
                 }
                 for (int layerId = 0;layerId < TextureLayerAmount; layerId++)
@@ -130,7 +127,6 @@ namespace Mallet.src.Converters
                 groupElement.SetAttribute("id", $"{vertexLayerType}");
                 defsElement.AppendChild(groupElement);
                 //todo: improve robustness, if vertexLayer doesnt exist for layerType let it be known.
-                GD.Print(vertexLayer.VertexLayerType);
                 foreach (MapBinTriangle triangle in vertexLayer.Triangles)
                 {
                     var element = svgDocument.CreateElement("polygon");
