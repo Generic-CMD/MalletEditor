@@ -179,7 +179,7 @@ namespace Mallet.src.Classes.Editor
 				}
 				if (parent == SpecificRoot)
 				{
-					SpecificPropertiesEdited.Invoke(editedItem, EventArgs.Empty);
+					SpecificPropertiesEdited?.Invoke(editedItem, EventArgs.Empty);
 					break;
 				}
 				else if (parent == BaseRoot)
