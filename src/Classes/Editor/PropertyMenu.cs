@@ -16,20 +16,24 @@ namespace Mallet.src.Classes.Editor
 	public partial class PropertyMenu : Tree
 	{
 		Node3D Selected { get; set; }
+		private TreeItem Root;
+		private TreeItem BaseRoot;
+		private TreeItem SpecificRoot;
+		public EventHandler SpecificPropertiesEdited;
 		public override void _Ready()
 		{
 			Columns = 2;
 			Name = "PropertyMenu";
 			Visible = false;
-			var root = CreateItem();
-			root.SetText(0,"Properties");
-			root.SetSelectable(1, false);
+			Root = CreateItem();
+			Root.SetText(0,"Properties");
+			Root.SetSelectable(1, false);
 
-			var basePropertiesRoot = root.CreateChild();
-			basePropertiesRoot.SetText(0,"Base Properties");
+			BaseRoot = Root.CreateChild();
+			BaseRoot.SetText(0,"Transforms");
 
-			var positionElement = basePropertiesRoot.CreateChild(0);
-			var rotationElement = basePropertiesRoot.CreateChild(1);
+			var positionElement = BaseRoot.CreateChild(0);
+			var rotationElement = BaseRoot.CreateChild(1);
 
 			positionElement.SetText(0, "Position");
 			positionElement.SetSelectable(1, false);
@@ -67,12 +71,13 @@ namespace Mallet.src.Classes.Editor
 		}
 		private void ClearPreviousSelected()
 		{
-			var root = GetRoot();
-			var specificRoot = root.GetChild(1);
-			GD.Print($"Specific root is {specificRoot}");
-			root.RemoveChild(specificRoot);
+			GD.Print($"Specific root is {SpecificRoot}");
+			Root.RemoveChild(SpecificRoot);
+			SpecificRoot = null;
 			ISelectable previousSelected = Selected as ISelectable;
 			previousSelected.LocalTransformChanged -= HandleLocalTransformUpdate;
+			SpecificPropertiesEdited -= previousSelected.HandleItemEdited;
+			Selected = null;
 		}
 		public void Select(Node3D selectedObject)
 		{
@@ -89,8 +94,8 @@ namespace Mallet.src.Classes.Editor
 				selected.LocalTransformChanged += HandleLocalTransformUpdate;
 				//Update object specific properties
 				TreeItem root = GetRoot();
-				TreeItem specificRoot = root.CreateChild(1);
-				selected.GetPropertyTree(specificRoot);
+				SpecificRoot = root.CreateChild();
+				selected.GetPropertyTree(SpecificRoot);
 				UpdateBaseProperties(); //Update the tree with new selected object.
 			}
 			else
@@ -124,6 +129,7 @@ namespace Mallet.src.Classes.Editor
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
+
 			int componentIndex = editedItem.GetIndex();
 			string newPositionString = editedItem.GetText(1);
 			float newPositionComponent;
@@ -140,23 +146,47 @@ namespace Mallet.src.Classes.Editor
 		{
 
 		}
-		private void HandleItemListEdit()
+		private void HandleTransformsEdited(TreeItem editedItem)
 		{
+            if (editedItem.GetParent().GetIndex() == 0)
+            {
+                //Positions
+                HandlePositionItemListEdited(editedItem);
+            }
+            else
+            {
+                //Rotations
+                HandleRotationItemListEdited(editedItem);
+            }
+        }
+		private void HandleItemListEdit()
+		{ 
 			if (Selected is null)
 			{
 				//Ignores edits on init.
 				return;
 			}
+
 			TreeItem editedItem = GetEdited();
-			if (editedItem.GetParent().GetIndex() == 0)
+			editedItem.GetParent().GetText(0);
+			//ts WILL infinite loop...
+			while (true)
 			{
-				//Positions
-				HandlePositionItemListEdited(editedItem);
-			}
-			else
-			{
-				//Rotations
-				HandleRotationItemListEdited(editedItem);
+				TreeItem parent = editedItem.GetParent();
+				if (parent == null)
+				{
+					return;
+				}
+				if (parent == SpecificRoot)
+				{
+					SpecificPropertiesEdited.Invoke(editedItem, EventArgs.Empty);
+					break;
+				}
+				else if (parent == BaseRoot)
+				{
+					HandleTransformsEdited(editedItem);
+					break;
+				}
 			}
 		}
 		private void HandleLocalTransformUpdate(object sender, EventArgs _e)

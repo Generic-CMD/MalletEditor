@@ -118,6 +118,10 @@ namespace Mallet.src.Classes.ObjectModels
         {
 
         }
+        public void HandleItemEdited(object editedItemObject, EventArgs _e)
+        {
+
+        }
     }
 }
     
