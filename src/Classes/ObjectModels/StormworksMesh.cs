@@ -124,26 +124,25 @@ namespace Mallet.src.Classes.ObjectModels
 
             //PhysSettings.IsChecked(1);
             PropertyTree = specificRoot.GetTree();
-            PropertyTree.ItemEdited += TreeStateEdited;
+            PropertyTree
 
         }
-        
-        private void TreeStateEdited()
+        public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
-            TreeItem EditedItem = PropertyTree.GetEdited();
-            if (EditedItem.GetIndex() == 5) 
+            TreeItem editedItem = editedItemObject as TreeItem;
+            if (editedItem.GetIndex() == 5)
             {
-                bool isChecked = EditedItem.IsChecked(1);
+                bool isChecked = editedItem.IsChecked(1);
                 HasPhys = isChecked;
             }
-            else if (EditedItem.GetIndex() == 3)
+            else if (editedItem.GetIndex() == 3)
             {
-                FilePath = EditedItem.GetText(1);
+                FilePath = editedItem.GetText(1);
                 LoadMesh(FilePath);
             }
-            else if (EditedItem.GetIndex() == 4)
+            else if (editedItem.GetIndex() == 4)
             {
-                PhysFilePath = EditedItem.GetText(1);
+                PhysFilePath = editedItem.GetText(1);
             }
 
         }

@@ -18,7 +18,6 @@ namespace Mallet.src.Classes.ObjectModels
         {
 
         }
-
         public string ParentID { get; set; }
         public string ElementType { get; set; }
         public string FilePath { get; set; }
@@ -44,6 +43,10 @@ namespace Mallet.src.Classes.ObjectModels
         public void GetPropertyTree(TreeItem specificRoot)
         {
             throw new NotImplementedException();
+        }
+        public void HandleItemEdited(object editedItemObject, EventArgs _e)
+        {
+
         }
         public void LoadPhys(string filepath)
         {
