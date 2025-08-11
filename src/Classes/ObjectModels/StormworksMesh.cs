@@ -131,7 +131,7 @@ namespace Mallet.src.Classes.ObjectModels
         private void TreeStateEdited()
         {
             TreeItem EditedItem = PropertyTree.GetEdited();
-            if (EditedItem.GetIndex() == 5)
+            if (EditedItem.GetIndex() == 5) 
             {
                 bool isChecked = EditedItem.IsChecked(1);
                 HasPhys = isChecked;

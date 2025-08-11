@@ -22,7 +22,7 @@ namespace Mallet.src.Classes.ObjectModels
         public string ParentID { get; set; }
         public string ElementType { get; set; }
         public string FilePath { get; set; }
-
+        public bool IsSelectable { get; set; } = false;
         public SeasonalFlagType SeasonalFlag { get; set; }
 
         public event EventHandler LocalTransformChanged;
@@ -71,7 +71,7 @@ namespace Mallet.src.Classes.ObjectModels
             LoadPhys($"{globalData.SteamAppFilepath}/rom/{FilePath}");
 
             XElement transformElement = element.Element("transform");
-            GlobalTransform = StormworksTransformConverter.FromTransformElement(transformElement);
+            Transform = StormworksTransformConverter.FromTransformElement(transformElement);
             Visible = false;
         }
 

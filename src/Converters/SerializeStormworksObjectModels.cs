@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.ObjectModels;
 
 namespace Mallet.src.Converters
 {
@@ -63,9 +64,31 @@ namespace Mallet.src.Converters
                 {
                     WorkingTileDefinition.Root.Element(SerializableObject.ElementType).Add(SerializableObject.SerializeToXML());
                 }
+                //Stupid special handling for physics here, who cares but potentially could be cleaned up in the future with a refactoring of StormworksMesh and StormworksPhys
+                if (Object is StormworksMesh MeshForm)
+                {
+                    if (MeshForm.HasPhys)
+                    {
+                        StormworksPhys PhysChild = FindChildByType(MeshForm);
+                        WorkingTileDefinition.Root.Element(PhysChild.ElementType).Add(PhysChild.SerializeToXML());
+                    }
+                }
             }
 
             return WorkingTileDefinition;
         }
+
+        private static StormworksPhys FindChildByType(Node Node)
+        {
+            foreach (Node3D child in Node.GetChildren())
+            {
+                if (child is StormworksPhys)
+                {
+                    return (StormworksPhys)child;
+                }
+            }
+            return null;
+        }
+
     }
 }
