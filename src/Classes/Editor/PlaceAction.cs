@@ -15,19 +15,19 @@ namespace Mallet.src.Classes.Editor
             PlacedObject = placedObject;
             PlacedObjectParent = placedObjectParent;
         }
-        public void Perform()
+        public void Redo()
         {
             PlacedObject.Visible = true;
             PlacedObjectParent.AddChild(PlacedObject);
         }
-        public void Restore()
+        public void Undo()
         {
             PlacedObject.Visible = false;
             PlacedObjectParent.RemoveChild(PlacedObject);
         }
         public void Clear()
         {
-            if (PlacedObject.GetParent() is null)
+            if (PlacedObject.GetParent() is null) //the action was undone, node is orphaned and should be clear'd
             {
                 PlacedObject.QueueFree();
             }

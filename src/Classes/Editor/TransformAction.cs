@@ -1,6 +1,7 @@
 using Godot;
 using Mallet.src.Abstract;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Mallet.src.Classes.Editor
 {
@@ -13,43 +14,47 @@ namespace Mallet.src.Classes.Editor
 	//THIS CLASS IS POSTMORTEM, CONSTRUCT AFTER THE TRANSLATE HAS TAKEN PLACE (because gizmo.)
 	public class TransformAction : IEditorAction
 	{
-		public string Name { get; }
+		public string Name { get; private set; }
+		//Is this action instance ready to be used for reverisons and performs? (Post-translation)
+		public bool Ready { get; private set; } = false;
 		private List<TransformedObject> TransformedObjects;
 		//Use to define an editor action post-translate (Gizmo)
-		public TransformAction(List<TransformedObject> movedObjects)
+		public void CaptureStartingTransforms(List<Node3D> startingPositionObjects)
 		{
-			TransformedObjects = movedObjects;
-			if (TransformedObjects.Count == 1)
-			{
-                Name = $"Transform Object: {TransformedObjects[0].MovedObject.Name}";
+            foreach (Node3D startingTransformObject in startingPositionObjects)
+            {
+				TransformedObject transformedObject = new TransformedObject()
+				{
+					MovedObject = startingTransformObject,
+					OldTransform = startingTransformObject.Transform
+				};
             }
-			else
+        }
+		public void CaptureEndingTransforms(List<Node3D> endingPositionObjects)
+		{
+			foreach (Node3D transformedObject in endingPositionObjects)
 			{
-				Name = $"Transform {TransformedObjects.Count} Objects";
+				TransformedObject previousCapture = TransformedObjects.First((TransformedObject transformed) =>
+					transformed.MovedObject == transformedObject
+				);
+				previousCapture.NewTransform = transformedObject.Transform;
 			}
+			Ready = true;
 		}
-		public void CaptureStartingTransforms()
-		{
-			
-		}
-		public void CaptureEndingTransforms()
-		{
-
-		}
-		public void Perform()
+		public void Redo()
 		{
 			foreach (TransformedObject transformedObject in TransformedObjects)
 			{
 				transformedObject.MovedObject.Transform = transformedObject.NewTransform;
 			}
 		}
-		public void Restore()
+		public void Undo()
 		{
             foreach (TransformedObject transformedObject in TransformedObjects)
             {
                 transformedObject.MovedObject.Transform = transformedObject.OldTransform;
             }
         }
-		public void Clear() { } //Cleanup is handled by gc.
+		public void Clear() { } //Cleanup is handled by gc. (or so I HOPE!)
 	}
 }

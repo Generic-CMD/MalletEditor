@@ -25,14 +25,14 @@ namespace Mallet.src.Classes.Editor
                 DeletedObjects.Add(new DeletedObject(deletedObject, deletedObject.GetParent<Node3D>()));
             }
         }
-        public void Perform()
+        public void Redo()
         {
             foreach (DeletedObject deletedObject in DeletedObjects)
             {
                 deletedObject.Parent.RemoveChild(deletedObject.Deleted);
             }
         }
-        public void Restore()
+        public void Undo()
         {
             foreach (DeletedObject deletedObject in DeletedObjects)
             {
@@ -43,7 +43,10 @@ namespace Mallet.src.Classes.Editor
         {
             foreach (DeletedObject deletedObject in DeletedObjects)
             {
-                deletedObject.Deleted.Free();
+                if (deletedObject.Parent is null)
+                {
+                    deletedObject.Deleted.Free();
+                }
             }
         }
     }

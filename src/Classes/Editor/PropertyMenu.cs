@@ -167,14 +167,12 @@ namespace Mallet.src.Classes.Editor
 				//Ignores edits on init.
 				return;
 			}
-
 			TreeItem editedItem = GetEdited();
-			editedItem.GetParent().GetText(0);
-			//ts WILL infinite loop...
+			TreeItem previousParent = editedItem;
 			while (true)
 			{
-				TreeItem parent = editedItem.GetParent();
-				if (parent == null)
+				TreeItem parent = previousParent.GetParent();
+				if (parent is null)
 				{
 					return;
 				}
@@ -189,6 +187,7 @@ namespace Mallet.src.Classes.Editor
 					HandleTransformsEdited(editedItem);
 					break;
 				}
+				previousParent = parent;
 			}
 		}
 		private void HandleLocalTransformUpdate(object sender, EventArgs _e)
