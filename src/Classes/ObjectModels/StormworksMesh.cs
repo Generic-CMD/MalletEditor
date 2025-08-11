@@ -128,6 +128,7 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
+            GD.Print("EDIT");
             TreeItem editedItem = editedItemObject as TreeItem;
             if (editedItem.GetIndex() == 5)
             {

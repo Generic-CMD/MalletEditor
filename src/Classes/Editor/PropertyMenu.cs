@@ -89,6 +89,7 @@ namespace Mallet.src.Classes.Editor
 			if (selectedObject is ISelectable selected)
 			{
 				Selected = selectedObject;
+				SpecificPropertiesEdited += selected.HandleItemEdited;
 				//TODO: EVENT HANDLER DETACHING
 				GD.Print(selectedObject.Name);
 				selected.LocalTransformChanged += HandleLocalTransformUpdate;
@@ -179,6 +180,7 @@ namespace Mallet.src.Classes.Editor
 				}
 				if (parent == SpecificRoot)
 				{
+					GD.Print(SpecificPropertiesEdited);
 					SpecificPropertiesEdited?.Invoke(editedItem, EventArgs.Empty);
 					break;
 				}
