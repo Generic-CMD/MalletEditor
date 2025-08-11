@@ -17,8 +17,12 @@ namespace Mallet.src.Classes.ObjectModels
         private TileCacheGlobal globalData;
 
         public event EventHandler LocalTransformChanged;
+        private Tree PropertyTree;
         public string FilePath { set; get; }
+        public string PhysFilePath { set; get; }
+        public string PhysElement { set; get; }
         public string ParentID { set; get; }
+        public bool HasPhys { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
         public string ElementType { set; get; }
         public StormworksMesh()
@@ -78,6 +82,14 @@ namespace Mallet.src.Classes.ObjectModels
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
             CreateCollider();
         }
+        public void CreateAssociatedPhys(XElement MatchedElement)
+        {
+            StormworksPhys PhysObject = new StormworksPhys();
+            AddChild(PhysObject);
+            PhysObject.LoadFromXML(MatchedElement);
+            PhysObject.Visible = false;
+            HasPhys = true;
+        }
         public CollisionShape3D CreateCollider()
         {
             StaticBody3D StaticBody3D = new StaticBody3D();   
@@ -90,7 +102,53 @@ namespace Mallet.src.Classes.ObjectModels
         public void GetPropertyTree(TreeItem specificRoot)
         {
             specificRoot.SetText(0,"Mesh");
+
+
+            TreeItem MeshPather = specificRoot.CreateChild(3);
+            MeshPather.SetText(0, "Mesh Filepath");
+            MeshPather.SetText(1, FilePath);
+            MeshPather.SetEditable(1, true);
+
+            TreeItem PhysFilePather = specificRoot.CreateChild(4);
+            PhysFilePather.SetText(0, "Phys Filepath");
+            PhysFilePather.SetText(1, PhysFilePath);
+            PhysFilePather.SetEditable(1, true);
+
+            TreeItem PhysSettings = specificRoot.CreateChild(5);
+            PhysSettings.SetText(0, "Has Phys");
+
+            PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
+            PhysSettings.SetEditable(1, true);
+            PhysSettings.SetChecked(1, HasPhys);
+
+            //PhysSettings.IsChecked(1);
+            PropertyTree = specificRoot.GetTree();
+            PropertyTree.ItemEdited += TreeStateEdited;
+
+        }
+        
+        private void TreeStateEdited()
+        {
+            TreeItem EditedItem = PropertyTree.GetEdited();
+            if (EditedItem.GetIndex() == 5)
+            {
+                bool isChecked = EditedItem.IsChecked(1);
+                HasPhys = isChecked;
+            }
+            else if (EditedItem.GetIndex() == 3)
+            {
+                FilePath = EditedItem.GetText(1);
+                LoadMesh(FilePath);
+            }
+            else if (EditedItem.GetIndex() == 4)
+            {
+                PhysFilePath = EditedItem.GetText(1);
+            }
+
         }
     }
-    
 }
+    
+
+
+    

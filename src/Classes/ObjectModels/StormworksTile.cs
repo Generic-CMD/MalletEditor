@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
+using System.IO;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 
@@ -54,13 +55,36 @@ namespace Mallet.src.Classes.ObjectModels
 
             #region Load Tile Meshes
             var AllMeshElements = TileXML.Descendants("meshes").Elements("mesh");
-
+            var PrematurePhysElements = TileXML.Descendants("physics_meshes").Elements("physics_mesh");
+            var AllPhysElements = PrematurePhysElements.ToList();
             foreach (XElement MeshElement in AllMeshElements)
             {
                 StormworksMesh NewMesh = new();
                 AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);
                 NewMesh.CreateCollider();
+                foreach (XElement PhysElement in PrematurePhysElements) 
+                {
+                    string PhysID = Path.GetFileNameWithoutExtension(PhysElement.Attribute("file_name").Value);
+                    string MeshPath = Path.GetFileNameWithoutExtension(NewMesh.FilePath);
+                    if (PhysID == MeshPath || PhysID == MeshPath + "_phys")
+                    {
+                        GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
+                        NewMesh.CreateAssociatedPhys(PhysElement);
+                        NewMesh.PhysFilePath = PhysElement.Attribute("file_name").Value;
+                        AllPhysElements.Remove(PhysElement);
+                    }
+                }
+            }
+            #endregion
+
+            #region Load Tile Phys
+
+            foreach (XElement PhysElement in AllPhysElements)
+            {
+                StormworksPhys NewPhys = new();
+                AddChild(NewPhys);
+                NewPhys.LoadFromXML(PhysElement);
             }
             #endregion
 
