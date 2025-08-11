@@ -1,6 +1,8 @@
 using System;
 using Gizmo3DPlugin;
 using Godot;
+using Mallet.src.Classes.Editor;
+using static Gizmo3DPlugin.Gizmo3D;
 
 public partial class EditorToolBar : VFlowContainer
 {
@@ -11,10 +13,13 @@ public partial class EditorToolBar : VFlowContainer
     private Button tree;
     private Button array;
     private Gizmo3D gizmo;
+    Node3D ToolNode;
+    TreeBrush TreeTool;
+    private TileCacheGlobal globalVars;
     //private Button CurrentlySelectedButton; 
     public override void _Ready()
     {
-
+        globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         gizmo = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
 
         move = GetNode<Button>("move");
@@ -32,6 +37,9 @@ public partial class EditorToolBar : VFlowContainer
         array.Pressed += ArraySelected;
 
         gizmo.Mode = Gizmo3D.ToolMode.Move;
+
+        ToolNode = GetNode<Node3D>("/root/Root/Tools/");
+        TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
     }
 
     private void MoveSelected()
@@ -56,7 +64,9 @@ public partial class EditorToolBar : VFlowContainer
 
     private void TreeSelected()
     {
-
+        //MAKE DESLECT IN THE FUTURE
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Tree;
+        TreeTool.UpdateToolMenu(GetNode<PanelContainer>("/root/Root/CanvasLayer/ToolConfig/"));
     }
 
     private void ArraySelected()

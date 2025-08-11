@@ -1,4 +1,5 @@
 using Godot;
+using Mallet.src.Enum;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
@@ -14,6 +15,7 @@ public partial class TileCacheGlobal : Node
     public string SteamAppFilepath;
     public string UserAppdataFilepath;
     public string SingleTileSelected;
+    public ToolType ActiveTool;
     public override void _Ready()
     {
         // for future, check if active save file (if world new, global singleton for later) and if not then get list from save.json

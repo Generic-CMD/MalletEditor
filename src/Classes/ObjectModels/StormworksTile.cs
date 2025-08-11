@@ -110,6 +110,14 @@ namespace Mallet.src.Classes.ObjectModels
             }
             #endregion
 
+            #region Load Tile Trees
+            StormworksTree TileTrees = new StormworksTree();
+            AddChild(TileTrees);
+            TileTrees.AttributeName = FileName + "_instances" + ".xml";
+            TileTrees.MeshPath = $"{globalVars.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
+            TileTrees.LoadAllFromXML();
+            
+            #endregion
         }
         private bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
         {

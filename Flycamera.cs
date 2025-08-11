@@ -15,6 +15,8 @@ public partial class Flycamera : Camera3D
 	Gizmo3D GizmoInstance;
 
 	private float Zoom;
+	Node3D ToolNode;
+	TreeBrush TreeTool;
 	Node3D cameraorbit;
 	Node3D cameramain;
 	float CameraSpeed = 0.02f;
@@ -150,6 +152,9 @@ public partial class Flycamera : Camera3D
 		GizmoInstance.TransformBegin += HandleTransformBegin;
 		GizmoInstance.TransformEnd += HandleTransformEnd;
 
+		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
+		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
+
 	}
 
 	private void HandleTransformBegin(int mode)
@@ -163,6 +168,16 @@ public partial class Flycamera : Camera3D
 
 	private void OrbitCameraMode()
 	{
+	}
+
+    public override void _Process(double delta)
+    {
+		if (tileCache.ActiveTool == Mallet.src.Enum.ToolType.Tree)
+		{
+
+			
+
+        }
 	}
 
 	private GodotCollections::Dictionary MouseRay()
@@ -252,4 +267,5 @@ public partial class Flycamera : Camera3D
 
 	//}
 }
+
 

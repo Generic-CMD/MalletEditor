@@ -87,6 +87,7 @@ namespace Mallet.src.Classes.ObjectModels
         public void CreateAssociatedPhys(XElement MatchedElement, StormworksPhys PhysObject)
         {
             PhysObject.LoadFromXML(MatchedElement);
+            PhysObject.Transform = Transform3D.Identity;
         }
         public StormworksPhys CreateNewPhys()
         {

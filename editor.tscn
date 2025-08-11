@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=71 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
@@ -47,6 +47,8 @@
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
 [ext_resource type="Script" uid="uid://d0oguw53dns7r" path="res://src/Classes/Editor/PropertyMenu.cs" id="42_jlrdv"]
+[ext_resource type="Material" uid="uid://bsdvv1srb2f1k" path="res://StormworksMaterials/Wireframe.tres" id="48_f8yt5"]
+[ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.165657, 0.165656, 0.165656, 1)
@@ -88,6 +90,13 @@ events = [SubResource("InputEventKey_jlrdv")]
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjb3"]
 bg_color = Color(0.164706, 0.164706, 0.164706, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8yt5"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
 height = 1.5
@@ -110,6 +119,14 @@ ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
 tonemap_mode = 2
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3qshi"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 20.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
 
 [node name="Root" type="Node3D"]
 script = ExtResource("1_3btpq")
@@ -352,9 +369,9 @@ script = ExtResource("32_w1ip7")
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -161.0
+offset_top = -349.0
 offset_right = 51.0
-offset_bottom = 161.0
+offset_bottom = -27.0
 grow_vertical = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
@@ -444,6 +461,29 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
 script = ExtResource("42_jlrdv")
 metadata/_custom_type_script = "uid://d0oguw53dns7r"
 
+[node name="ToolConfig" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -365.0
+offset_right = 433.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
+
+[node name="tooltitle" type="Label" parent="CanvasLayer/ToolConfig"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Tool In Use: NONE"
+
+[node name="LabelContainer" type="VBoxContainer" parent="CanvasLayer/ToolConfig"]
+custom_minimum_size = Vector2(350, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="cameraMain" type="Node3D" parent="Environment"]
@@ -475,4 +515,13 @@ camera_attributes = SubResource("CameraAttributesPractical_q0a35")
 transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
 light_energy = 1.035
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment"]
+[node name="Tools" type="Node3D" parent="."]
+
+[node name="treepointer" type="MeshInstance3D" parent="Tools"]
+visible = false
+material_override = ExtResource("48_f8yt5")
+mesh = SubResource("CylinderMesh_3qshi")
+
+[node name="TreeBrush" type="Node3D" parent="Tools"]
+script = ExtResource("49_5i8rk")
+metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
