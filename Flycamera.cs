@@ -135,7 +135,7 @@ public partial class Flycamera : Camera3D
         foreach (Node3D Object in SelectedObjects)
         {
             GizmoInstance.Deselect(Object);
-            //PropertyMenu.Deselect();
+            PropertyMenu.Deselect();
         }
         SelectedObjects.RemoveAll(x => x != null);
     }
@@ -152,8 +152,20 @@ public partial class Flycamera : Camera3D
         targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
         PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
+
+        GizmoInstance.TransformBegin += HandleTransformBegin;
+        GizmoInstance.TransformEnd += HandleTransformEnd;
+
     }
 
+    private void HandleTransformBegin(int mode)
+    {
+
+    }
+    private void HandleTransformEnd(int mode)
+    {
+
+    }
 
     private void OrbitCameraMode()
     {

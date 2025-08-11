@@ -15,11 +15,7 @@ namespace Mallet.src.Classes.Editor
 	[GlobalClass]
 	public partial class PropertyMenu : Tree
 	{
-		List<Node3D> Selected { get; } = new List<Node3D>();
-		//currently only supports multiple edit of positions and rotations
-		//I will go back and add multiple edit for properties if they are the same type MAYBE
-		//doesnt seem that useful though.
-		private bool MultipleEdit = false;
+		Node3D Selected { get; set; }
 		public override void _Ready()
 		{
 			Columns = 2;
@@ -80,30 +76,23 @@ namespace Mallet.src.Classes.Editor
 		}
 		public void Select(Node3D selectedObject)
 		{
+			if (Selected is not null)
+			{
+				ClearPreviousSelected();
+			}
 			Visible = true;
 			if (selectedObject is ISelectable selected)
 			{
+				Selected = selectedObject;
 				//TODO: EVENT HANDLER DETACHING
 				GD.Print(selectedObject.Name);
-				if (!MultipleEdit)
-				{
-                    selected.LocalTransformChanged += HandleLocalTransformUpdate;
-                }
-				Selected.Add(selectedObject);
-                if (Selected.Count > 1)
-				{
-					MultipleEdit = true;
-				}
-				else
-				{
-                    //Update object specific properties
-                    TreeItem root = GetRoot();
-                    TreeItem specificRoot = root.CreateChild(1);
-                    selected.GetPropertyTree(specificRoot);
-                }
-                UpdateBaseProperties(); //Update the tree with new selected object.
-
-            }
+				selected.LocalTransformChanged += HandleLocalTransformUpdate;
+				//Update object specific properties
+				TreeItem root = GetRoot();
+				TreeItem specificRoot = root.CreateChild(1);
+				selected.GetPropertyTree(specificRoot);
+				UpdateBaseProperties(); //Update the tree with new selected object.
+			}
 			else
 			{
 				throw new ArgumentException("Selected object is not an ISelectable");
@@ -111,7 +100,7 @@ namespace Mallet.src.Classes.Editor
 		}
 		public void Deselect()
 		{
-			
+			Visible = false;
 			ClearPreviousSelected();
 		}
 		private void UpdateBaseProperties()
@@ -121,31 +110,17 @@ namespace Mallet.src.Classes.Editor
 			var basePropertiesRoot = root.GetChild(0);
 			var positionElement = basePropertiesRoot.GetChild(0);
 			var rotationElement = basePropertiesRoot.GetChild(1);
-			if (MultipleEdit) {
 
-
-                for (int i = 0; i < 3; i++)
-                {
-                    var positionComponentElement = positionElement.GetChild(i);
-                    positionComponentElement.SetText(1, $"Multiple Edit");
-
-                    var rotationComponentElement = rotationElement.GetChild(i);
-                    rotationComponentElement.SetText(1, $"Multiple Edit");
-                }
-			}
-			else
+			Vector3 euler = Selected.Transform.Basis.GetEuler();
+			for (int i = 0; i < 3; i++)
 			{
-                Node3D selectedObject = Selected[0];
-                Vector3 euler = selectedObject.Transform.Basis.GetEuler();
-                for (int i = 0; i < 3; i++)
-                {
-                    var positionComponentElement = positionElement.GetChild(i);
-                    positionComponentElement.SetText(1, $"{selectedObject.Position[i]}");
+				var positionComponentElement = positionElement.GetChild(i);
+				positionComponentElement.SetText(1, $"{Selected.Position[i]}");
 
-                    var rotationComponentElement = rotationElement.GetChild(i);
-                    rotationComponentElement.SetText(1, $"{euler[i] * 180f / float.Pi}");
-                }
-            }
+				var rotationComponentElement = rotationElement.GetChild(i);
+				rotationComponentElement.SetText(1, $"{euler[i] * 180f / float.Pi}");
+			}
+
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
@@ -157,12 +132,9 @@ namespace Mallet.src.Classes.Editor
 			{
 				return;
 			}
-			foreach (Node3D selectedObject in Selected)
-			{
-				Transform3D newPosition = selectedObject.Transform;
-				newPosition.Origin[componentIndex] = newPositionComponent;
-				selectedObject.Transform = newPosition;
-			}
+			Transform3D newPosition = Selected.Transform;
+			newPosition.Origin[componentIndex] = newPositionComponent;
+			Selected.Transform = newPosition;
 		}
 		private void HandleRotationItemListEdited(TreeItem editedItem)
 		{
@@ -189,10 +161,6 @@ namespace Mallet.src.Classes.Editor
 		}
 		private void HandleLocalTransformUpdate(object sender, EventArgs _e)
 		{
-			if (!Selected.Contains(sender)) {
-				GD.PushWarning("PropertyMenu recieved a sender that was not equal to a selected object it contains. Consider yourself saved.");
-				return;
-			}
 			UpdateBaseProperties();
 		}
 	}

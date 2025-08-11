@@ -33,6 +33,7 @@ namespace Mallet.src.Classes.ObjectModels
         public float Radius { get; set; } = 1.0f;
         public string ID { get; set; }
         public Color Color { get; set; } = new Color(1, 1, 1, 1);
+        public bool IsSelectable { get; set; } = true;
         public override void _Notification(int what)
         {
             if (what == NotificationLocalTransformChanged)

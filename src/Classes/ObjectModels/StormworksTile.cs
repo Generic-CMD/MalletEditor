@@ -14,7 +14,6 @@ namespace Mallet.src.Classes.ObjectModels
     /// Creates a new tile. This has special handling because its position is relative to the world.
     /// </summary>
     
-    //TODO: THIS SHOULD IMPLEMENT IStormworksLike
     public partial class StormworksTile : Node3D
     {
 
@@ -60,7 +59,6 @@ namespace Mallet.src.Classes.ObjectModels
                 StormworksMesh NewMesh = new();
                 AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);
-                NewMesh.CreateCollider();
             }
             #endregion
 

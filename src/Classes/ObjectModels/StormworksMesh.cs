@@ -21,6 +21,7 @@ namespace Mallet.src.Classes.ObjectModels
         public string ParentID { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
         public string ElementType { set; get; }
+        public bool IsSelectable { get; set; } = true;
         public StormworksMesh()
         {
             SetNotifyLocalTransform(true);

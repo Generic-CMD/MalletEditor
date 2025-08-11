@@ -34,6 +34,7 @@ namespace Mallet.src.Classes.ObjectModels
         public SeasonalFlagType SeasonalFlag { set; get; }
         public float LightRange { set; get; } = 0.2f;
         public float LightFOV { set; get; } = 2.0f;
+        public bool IsSelectable { get; set; } = true;
         public Color Color { set; get; } = new Color(1, 1, 1, 1);
 
         public StormworksSpotLight()
@@ -105,6 +106,7 @@ namespace Mallet.src.Classes.ObjectModels
             Color = LightColor;
             // this gets a little odd, but the goal here is to color the wireframe material as the light
             CreateLightRepresentation();
+            CreateCollider();
 
         }
         public void CreateLightRepresentation()
