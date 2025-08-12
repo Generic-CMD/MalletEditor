@@ -72,6 +72,7 @@ namespace Mallet.src.Classes.Editor
 		private void ClearPreviousSelected()
 		{
 			GD.Print($"Specific root is {SpecificRoot}");
+			GD.Print($"Selected is {Selected}");
 			Root.RemoveChild(SpecificRoot);
 			SpecificRoot = null;
 			ISelectable previousSelected = Selected as ISelectable;

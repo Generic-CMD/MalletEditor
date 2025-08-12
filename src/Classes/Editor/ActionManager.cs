@@ -17,21 +17,25 @@ namespace Mallet.src.Classes.Editor
 
 		//IF an action (or several) are undo'd, and then another action is created the above actions in the list are cleared until
 		//the current point. Otherwise we have essentially broken the fabric of time.
-		public List<IEditorAction> Actions { get; private set; }
+		public List<IEditorAction> Actions { get; private set; } = new List<IEditorAction>();
+		//WARNING: this value cannot always be used to get the latest action, as it can be -1
+		//in the edge case that we have undone the last action in the stack and are now referring to a 
+		//"dummy" (not real) action. In this case just take Actions[0] as the action to interact with for redo operations.
 		public int CurrentIndex { get; private set; } = 0;
 		private int TopIndex { 
 			get
 			{
+				if (Actions.Count == 0) return 0;
 				return Actions.Count - 1;
 			} 
 		}
 		public override void _Input(InputEvent @event)
 		{
-			if (@event.IsActionReleased("undo"))
+			if (@event.IsActionPressed("undo"))
 			{
 				Undo();
 			}
-			else if (@event.IsActionReleased("redo"))
+			else if (@event.IsActionPressed("redo"))
 			{
 				Redo();
 			}
@@ -43,17 +47,9 @@ namespace Mallet.src.Classes.Editor
 		}
 		public void Add(IEditorAction action)
 		{
-			Actions.Add(action);
-			if (Actions.Count > 20) //TODO: make stored actions a config variable.
-			{
-				IEditorAction actionToClear = Actions.First();
-				ClearAction(actionToClear);
-			}
-            //We need to clear the actions above the current index (since we are adding new data).
-			//We dont need to worry about undoing them since the current index being below the top
-			//Is indicative of this already occuring.
-            if (CurrentIndex < TopIndex) 
-			{
+			if (TopIndex > CurrentIndex) //We are adding a new action, so we need to fully clear the above actions.
+            {
+				GD.Print("clearing");
 				//Clear up until (NOT INCLUDING) the current action.
 				for (int i = TopIndex; i > CurrentIndex; i--)
 				{
@@ -61,39 +57,54 @@ namespace Mallet.src.Classes.Editor
 					ClearAction(actionToClear);
 				}
 			}
-			CurrentIndex = TopIndex;
+            Actions.Add(action);
+            if (Actions.Count > 20) //TODO: make stored actions a config variable.
+            {
+                IEditorAction actionToClear = Actions.First();
+                ClearAction(actionToClear);
+            }
+            CurrentIndex = TopIndex;
+			GD.Print(CurrentIndex);
+			GD.Print(Actions.Count);
 		}
 		public void UndoTo(int index)
 		{
-			//Call restore up and including to the index.
 
 		}
 		public void Undo()
 		{
-			if (Actions.Count == 0)
+			if (Actions.Count == 0 || CurrentIndex == -1)
 			{
-                throw new InvalidOperationException("Cannot undo if there is no action to undo.");
-            }
-			IEditorAction action = Actions.Last();
-			action.Undo();
-			if (CurrentIndex != 0)
-			{
-                CurrentIndex -= 1;
-            }
+				throw new InvalidOperationException("Cannot undo if there is no action to undo.");
+			}
+			IEditorAction action = Actions[CurrentIndex];
+			GD.Print($"Undo Action: {action.Name}");
+            action.Undo();
+            CurrentIndex -= 1;
 		}
 		public void RedoTo(int index)
 		{
-
+			
 		}
 		public void Redo()
 		{
-			if (CurrentIndex == TopIndex)
+			if (Actions.Count == 0 || CurrentIndex == TopIndex)
 			{
 				throw new InvalidOperationException("Cannot redo if there is no action to redo.");
-			}
-			IEditorAction action = Actions.Last();
-			action.Redo();
-			CurrentIndex += 1;
-		}
+            }
+			//Current index is the "dummy" action pointer.
+			GD.Print(CurrentIndex);
+			if (CurrentIndex == -1)
+			{
+				CurrentIndex = 0;
+            }
+			else
+			{
+                CurrentIndex += 1;
+            }
+            IEditorAction action = Actions[CurrentIndex];
+            action.Redo();
+            GD.Print($"Redo Action: {CurrentIndex}");
+        }
 	}
 }
