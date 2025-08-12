@@ -11,6 +11,8 @@ public partial class Flycamera : Camera3D
 	private MeshInstance3D targetSphere;
 	private List<Node3D> SelectedObjects;
 	private TileCacheGlobal tileCache;
+	private ActionManager actionManager;
+	private TransformAction partialTransform;
 
 	Gizmo3D GizmoInstance;
 
@@ -149,21 +151,26 @@ public partial class Flycamera : Camera3D
 
 		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
 
-		GizmoInstance.TransformBegin += HandleTransformBegin;
-		GizmoInstance.TransformEnd += HandleTransformEnd;
-
 		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
 		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
 
+		actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
+
+		GizmoInstance.TransformBegin += HandleTransformBegin;
+		GizmoInstance.TransformEnd += HandleTransformEnd;
 	}
 
 	private void HandleTransformBegin(int mode)
 	{
-
+		GD.Print("BEGIN");
+		partialTransform = new TransformAction();
+		partialTransform.CaptureStartingTransforms(SelectedObjects);
 	}
 	private void HandleTransformEnd(int mode)
 	{
-
+		GD.Print("END");
+		partialTransform.CaptureEndingTransforms(SelectedObjects);
+		actionManager.Add(partialTransform);
 	}
 
 	private void OrbitCameraMode()
