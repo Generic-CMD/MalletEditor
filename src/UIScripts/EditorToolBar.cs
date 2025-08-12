@@ -45,16 +45,19 @@ public partial class EditorToolBar : VFlowContainer
     private void MoveSelected()
     {
         gizmo.Mode = Gizmo3D.ToolMode.Move;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.None;
     }
 
     private void RotateSelected()
     {
         gizmo.Mode = Gizmo3D.ToolMode.Rotate;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.None;
     }
 
     private void ScaleSelected()
     {
         gizmo.Mode = Gizmo3D.ToolMode.Scale;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.None;
     }
 
     private void PenSelected()
@@ -67,6 +70,7 @@ public partial class EditorToolBar : VFlowContainer
         //MAKE DESLECT IN THE FUTURE
         globalVars.ActiveTool = Mallet.src.Enum.ToolType.Tree;
         TreeTool.UpdateToolMenu(GetNode<PanelContainer>("/root/Root/CanvasLayer/ToolConfig/"));
+        TreeTool.CreateBrushArea();
     }
 
     private void ArraySelected()

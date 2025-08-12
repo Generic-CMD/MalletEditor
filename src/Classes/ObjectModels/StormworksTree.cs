@@ -19,6 +19,7 @@ namespace Mallet.src.Classes.ObjectModels
         public string MeshPath { get; set; }
         public override void _Ready()
         {
+            Name = "TileTrees";
         }
         public Transform3D SourceTreeTransform(XElement TreeElement)
         {

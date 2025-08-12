@@ -75,7 +75,10 @@ public partial class Flycamera : Camera3D
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
-
+			if (tileCache.ActiveTool != Mallet.src.Enum.ToolType.None)
+			{
+				return;
+			}
 			if (GizmoInstance.Hovering || GizmoInstance.Editing)
 			{
 				return;
@@ -181,9 +184,26 @@ public partial class Flycamera : Camera3D
     {
 		if (tileCache.ActiveTool == Mallet.src.Enum.ToolType.Tree)
 		{
+			var MouseRayCall = MouseRay();
 
-			
+            if ( MouseRayCall.Count == 0)
+            {
+				return;
+            }
+            Vector3 MouseRayPos = (Vector3)MouseRayCall["position"];
+            TreeTool.BrushObject.Position = MouseRayPos;
 
+			Node3D Collider = (Node3D)MouseRayCall["collider"];
+
+			MultiMeshInstance3D TreeInstance = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
+			if (TreeInstance != null)
+			{
+				TreeTool.TargetTrees = TreeInstance;
+				if (Input.IsActionPressed("mouse_left") && IsProcessingUnhandledInput())
+				{
+                    TreeTool.RunToolFunction();
+                }
+			}
         }
 	}
 
@@ -203,8 +223,6 @@ public partial class Flycamera : Camera3D
 		//{
 		//    return new GodotCollections::Dictionary();
 		//}
-
-		GD.Print(raycastResult);
 		return raycastResult;
 	}
 

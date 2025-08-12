@@ -13,6 +13,7 @@ namespace Mallet.src.Enum
         Scale,
         Pen,
         Tree,
-        Array 
+        Array,
+        None // this will be important to prevent selection while using tools
     }
 }

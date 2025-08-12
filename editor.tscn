@@ -484,6 +484,29 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 
+[node name="ToolConfig2" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -365.0
+offset_right = 433.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
+
+[node name="tooltitle" type="Label" parent="CanvasLayer/ToolConfig2"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Tool In Use: NONE"
+
+[node name="LabelContainer" type="VBoxContainer" parent="CanvasLayer/ToolConfig2"]
+custom_minimum_size = Vector2(350, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="cameraMain" type="Node3D" parent="Environment"]
