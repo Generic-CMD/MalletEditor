@@ -34,13 +34,13 @@ public partial class Flycamera : Camera3D
 				case MouseButton.WheelUp:
 					targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
 					Position += new Vector3(0, 0, -zoomSpeed);
-					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 6000));
+					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
 					Zoom = Position.Z;
 					break;
 				case MouseButton.WheelDown:
 					targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
 					Position += new Vector3(0, 0, zoomSpeed);
-					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 6000));
+					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
 					Zoom = Position.Z;
 					break;
 			}

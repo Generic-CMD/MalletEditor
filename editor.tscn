@@ -525,3 +525,5 @@ mesh = SubResource("CylinderMesh_3qshi")
 [node name="TreeBrush" type="Node3D" parent="Tools"]
 script = ExtResource("49_5i8rk")
 metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]

@@ -22,8 +22,8 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public Transform3D SourceTreeTransform(XElement TreeElement)
         {
-            Vector3 PositionVec = new Vector3(float.Parse(TreeElement.Attribute("x").Value),float.Parse(TreeElement.Attribute("y").Value), float.Parse(TreeElement.Attribute("z").Value));
-            float ScaleFloat = float.Parse(TreeElement.Attribute("w").Value);
+            Vector3 PositionVec = new Vector3(float.Parse(TreeElement.Attribute("x")?.Value ?? "0"),float.Parse(TreeElement.Attribute("y")?.Value ?? "0"), float.Parse(TreeElement.Attribute("z")?.Value ?? "0"));
+            float ScaleFloat = float.Parse(TreeElement.Attribute("w")?.Value ?? "1");
             Vector3 ScaleVec = new Vector3(ScaleFloat, ScaleFloat, ScaleFloat);
             Basis ScaledBasis = new Basis();
             ScaledBasis = Basis.Identity;
@@ -48,24 +48,30 @@ namespace Mallet.src.Classes.ObjectModels
                 GD.Print($"Attribute does not exist for {AttributeName} .. Path: {FullPath}");
                 return; 
             }
-            string RawText = File.ReadAllText(FullPath);
+            else
+            {
+                GD.Print($"Attribute Found for Tile {AttributeName}.. Path {FullPath}");
+            }
+                string RawText = File.ReadAllText(FullPath);
             XDocument AttributeDocument = XDocument.Parse(RawText);
             var TreeElements = AttributeDocument.Root.Elements("T");
 
             MultiMesh TreeMultiMesh = new();
             TreeMultiMesh.TransformFormat = MultiMesh.TransformFormatEnum.Transform3D;
-            TreeMultiMesh.InstanceCount = 7500;
-
+            TreeMultiMesh.InstanceCount = (File.ReadLines(FullPath).Count())/3;
+            
 
             TreeMultiMesh.Mesh = CreateTreeMesh(MeshPath);
             foreach (XElement Element in TreeElements)
             {
                 InstanceIndex += 1;
+
                 var MeshTransform = SourceTreeTransform(Element.Element("p"));
                 TreeMultiMesh.SetInstanceTransform(InstanceIndex, MeshTransform);
             }
-            GD.Print("Number of Trees Initialized: " + InstanceIndex);
+
             Multimesh = TreeMultiMesh;
+            VisibilityRangeEnd = 5000;
         }
     }
 }

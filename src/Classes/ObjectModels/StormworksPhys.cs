@@ -28,10 +28,17 @@ namespace Mallet.src.Classes.ObjectModels
 
         public override void _Ready()
         {
+            ViewMenuHandler viewMenuHandler;
+        
             ElementType = "physics_meshes";
-            var viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+
+            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+
 
             viewMenuHandler.ShowPhysChanged += PhysViewChanged;
+            
+
+
         }
 
         private void PhysViewChanged(object sender, ViewMenuEventArgs e)

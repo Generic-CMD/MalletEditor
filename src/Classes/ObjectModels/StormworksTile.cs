@@ -62,28 +62,35 @@ namespace Mallet.src.Classes.ObjectModels
                 AddChild(NewMesh);
                 NewMesh.LoadFromXML(MeshElement);
                 NewMesh.CreateCollider();
-                foreach (XElement PhysElement in PrematurePhysElements)
+                if (!(GetTree().CurrentScene.SceneFilePath == "res://start.tscn"))
                 {
-                    string PhysID = Path.GetFileNameWithoutExtension(PhysElement.Attribute("file_name").Value);
-                    string MeshPath = Path.GetFileNameWithoutExtension(NewMesh.FilePath);
-                    if (PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(MeshElement, PhysElement))
+                    foreach (XElement PhysElement in PrematurePhysElements)
                     {
-                        GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
-                        NewMesh.CreateAssociatedPhys(PhysElement, NewMesh.CreateNewPhys());
-                        NewMesh.PhysFilePath = PhysElement.Attribute("file_name").Value;
-                        AllPhysElements.Remove(PhysElement);
+                        string PhysID = Path.GetFileNameWithoutExtension(PhysElement.Attribute("file_name").Value);
+                        string MeshPath = Path.GetFileNameWithoutExtension(NewMesh.FilePath);
+                        if (PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(MeshElement, PhysElement))
+                        {
+                            GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
+                            NewMesh.CreateAssociatedPhys(PhysElement, NewMesh.CreateNewPhys());
+                            NewMesh.PhysFilePath = PhysElement.Attribute("file_name").Value;
+                            AllPhysElements.Remove(PhysElement);
+                        }
                     }
                 }
             }
             #endregion
 
             #region Load Tile Phys
-
-            foreach (XElement PhysElement in AllPhysElements)
+            GD.Print("SCENE NAME "+ GetTree().CurrentScene.SceneFilePath);
+            if (!(GetTree().CurrentScene.SceneFilePath == "res://start.tscn"))
             {
-                StormworksPhys NewPhys = new();
-                AddChild(NewPhys);
-                NewPhys.LoadFromXML(PhysElement);
+                GD.Print("SCENE NOT START");
+                foreach (XElement PhysElement in AllPhysElements)
+                {
+                    StormworksPhys NewPhys = new();
+                    AddChild(NewPhys);
+                    NewPhys.LoadFromXML(PhysElement);
+                }
             }
             #endregion
 
