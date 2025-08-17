@@ -18,7 +18,8 @@ public partial class Leftbar : ColorRect
         string activeString = "";
             foreach (string c in tilesSelected)
                 {
-                    activeString += c;
+                    string newLineS = c + "\n";
+                    activeString += newLineS;
                 }
         txtLabel.Text = activeString;
     }

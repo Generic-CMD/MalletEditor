@@ -192,10 +192,15 @@ public partial class Flycamera : Camera3D
             }
             Vector3 MouseRayPos = (Vector3)MouseRayCall["position"];
             TreeTool.BrushObject.Position = MouseRayPos;
+			MultiMeshInstance3D TreeInstance = null;
 
-			Node3D Collider = (Node3D)MouseRayCall["collider"];
+            Node3D Collider = (Node3D)MouseRayCall["collider"];
 
-			MultiMeshInstance3D TreeInstance = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
+			if (Collider.Name != "oceanPhys")
+			{
+                TreeInstance = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
+            }
+			
 			if (TreeInstance != null)
 			{
 				TreeTool.TargetTrees = TreeInstance;
@@ -210,7 +215,7 @@ public partial class Flycamera : Camera3D
 	private GodotCollections::Dictionary MouseRay()
 	{
 		var mousePos = GetViewport().GetMousePosition();
-		var rayLength = 10000;
+		var rayLength = 100000;
 		var from = ProjectRayOrigin(mousePos);
 		var to = from + ProjectRayNormal(mousePos) * rayLength;
 		var space = GetWorld3D().DirectSpaceState;

@@ -6,16 +6,16 @@ using System.Text.Json;
 //TODO: Change name
 public partial class TileCacheGlobal : Node
 {
-    public List<String> tilesCache;
-    public Dictionary<Node, bool> selectedMeshes;
-    public float zoom;
-    public bool EditTerrain;
-    public bool GlobalDragging;
-    public string ActiveProjectName;
-    public string SteamAppFilepath;
-    public string UserAppdataFilepath;
-    public string SingleTileSelected;
-    public ToolType ActiveTool;
+    public List<String> tilesCache { get; set; }
+    public Dictionary<Node, bool> selectedMeshes { get; set; }
+    public float zoom { get; set; }
+    public bool EditTerrain { get; set; }
+    public bool GlobalDragging { get; set; }
+    public string ActiveProjectName { get; set; }
+    public string SteamAppFilepath { get; set; }
+    public string UserAppdataFilepath { get; set; }
+    public string SingleTileSelected { get; set; }
+    public ToolType ActiveTool{ get; set; }
     public override void _Ready()
     {
         // for future, check if active save file (if world new, global singleton for later) and if not then get list from save.json

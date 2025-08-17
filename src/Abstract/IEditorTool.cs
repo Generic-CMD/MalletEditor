@@ -12,5 +12,6 @@ namespace Mallet.src.Abstract
         public void UpdateToolMenu(PanelContainer ToolConfig);
         public void ReadFromToolMenu();
         public void RunToolFunction();
+        public void CloseToolMenu(PanelContainer ToolConfig);
     }
 }

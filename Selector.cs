@@ -104,10 +104,12 @@ public partial class Selector : Control
             CheckMassSelection(dragBox);
         }
     }
+    FileInteractionCheck FileCheckObject;
     public override void _Ready()
     {
 
         tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+        FileCheckObject = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
         tilesSelected = tileCache.tilesCache;
         root = (TabContainer)FindChild("TabContainer", true, true);
         SawyerRoot = (Container)root.GetNode("Sawyer");
@@ -117,11 +119,14 @@ public partial class Selector : Control
         ArcticRoot = (Container)root.GetNode("Arctic");
         VolcanicRoot = (Container)root.GetNode("Volcanic");
         //MiscParent = (MarginContainer)root.GetNode("Misc");
-        MiscRoot = (GridContainer)root.GetNode("Misc");
+        MiscRoot = root.GetNode("Misc").GetNode<GridContainer>("Misc");
         aridcontainer = (Control)FindChild("aridcontainer", true, true);
         TileTemplate = GD.Load<PackedScene>("tiletemplate.tscn");
+
+
         InitializeTiles(new Vector2(1f, -1f), SawyerRoot);
-        
+
+
         SawyerRoot.SetMeta("Initialized", true);
         root.TabChanged += TabWasChanged;
     }
@@ -166,17 +171,30 @@ public partial class Selector : Control
 
         var tabNew = (Container)root.GetNode(tabTitle);
         GlobalTabSelected = tabNew;
+        if (tabint == 5)
+        {
+            tabNew = tabNew.GetNode<GridContainer>("Misc");
+        }
+
         tilesSelected.TrueForAll(predicateNil);
         tilesSelected.RemoveAll(predicateNil);
         if (!(bool)tabNew.GetMeta("Initialized"))
         {
             tabNew.SetMeta("Initialized", true);
+            //this is all very ugly special handling for misc tiles, will be resolved eventually with some new classes
+
+
             InitializeTiles(new Vector2(1, -1), tabNew);
         }
         else
         {
             return;
         }
+
+
+
+
+
         //if (tabTitle == "Arid")
         //{
         //    var contChild = aridcontainer.GetChildren();
@@ -319,6 +337,7 @@ public partial class Selector : Control
 
     private async Task InitializeTiles(Vector2 multiplier, Container parent)
     {
+        GD.Print("Tile Selector Screen Loader Initialized for " + parent);
         var tileSpecifics = "";
         string trimmedTool = parent.TooltipText.Trim();
         var uiLayout = trimmedTool.Split(';');
@@ -329,7 +348,8 @@ public partial class Selector : Control
         int start = uiLayout[3].ToInt();
         Vector2 offset = new Vector2(uiLayout[1].ToFloat(), uiLayout[2].ToFloat());
 
-        const string filepath = @"C:\Program Files (x86)\Steam\steamapps\common\Stormworks\rom\data\tiles";
+        string filepath = @$"{tileCache.SteamAppFilepath}\rom\data\tiles";
+
         string[] files = Directory.GetFiles(filepath);
 
         if (parent.Name == "Donkk")
@@ -345,6 +365,7 @@ public partial class Selector : Control
 
         foreach (string file in files)
         {
+            GD.Print("Attempting to load in selector file" + file);
             var fileName = System.IO.Path.GetFileName(file);
             fileName = fileName.Split('.')[0];
             var fileInfo = fileName.Split('_');
@@ -360,24 +381,30 @@ public partial class Selector : Control
             {
                 continue;
             }
+            GD.Print("ParentName" + parent.Name);
             if (parent.Name == "Misc")
             {
+                GD.Print("Parnt name misc");
                 if (fileName.Contains("mega_island") || fileName.Contains("arid_island") || fileName.Contains("ice_shelf") || fileName.Contains("island_33") || fileName.Contains("arctic") || fileName.Contains("moon_surface") || fileName.Contains("volcanic"))
                 {
                     GD.Print("Continuing");
                     continue;
                 }
-
-
-
-
                 var gridButton = TileTemplate.Instantiate();
                 parent.AddChild(gridButton);
                 Label gridlabel = (Label)gridButton.GetNode("tilename");
                 Panel gridRoot = (Panel)gridButton;
+                gridButton.Name = fileName;
 
                 gridlabel.Text = fileName;
                 GD.Print(fileName);
+
+                var GeneratedPath2 = ProjectSettings.GlobalizePath($@"{tileCache.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
+                var CheckedPath2 = FileCheckObject.CheckExistanceInMod(GeneratedPath2);
+                GD.Print(CheckedPath2);
+
+                Task.Run(() => { MapBinInitializer(gridButton, CheckedPath2); });
+
                 continue;
             }
 
@@ -444,8 +471,12 @@ public partial class Selector : Control
             CheckForPreviousTiles(tempButton);
             //Task mapBinTask = Task.Run(MapBinInitializer(tempButton, fileName));
 
-            Task mapBinTask = Task.Run(() => { MapBinInitializer(tempButton, fileName); });
+            var GeneratedPath = ProjectSettings.GlobalizePath($@"{tileCache.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
 
+            var CheckedPath = FileCheckObject.CheckExistanceInMod(GeneratedPath);
+
+            Task mapBinTask = Task.Run(() => { MapBinInitializer(tempButton, CheckedPath); });
+            GD.Print(CheckedPath);
             var adjustedPos = new Vector2(xPos * tempButton.Size.X * multiplier.X + offset.X, yPos * tempButton.Size.Y * multiplier.Y + offset.Y);
             tempButton.Position = adjustedPos;
             
@@ -453,10 +484,9 @@ public partial class Selector : Control
         }
     }
 
-    private void MapBinInitializer(Node tempButton, string fileName)
+    private void MapBinInitializer(Node tempButton, string CheckedPath)
     {
-
-        ImageTexture mapgeo = StormworksMapBinConverter.FromFile($@"C:\Program Files (x86)\Steam\steamapps\common\Stormworks\rom\data\tiles\{fileName}_map_geometry.bin");
+        ImageTexture mapgeo = StormworksMapBinConverter.FromFile(CheckedPath);
         mapgeo.SetSizeOverride(new Vector2I(67, 67));
         //TextureRect tileSVG = tempButton.CallDeferred("GetNode", "tilesvg");
         tempButton.CallDeferred("ApplySVG", mapgeo);

@@ -44,15 +44,17 @@ namespace Mallet.src.Classes.ObjectModels
             return new XElement("mesh",
                 new XAttribute("id",Name),
                 ParentID != null? new XAttribute("parent_id",ParentID) : null,
-                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags",SeasonalFlag) : null,
+                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags",(int)SeasonalFlag) : null,
                 new XAttribute("file_name", FilePath),
                 StormworksTransformConverter.ToTransformElement(this)
             );
         }
         public void LoadMesh(string filePath)
         {
+            FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
+            filePath = FileCheckNode.CheckExistanceInMod(filePath);
             ArgumentNullException.ThrowIfNull(filePath, nameof(filePath));
-            Mesh = StormworksMeshConverter.FromFile(filePath);
+            Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
         }
         /// <summary>
         /// Loads a StormworksMesh from the <Mesh> xml element.
@@ -87,6 +89,7 @@ namespace Mallet.src.Classes.ObjectModels
         public void CreateAssociatedPhys(XElement MatchedElement, StormworksPhys PhysObject)
         {
             PhysObject.LoadFromXML(MatchedElement);
+            PhysObject.IsChild = true;
             PhysObject.Transform = Transform3D.Identity;
         }
         public StormworksPhys CreateNewPhys()
@@ -162,6 +165,7 @@ namespace Mallet.src.Classes.ObjectModels
                 if (ChildPhysicsObject != null)
                 {
                     RemoveChild(ChildPhysicsObject);
+                    ChildPhysicsObject.QueueFree();
                 }
 
                 ChildPhysicsObject = CreateNewPhys();
@@ -177,6 +181,7 @@ namespace Mallet.src.Classes.ObjectModels
                     if (ChildPhysicsObject != null)
                     {
                         RemoveChild(ChildPhysicsObject);
+                        ChildPhysicsObject.QueueFree();
                     }
                 }
                 else

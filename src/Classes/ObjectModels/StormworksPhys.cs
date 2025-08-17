@@ -22,27 +22,36 @@ namespace Mallet.src.Classes.ObjectModels
         public string ElementType { get; set; }
         public string FilePath { get; set; }
         public bool IsSelectable { get; set; } = false;
+        public bool IsChild { get; set; } = false;
         public SeasonalFlagType SeasonalFlag { get; set; }
 
         public event EventHandler LocalTransformChanged;
 
         public override void _Ready()
         {
-            ViewMenuHandler viewMenuHandler;
+            //ViewMenuHandler viewMenuHandler;
         
             ElementType = "physics_meshes";
 
-            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+            //viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+            //GD.Print("Phys ReADY RAN");
 
+            //viewMenuHandler.ShowPhysChanged += PhysViewChanged;
+
+        }
+        public override void _EnterTree()
+        {
+            ViewMenuHandler viewMenuHandler;
+
+            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+            GD.Print("Phys ReADY RAN");
 
             viewMenuHandler.ShowPhysChanged += PhysViewChanged;
-            
-
-
         }
 
         private void PhysViewChanged(object sender, ViewMenuEventArgs e)
         {
+
             if (e.ShowPhys)
             {
                 Visible = true;
@@ -74,8 +83,21 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void LoadPhys(string filepath)
         {
+            FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
+            filepath = FileCheckNode.CheckExistanceInMod(filepath);
+
             ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
             Mesh = StormworksPhysConverter.FromFile(filepath);
+            Name = filepath.GetFile();
+
+        }
+        public override void _ExitTree()
+        {
+            ViewMenuHandler viewMenuHandler;
+
+            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+
+            viewMenuHandler.ShowPhysChanged -= PhysViewChanged;
         }
         public void LoadFromXML(XElement element)
         {
@@ -107,9 +129,9 @@ namespace Mallet.src.Classes.ObjectModels
             return new XElement("physics_mesh",
                 new XAttribute("id", Name),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
                 new XAttribute("file_name", FilePath),
-                StormworksTransformConverter.ToTransformElement(this)
+                IsChild == true ? StormworksTransformConverter.ToTransformElement(GetParent<Node3D>()) : StormworksTransformConverter.ToTransformElement(this) 
             );
         }
     }

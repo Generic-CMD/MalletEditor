@@ -36,7 +36,7 @@ public partial class TileLoader : Node3D
                 continue;
             }
 
-            // First create a "bounding box" of sorts around all tiles, but its more like discovering a common offset based on the edge tiles
+            // create a "bounding box" of sorts around all tiles, but its more like discovering a common offset based on the edge tiles
             //min, max is used to determine which tiles are on the edges - generic stinks^tm
             minX = Mathf.Min(Tile.Position.X, minX);
             maxX = Mathf.Max(Tile.Position.X, maxX);
@@ -44,7 +44,7 @@ public partial class TileLoader : Node3D
             maxZ = Mathf.Max(Tile.Position.Z, maxZ);
         }
 
-        Position = new Vector3(-(minX + maxX) / 2, 0, -(minZ + maxZ) / 2);
+        Position = new Vector3(-(minX + maxX) / 2, 0, (minZ + maxZ) / 2);
         MeshInstance3D OceanMesh = GetNode<MeshInstance3D>("/root/Root/Environment/Tiles/ocean");
 
         OceanMesh.Mesh = new PlaneMesh()

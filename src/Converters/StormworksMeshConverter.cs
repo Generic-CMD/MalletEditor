@@ -118,8 +118,14 @@ namespace Mallet.src.Converters
                 var subMeshColors = new List<Color>();
                 foreach (int index in indicesSlice)
                 {
-                    subMeshPositions.Add(positions[index]);
-                    subMeshNormals.Add(normals[index]);
+                    Vector3 modifiedPosition = positions[index];
+                    Vector3 modifiedNormals = normals[index];
+
+                    //modifiedPosition *= -1;
+                    ////modifiedNormals *= -1;
+
+                    subMeshPositions.Add(modifiedPosition);
+                    subMeshNormals.Add(modifiedNormals);
                     subMeshColors.Add(colors[index]);
                 }
                 //Todo: see if indices effect this..

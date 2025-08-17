@@ -29,7 +29,7 @@ namespace Mallet.src.Classes.ObjectModels
         {
             int TileLocationBaseIndex; // will help to parse positions when placing tile (assuming there is no manual override)
             //Edgecase handling since the devs naming conventions are difficult to parse consistantly, if at all:
-            if (FileName.Contains("Volcanic"))
+            if (FileName.Contains("volcanic"))
             {
                 TileLocationBaseIndex = 1;
             }
@@ -39,16 +39,17 @@ namespace Mallet.src.Classes.ObjectModels
             }
 
             string[] TilePositionInfo = FileName.Split("_");
+            GD.Print("TilePositionInfo" + FileName);
             Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
             Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
         }
         public void LoadTile()
         {
+            FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
             globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-            XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml"));
+            XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath(FileCheckNode.CheckExistanceInMod($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml")));
 
-            //create parent node
-
+  
             Name = FileName;
 
 
@@ -73,6 +74,7 @@ namespace Mallet.src.Classes.ObjectModels
                             GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
                             NewMesh.CreateAssociatedPhys(PhysElement, NewMesh.CreateNewPhys());
                             NewMesh.PhysFilePath = PhysElement.Attribute("file_name").Value;
+                            
                             AllPhysElements.Remove(PhysElement);
                         }
                     }
@@ -122,9 +124,11 @@ namespace Mallet.src.Classes.ObjectModels
             AddChild(TileTrees);
             TileTrees.AttributeName = FileName + "_instances" + ".xml";
             TileTrees.MeshPath = $"{globalVars.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
+            TileTrees.CreateEmptyArea();
             TileTrees.LoadAllFromXML();
-            
+
             #endregion
+
         }
         private bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
         {

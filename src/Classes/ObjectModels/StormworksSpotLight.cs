@@ -8,12 +8,14 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Mallet.src.Classes.ObjectModels
 {
     internal partial class SpotLightMeshRepresentation : CylinderMesh
     {
         //TODO: Might want to change this out for just a sphere, since really big spotlights can be accidentally selected(?).
+
         internal SpotLightMeshRepresentation(float lightRange,float spotFov)
         {
             Height = lightRange;
@@ -23,6 +25,7 @@ namespace Mallet.src.Classes.ObjectModels
             Rings = 4;
             RadialSegments = 8;
         }
+
     }
     public partial class StormworksSpotLight : SpotLight3D, IStormworksLike, ISelectable
     {
@@ -59,7 +62,7 @@ namespace Mallet.src.Classes.ObjectModels
             return new XElement("light",
             new XAttribute("id", Name),
             ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-            SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+            SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
             new XAttribute("range", LightRange),
             new XAttribute("fov", LightFOV),
             new XAttribute("texture", "graphics/ies/ies_default.txtr"),
@@ -86,11 +89,13 @@ namespace Mallet.src.Classes.ObjectModels
         {
             XElement TransformElement = LightElement.Element("transform");
             //define position of light - refer to StormworksTransformConverter, but basically just creating a basis 
-            Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
+
             Name = LightElement.Attribute("id").Value;
 
             float range = float.Parse(LightElement.Attribute("range")?.Value ?? "0");
             float fov = float.Parse(LightElement.Attribute("fov")?.Value ?? "0");
+
+            Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
 
             XAttribute parent_id = LightElement.Attribute("parent_id");
             ParentID = parent_id?.Value ?? null;
@@ -117,13 +122,16 @@ namespace Mallet.src.Classes.ObjectModels
 
             RepresentitiveMesh.Mesh = new SpotLightMeshRepresentation(LightRange,LightFOV);
             RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
-
+            RepresentitiveMesh.RotateObjectLocal(new Vector3(1,0,0),Mathf.DegToRad(90));
+            RepresentitiveMesh.Position = new Vector3(0,0,LightRange/2);
             AddChild(RepresentitiveMesh);
         }
         public void GetPropertyTree(TreeItem root)
         {
 
         }
+
+
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
 

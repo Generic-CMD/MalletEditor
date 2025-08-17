@@ -1,13 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.IO;
 using System.Threading.Tasks;
+using System.Windows.Forms.PropertyGridInternal;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Converters;
+using Mallet.src.Enum;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -20,6 +23,12 @@ namespace Mallet.src.Classes.ObjectModels
         public override void _Ready()
         {
             Name = "TileTrees";
+        }
+        public void CreateEmptyArea()
+        {
+            Multimesh = new MultiMesh();
+            Multimesh.TransformFormat = MultiMesh.TransformFormatEnum.Transform3D;
+            Multimesh.Mesh = CreateTreeMesh(MeshPath);
         }
         public Transform3D SourceTreeTransform(XElement TreeElement)
         {
@@ -43,7 +52,13 @@ namespace Mallet.src.Classes.ObjectModels
             globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
             GD.Print($"Attribute Name: {AttributeName}");
 
+            FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
+            
+
             string FullPath = $"{globalData.SteamAppFilepath}/rom/data/tiles/{AttributeName}";
+
+            FullPath = FileCheckNode.CheckExistanceInMod(FullPath);
+
             if (!File.Exists(FullPath))
             {
                 GD.Print($"Attribute does not exist for {AttributeName} .. Path: {FullPath}");
@@ -60,8 +75,6 @@ namespace Mallet.src.Classes.ObjectModels
             MultiMesh TreeMultiMesh = new();
             TreeMultiMesh.TransformFormat = MultiMesh.TransformFormatEnum.Transform3D;
             TreeMultiMesh.InstanceCount = (File.ReadLines(FullPath).Count())/3;
-            
-
             TreeMultiMesh.Mesh = CreateTreeMesh(MeshPath);
             foreach (XElement Element in TreeElements)
             {
@@ -73,6 +86,33 @@ namespace Mallet.src.Classes.ObjectModels
 
             Multimesh = TreeMultiMesh;
             VisibilityRangeEnd = 5000;
+        }
+
+        public XDocument SerializeToXML()
+        {
+            XDocument doc = new XDocument();
+            var rootElement = new XElement("Trees");
+            doc.Add(rootElement);
+
+            for (int instance = 0; instance < Multimesh.InstanceCount; instance++)
+            {
+                var treeTransform = Multimesh.GetInstanceTransform(instance);
+                // this is critical since I handle erasing trees by setting the instance size to 0, and therefore the tree should not actually be serialized
+                if (treeTransform.Basis.Scale.X == 0)
+                {
+                    continue;
+                }
+                var treeElement = new XElement("T",
+                    new XElement("p",
+                        treeTransform.Origin.X != 0? new XAttribute("x", treeTransform.Origin.X) : null,
+                        treeTransform.Origin.Y != 0 ? new XAttribute("y", treeTransform.Origin.Y) : null,
+                        treeTransform.Origin.Z != 0 ? new XAttribute("z", treeTransform.Origin.Z) : null,
+                        treeTransform.Basis.Scale.X != 0 ? new XAttribute("w", treeTransform.Basis.Scale.X) : null
+                    )
+                );
+                doc.Root.Add(treeElement);
+            }
+            return doc;
         }
     }
 }

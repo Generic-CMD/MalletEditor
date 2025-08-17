@@ -53,7 +53,7 @@ namespace Mallet.src.Classes.ObjectModels
                 new XAttribute("radius", Radius),
                 new XAttribute("is_render_halo", false),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", SeasonalFlag) : null,
+                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
                 StormworksTransformConverter.ToTransformElement(this),
                 new XElement("color",
                     new XAttribute("x", Color.R),

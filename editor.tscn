@@ -1,7 +1,8 @@
-[gd_scene load_steps=71 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=73 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
+[ext_resource type="Script" uid="uid://bi0owxmobhir4" path="res://src/Converters/FileInteractionCheck.cs" id="2_eqr3n"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
 [ext_resource type="Script" uid="uid://djcqvlh4o0ehy" path="res://Flycamera.cs" id="5_4s0cy"]
 [ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="5_4vdhj"]
@@ -105,6 +106,9 @@ height = 1.5
 transparency = 1
 albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_eqr3n"]
+size = Vector3(100000, 0, 100000)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
 
 [sub_resource type="Sky" id="Sky_8yjtx"]
@@ -131,6 +135,10 @@ cap_bottom = false
 [node name="Root" type="Node3D"]
 script = ExtResource("1_3btpq")
 metadata/_edit_horizontal_guides_ = [-229.0]
+
+[node name="FileInteractionCheck" type="Node" parent="."]
+script = ExtResource("2_eqr3n")
+metadata/_custom_type_script = "uid://bi0owxmobhir4"
 
 [node name="ActionManager" type="Node" parent="."]
 script = ExtResource("2_3qshi")
@@ -268,9 +276,10 @@ flat = true
 
 [node name="View" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
-size = Vector2i(221, 140)
+size = Vector2i(263, 162)
+visible = true
 hide_on_checkable_item_selection = false
-item_count = 5
+item_count = 6
 item_0/text = "Toolbar"
 item_0/checkable = 1
 item_0/checked = true
@@ -284,9 +293,10 @@ item_2/id = 2
 item_3/text = "Free Camera"
 item_3/checkable = 1
 item_3/id = 3
-item_4/text = "Show Physics Wireframe"
-item_4/checkable = 1
+item_4/text = "Show/Hide Physics Wireframe"
 item_4/id = 4
+item_5/text = "Show/Hide Ocean"
+item_5/id = 5
 script = ExtResource("16_ppjb3")
 
 [node name="Add" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
@@ -375,6 +385,7 @@ offset_bottom = -27.0
 grow_vertical = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
+mouse_filter = 0
 script = ExtResource("34_p8rao")
 
 [node name="move" type="Button" parent="CanvasLayer/Toolbar"]
@@ -466,7 +477,7 @@ visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -365.0
+offset_top = -472.0
 offset_right = 433.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
@@ -478,29 +489,6 @@ size_flags_vertical = 0
 text = "Tool In Use: NONE"
 
 [node name="LabelContainer" type="VBoxContainer" parent="CanvasLayer/ToolConfig"]
-custom_minimum_size = Vector2(350, 300)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-alignment = 1
-
-[node name="ToolConfig2" type="PanelContainer" parent="CanvasLayer"]
-visible = false
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -365.0
-offset_right = 433.0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
-
-[node name="tooltitle" type="Label" parent="CanvasLayer/ToolConfig2"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Tool In Use: NONE"
-
-[node name="LabelContainer" type="VBoxContainer" parent="CanvasLayer/ToolConfig2"]
 custom_minimum_size = Vector2(350, 300)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -524,11 +512,18 @@ far = 35000.0
 script = ExtResource("5_4s0cy")
 
 [node name="Tiles" type="Node3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("10_3btpq")
 
 [node name="ocean" type="MeshInstance3D" parent="Environment/Tiles"]
 material_override = ExtResource("12_7py46")
 skeleton = NodePath("../../..")
+
+[node name="oceanPhys" type="StaticBody3D" parent="Environment/Tiles/ocean"]
+physics_interpolation_mode = 2
+
+[node name="physobject" type="CollisionShape3D" parent="Environment/Tiles/ocean/oceanPhys"]
+shape = SubResource("BoxShape3D_eqr3n")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
 environment = SubResource("Environment_wrb8p")
@@ -548,5 +543,3 @@ mesh = SubResource("CylinderMesh_3qshi")
 [node name="TreeBrush" type="Node3D" parent="Tools"]
 script = ExtResource("49_5i8rk")
 metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
-
-[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]

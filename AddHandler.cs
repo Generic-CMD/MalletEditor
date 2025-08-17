@@ -125,6 +125,8 @@ public partial class AddHandler : PopupMenu
                 StormworksMesh NewMesh = new();
                 SubjectTile.AddChild(NewMesh);
                 NewMesh.LoadMesh(path);
+                NewMesh.FilePath = Path.GetRelativePath($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/",path);
+                NewMesh.SeasonalFlag = SeasonalFlagType.None;
                 NewMesh.CreateCollider();
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;

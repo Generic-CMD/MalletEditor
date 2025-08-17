@@ -70,12 +70,26 @@ namespace Mallet.src.Converters
                     if (MeshForm.HasPhys)
                     {
                         StormworksPhys PhysChild = FindChildByType(MeshForm);
+                        PhysChild.IsChild = true;
                         WorkingTileDefinition.Root.Element(PhysChild.ElementType).Add(PhysChild.SerializeToXML());
                     }
                 }
             }
 
             return WorkingTileDefinition;
+        }
+        public static XDocument SerializeTileTrees(Node3D TileNode)
+        {
+            StormworksTree TreeNode = TileNode.GetNodeOrNull<StormworksTree>("TileTrees");
+            if (TreeNode == null)
+            {
+                GD.Print($"No Tree Object Found for Tile {TileNode.Name}");
+                return null;
+            }
+            else
+            {
+                return TreeNode.SerializeToXML();
+            }
         }
 
         private static StormworksPhys FindChildByType(Node Node)
