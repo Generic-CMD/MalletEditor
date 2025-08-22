@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -80,6 +81,8 @@ namespace Mallet.src.Classes.ObjectModels
             StaticBody3D StaticBody3D = new StaticBody3D();
             CollisionShape3D MeshCollider = new CollisionShape3D();
             CylinderMesh colliderShape = new SpotLightMeshRepresentation(LightRange,LightFOV);
+            MeshCollider.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
+            MeshCollider.Position = new Vector3(0, 0, LightRange / 2);
             MeshCollider.Shape = colliderShape.CreateTrimeshShape();
             AddChild(StaticBody3D);
             StaticBody3D.AddChild(MeshCollider);
@@ -109,7 +112,7 @@ namespace Mallet.src.Classes.ObjectModels
             // Take color as an overbright -- considering a brightness reduction factor at a later point.
             LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
             Color = LightColor;
-            // this gets a little odd, but the goal here is to color the wireframe material as the light
+
             CreateLightRepresentation();
             CreateCollider();
 
@@ -128,7 +131,22 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void GetPropertyTree(TreeItem root)
         {
+            root.SetText(0, "Spot Light");
 
+            TreeItem LightIdentifier = root.CreateChild(2);
+            LightIdentifier.SetText(0, "ID");
+            LightIdentifier.SetText(1, Name);
+            LightIdentifier.SetEditable(1, true);
+
+            TreeItem TreeRange = root.CreateChild(3);
+            TreeRange.SetText(0, "Range");
+            TreeRange.SetText(1, LightRange.ToString());
+            TreeRange.SetEditable(1, true);
+
+            TreeItem TreeFOV = root.CreateChild(3);
+            TreeFOV.SetText(0, "FOV");
+            TreeFOV.SetText(1, LightFOV.ToString());
+            TreeFOV.SetEditable(1, true);
         }
 
 
@@ -136,5 +154,6 @@ namespace Mallet.src.Classes.ObjectModels
         {
 
         }
+
     }
 }

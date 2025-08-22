@@ -50,7 +50,7 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Move;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Move;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void RotateSelected()
@@ -58,7 +58,7 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Rotate;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Rotate;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void ScaleSelected()
@@ -66,7 +66,7 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Scale;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Scale;
+        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void PenSelected()

@@ -134,5 +134,6 @@ namespace Mallet.src.Classes.ObjectModels
                 IsChild == true ? StormworksTransformConverter.ToTransformElement(GetParent<Node3D>()) : StormworksTransformConverter.ToTransformElement(this) 
             );
         }
+
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
@@ -21,13 +22,12 @@ public partial class Flycamera : Camera3D
 	TreeBrush TreeTool;
 	Node3D cameraorbit;
 	Node3D cameramain;
-	float CameraSpeed = 0.02f;
+	
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		var rot_x = 0.0f;
-		var rot_y = 0.0f;
+
 		float zoomSpeed = 9.0f * (Zoom / 80);
 		if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
 		{
@@ -59,15 +59,35 @@ public partial class Flycamera : Camera3D
 				cameramain.Position = (Vector3)raycastPrint["position"];
 			}
 		}
-		if (Input.IsActionPressed("camera_pan") && (@event is InputEventMouseMotion motionEvent))
+
+		if (Input.IsActionJustPressed("delete"))
 		{
-			rot_x = motionEvent.Relative.X * CameraSpeed;
-			rot_y = motionEvent.Relative.Y * CameraSpeed;
+			if (SelectedObjects.Count == 0)
+			{
+				return;
+			}
+            ActionManager actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
+            var DeletedList = new List<Node3D>();
+            foreach (var obj in SelectedObjects.ToList())
+			{
+				
 
-			cameramain.RotateObjectLocal(Vector3.Down, rot_x);
-			cameraorbit.RotateObjectLocal(Vector3.Left, rot_y);
+				DeletedList.Add(obj);
 
-		}
+
+
+				if (obj is ISelectable Selectableobj)
+				{
+					GizmoInstance.Deselect(obj);
+					SelectedObjects.Remove(obj);
+				}   
+			}
+            DeleteAction deleteA = new DeleteAction(DeletedList);
+            deleteA.Redo();
+
+            actionManager.Add(deleteA);
+            PropertyMenu.Deselect();
+        }
 
 		bool GroupSelect = Input.IsActionPressed("group_select", true);
 		bool SingleSelect = Input.IsActionJustPressed("mouse_left",true);
@@ -75,7 +95,7 @@ public partial class Flycamera : Camera3D
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
-			if (tileCache.ActiveTool != Mallet.src.Enum.ToolType.None)
+			if (tileCache.ActiveTool != Mallet.src.Enum.ToolType.Transform)
 			{
 				return;
 			}
@@ -131,6 +151,7 @@ public partial class Flycamera : Camera3D
 
 		}
 	}
+
 	private void DeselectAllObjects()
 	{
 		foreach (Node3D Object in SelectedObjects)
@@ -210,7 +231,30 @@ public partial class Flycamera : Camera3D
                 }
 			}
         }
-	}
+		UpdateCamera(delta);
+
+    }
+
+	private void UpdateCamera(double delta)
+	{
+		var fDelta = (float)delta;
+        if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
+        {
+            var mouseDelta = Input.GetLastMouseVelocity();
+			var CameraSpeedX = 0.01f;
+            var CameraSpeedY = 0.009f;
+            var rot_x = -mouseDelta.X;
+            var rot_y = -mouseDelta.Y;
+
+		
+			float cameramainRotX = cameramain.Rotation.X;
+			float cameraorbitRotY = cameraorbit.Rotation.Y;
+
+            cameramain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameramainRotX,(float)rot_x,-fDelta* CameraSpeedX));
+            cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,fDelta* CameraSpeedY));
+
+        }
+    }
 
 	private GodotCollections::Dictionary MouseRay()
 	{
@@ -228,6 +272,7 @@ public partial class Flycamera : Camera3D
 		//{
 		//    return new GodotCollections::Dictionary();
 		//}
+		GD.Print($"Mouse ray result: {raycastResult}");	
 		return raycastResult;
 	}
 

@@ -8,12 +8,10 @@ namespace Mallet.src.Enum
 {
     public enum ToolType
     {
-        Move,
-        Rotate,
-        Scale,
+        None,
+        Transform,
         Pen,
         Tree,
         Array,
-        None // this will be important to prevent selection while using tools
     }
 }

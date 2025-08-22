@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using System;
@@ -32,6 +33,7 @@ namespace Mallet.src.Classes.ObjectModels
             SetNotifyLocalTransform(true);
             ElementType = "meshes";
         }
+
         public override void _Notification(int what)
         {
             if (what == NotificationLocalTransformChanged)

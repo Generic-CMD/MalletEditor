@@ -116,11 +116,13 @@ sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
 
 [sub_resource type="Environment" id="Environment_wrb8p"]
 background_mode = 2
-background_color = Color(0.721569, 0.815686, 1, 0.0392157)
+background_color = Color(1, 1, 1, 1)
 sky = SubResource("Sky_8yjtx")
-ambient_light_source = 3
-ambient_light_color = Color(0.548963, 0.548963, 0.548963, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.6
 tonemap_mode = 2
+volumetric_fog_density = 0.0
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
 
@@ -150,8 +152,10 @@ script = ExtResource("6_1ys5w")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="HeaderBar" type="PanelContainer" parent="CanvasLayer"]
-offset_right = 1920.0
-offset_bottom = 39.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1041.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
 [node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/HeaderBar"]
@@ -231,9 +235,11 @@ vertical_alignment = 1
 script = ExtResource("12_5kx52")
 
 [node name="EditorBar" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = 39.0
-offset_right = 1920.0
-offset_bottom = 78.0
+offset_bottom = -1002.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_7py46")
 
 [node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/EditorBar"]
@@ -277,7 +283,6 @@ flat = true
 [node name="View" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(263, 162)
-visible = true
 hide_on_checkable_item_selection = false
 item_count = 6
 item_0/text = "Toolbar"
@@ -376,12 +381,12 @@ popup/item_1/id = 1
 script = ExtResource("32_w1ip7")
 
 [node name="Toolbar" type="VFlowContainer" parent="CanvasLayer"]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -349.0
-offset_right = 51.0
-offset_bottom = -27.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 191.0
+offset_right = -1869.0
+offset_bottom = -567.0
 grow_vertical = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
@@ -453,20 +458,16 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="PropertyContainer" type="PanelContainer" parent="CanvasLayer"]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -379.0
-offset_top = -462.0
-offset_bottom = 540.0
+anchor_bottom = 1.0
+offset_left = 1541.0
+offset_top = 78.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
 
 [node name="PropertyMenu" type="Tree" parent="CanvasLayer/PropertyContainer"]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
 script = ExtResource("42_jlrdv")
@@ -474,11 +475,11 @@ metadata/_custom_type_script = "uid://d0oguw53dns7r"
 
 [node name="ToolConfig" type="PanelContainer" parent="CanvasLayer"]
 visible = false
-anchors_preset = 2
-anchor_top = 1.0
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -472.0
-offset_right = 433.0
+offset_top = 608.0
+offset_right = -1487.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
 
@@ -512,7 +513,7 @@ far = 35000.0
 script = ExtResource("5_4s0cy")
 
 [node name="Tiles" type="Node3D" parent="Environment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(1, 8.74228e-08, 0, -8.74228e-08, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("10_3btpq")
 
 [node name="ocean" type="MeshInstance3D" parent="Environment/Tiles"]
@@ -529,9 +530,9 @@ shape = SubResource("BoxShape3D_eqr3n")
 environment = SubResource("Environment_wrb8p")
 camera_attributes = SubResource("CameraAttributesPractical_q0a35")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
-transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
-light_energy = 1.035
+[node name="Sun" type="DirectionalLight3D" parent="Environment/WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10000, 0)
+shadow_enabled = true
 
 [node name="Tools" type="Node3D" parent="."]
 
