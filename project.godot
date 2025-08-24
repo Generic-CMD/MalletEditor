@@ -15,10 +15,6 @@ run/main_scene="uid://dubxas5vjhf3u"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="uid://bubxm8rxig4xe"
 
-[autoload]
-
-TileCacheGlobal="*res://TileCacheGlobal.cs"
-
 [debug]
 
 file_logging/enable_file_logging=true

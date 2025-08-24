@@ -1,7 +1,8 @@
-using Godot;
 using System;
 using System.IO;
 using System.Text.Json;
+using Godot;
+using Mallet.src.Singletons;
 
 public partial class Settingsctrl : Panel
 {
@@ -12,10 +13,10 @@ public partial class Settingsctrl : Panel
     Panel titleScreen;
     string jsonString;
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
-    private TileCacheGlobal tileCache;
+
     public override void _Ready()
     {
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+
         titleScreen = GetParent().GetNode<Panel>("Panel");
         appdataEdit = GetNode<LineEdit>("adata_edit");
         steamdataEdit = GetNode<LineEdit>("stdata_edit");
@@ -40,7 +41,7 @@ public partial class Settingsctrl : Panel
         var jsonData = JsonSerializer.Deserialize<ConfigJSON>(jsonRaw);
         appdataEdit.Text = jsonData.swappdata;
         steamdataEdit.Text = jsonData.swsteamdata;
-        tileCache.SteamAppFilepath = jsonData.swsteamdata;
+        GlobalVariables.SteamAppFilepath = jsonData.swsteamdata;
 
     }
     private void saved()

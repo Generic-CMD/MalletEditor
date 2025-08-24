@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
-using System.IO;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -19,7 +20,7 @@ namespace Mallet.src.Classes.ObjectModels
     {
 
         public string FileName { get; set; }
-        private TileCacheGlobal globalVars;
+
         public StormworksTile()
         {
             SetNotifyLocalTransform(true);
@@ -46,8 +47,8 @@ namespace Mallet.src.Classes.ObjectModels
         public void LoadTile()
         {
             FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
-            globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-            XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath(FileCheckNode.CheckExistanceInMod($@"{globalVars.SteamAppFilepath}/rom/data/tiles/{FileName}.xml")));
+
+            XDocument TileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(ProjectSettings.GlobalizePath(FileCheckNode.CheckExistanceInMod($@"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{FileName}.xml")));
 
   
             Name = FileName;
@@ -123,7 +124,7 @@ namespace Mallet.src.Classes.ObjectModels
             StormworksTree TileTrees = new StormworksTree();
             AddChild(TileTrees);
             TileTrees.AttributeName = FileName + "_instances" + ".xml";
-            TileTrees.MeshPath = $"{globalVars.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
+            TileTrees.MeshPath = $"{GlobalVariables.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
             TileTrees.CreateEmptyArea();
             TileTrees.LoadAllFromXML();
 

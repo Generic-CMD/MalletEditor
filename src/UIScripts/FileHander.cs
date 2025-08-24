@@ -1,22 +1,23 @@
 using System;
+using System.IO;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Converters;
-using System.IO;
+using Mallet.src.Singletons;
 public partial class FileHander : PopupMenu
 {
     private PopupMenu FileButton;
-    private TileCacheGlobal GlobalVariables;
+
     public enum FileMenuTabs
     {
         save,
         discard,
-        returnto
+        returnto,
+        settings
     }
     public override void _Ready()
     {
 
-        GlobalVariables = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         IdPressed += ItemWasPressed;
     }
 
@@ -47,6 +48,11 @@ public partial class FileHander : PopupMenu
                 return;
             case (int)FileMenuTabs.returnto:
                 return;
+            case (int)FileMenuTabs.settings:
+                var SettingsContainer = GetNode<CanvasLayer>("/root/Root/EditorSettings");
+                SettingsContainer.Visible = !SettingsContainer.Visible;
+                return;
+
         }
     }
 }

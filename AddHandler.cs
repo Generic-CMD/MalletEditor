@@ -4,6 +4,7 @@ using System.Reflection.Metadata.Ecma335;
 using Godot;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
+using Mallet.src.Singletons;
 
 public partial class AddHandler : PopupMenu
 {
@@ -11,7 +12,6 @@ public partial class AddHandler : PopupMenu
     Node3D TileHolder;
     FileDialog FileBrowser;
     Node3D SubjectTile;
-    TileCacheGlobal GlobalVariables;
     long SelectedOption;
     private enum AddType
     {
@@ -35,7 +35,6 @@ public partial class AddHandler : PopupMenu
         IdPressed += OptionSelected;
         CameraTarget = GetNode<Node3D>("/root/Root/Environment/cameraMain/target");
         TileHolder = GetNode<Node3D>("/root/Root/Environment/Tiles");
-        GlobalVariables = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
     }
 
     private void OptionSelected(long id)

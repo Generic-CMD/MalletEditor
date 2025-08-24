@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Windows.Forms.Design;
 using Godot;
+using Mallet.src.Singletons;
 using static System.IO.Directory;
 
 public partial class Start : Control
@@ -21,7 +22,7 @@ public partial class Start : Control
     public FileDialog GlobalSelector;
     public string GlobalProjectPath;
 
-    private TileCacheGlobal tileCache;
+
 
     private string ProjectsDir = ProjectSettings.GlobalizePath("user://projects//");
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
@@ -29,7 +30,7 @@ public partial class Start : Control
     {
         // ScreenSize = GetViewportRect().Size;
 
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+
         root = (Panel)FindChild("Panel", true, true);
         projbutton = root.GetNode<Button>("projectselect");
         newbutton = (Button)root.GetNode("newproject");
@@ -60,8 +61,8 @@ public partial class Start : Control
             var rawJson = File.ReadAllText(configDir);
             var JSONread = JsonSerializer.Deserialize<ConfigJSON>(rawJson);
             AppDataDirectory = JSONread.swappdata;
-            tileCache.SteamAppFilepath = JSONread.swsteamdata;
-            tileCache.UserAppdataFilepath = AppDataDirectory;
+            GlobalVariables.SteamAppFilepath = JSONread.swsteamdata;
+            GlobalVariables.UserAppdataFilepath = AppDataDirectory;
         }
 
         repoButton.Pressed += openRepo;
@@ -87,7 +88,7 @@ public partial class Start : Control
         string dirName = Path.GetFileName(path);
         GD.Print($"Project Selected: {dirName}");
 
-        tileCache.ActiveProjectName = dirName;
+        GlobalVariables.ActiveProjectName = dirName;
 
         GetTree().ChangeSceneToFile("selector.tscn");
     }
@@ -147,7 +148,7 @@ public partial class Start : Control
             
             string dirName =  ProjectName;
             GD.Print("Directory Name B" + dirName);
-            tileCache.ActiveProjectName = dirName;
+            GlobalVariables.ActiveProjectName = dirName;
 
             GetTree().ChangeSceneToFile("selector.tscn");
             

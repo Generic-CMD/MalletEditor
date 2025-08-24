@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms.Design;
 using Godot;
+using Mallet.src.Singletons;
 
 
 namespace Mallet.src.Converters
@@ -17,8 +18,7 @@ namespace Mallet.src.Converters
         {
             var filename = filepath.GetFile();
 
-            TileCacheGlobal GlobalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-            string ModBasePath = $@"{GlobalVars.UserAppdataFilepath}/data/mods/{GlobalVars.ActiveProjectName}/";
+            string ModBasePath = $@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/";
             var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
             if (file == null)
             {

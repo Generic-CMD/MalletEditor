@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=76 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://ci2cpcg20xl3u" path="res://TileLoader.cs" id="10_3btpq"]
 [ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="10_4vdhj"]
 [ext_resource type="Texture2D" uid="uid://dr5q7gneds2lw" path="res://icons/history_icon.svg" id="10_5kx52"]
+[ext_resource type="Texture2D" uid="uid://ddvia27v3hity" path="res://icons/settings_icon.svg" id="10_31ivd"]
 [ext_resource type="Texture2D" uid="uid://7m00nm0ygvno" path="res://icons/tube_icon.svg" id="11_x4q4l"]
 [ext_resource type="Script" uid="uid://cuv6owhbml3m3" path="res://src/UIScripts/SelectedProjectHeader.cs" id="12_5kx52"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="12_7py46"]
@@ -49,6 +50,7 @@
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
 [ext_resource type="Script" uid="uid://d0oguw53dns7r" path="res://src/Classes/Editor/PropertyMenu.cs" id="42_jlrdv"]
 [ext_resource type="Material" uid="uid://bsdvv1srb2f1k" path="res://StormworksMaterials/Wireframe.tres" id="48_f8yt5"]
+[ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
@@ -98,6 +100,17 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2p7y"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3qshi"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 20.0
+radial_segments = 12
+cap_top = false
+cap_bottom = false
+
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
 height = 1.5
@@ -125,14 +138,6 @@ tonemap_mode = 2
 volumetric_fog_density = 0.0
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_3qshi"]
-top_radius = 1.0
-bottom_radius = 1.0
-height = 20.0
-radial_segments = 12
-cap_top = false
-cap_bottom = false
 
 [node name="Root" type="Node3D"]
 script = ExtResource("1_3btpq")
@@ -181,10 +186,10 @@ theme = ExtResource("6_3v1c7")
 flat = true
 
 [node name="File" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
-size = Vector2i(242, 100)
+size = Vector2i(242, 108)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
-item_count = 3
+item_count = 4
 item_0/text = "Save"
 item_0/icon = ExtResource("5_f2bxa")
 item_0/id = 0
@@ -194,6 +199,9 @@ item_1/id = 1
 item_2/text = "Return to Selector"
 item_2/icon = ExtResource("7_p2lj5")
 item_2/id = 2
+item_3/text = "Editor Preferences"
+item_3/icon = ExtResource("10_31ivd")
+item_3/id = 3
 script = ExtResource("8_6i2yb")
 
 [node name="Edit" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
@@ -496,6 +504,100 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 
+[node name="EditorSettings" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="SettingsContainer" type="PanelContainer" parent="EditorSettings"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="settingspanel" type="PanelContainer" parent="EditorSettings/SettingsContainer"]
+custom_minimum_size = Vector2(750, 800)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b2p7y")
+script = ExtResource("48_gpw3a")
+
+[node name="settings" type="VBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel"]
+custom_minimum_size = Vector2(750, 800)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="CamSens" type="HBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel/settings"]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="Label" type="Label" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
+layout_mode = 2
+text = "Camera Sensitivity X"
+
+[node name="X" type="LineEdit" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
+layout_mode = 2
+text = "1"
+alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
+layout_mode = 2
+text = "Camera Sensitivity Y"
+
+[node name="Y" type="LineEdit" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
+layout_mode = 2
+text = "1"
+alignment = 1
+
+[node name="menucontrols" type="HBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel"]
+custom_minimum_size = Vector2(750, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="save" type="Button" parent="EditorSettings/SettingsContainer/settingspanel/menucontrols"]
+custom_minimum_size = Vector2(90, 40)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Save & Exit"
+
+[node name="discard" type="Button" parent="EditorSettings/SettingsContainer/settingspanel/menucontrols"]
+custom_minimum_size = Vector2(90, 40)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Discard & Exit"
+
+[node name="header" type="Label" parent="EditorSettings/SettingsContainer/settingspanel"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Editor Preferences"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tools" type="Node3D" parent="."]
+
+[node name="treepointer" type="MeshInstance3D" parent="Tools"]
+visible = false
+material_override = ExtResource("48_f8yt5")
+mesh = SubResource("CylinderMesh_3qshi")
+
+[node name="TreeBrush" type="Node3D" parent="Tools"]
+script = ExtResource("49_5i8rk")
+metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
+
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="cameraMain" type="Node3D" parent="Environment"]
@@ -533,14 +635,3 @@ camera_attributes = SubResource("CameraAttributesPractical_q0a35")
 [node name="Sun" type="DirectionalLight3D" parent="Environment/WorldEnvironment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10000, 0)
 shadow_enabled = true
-
-[node name="Tools" type="Node3D" parent="."]
-
-[node name="treepointer" type="MeshInstance3D" parent="Tools"]
-visible = false
-material_override = ExtResource("48_f8yt5")
-mesh = SubResource("CylinderMesh_3qshi")
-
-[node name="TreeBrush" type="Node3D" parent="Tools"]
-script = ExtResource("49_5i8rk")
-metadata/_custom_type_script = "uid://cekbxbdfjwf1a"

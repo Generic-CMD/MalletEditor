@@ -1,18 +1,19 @@
-using Godot;
-using Mallet.src.Converters;
 using System;
 using System.Collections.Generic;
 using System.Xml.Linq;
+using Godot;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Converters;
+using Mallet.src.Singletons;
 public partial class TileLoader : Node3D
 {
-    TileCacheGlobal globalVars;
+
     private float minX = float.MaxValue, maxX = float.MinValue;
     private float minZ = float.MaxValue, maxZ = float.MinValue;
     public override void _Ready()
     {
-        globalVars = GetNode <TileCacheGlobal> ("/root/TileCacheGlobal");
-        List<string> SelectedTiles = globalVars.tilesCache;
+
+        List<string> SelectedTiles = GlobalVariables.tilesCache;
 
         foreach (string tile in SelectedTiles)
         {

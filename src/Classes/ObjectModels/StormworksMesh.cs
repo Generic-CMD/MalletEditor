@@ -1,8 +1,3 @@
-using Godot;
-using Mallet.src.Abstract;
-using Mallet.src.Classes.Editor;
-using Mallet.src.Converters;
-using Mallet.src.Enum;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,12 +5,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Godot;
+using Mallet.src.Abstract;
+using Mallet.src.Classes.Editor;
+using Mallet.src.Converters;
+using Mallet.src.Enum;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
 {
     public partial class StormworksMesh : MeshInstance3D, IStormworksLike, ISelectable
     {
-        private TileCacheGlobal globalData;
+
 
         public event EventHandler LocalTransformChanged;
         private Tree PropertyTree;
@@ -66,7 +67,7 @@ namespace Mallet.src.Classes.ObjectModels
         /// <param name="meshXML"></param>
         public void LoadFromXML(XElement meshXML)
         {
-            globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+
             ArgumentNullException.ThrowIfNull(meshXML, nameof(meshXML));
 
             XAttribute meshIdAttribute = meshXML.Attribute("id");
@@ -82,7 +83,7 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
   
-            LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
+            LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
 
             XElement transformElement = meshXML.Element("transform");
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
@@ -159,7 +160,7 @@ namespace Mallet.src.Classes.ObjectModels
             {
                 FilePath = editedItem.GetText(1);
 
-                LoadMesh($"{globalData.SteamAppFilepath}/rom/{FilePath}");
+                LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
             }
             else if (editedItem.GetIndex() == 2)
             {
@@ -171,7 +172,7 @@ namespace Mallet.src.Classes.ObjectModels
                 }
 
                 ChildPhysicsObject = CreateNewPhys();
-                ChildPhysicsObject.LoadPhys($"{globalData.SteamAppFilepath}/rom/{PhysFilePath}");
+                ChildPhysicsObject.LoadPhys($"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}");
 
             }
             else if (editedItem.GetIndex() == 3)
@@ -189,7 +190,7 @@ namespace Mallet.src.Classes.ObjectModels
                 else
                 {
                     ChildPhysicsObject = CreateNewPhys();
-                    ChildPhysicsObject.LoadPhys($"{globalData.SteamAppFilepath}/rom/{PhysFilePath}");
+                    ChildPhysicsObject.LoadPhys($"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}");
                 }
             }
             else if (editedItem.GetIndex() == 4)

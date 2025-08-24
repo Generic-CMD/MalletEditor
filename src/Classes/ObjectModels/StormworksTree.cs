@@ -11,13 +11,14 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
 {
     //this one is much different, so.. no IstormworksLike
     internal partial class StormworksTree : MultiMeshInstance3D
     {
-        private TileCacheGlobal globalData;
+
         public string AttributeName { get; set; }
         public string MeshPath { get; set; }
         public override void _Ready()
@@ -49,13 +50,13 @@ namespace Mallet.src.Classes.ObjectModels
         public void LoadAllFromXML()
         {
             int InstanceIndex = 0;
-            globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+
             GD.Print($"Attribute Name: {AttributeName}");
 
             FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
             
 
-            string FullPath = $"{globalData.SteamAppFilepath}/rom/data/tiles/{AttributeName}";
+            string FullPath = $"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{AttributeName}";
 
             FullPath = FileCheckNode.CheckExistanceInMod(FullPath);
 

@@ -1,9 +1,10 @@
-using Godot;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Security.AccessControl;
 using System.Text.Json;
-using System.IO;
+using Godot;
+using Mallet.src.Singletons;
 public class ProjectJSONProperties
 { 
     public List<string> LastSelectedTiles {  get; set; }
@@ -13,7 +14,6 @@ public class ProjectJSONProperties
 
 public partial class EditorprojectJSONhandler : Node3D
 {
-    private TileCacheGlobal tileCache;
     
     
     public override void _Ready()
@@ -21,12 +21,11 @@ public partial class EditorprojectJSONhandler : Node3D
         //var configJSON = File.ReadAllText("config.json");
         GD.Print("Shit Running GNG");
 
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
 
         //ConfigJSON configProperties = JsonSerializer.Deserialize<ConfigJSON>(configJSON);
-        GD.Print($"Active Project Name: {tileCache.ActiveProjectName}");
+        GD.Print($"Active Project Name: {GlobalVariables.ActiveProjectName}");
 
-        string projectPath = ProjectSettings.GlobalizePath($"user://projects//{tileCache.ActiveProjectName}//project.json");
+        string projectPath = ProjectSettings.GlobalizePath($"user://projects//{GlobalVariables.ActiveProjectName}//project.json");
         GD.Print($"Active Project Path: {projectPath}");
         var rawJSON = File.ReadAllText(projectPath);
 
@@ -35,7 +34,7 @@ public partial class EditorprojectJSONhandler : Node3D
         ProjectJSONProperties importProjectJSON = JsonSerializer.Deserialize<ProjectJSONProperties>(rawJSON);
 
         List<string> currentListed = importProjectJSON.TilesSelectedEver;
-        foreach (string s in tileCache.tilesCache)
+        foreach (string s in GlobalVariables.tilesCache)
         {
             if (!currentListed.Contains(s))
             {
@@ -45,7 +44,7 @@ public partial class EditorprojectJSONhandler : Node3D
 
         var exportProjectProperties = new ProjectJSONProperties()
         {
-            LastSelectedTiles = tileCache.tilesCache,
+            LastSelectedTiles = GlobalVariables.tilesCache,
             TilesSelectedEver = currentListed,
             FirstLaunch = false
         };

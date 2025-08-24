@@ -10,9 +10,10 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.Mesh;
 using Mallet.src.Converters;
 using Mallet.src.Extensions;
+using Mallet.src.Singletons;
 public partial class Tileinitializer : Node3D
 {
-    private TileCacheGlobal tileCache;
+
     private PlaneMesh oceanPlaneMesh;
     private List<string> tilesSelected;
     private float minX = float.MaxValue, maxX = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
@@ -20,8 +21,8 @@ public partial class Tileinitializer : Node3D
 
     public override void _Ready()
     {
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-        tilesSelected = tileCache.tilesCache;
+
+        tilesSelected = GlobalVariables.tilesCache;
 
         OceanPlane = GetNode<MeshInstance3D>("ocean");
 

@@ -8,12 +8,13 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
 {
     public partial class StormworksPhys : MeshInstance3D, IStormworksLike, ISelectable
     {
-        private TileCacheGlobal globalData;
+
         public StormworksPhys()
         {
 
@@ -101,7 +102,7 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void LoadFromXML(XElement element)
         {
-            globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+  
             ArgumentNullException.ThrowIfNull(element, nameof(element));
 
             XAttribute meshIdAttribute = element.Attribute("id");
@@ -117,7 +118,7 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-            LoadPhys($"{globalData.SteamAppFilepath}/rom/{FilePath}");
+            LoadPhys($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
 
             XElement transformElement = element.Element("transform");
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);

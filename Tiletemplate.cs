@@ -1,18 +1,19 @@
-using Godot;
 using System;
 using System.Collections.Generic;
+using Godot;
+using Mallet.src.Singletons;
 
 public partial class Tiletemplate : Panel
 {   
     
     Button button;
     ColorRect selectedrect;
-    private TileCacheGlobal tileCache;
+
     private List<string> tilesSelected;
     public override void _Ready()
     {
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-        tilesSelected = tileCache.tilesCache;
+
+        tilesSelected = GlobalVariables.tilesCache;
 
         button = (Button)GetNode("checkbutton");
         selectedrect = (ColorRect)GetNode("selectedrect");

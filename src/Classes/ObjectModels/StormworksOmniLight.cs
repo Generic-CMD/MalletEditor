@@ -16,18 +16,20 @@ namespace Mallet.src.Classes.ObjectModels
         //Originally i was going to reuse this for the collider but then I didnt so here it stays.
         internal OmniLightRepresentationMesh(float radius)
         {
-            Height = radius / 2;
-            Radius = radius / 4;
+            Height = radius / 4;
+            Radius = radius / 8;
             RadialSegments = 8;
             Rings = 4;
         }
     }
     public partial class StormworksOmniLight : OmniLight3D, IStormworksLike, ISelectable
     {
-        TileCacheGlobal globalData;
+
         ShaderMaterial WireframeMaterial;
         public event EventHandler LocalTransformChanged;
         public string ElementType { set; get; }
+        private Node3D LightRep { get; set; }
+        private Node3D ColInter { get; set; }
         public string ParentID { set; get; }
         public SeasonalFlagType SeasonalFlag { set; get; }
         public float Radius { get; set; } = 1.0f;
@@ -64,24 +66,37 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public override void _Ready()
         {
-            globalData = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
             WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
         }
+
         public CollisionShape3D CreateCollider()
         {
+            if (ColInter != null)
+            {
+                RemoveChild(ColInter);
+                ColInter.QueueFree();
+                ColInter = null;
+            }
             SphereShape3D colliderShape = new SphereShape3D()
             {
-                Radius = Radius
+                Radius = Radius/8
             };
             CollisionShape3D collider = new CollisionShape3D();
             collider.Shape = colliderShape;
             StaticBody3D StaticBody3D = new StaticBody3D();
             AddChild(StaticBody3D);
             StaticBody3D.AddChild(collider);
+            ColInter = StaticBody3D;
             return collider;
         }
         public MeshInstance3D CreateLightRepresenation()
         {
+            if (LightRep != null)
+            {
+                RemoveChild(LightRep);
+                LightRep.QueueFree();
+                LightRep = null;
+            }
             MeshInstance3D RepresentitiveMesh = new MeshInstance3D();
             
             ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
@@ -89,6 +104,7 @@ namespace Mallet.src.Classes.ObjectModels
             RepresentitiveMesh.Mesh = new OmniLightRepresentationMesh(Radius);
             RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
             AddChild(RepresentitiveMesh);
+            LightRep = RepresentitiveMesh;
             return RepresentitiveMesh;
         }
         public void LoadFromXML(XElement LightElement)
@@ -105,7 +121,8 @@ namespace Mallet.src.Classes.ObjectModels
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
             ID = Name;
-            LightSize = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
+            Radius = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
+
             XElement ColorElement = LightElement.Element("color");
             // Take color as an overbright -- considering a brightness reduction factor at a later point.
 
@@ -113,14 +130,81 @@ namespace Mallet.src.Classes.ObjectModels
             Color = LightColor;
             CreateLightRepresenation();
             CreateCollider();
+            UpdateLight();
         }
         public void GetPropertyTree(TreeItem root)
         {
+            root.SetText(0, "Omni Light");
 
+            TreeItem LightIdentifier = root.CreateChild();
+            LightIdentifier.SetText(0, "ID");
+            LightIdentifier.SetText(1, Name);
+            LightIdentifier.SetEditable(1, true);
+
+            TreeItem TreeRadius = root.CreateChild();
+            TreeRadius.SetText(0, "Radius");
+            TreeRadius.SetText(1, Radius.ToString());
+            TreeRadius.SetEditable(1, true);
+
+            TreeItem TreeColor = root.CreateChild();
+            TreeColor.SetText(0, "Color");
+            TreeColor.SetText(1, Color.ToHtml());
+            TreeColor.SetEditable(1, true);
+
+            TreeItem TreeParentID = root.CreateChild();
+            TreeParentID.SetText(0, "Parent ID");
+            TreeParentID.SetText(1, ParentID);
+            TreeParentID.SetEditable(1, true);
+        }
+        private enum OmnilightProperties
+        {
+            id,
+            radius,
+            color,
+            parentid
+        }
+        public void UpdateLight()
+        {
+            LightColor = Color;
+            OmniRange = Radius/8;
+        }
+        private void RecreateLight()
+        {
+            CreateLightRepresenation();
+            UpdateLight();
+            CreateCollider();
         }
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
+            var TreeEdited = editedItemObject as TreeItem;
+            var EditedText = TreeEdited.GetText(1);
+            var TreeID = TreeEdited.GetIndex();
 
+            switch (TreeID)
+            {
+                case (int)OmnilightProperties.id:
+                    Name = EditedText;
+                    break;
+                case (int)OmnilightProperties.radius:
+                    Radius = float.Parse(EditedText);
+                    break;
+                case (int)OmnilightProperties.color:
+                    if (Color.HtmlIsValid(EditedText))
+                    {
+                        Color = Color.FromHtml(EditedText);
+                    }
+                    else
+                    {
+                        TreeEdited.SetText(1, LightColor.ToHtml(false));
+                    }
+
+                    break;
+                case (int)OmnilightProperties.parentid:
+                    ParentID = EditedText;
+                    break;
+
+            }
+            RecreateLight();
         }
 
     }

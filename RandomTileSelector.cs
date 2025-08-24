@@ -6,14 +6,15 @@ using System.Threading;
 using Godot;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
+using Mallet.src.Singletons;
 public partial class RandomTileSelector : Node3D
 {
     private List<string> a;
-    private TileCacheGlobal GlobalVariables;
+
     private string TileDirectory;
     public void SelectRandomTile()
     {
-        GlobalVariables = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
+
 
         TileDirectory = $"{GlobalVariables.SteamAppFilepath}/rom/data/tiles";
         string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");

@@ -4,6 +4,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Singletons;
 using GodotCollections = Godot.Collections;
 
 public partial class Flycamera : Camera3D
@@ -11,7 +12,6 @@ public partial class Flycamera : Camera3D
 	private PropertyMenu PropertyMenu;
 	private MeshInstance3D targetSphere;
 	private List<Node3D> SelectedObjects;
-	private TileCacheGlobal tileCache;
 	private ActionManager actionManager;
 	private TransformAction partialTransform;
 
@@ -95,7 +95,7 @@ public partial class Flycamera : Camera3D
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
-			if (tileCache.ActiveTool != Mallet.src.Enum.ToolType.Transform)
+			if (GlobalVariables.ActiveTool != Mallet.src.Enum.ToolType.Transform)
 			{
 				return;
 			}
@@ -169,8 +169,8 @@ public partial class Flycamera : Camera3D
 		GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
 
 		SelectedObjects = new List<Node3D>();
-		tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-		Zoom = tileCache.zoom;
+		
+		Zoom = GlobalVariables.zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
 		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
@@ -203,7 +203,7 @@ public partial class Flycamera : Camera3D
 
     public override void _Process(double delta)
     {
-		if (tileCache.ActiveTool == Mallet.src.Enum.ToolType.Tree)
+		if (GlobalVariables.ActiveTool == Mallet.src.Enum.ToolType.Tree)
 		{
 			var MouseRayCall = MouseRay();
 
@@ -241,8 +241,8 @@ public partial class Flycamera : Camera3D
         if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
         {
             var mouseDelta = Input.GetLastMouseVelocity();
-			var CameraSpeedX = 0.01f;
-            var CameraSpeedY = 0.009f;
+			var CameraSpeedX = 0.01f * GlobalVariables.CameraXSens;
+            var CameraSpeedY = 0.009f * GlobalVariables.CameraYSens;
             var rot_x = -mouseDelta.X;
             var rot_y = -mouseDelta.Y;
 
@@ -251,7 +251,7 @@ public partial class Flycamera : Camera3D
 			float cameraorbitRotY = cameraorbit.Rotation.Y;
 
             cameramain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameramainRotX,(float)rot_x,-fDelta* CameraSpeedX));
-            cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,fDelta* CameraSpeedY));
+            cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,-fDelta* CameraSpeedY));
 
         }
     }

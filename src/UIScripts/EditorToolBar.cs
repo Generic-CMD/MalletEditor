@@ -3,6 +3,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Singletons;
 using static Gizmo3DPlugin.Gizmo3D;
 
 public partial class EditorToolBar : VFlowContainer
@@ -18,11 +19,10 @@ public partial class EditorToolBar : VFlowContainer
     TreeBrush TreeTool;
     Node3D CurrentTool;
     PanelContainer InfoContainer;
-    private TileCacheGlobal globalVars;
+
     //private Button CurrentlySelectedButton; 
     public override void _Ready()
     {
-        globalVars = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         gizmo = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
         InfoContainer = GetNode<PanelContainer>("/root/Root/CanvasLayer/ToolConfig/");
         move = GetNode<Button>("move");
@@ -50,7 +50,7 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Move;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void RotateSelected()
@@ -58,7 +58,7 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Rotate;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void ScaleSelected()
@@ -66,14 +66,14 @@ public partial class EditorToolBar : VFlowContainer
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
         gizmo.Mode = Gizmo3D.ToolMode.Scale;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Transform;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
 
     private void PenSelected()
     {
         var OldTool = CurrentTool as IEditorTool;
         OldTool?.CloseToolMenu(InfoContainer);
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Pen;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Pen;
     }
 
     private void TreeSelected()
@@ -82,12 +82,12 @@ public partial class EditorToolBar : VFlowContainer
         OldTool?.CloseToolMenu(InfoContainer);
 
         //MAKE DESLECT IN THE FUTURE
-        if (globalVars.ActiveTool == Mallet.src.Enum.ToolType.Tree)
+        if (GlobalVariables.ActiveTool == Mallet.src.Enum.ToolType.Tree)
         {
             return;
         }
         CurrentTool = TreeTool;
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Tree;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Tree;
         
         TreeTool.UpdateToolMenu(GetNode<PanelContainer>("/root/Root/CanvasLayer/ToolConfig/"));
         TreeTool.CreateBrushArea();
@@ -97,6 +97,6 @@ public partial class EditorToolBar : VFlowContainer
     {
         var OldTool = CurrentTool as IEditorTool;
         OldTool.CloseToolMenu(InfoContainer);
-        globalVars.ActiveTool = Mallet.src.Enum.ToolType.Array;
+        GlobalVariables.ActiveTool = Mallet.src.Enum.ToolType.Array;
     }
 }

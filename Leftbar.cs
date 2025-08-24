@@ -1,16 +1,17 @@
 using Godot;
+using Mallet.src.Singletons;
 using System;
 using System.Collections.Generic;
 
 public partial class Leftbar : ColorRect
 {
-    private TileCacheGlobal tileCache;
+
     private List<string> tilesSelected;
     private Label txtLabel;
     public override void _Ready()
     {
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
-        tilesSelected = tileCache.tilesCache;
+   
+        tilesSelected = GlobalVariables.tilesCache;
         txtLabel = GetNode<Label>("selectedtiles");
     }
     public override void _Process(double delta)

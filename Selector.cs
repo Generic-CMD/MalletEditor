@@ -9,6 +9,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Godot;
 using Mallet.src.Converters;
+using Mallet.src.Singletons;
+
 
 //using Godot.Collections;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
@@ -69,7 +71,7 @@ public partial class Selector : Control
         ["33"] = new Vector2(3, 0),
     };
     private List<string> tilesSelected;
-    private TileCacheGlobal tileCache;
+
     public string ProjectsDir = ProjectSettings.GlobalizePath("user://projects//");
     public override void _Input(InputEvent @event)
     {
@@ -108,9 +110,8 @@ public partial class Selector : Control
     public override void _Ready()
     {
 
-        tileCache = GetNode<TileCacheGlobal>("/root/TileCacheGlobal");
         FileCheckObject = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
-        tilesSelected = tileCache.tilesCache;
+        tilesSelected = GlobalVariables.tilesCache;
         root = (TabContainer)FindChild("TabContainer", true, true);
         SawyerRoot = (Container)root.GetNode("Sawyer");
         GlobalTabSelected = SawyerRoot;
@@ -348,7 +349,7 @@ public partial class Selector : Control
         int start = uiLayout[3].ToInt();
         Vector2 offset = new Vector2(uiLayout[1].ToFloat(), uiLayout[2].ToFloat());
 
-        string filepath = @$"{tileCache.SteamAppFilepath}\rom\data\tiles";
+        string filepath = @$"{GlobalVariables.SteamAppFilepath}\rom\data\tiles";
 
         string[] files = Directory.GetFiles(filepath);
 
@@ -399,7 +400,7 @@ public partial class Selector : Control
                 gridlabel.Text = fileName;
                 GD.Print(fileName);
 
-                var GeneratedPath2 = ProjectSettings.GlobalizePath($@"{tileCache.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
+                var GeneratedPath2 = ProjectSettings.GlobalizePath($@"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
                 var CheckedPath2 = FileCheckObject.CheckExistanceInMod(GeneratedPath2);
                 GD.Print(CheckedPath2);
 
@@ -471,7 +472,7 @@ public partial class Selector : Control
             CheckForPreviousTiles(tempButton);
             //Task mapBinTask = Task.Run(MapBinInitializer(tempButton, fileName));
 
-            var GeneratedPath = ProjectSettings.GlobalizePath($@"{tileCache.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
+            var GeneratedPath = ProjectSettings.GlobalizePath($@"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
 
             var CheckedPath = FileCheckObject.CheckExistanceInMod(GeneratedPath);
 
@@ -534,7 +535,7 @@ public partial class Selector : Control
 
     private void CheckForPreviousTiles(Panel Tile)
     {
-        string projectPath = @$"{ProjectsDir}{tileCache.ActiveProjectName}/project.json";
+        string projectPath = @$"{ProjectsDir}{GlobalVariables.ActiveProjectName}/project.json";
         GD.Print("Generated Project Path" + projectPath);
         var rawJSON = File.ReadAllText(projectPath);
 
