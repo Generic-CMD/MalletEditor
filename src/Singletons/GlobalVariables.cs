@@ -18,6 +18,6 @@ namespace Mallet.src.Singletons
         public static string SteamAppFilepath { get; set; }
         public static string UserAppdataFilepath { get; set; }
         public static string SingleTileSelected { get; set; }
-        public static ToolType ActiveTool { get; set; }
+        public static ToolType ActiveTool { get; set; } = ToolType.Transform;
     }
 }

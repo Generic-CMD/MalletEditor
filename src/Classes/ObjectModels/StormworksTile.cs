@@ -130,13 +130,42 @@ namespace Mallet.src.Classes.ObjectModels
 
             #endregion
 
+            #region Load Interactables
+
+            var AllInteractableElements = TileXML.Descendants("interactables").Elements("interactable");
+ 
+            foreach (XElement InteractableElement in AllInteractableElements)
+            {
+                
+                StormworksInteractable NewInteractable = new();
+                AddChild(NewInteractable);
+                NewInteractable.LoadFromXML(InteractableElement);
+
+            }
+            #endregion
+
+            #region Load EditAreas
+
+            var AllEditAreas = TileXML.Descendants("edit_areas").Elements("edit_area");
+
+            foreach (XElement EditElement in AllEditAreas)
+            {
+
+                StormworksEditArea NewEdit = new();
+                AddChild(NewEdit);
+                NewEdit.LoadFromXML(EditElement);
+   
+
+            }
+            #endregion
+
         }
         private bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
         {
             Transform3D MeshTransform = StormworksTransformConverter.FromTransformElement(MeshInstance.Element("transform"));
-            GD.Print($"Mesh Transform {MeshTransform}");
+            //GD.Print($"Mesh Transform {MeshTransform}");
             Transform3D PhysTransform = StormworksTransformConverter.FromTransformElement(PhysInstance.Element("transform"));
-            GD.Print($"Phys Transform {PhysTransform}");
+            //GD.Print($"Phys Transform {PhysTransform}");
             if (MeshTransform == PhysTransform)
             {
                 return true;

@@ -182,6 +182,7 @@ public partial class Flycamera : Camera3D
 
 		GizmoInstance.TransformBegin += HandleTransformBegin;
 		GizmoInstance.TransformEnd += HandleTransformEnd;
+		GizmoInstance.Mode = Gizmo3D.ToolMode.Move;
 	}
 
 	private void HandleTransformBegin(int mode)

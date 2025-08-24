@@ -53,6 +53,11 @@ public partial class TileLoader : Node3D
             Size = new Vector2((maxX - minX) + 1000, (maxZ - minZ) + 1000)
         };
         OceanMesh.Position = new Vector3((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
+        //var OceanStatic = new StaticBody3D();
+        //var OceanObj = new CollisionShape3D();
+        //OceanObj.Shape = OceanMesh.Mesh.CreateTrimeshShape();
+        //OceanStatic.AddChild(OceanObj);
+        //OceanMesh.AddChild(OceanStatic);
     }
 }
 
