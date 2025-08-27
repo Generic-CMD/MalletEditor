@@ -19,7 +19,6 @@ public partial class TileLoader : Node3D
         {
 
             StormworksTile NewTile = new(tileFilename);
-
             AddChild(NewTile);
             NewTile.LoadFromXML();
             NewTile.PositionTileByFile();

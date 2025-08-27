@@ -82,15 +82,10 @@ namespace Mallet.src.Classes.ObjectModels
 			Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
 			Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
 		}
-		public void LoadFromXML(string path)
+		public void LoadFromXML()
 		{
-			//TODO: ERROR HANDLING
-			StreamReader reader = File.OpenText(path);
-			XDocument tileXML = XDocument.Load(reader);
-			LoadFromXML(tileXML);
-		}
-		public void LoadFromXML(XElement tileXML)
-		{
+			string path = ProjectData.Instance.StormworksLocalPathExistsInMod($@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
+			XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
 			#region Load Tile Meshes
 			var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
 			var prematurePhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh");
