@@ -11,6 +11,7 @@ using Mallet.src.Singletons;
 
 namespace Mallet.src.Converters
 {
+    //TODO: WHY DOES THIS HAVE TO BE A GLOBALCLASS AND INHERIT NODE
     [GlobalClass]
     public partial class FileInteractionCheck : Node
     {

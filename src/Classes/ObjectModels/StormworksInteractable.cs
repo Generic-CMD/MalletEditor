@@ -1,14 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using SystemEnum = System.Enum;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -20,7 +15,8 @@ namespace Mallet.src.Classes.ObjectModels
         public string Label { get; set; }
         public InteractableTypes InteractType { get; set; }
         public string TargetObjectID { get; set; }
-        public string ElementType { get; set; } = "interactables";
+        public string ElementType { get; } = "interactables";
+        public bool DefaultTransformSerialization { get; } = true;
         public SeasonalFlagType SeasonalFlag { get; set; }
         internal partial class InteractableRepresentative : BoxMesh
         {
@@ -48,7 +44,7 @@ namespace Mallet.src.Classes.ObjectModels
 
         }
 
-        public void PlaceInteractable(XElement transform, XElement size)
+        private void PlaceInteractable(XElement transform, XElement size)
         {
             Transform = StormworksTransformConverter.FromTransformElement(transform);
             Scale = new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0" ), float.Parse(size.Attribute("z")?.Value ?? "0"));
@@ -82,7 +78,6 @@ namespace Mallet.src.Classes.ObjectModels
                 TargetObjectID != null ? new XAttribute("target_object_id", TargetObjectID) : null,
                 Label != string.Empty ? new XAttribute("label", Label) : null,
                 InteractType != InteractableTypes.Mechanical ? new XAttribute("interact_type", (int)InteractType) : null,
-                StormworksTransformConverter.ToTransformElement(this),
                 new XElement("size",
                     new XAttribute("x", Scale.X),
                     new XAttribute("y", Scale.Y),

@@ -18,13 +18,13 @@ namespace Mallet.src.Classes.Editor
         public string Name { get; private set; }
 		//Is this action instance ready to be used for reverisons and performs? (Post-translation)
 		public bool Ready { get; private set; } = false;
-		private List<TransformedObject> TransformedObjects = new List<TransformedObject>();
+		private List<TransformedObject> TransformedObjects = [];
 		//Use to define an editor action post-translate (Gizmo)
 		public void CaptureStartingTransforms(List<Node3D> startingPositionObjects)
 		{
             foreach (Node3D startingTransformObject in startingPositionObjects)
             {
-				TransformedObject transformedObject = new TransformedObject(
+				TransformedObject transformedObject = new (
 					startingTransformObject,
 					startingTransformObject.Transform
 				);

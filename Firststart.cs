@@ -12,6 +12,7 @@ public class ConfigJSON
 }
 public partial class Firststart : Control
 {
+    //TODO: Naming convention
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
     Panel titleScreen;
     LineEdit appdataEdit;   

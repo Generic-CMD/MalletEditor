@@ -16,6 +16,7 @@ using Mallet.src.Singletons;
 namespace Mallet.src.Classes.ObjectModels
 {
     //this one is much different, so.. no IstormworksLike
+    //TODO: Maybe change class name to StormworksTrees or StormworksTileTrees
     internal partial class StormworksTree : MultiMeshInstance3D
     {
 

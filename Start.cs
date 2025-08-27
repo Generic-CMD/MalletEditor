@@ -28,9 +28,6 @@ public partial class Start : Control
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
     public override void _Ready()
     {
-        // ScreenSize = GetViewportRect().Size;
-
-
         root = (Panel)FindChild("Panel", true, true);
         projbutton = root.GetNode<Button>("projectselect");
         newbutton = (Button)root.GetNode("newproject");

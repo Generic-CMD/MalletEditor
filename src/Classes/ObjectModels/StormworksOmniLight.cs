@@ -27,7 +27,8 @@ namespace Mallet.src.Classes.ObjectModels
 
         ShaderMaterial WireframeMaterial;
         public event EventHandler LocalTransformChanged;
-        public string ElementType { set; get; }
+        public string ElementType { get; } = "lights_omni";
+        public bool DefaultTransformSerialization { get; } = true;
         private Node3D LightRep { get; set; }
         private Node3D ColInter { get; set; }
         public string ParentID { set; get; }
@@ -46,7 +47,6 @@ namespace Mallet.src.Classes.ObjectModels
         public StormworksOmniLight()
         {
             SetNotifyLocalTransform(true);
-            ElementType = "lights_omni";
         }
         public XElement SerializeToXML()
         {
@@ -56,7 +56,6 @@ namespace Mallet.src.Classes.ObjectModels
                 new XAttribute("is_render_halo", false),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
                 SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
-                StormworksTransformConverter.ToTransformElement(this),
                 new XElement("color",
                     new XAttribute("x", Color.R),
                     new XAttribute("y", Color.G),

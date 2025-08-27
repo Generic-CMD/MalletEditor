@@ -1,13 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://c5kbkbd7ih6hs"]
+[gd_scene load_steps=3 format=3 uid="uid://c5kbkbd7ih6hs"]
 
 [ext_resource type="Script" uid="uid://bpfoxdkbio0q7" path="res://About.cs" id="1_ctblf"]
-[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_8epvc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ynqq3"]
 bg_color = Color(0.164706, 0.164706, 0.164706, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_y7g8n"]
-font_size = 31
 
 [node name="AboutRoot" type="Window"]
 position = Vector2i(0, 36)
@@ -26,59 +22,3 @@ layout_mode = 0
 offset_right = 300.0
 offset_bottom = 300.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ynqq3")
-
-[node name="TextureRect" type="TextureRect" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 15.0
-offset_right = 91.0
-offset_bottom = 92.0
-texture = ExtResource("2_8epvc")
-expand_mode = 1
-
-[node name="Label" type="Label" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 97.0
-offset_top = 32.0
-offset_right = 289.0
-offset_bottom = 77.0
-text = "Mallet Editor"
-label_settings = SubResource("LabelSettings_y7g8n")
-
-[node name="HSeparator" type="HSeparator" parent="Control/Panel"]
-layout_mode = 0
-offset_top = 104.0
-offset_right = 300.0
-offset_bottom = 111.0
-
-[node name="Label2" type="Label" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 122.0
-offset_right = 81.0
-offset_bottom = 145.0
-text = "Version :"
-
-[node name="Label4" type="Label" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 146.0
-offset_right = 81.0
-offset_bottom = 169.0
-text = "Commit Hash :"
-
-[node name="Label3" type="Label" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 246.0
-offset_top = 122.0
-offset_right = 283.0
-offset_bottom = 145.0
-text = "0.0.1"
-
-[node name="Label5" type="Label" parent="Control/Panel"]
-layout_mode = 0
-offset_left = 178.0
-offset_top = 147.0
-offset_right = 281.0
-offset_bottom = 170.0
-text = "aBDDDSFAFA"

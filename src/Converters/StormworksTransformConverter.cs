@@ -60,26 +60,25 @@ namespace Mallet.src.Converters
             Vector3 origin = new Vector3(x, y, z);
             return new Transform3D(basis, origin);
         }
-        public static XElement ToTransformElement(Node3D Object)
+        public static XElement ToTransformElement(Transform3D transform)
         {
-            Transform3D ObjectTransform = Object.Transform;
             return new XElement("transform",
                 //X Axis
-                ObjectTransform.Basis.Column0.X != 0 ? new XAttribute("m00", ObjectTransform.Basis.Column0.X) : null,
-                ObjectTransform.Basis.Column0.Y != 0 ? new XAttribute("m01", ObjectTransform.Basis.Column0.Y) : null,
-                ObjectTransform.Basis.Column0.Z != 0 ? new XAttribute("m02", ObjectTransform.Basis.Column0.Z) : null,
+                transform.Basis.Column0.X != 0 ? new XAttribute("m00", transform.Basis.Column0.X) : null,
+                transform.Basis.Column0.Y != 0 ? new XAttribute("m01", transform.Basis.Column0.Y) : null,
+                transform.Basis.Column0.Z != 0 ? new XAttribute("m02", transform.Basis.Column0.Z) : null,
                 // Y Axis
-                ObjectTransform.Basis.Column1.X != 0 ? new XAttribute("m10", ObjectTransform.Basis.Column1.X) : null,
-                ObjectTransform.Basis.Column1.Y != 0 ? new XAttribute("m11", ObjectTransform.Basis.Column1.Y) : null,
-                ObjectTransform.Basis.Column1.Z != 0 ? new XAttribute("m12", ObjectTransform.Basis.Column1.Z) : null,
+                transform.Basis.Column1.X != 0 ? new XAttribute("m10", transform.Basis.Column1.X) : null,
+                transform.Basis.Column1.Y != 0 ? new XAttribute("m11", transform.Basis.Column1.Y) : null,
+                transform.Basis.Column1.Z != 0 ? new XAttribute("m12", transform.Basis.Column1.Z) : null,
                 // Z Axis ^^ all three of these are rotational; interpreted back from godot friendly transform matrix
-                ObjectTransform.Basis.Column2.X != 0 ? new XAttribute("m20", ObjectTransform.Basis.Column2.X) : null,
-                ObjectTransform.Basis.Column2.Y != 0 ? new XAttribute("m21", ObjectTransform.Basis.Column2.Y) : null,
-                ObjectTransform.Basis.Column2.Z != 0 ? new XAttribute("m22", ObjectTransform.Basis.Column2.Z) : null,
+                transform.Basis.Column2.X != 0 ? new XAttribute("m20", transform.Basis.Column2.X) : null,
+                transform.Basis.Column2.Y != 0 ? new XAttribute("m21", transform.Basis.Column2.Y) : null,
+                transform.Basis.Column2.Z != 0 ? new XAttribute("m22", transform.Basis.Column2.Z) : null,
                 // Position 
-                ObjectTransform.Origin.X != 0 ? new XAttribute("m30", ObjectTransform.Origin.X) : null,
-                ObjectTransform.Origin.Y != 0 ? new XAttribute("m31", ObjectTransform.Origin.Y) : null,
-                ObjectTransform.Origin.Z != 0 ? new XAttribute("m32", ObjectTransform.Origin.Z) : null
+                transform.Origin.X != 0 ? new XAttribute("m30", transform.Origin.X) : null,
+                transform.Origin.Y != 0 ? new XAttribute("m31", transform.Origin.Y) : null,
+                transform.Origin.Z != 0 ? new XAttribute("m32", transform.Origin.Z) : null
             );
 
         }

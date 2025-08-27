@@ -14,32 +14,15 @@ namespace Mallet.src.Classes.ObjectModels
 {
     public partial class StormworksPhys : MeshInstance3D, IStormworksLike, ISelectable
     {
-
-        public StormworksPhys()
-        {
-
-        }
         public string ParentID { get; set; }
-        public string ElementType { get; set; }
+        public string ElementType { get; } = "physics_meshes";
+        public bool DefaultTransformSerialization { get; } = true;
         public string FilePath { get; set; }
         public bool IsSelectable { get; set; } = false;
         public bool IsChild { get; set; } = false;
         public SeasonalFlagType SeasonalFlag { get; set; }
 
         public event EventHandler LocalTransformChanged;
-
-        public override void _Ready()
-        {
-            //ViewMenuHandler viewMenuHandler;
-        
-            ElementType = "physics_meshes";
-
-            //viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
-            //GD.Print("Phys ReADY RAN");
-
-            //viewMenuHandler.ShowPhysChanged += PhysViewChanged;
-
-        }
         public override void _EnterTree()
         {
             ViewMenuHandler viewMenuHandler;
@@ -80,9 +63,9 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void HandleItemEdited(object editedItemObject, EventArgs _e)
         {
-
+            throw new NotImplementedException();
         }
-        public void LoadPhys(string filepath)
+        public void LoadFromFile(string filepath)
         {
             FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
             filepath = FileCheckNode.CheckExistanceInMod(filepath);
@@ -90,7 +73,6 @@ namespace Mallet.src.Classes.ObjectModels
             ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
             Mesh = StormworksPhysConverter.FromFile(filepath);
             Name = filepath.GetFile();
-
         }
         public override void _ExitTree()
         {
@@ -118,7 +100,7 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-            LoadPhys($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
+            LoadFromFile($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
 
             XElement transformElement = element.Element("transform");
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
@@ -131,8 +113,7 @@ namespace Mallet.src.Classes.ObjectModels
                 new XAttribute("id", Name),
                 ParentID != null ? new XAttribute("parent_id", ParentID) : null,
                 SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
-                new XAttribute("file_name", FilePath),
-                IsChild == true ? StormworksTransformConverter.ToTransformElement(GetParent<Node3D>()) : StormworksTransformConverter.ToTransformElement(this) 
+                new XAttribute("file_name", FilePath)
             );
         }
 

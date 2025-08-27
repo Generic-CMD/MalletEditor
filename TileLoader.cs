@@ -15,14 +15,13 @@ public partial class TileLoader : Node3D
 
         List<string> SelectedTiles = GlobalVariables.tilesCache;
 
-        foreach (string tile in SelectedTiles)
+        foreach (string tileFilename in SelectedTiles)
         {
 
-            StormworksTile NewTile = new StormworksTile();
-            NewTile.FileName = tile;
+            StormworksTile NewTile = new(tileFilename);
 
             AddChild(NewTile);
-            NewTile.LoadTile();
+            NewTile.LoadFromXML();
             NewTile.PositionTileByFile();
             PositionTileParent();
         }

@@ -1,14 +1,9 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using static Mallet.src.Classes.ObjectModels.StormworksInteractable;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -28,7 +23,8 @@ namespace Mallet.src.Classes.ObjectModels
         public int GridSize { set; get; }
         public bool IsStatic { set; get; }
         public string ParentID { set; get; }
-        public string ElementType { set; get; } = "edit_areas";
+        public string ElementType { get; } = "edit_areas";
+        public bool DefaultTransformSerialization { get; } = true;
         public SeasonalFlagType SeasonalFlag { set; get; }
 
         public string DefaultVehicle {  set; get; }
@@ -84,14 +80,7 @@ namespace Mallet.src.Classes.ObjectModels
                 GridSize != 0 ? new XAttribute("grid_size", GridSize) : null,
                 IsStatic != false ? new XAttribute("is_static", IsStatic) : null,
                 DefaultVehicle != null ? new XAttribute("default_vehicle", DefaultVehicle) : null,
-                IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null,
-                StormworksTransformConverter.ToTransformElement(this),
-                new XElement("size",
-                    new XAttribute("x",Scale.X),
-                    new XAttribute("y", Scale.Y),
-                    new XAttribute("z", Scale.Z)
-
-                )
+                IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null
             );
         }
         public void GetPropertyTree(TreeItem specificRoot)

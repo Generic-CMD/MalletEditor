@@ -1,3 +1,4 @@
+using Godot;
 using Mallet.src.Enum;
 using System;
 using System.Collections.Generic;
@@ -11,9 +12,13 @@ namespace Mallet.src.Abstract
     public interface IStormworksLike
     {
         public string ParentID { get; set; }
-        public string ElementType { get; set; }
         public SeasonalFlagType SeasonalFlag { get; set; }
+        //These are properties of Node3D but its easier to put them here instead of casting, probably better practice too.
+        public Transform3D Transform { get; set; }
+        public Transform3D GlobalTransform { get; set; }
         public XElement SerializeToXML();
+        public string ElementType { get; }
+        public bool DefaultTransformSerialization { get; }
         public void LoadFromXML(XElement element);
     }
 }

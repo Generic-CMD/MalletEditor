@@ -8,4 +8,7 @@
     <Compile Remove="src\StormworksDataModels\**" />
     <EmbeddedResource Remove="src\StormworksDataModels\**" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\Static\" />
+  </ItemGroup>
 </Project>

@@ -24,6 +24,7 @@ namespace Mallet.src.Converters
 
             string rawXml = File.ReadAllText(filepath);
 
+            //HACK: This should be a regex.
             rawXml = rawXml.Replace("30=", "m30=").Replace("31=", "m31=").Replace("32=", "m32=");
             rawXml = rawXml.Replace("00=", "m00=");
             rawXml = rawXml.Replace("01=", "m01=");
@@ -52,9 +53,6 @@ namespace Mallet.src.Converters
         }
         public static string ToStormworksRepresentation(XDocument InputDocument)
         {
-            //todo: this is naive and will explode if the user includes anything of this naming convention in their files.
-            //good enough for e3.
-
             string rawXml = InputDocument.ToString();
             rawXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + rawXml;
             rawXml = rawXml.Replace("m30=", "30=").Replace("m31=", "31=").Replace("m32=", "32=");

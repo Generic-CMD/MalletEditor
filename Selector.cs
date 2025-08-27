@@ -400,8 +400,8 @@ public partial class Selector : Control
                 gridlabel.Text = fileName;
                 GD.Print(fileName);
 
-                var GeneratedPath2 = ProjectSettings.GlobalizePath($@"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{fileName}_map_geometry.bin");
-                var CheckedPath2 = FileCheckObject.CheckExistanceInMod(GeneratedPath2);
+                var GeneratedPath2 = ProjectSettings.GlobalizePath($@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{fileName}_map_geometry.bin");
+                var CheckedPath2 = ProjectData.Instance.StormworksLocalPathExistsInMod(GeneratedPath2);
                 GD.Print(CheckedPath2);
 
                 Task.Run(() => { MapBinInitializer(gridButton, CheckedPath2); });

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.Editor
 {
+    //todo figure out access modifier
     public struct DeletedObject(Node3D deleted, Node3D parent)
     {
         public Node3D Deleted { get; set; } = deleted;
@@ -15,9 +16,8 @@ namespace Mallet.src.Classes.Editor
     }
     public class DeleteAction : IEditorAction
     {
-        //TODO: THIS NEEDS TO TAKE IENUMERABLE
         public string Name { get; }
-        private List<DeletedObject> DeletedObjects = new();
+        private readonly List<DeletedObject> DeletedObjects = [];
         public DeleteAction(List<Node3D> deletedObjects)
         {
             foreach (Node3D deletedObject in deletedObjects)

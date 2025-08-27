@@ -170,7 +170,7 @@ public partial class Flycamera : Camera3D
 
 		SelectedObjects = new List<Node3D>();
 		
-		Zoom = GlobalVariables.zoom;
+		Zoom = GlobalVariables.Zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
 		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");

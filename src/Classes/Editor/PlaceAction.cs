@@ -5,7 +5,7 @@ namespace Mallet.src.Classes.Editor
 {
     public class PlaceAction : IEditorAction
     {
-        //TODO: THIS NEEDS TO TAKE IENUMERABLE
+        //TODO: THIS NEEDS TO TAKE IENUMERABLE(?)
         public string Name { get; }
         private Node3D PlacedObject;
         private Node3D PlacedObjectParent;

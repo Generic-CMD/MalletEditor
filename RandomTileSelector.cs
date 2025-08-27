@@ -9,29 +9,22 @@ using Mallet.src.Converters;
 using Mallet.src.Singletons;
 public partial class RandomTileSelector : Node3D
 {
-    private List<string> a;
-
     private string TileDirectory;
     public void SelectRandomTile()
     {
-
-
         TileDirectory = $"{GlobalVariables.SteamAppFilepath}/rom/data/tiles";
         string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");
         Random RandomClass = new Random();
+        //TODO: goto is kind of bad practice, should probably just use a loop and continue; to select randomly.
     SKIPMOON:
         var RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
         if (RandomSelection.Contains("moon") || RandomSelection.Contains("island_33") || RandomSelection.Contains("mega_island") || RandomSelection.Contains("arid_island") || RandomSelection.Contains("arctic") || RandomSelection.Contains("volcanic"))
         {
             goto SKIPMOON;
         }
-
-
-        StormworksTile stormworksTile = new StormworksTile();
-        stormworksTile.FileName = RandomSelection.GetFile().Split('.')[0];
+        StormworksTile stormworksTile = new StormworksTile(RandomSelection.GetFile().Split('.')[0],true);
         AddChild(stormworksTile);
-        stormworksTile.LoadTile();
-
+        stormworksTile.LoadFromXML();
     }
 }
 
