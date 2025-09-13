@@ -9,9 +9,8 @@ namespace Mallet.src.Abstract
 {
     internal interface IEditorTool
     {
-        public void UpdateToolMenu(PanelContainer ToolConfig);
-        public void ReadFromToolMenu();
-        public void RunToolFunction();
-        public void CloseToolMenu(PanelContainer ToolConfig);
+        public void FetchToolMenu();
+        public void ToolActive();
+        public void CloseToolMenu();
     }
 }

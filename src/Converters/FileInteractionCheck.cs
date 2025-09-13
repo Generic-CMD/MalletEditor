@@ -19,7 +19,7 @@ namespace Mallet.src.Converters
         {
             var filename = filepath.GetFile();
 
-            string ModBasePath = $@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/";
+            string ModBasePath = $@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/";
             var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
             if (file == null)
             {

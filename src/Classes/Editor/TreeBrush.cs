@@ -1,12 +1,8 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Mallet.src.Abstract;
-using System.Data;
+
 namespace Mallet.src.Classes.Editor
 {
 
@@ -21,6 +17,8 @@ namespace Mallet.src.Classes.Editor
         }
         private Random Random;
         public TreeToolState ModeSelected;
+
+        private Control TreeUI; 
         public float BrushRadius { get; set; } = 1f;
         public float TreeDensity { get; set; } = 12f;
         public float TreeMinimumSize { get; set; } = 0.8f;
@@ -29,140 +27,63 @@ namespace Mallet.src.Classes.Editor
         public MeshInstance3D BrushObject {  get; set; }
         public MultiMeshInstance3D TargetTrees { get; set; }
         private int attempts = 0;
-        public void ReadFromToolMenu()
+
+        public void FetchToolMenu()
         {
-            throw new NotImplementedException();
+            var root = GetNode("/root/Root/CanvasLayer/ToolContainer/TreeConfig/");
+            GD.Print(root);
+            TreeUI = (Control)root;
+            var settings = root.GetNode("settings");
+
+            Button add = settings.GetNode<Button>("buttons/add");
+            add.Toggled += AddToggle;
+
+            Button erase = settings.GetNode<Button>("buttons/erase");
+            erase.Toggled += EraseToggle;
+       
+            LineEdit strength = settings.GetNode<LineEdit>("strength/Edit");
+            strength.TextSubmitted += StrengthChanged;
+
+            LineEdit density = settings.GetNode<LineEdit>("density/Edit");
+            density.TextSubmitted += DensityChanged;
+
+            LineEdit min = settings.GetNode<LineEdit>("min/Edit");
+            min.TextSubmitted += MinChanged;
+
+            LineEdit max = settings.GetNode<LineEdit>("max/Edit");
+            max.TextSubmitted += MaxChanged;
+
+            LineEdit size = settings.GetNode<LineEdit>("size/Edit");
+            size.TextSubmitted += SizeChanged;
         }
         public override void _Ready()
         {
             Random = new Random();
         }
 
-        public void UpdateToolMenu(PanelContainer ToolConfig)
+        public void CloseToolMenu()
         {
-            ModeSelected = TreeToolState.None;
-            Vector2 MinimumSize = new Vector2(100,30);
-            ToolConfig.GetNode<Label>("tooltitle").Text = "Tool In Use: Tree Brush";
-            VBoxContainer LabelContainer = ToolConfig.GetNode<VBoxContainer>("LabelContainer");
-            HBoxContainer Buttons = new();
-            Buttons.Alignment = BoxContainer.AlignmentMode.Center;
-            ButtonGroup BGroup = new ButtonGroup();
-            Button AddButton = new Button();
-            Button EraseButton = new Button();
-            AddButton.ButtonGroup = BGroup;
-            EraseButton.ButtonGroup = BGroup;
-            AddButton.Text = "Add";
-            AddButton.ToggleMode = true;
-            AddButton.Toggled += AddToggle;
-
-
-            EraseButton.Text = "Erase";
-            EraseButton.ToggleMode = true;
-            EraseButton.Toggled += EraseToggle;
-
-            ToolConfig.Visible = true;
-            Buttons.AddChild(AddButton);
-            Buttons.AddChild(EraseButton);
-
-            LabelContainer.AddChild(Buttons);
-
-
-            Label StrengthLabel = new Label();
-            StrengthLabel.Text = "Strength";
-            StrengthLabel.TooltipText = "Defines how many trees are placed per brushstroke";
-            LabelContainer.AddChild(StrengthLabel);
-
-
-            LineEdit StrengthEdit = new LineEdit();
-            LabelContainer.AddChild(StrengthEdit);
-            StrengthEdit.Text = "1";
-            StrengthEdit.TooltipText = "Defines how many trees are placed per brushstroke";
-            StrengthEdit.CustomMinimumSize = MinimumSize;
-            StrengthEdit.TextSubmitted += StrengthChanged;
-
-            Label DensityLabel = new Label();
-            DensityLabel.Text = "Tree Density (Minimum distance between trees)";
-            LabelContainer.AddChild(DensityLabel);
-
-
-            LineEdit DensityEdit = new LineEdit();
-            LabelContainer.AddChild(DensityEdit);
-            DensityEdit.Text = "12";
-            DensityEdit.CustomMinimumSize = MinimumSize;
-            DensityEdit.TextSubmitted += DensityChanged;
-
-
-
-            Label MinLabel = new Label();
-            MinLabel.Text = "Min Tree Height";
-            LabelContainer.AddChild(MinLabel);
-
-
-            LineEdit MinEdit = new LineEdit();
-            LabelContainer.AddChild(MinEdit);
-            MinEdit.CustomMinimumSize = MinimumSize;
-            MinEdit.Text = "0.8";
-            MinEdit.TextSubmitted += MinChanged;
-
-            Label MaxLabel = new Label();
-            MaxLabel.Text = "Max Tree Height";
-            LabelContainer.AddChild(MaxLabel);
-
-
-            LineEdit MaxEdit = new LineEdit();
-            LabelContainer.AddChild(MaxEdit);
-            MaxEdit.CustomMinimumSize = MinimumSize;
-            MaxEdit.Text = "1.3";
-            MaxEdit.TextSubmitted += MaxChanged;
-
-
-            Label SizeLabel = new Label();
-            SizeLabel.Text = "Brush Size";
-            LabelContainer.AddChild(SizeLabel);
-
-
-            LineEdit SizeEdit = new LineEdit();
-            LabelContainer.AddChild(SizeEdit);
-            SizeEdit.CustomMinimumSize = MinimumSize;
-            SizeEdit.TextSubmitted += SizeChanged;
-            SizeEdit.Text = "1";
-
-
+            TreeUI.Visible = false;
+            DestroyBrushArea();
         }
 
-        public void CloseToolMenu(PanelContainer ToolConfig)
-        {
-            var LabelContainer = ToolConfig.GetNode("LabelContainer");
-            var Children = LabelContainer.GetChildren();
-            foreach (var child in Children)
-            {
-                LabelContainer.RemoveChild(child);
-                child.QueueFree();
-            }
-            ToolConfig.Visible = false;
-
-        }
+        #region ToolMenuActions
         private void StrengthChanged(string newText)
         {
             BrushStrength = float.Parse(newText);
         }
-
         private void MinChanged(string newText)
         {
             TreeMinimumSize = float.Parse(newText);
         }
-
         private void MaxChanged(string newText)
         {
             TreeMaximumSize = float.Parse(newText);
         }
-
         private void DensityChanged(string newText)
         {
             TreeDensity = float.Parse(newText);
         }
-
-
         private void EraseToggle(bool toggledOn)
         {
             if (toggledOn)
@@ -170,7 +91,6 @@ namespace Mallet.src.Classes.Editor
                 ModeSelected = TreeToolState.Erase;
             }
         }
-
         private void AddToggle(bool toggledOn)
         {
             if (toggledOn)
@@ -178,7 +98,6 @@ namespace Mallet.src.Classes.Editor
                 ModeSelected = TreeToolState.Add;
             }
         }
-
         private void SizeChanged(string newText)
         {
             BrushRadius = float.Parse(newText);
@@ -186,6 +105,24 @@ namespace Mallet.src.Classes.Editor
             BrushMesh.BottomRadius = BrushRadius;   
             BrushMesh.TopRadius = BrushRadius;
         }
+        #endregion
+        public void MoveBrushArea()
+        {
+            var camera = GetViewport().GetCamera3D() as Flycamera;
+            var raycast = camera.MouseRay();
+            if (raycast.Count == 0)
+            {
+                return;
+            }
+            BrushObject.Position = (Vector3)raycast["position"];
+            Node3D Collider = (Node3D)raycast["Collider"];
+            var IntermediateTreeObject = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
+            if (IntermediateTreeObject != null)
+            {
+                TargetTrees = IntermediateTreeObject;
+            }
+        }
+        
         public MeshInstance3D CreateBrushArea()
         {
             MeshInstance3D MeshInstance = new();
@@ -205,9 +142,16 @@ namespace Mallet.src.Classes.Editor
             return MeshInstance;
         }
 
-        private int tickCounter = 0;
-        public void RunToolFunction()
+        public void DestroyBrushArea()
         {
+            BrushObject.QueueFree();
+            BrushObject = null; 
+        }
+
+        private int tickCounter = 0;
+        public void ToolActive()
+        {
+            TreeUI.Visible = true;
             tickCounter++;
 
             if (tickCounter % 2 != 0)
@@ -219,6 +163,11 @@ namespace Mallet.src.Classes.Editor
             {
                 return;
             }
+            if (!Input.IsActionPressed("mouse_left") && !IsProcessingUnhandledInput())
+            {
+                return;
+            }
+
             switch (ModeSelected)
             {
                 case TreeToolState.Erase:
@@ -346,7 +295,6 @@ namespace Mallet.src.Classes.Editor
         private int EstimatedMaxTrees()
         {
             var area = (float)(Math.PI * Math.Pow(BrushRadius,2));
-            GD.Print($"Max trees {(int)(area / Math.Pow(TreeDensity, 2))}");
             return (int)(area / Math.Pow(TreeDensity,2));
             
         }

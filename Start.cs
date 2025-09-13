@@ -58,8 +58,8 @@ public partial class Start : Control
             var rawJson = File.ReadAllText(configDir);
             var JSONread = JsonSerializer.Deserialize<ConfigJSON>(rawJson);
             AppDataDirectory = JSONread.swappdata;
-            GlobalVariables.SteamAppFilepath = JSONread.swsteamdata;
-            GlobalVariables.UserAppdataFilepath = AppDataDirectory;
+            EditorPreferences.StormworksSteamDirectory = JSONread.swsteamdata;
+            EditorPreferences.StormworksAppDataDirectory  = AppDataDirectory;
         }
 
         repoButton.Pressed += openRepo;
@@ -85,7 +85,7 @@ public partial class Start : Control
         string dirName = Path.GetFileName(path);
         GD.Print($"Project Selected: {dirName}");
 
-        GlobalVariables.ActiveProjectName = dirName;
+        EditorState.ActiveProjectName = dirName;
 
         GetTree().ChangeSceneToFile("selector.tscn");
     }
@@ -145,7 +145,7 @@ public partial class Start : Control
             
             string dirName =  ProjectName;
             GD.Print("Directory Name B" + dirName);
-            GlobalVariables.ActiveProjectName = dirName;
+            EditorState.ActiveProjectName = dirName;
 
             GetTree().ChangeSceneToFile("selector.tscn");
             

@@ -18,14 +18,7 @@ public partial class EditorprojectJSONhandler : Node3D
     
     public override void _Ready()
     {
-        //var configJSON = File.ReadAllText("config.json");
-        GD.Print("Shit Running GNG");
-
-
-        //ConfigJSON configProperties = JsonSerializer.Deserialize<ConfigJSON>(configJSON);
-        GD.Print($"Active Project Name: {GlobalVariables.ActiveProjectName}");
-
-        string projectPath = ProjectSettings.GlobalizePath($"user://projects//{GlobalVariables.ActiveProjectName}//project.json");
+        string projectPath = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
         GD.Print($"Active Project Path: {projectPath}");
         var rawJSON = File.ReadAllText(projectPath);
 
@@ -34,7 +27,7 @@ public partial class EditorprojectJSONhandler : Node3D
         ProjectJSONProperties importProjectJSON = JsonSerializer.Deserialize<ProjectJSONProperties>(rawJSON);
 
         List<string> currentListed = importProjectJSON.TilesSelectedEver;
-        foreach (string s in GlobalVariables.tilesCache)
+        foreach (string s in EditorState.LoadedTiles)
         {
             if (!currentListed.Contains(s))
             {
@@ -44,7 +37,7 @@ public partial class EditorprojectJSONhandler : Node3D
 
         var exportProjectProperties = new ProjectJSONProperties()
         {
-            LastSelectedTiles = GlobalVariables.tilesCache,
+            LastSelectedTiles = EditorState.LoadedTiles,
             TilesSelectedEver = currentListed,
             FirstLaunch = false
         };

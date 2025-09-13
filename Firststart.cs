@@ -58,8 +58,9 @@ public partial class Firststart : Control
         };
         string serializedJSON = JsonSerializer.Serialize(configJSON);
         File.Create(configDir).Close();
-        
         File.WriteAllText(configDir,serializedJSON);
-        GetTree().ChangeSceneToFile("Start.tscn");
+        Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://MapBinCache"));
+        GetTree().ChangeSceneToFile("res://Start.tscn");
+
     }
 }

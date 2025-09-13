@@ -84,7 +84,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void LoadFromXML()
 		{
-			string path = ProjectData.Instance.StormworksLocalPathExistsInMod($@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
+			string path = ProjectData.Instance.StormworksLocalPathExistsInMod($@"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
 			XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
 			#region Load Tile Meshes
 			var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
@@ -157,7 +157,7 @@ namespace Mallet.src.Classes.ObjectModels
 			StormworksTree TileTrees = new StormworksTree();
 			AddChild(TileTrees);
 			TileTrees.AttributeName = TileName + "_instances" + ".xml";
-			TileTrees.MeshPath = $"{GlobalVariables.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
+			TileTrees.MeshPath = $"{EditorPreferences.StormworksSteamDirectory}/rom/meshes/trees/fir_tree.mesh";
 			TileTrees.CreateEmptyArea();
 			TileTrees.LoadAllFromXML();
 

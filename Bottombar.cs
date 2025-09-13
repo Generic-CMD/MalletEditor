@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Bottombar : ColorRect
+public partial class Bottombar : VBoxContainer
 {
     Button BackButton;
     Button ContinueButton;

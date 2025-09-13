@@ -95,7 +95,7 @@ public partial class Flycamera : Camera3D
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
-			if (GlobalVariables.ActiveTool != Mallet.src.Enum.ToolType.Transform)
+			if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform)
 			{
 				return;
 			}
@@ -170,7 +170,7 @@ public partial class Flycamera : Camera3D
 
 		SelectedObjects = new List<Node3D>();
 		
-		Zoom = GlobalVariables.Zoom;
+		Zoom = EditorState.Zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
 		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
@@ -204,36 +204,7 @@ public partial class Flycamera : Camera3D
 
     public override void _Process(double delta)
     {
-		if (GlobalVariables.ActiveTool == Mallet.src.Enum.ToolType.Tree)
-		{
-			var MouseRayCall = MouseRay();
-
-            if ( MouseRayCall.Count == 0)
-            {
-				return;
-            }
-            Vector3 MouseRayPos = (Vector3)MouseRayCall["position"];
-            TreeTool.BrushObject.Position = MouseRayPos;
-			MultiMeshInstance3D TreeInstance = null;
-
-            Node3D Collider = (Node3D)MouseRayCall["collider"];
-
-			if (Collider.Name != "oceanPhys")
-			{
-                TreeInstance = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
-            }
-			
-			if (TreeInstance != null)
-			{
-				TreeTool.TargetTrees = TreeInstance;
-				if (Input.IsActionPressed("mouse_left") && IsProcessingUnhandledInput())
-				{
-                    TreeTool.RunToolFunction();
-                }
-			}
-        }
 		UpdateCamera(delta);
-
     }
 
 	private void UpdateCamera(double delta)
@@ -242,8 +213,8 @@ public partial class Flycamera : Camera3D
         if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
         {
             var mouseDelta = Input.GetLastMouseVelocity();
-			var CameraSpeedX = 0.01f * GlobalVariables.CameraXSens;
-            var CameraSpeedY = 0.009f * GlobalVariables.CameraYSens;
+			var CameraSpeedX = 0.01f * EditorPreferences.CameraXSens;
+            var CameraSpeedY = 0.009f * EditorPreferences.CameraYSens;
             var rot_x = -mouseDelta.X;
             var rot_y = -mouseDelta.Y;
 
@@ -257,7 +228,7 @@ public partial class Flycamera : Camera3D
         }
     }
 
-	private GodotCollections::Dictionary MouseRay()
+	public GodotCollections::Dictionary MouseRay()
 	{
 		var mousePos = GetViewport().GetMousePosition();
 		var rayLength = 100000;

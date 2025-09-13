@@ -41,7 +41,7 @@ public partial class Settingsctrl : Panel
         var jsonData = JsonSerializer.Deserialize<ConfigJSON>(jsonRaw);
         appdataEdit.Text = jsonData.swappdata;
         steamdataEdit.Text = jsonData.swsteamdata;
-        GlobalVariables.SteamAppFilepath = jsonData.swsteamdata;
+        EditorPreferences.StormworksSteamDirectory = jsonData.swsteamdata;
 
     }
     private void saved()

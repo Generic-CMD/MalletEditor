@@ -10,6 +10,5 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="src\Classes\Project\" />
-    <Folder Include="src\Static\" />
   </ItemGroup>
 </Project>

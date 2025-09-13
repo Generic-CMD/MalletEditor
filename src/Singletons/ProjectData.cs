@@ -40,7 +40,7 @@ namespace Mallet.src.Singletons
         {
             var filename = filepath.GetFile();
 
-            string ModBasePath = $@"{EditorPreferences.Instance.Data}/data/mods/{GlobalVariables.ActiveProjectName}/";
+            string ModBasePath = $@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/";
             var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
             if (file == null)
             {

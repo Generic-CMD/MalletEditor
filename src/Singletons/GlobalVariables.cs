@@ -7,15 +7,25 @@ namespace Mallet.src.Singletons
 {
     //TODO: Separate singletons into multiple
     //Editor preferences should probably be their own singleton
-    public static class GlobalVariables
+    public static class ProjectState
     {
+
+
+    }
+    public static class EditorState
+    {
+        public static List<String> LoadedTiles { get; set; } = new List<String>();
+        public static string ActiveProjectName { get; set; } = "";
+        public static ToolType ActiveTool { get; set; } = ToolType.Transform;
+        public static float Zoom { get; set; }
+    }
+
+    public static class EditorPreferences
+    {
+        public static string StormworksSteamDirectory { get; set; }
+        public static string StormworksAppDataDirectory { get; set; }
         public static float CameraXSens { get; set; } = 1;
         public static float CameraYSens { get; set; } = 1;
-        public static List<String> tilesCache { get; set; } = new List<String>();
-        public static float Zoom { get; set; }
-        public static string ActiveProjectName { get; set; } = "";
-        public static string SteamAppFilepath { get; set; }
-        public static string UserAppdataFilepath { get; set; }
-        public static ToolType ActiveTool { get; set; } = ToolType.Transform;
     }
+
 }

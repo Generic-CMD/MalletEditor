@@ -57,7 +57,7 @@ namespace Mallet.src.Classes.ObjectModels
             FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
             
 
-            string FullPath = $"{GlobalVariables.SteamAppFilepath}/rom/data/tiles/{AttributeName}";
+            string FullPath = $"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{AttributeName}";
 
             FullPath = FileCheckNode.CheckExistanceInMod(FullPath);
 

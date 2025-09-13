@@ -80,7 +80,7 @@ namespace Mallet.src.Classes.ObjectModels
 			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
 			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
   
-			LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
+			LoadMesh($"{EditorPreferences.StormworksSteamDirectory}/rom/{FilePath}");
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);
@@ -147,7 +147,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
             StormworksPhys phys = new();
             AddChild(phys);
-            string filepath = $"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}";
+            string filepath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{PhysFilePath}";
             phys.LoadFromFile(filepath);
             AssociateChildPhys(phys, filepath);
         }
@@ -163,7 +163,7 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				FilePath = editedItem.GetText(1);
 
-				LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
+				LoadMesh($"{EditorPreferences.StormworksSteamDirectory}/rom/{FilePath}");
 			}
 			else if (editedItem.GetIndex() == 2)
 			{
@@ -191,7 +191,7 @@ namespace Mallet.src.Classes.ObjectModels
 				{
                     StormworksPhys phys = new();
                     AddChild(phys);
-					string filepath = $"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}";
+					string filepath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{PhysFilePath}";
                     phys.LoadFromFile(filepath);
 					AssociateChildPhys(phys, filepath);
                 }

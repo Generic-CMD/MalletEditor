@@ -55,7 +55,7 @@ public partial class EditorSettingsControl : PanelContainer
     private void saved()
     {
         EditorTab.Visible = false;
-        GlobalVariables.CameraYSens = YSens;
-        GlobalVariables.CameraYSens = XSens;
+        EditorPreferences.CameraYSens = YSens;
+        EditorPreferences.CameraXSens = XSens;
     }
 }

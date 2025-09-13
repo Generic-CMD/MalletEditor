@@ -124,7 +124,7 @@ public partial class AddHandler : PopupMenu
                 StormworksMesh NewMesh = new();
                 SubjectTile.AddChild(NewMesh);
                 NewMesh.LoadMesh(path);
-                NewMesh.FilePath = Path.GetRelativePath($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/",path);
+                NewMesh.FilePath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/",path);
                 NewMesh.SeasonalFlag = SeasonalFlagType.None;
                 NewMesh.CreateCollider();
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
@@ -149,7 +149,7 @@ public partial class AddHandler : PopupMenu
         CreatedFileDialog.OkButtonText = "Select File";
         CreatedFileDialog.AddFilter(FileType);
 
-        CreatedFileDialog.CurrentDir = $"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/{PathRelativeToProject}";
+        CreatedFileDialog.CurrentDir = $"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/{PathRelativeToProject}";
 
         CreatedFileDialog.Visible = true;
 
