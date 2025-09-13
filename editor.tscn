@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://digbqxi02044g" path="res://EditorprojectJSONhandler.cs" id="1_3btpq"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
+[ext_resource type="Script" uid="uid://bi0owxmobhir4" path="res://src/Converters/FileInteractionCheck.cs" id="2_eqr3n"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
 [ext_resource type="Script" uid="uid://djcqvlh4o0ehy" path="res://Flycamera.cs" id="5_4s0cy"]
 [ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="5_4vdhj"]
@@ -47,14 +48,12 @@
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
-[ext_resource type="Material" uid="uid://bsdvv1srb2f1k" path="res://StormworksMaterials/Wireframe.tres" id="48_f8yt5"]
+[ext_resource type="Script" uid="uid://d0oguw53dns7r" path="res://src/Classes/Editor/PropertyMenu.cs" id="42_jlrdv"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.147673, 0.147672, 0.147671, 1)
-
-[sub_resource type="Theme" id="Theme_eqr3n"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kwc7g"]
 
@@ -105,6 +104,8 @@ corner_radius_bottom_left = 20
 [sub_resource type="Theme" id="Theme_gpw3a"]
 HBoxContainer/constants/separation = 4
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_31ivd"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpw3a"]
 bg_color = Color(0.329158, 0.329158, 0.329158, 1)
 corner_radius_top_left = 5
@@ -117,14 +118,6 @@ LineEdit/colors/caret_color = Color(0.95, 0.95, 0.95, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2p7y"]
 bg_color = Color(0.164706, 0.164706, 0.164706, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_3qshi"]
-top_radius = 1.0
-bottom_radius = 1.0
-height = 20.0
-radial_segments = 12
-cap_top = false
-cap_bottom = false
 
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
@@ -155,6 +148,10 @@ volumetric_fog_density = 0.0
 script = ExtResource("1_3btpq")
 metadata/_edit_horizontal_guides_ = [-229.0]
 
+[node name="FileInteractionCheck" type="Node" parent="."]
+script = ExtResource("2_eqr3n")
+metadata/_custom_type_script = "uid://bi0owxmobhir4"
+
 [node name="ActionManager" type="Node" parent="."]
 script = ExtResource("2_3qshi")
 metadata/_custom_type_script = "uid://dj26n07jaqhcu"
@@ -180,7 +177,6 @@ size_flags_vertical = 4
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/HeaderBar/HFlowContainer"]
 clip_contents = true
 layout_mode = 2
-theme = SubResource("Theme_eqr3n")
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/HeaderBar/HFlowContainer"]
@@ -492,51 +488,30 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
 [node name="PropertyMenu" type="Tree" parent="CanvasLayer/PropertyContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
+script = ExtResource("42_jlrdv")
 metadata/_custom_type_script = "uid://d0oguw53dns7r"
-
-[node name="ToolConfig" type="PanelContainer" parent="CanvasLayer"]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 608.0
-offset_right = -1487.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
-
-[node name="tooltitle" type="Label" parent="CanvasLayer/ToolConfig"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Tool In Use: NONE"
-
-[node name="LabelContainer" type="VBoxContainer" parent="CanvasLayer/ToolConfig"]
-custom_minimum_size = Vector2(350, 300)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-alignment = 1
 
 [node name="ToolContainer" type="Control" parent="CanvasLayer"]
 layout_mode = 3
-anchors_preset = 2
-anchor_top = 1.0
+anchor_top = 0.707
+anchor_right = 0.196
 anchor_bottom = 1.0
-offset_top = -91.0
-offset_right = 40.0
-offset_bottom = -51.0
+offset_left = -62.0
+offset_top = 203.44
+offset_right = -398.32
+offset_bottom = -73.0
 grow_vertical = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="TreeConfig" type="PanelContainer" parent="CanvasLayer/ToolContainer"]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 76.0
+offset_left = 135.0
 offset_top = -262.0
-offset_right = 359.0
+offset_right = 435.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
 
@@ -547,7 +522,7 @@ theme_override_colors/font_color = Color(0.517184, 0.517184, 0.517184, 1)
 text = "Tree Brush"
 horizontal_alignment = 1
 
-[node name="modes" type="VBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig"]
+[node name="settings" type="VBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -555,24 +530,28 @@ theme = SubResource("Theme_b2p7y")
 theme_override_constants/separation = 7
 alignment = 1
 
-[node name="container" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="buttons" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 layout_mode = 2
 theme = SubResource("Theme_gpw3a")
 alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/modes/container"]
+[node name="add" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/settings/buttons"]
 custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.662452, 0.662452, 0.662452, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_31ivd")
 text = "Add"
 
-[node name="Button2" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/modes/container"]
+[node name="erase" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/settings/buttons"]
 custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.662452, 0.662452, 0.662452, 1)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_31ivd")
 text = "Erase"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="strength" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -581,7 +560,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer"]
+[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/strength"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -589,7 +568,7 @@ theme_override_font_sizes/font_size = 11
 text = "Brush Strength"
 horizontal_alignment = 2
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer"]
+[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/strength"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -597,7 +576,7 @@ theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
 alignment = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="density" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -606,7 +585,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer2"]
+[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/density"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -614,7 +593,7 @@ theme_override_font_sizes/font_size = 11
 text = "Tree Density"
 horizontal_alignment = 2
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer2"]
+[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/density"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -622,7 +601,7 @@ theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
 alignment = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="min" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -631,7 +610,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer3"]
+[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/min"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -639,7 +618,7 @@ theme_override_font_sizes/font_size = 11
 text = "Min Tree Height"
 horizontal_alignment = 2
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer3"]
+[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/min"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -647,7 +626,7 @@ theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
 alignment = 2
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="max" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -656,7 +635,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer4"]
+[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/max"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -664,7 +643,7 @@ theme_override_font_sizes/font_size = 11
 text = "Max Tree Height"
 horizontal_alignment = 2
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer4"]
+[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/max"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -672,7 +651,7 @@ theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
 alignment = 2
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/modes"]
+[node name="size" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -681,7 +660,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer5"]
+[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/size"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -689,7 +668,7 @@ theme_override_font_sizes/font_size = 11
 text = "Brush Size"
 horizontal_alignment = 2
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/modes/HBoxContainer5"]
+[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/size"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -782,11 +761,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Tools" type="Node3D" parent="."]
-
-[node name="treepointer" type="MeshInstance3D" parent="Tools"]
-visible = false
-material_override = ExtResource("48_f8yt5")
-mesh = SubResource("CylinderMesh_3qshi")
 
 [node name="TreeBrush" type="Node3D" parent="Tools"]
 script = ExtResource("49_5i8rk")

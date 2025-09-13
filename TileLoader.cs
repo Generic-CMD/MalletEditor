@@ -13,7 +13,7 @@ public partial class TileLoader : Node3D
     public override void _Ready()
     {
 
-        List<string> SelectedTiles = GlobalVariables.tilesCache;
+        List<string> SelectedTiles = EditorState.LoadedTiles;
 
         foreach (string tileFilename in SelectedTiles)
         {

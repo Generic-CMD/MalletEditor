@@ -84,10 +84,10 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void LoadFromXML()
 		{
-			string path = $@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml";
-            XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
-            #region Load Tile Meshes
-            var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
+			string path = ProjectData.Instance.StormworksLocalPathExistsInMod($@"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
+			XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
+			#region Load Tile Meshes
+			var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
 			var prematurePhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh");
 			var allPhysicsElements = prematurePhysicsElements.ToList();
 			foreach (XElement MeshElement in allMeshElements)

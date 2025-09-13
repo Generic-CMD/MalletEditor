@@ -9,7 +9,7 @@ public partial class StartScreenOrbit : Camera3D
     public override void _Ready()
     {
         orbitparent = GetParent<Node3D>();
-        target = GetNode<Node3D>("/root/root/cameraMain/target");
+        target = GetNode<Node3D>("/root/Root/cameraMain/target");
     }
     public override void _PhysicsProcess(double delta)
     {

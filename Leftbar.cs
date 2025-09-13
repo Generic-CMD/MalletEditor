@@ -11,7 +11,7 @@ public partial class Leftbar : ColorRect
     public override void _Ready()
     {
    
-        tilesSelected = GlobalVariables.tilesCache;
+        tilesSelected =EditorState.LoadedTiles;
         txtLabel = GetNode<Label>("selectedtiles");
     }
     public override void _Process(double delta)

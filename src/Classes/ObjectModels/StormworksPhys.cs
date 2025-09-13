@@ -100,7 +100,7 @@ namespace Mallet.src.Classes.ObjectModels
             XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
             SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-            LoadFromFile($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
+            LoadFromFile($"{EditorPreferences.StormworksSteamDirectory}/rom/{FilePath}");
 
             XElement transformElement = element.Element("transform");
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);

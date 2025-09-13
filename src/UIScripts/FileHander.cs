@@ -35,12 +35,12 @@ public partial class FileHander : PopupMenu
                         continue;
                     }
                     XDocument GeneratedXDocument = SerializeStormworksObjectModels.SerializeTileToDefinition(Tile);
-                    File.WriteAllText($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/data/tiles/{Tile.Name}.xml", IntermediateTileXMLConverter.ToStormworksRepresentation(GeneratedXDocument));
+                    File.WriteAllText($@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/data/tiles/{Tile.Name}.xml", IntermediateTileXMLConverter.ToStormworksRepresentation(GeneratedXDocument));
 
                     XDocument GeneratedTreeDocument = SerializeStormworksObjectModels.SerializeTileTrees(Tile);
                     if (GeneratedTreeDocument != null)
                     {
-                        File.WriteAllText($@"{GlobalVariables.UserAppdataFilepath}/data/mods/{GlobalVariables.ActiveProjectName}/data/tiles/{Tile.Name}_instances.xml", IntermediateTileXMLConverter.ToStormworksRepresentation(GeneratedTreeDocument));
+                        File.WriteAllText($@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/data/tiles/{Tile.Name}_instances.xml", IntermediateTileXMLConverter.ToStormworksRepresentation(GeneratedTreeDocument));
                     }
                 }
                 return;

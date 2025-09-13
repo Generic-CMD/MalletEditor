@@ -12,7 +12,7 @@ public partial class RandomTileSelector : Node3D
     private string TileDirectory;
     public void SelectRandomTile()
     {
-        TileDirectory = $"{GlobalVariables.SteamAppFilepath}/rom/data/tiles";
+        TileDirectory = $"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles";
         string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");
         Random RandomClass = new Random();
         //TODO: goto is kind of bad practice, should probably just use a loop and continue; to select randomly.

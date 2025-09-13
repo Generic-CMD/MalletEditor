@@ -13,7 +13,7 @@ public partial class Tiletemplate : Panel
     public override void _Ready()
     {
 
-        tilesSelected = GlobalVariables.tilesCache;
+        tilesSelected = EditorState.LoadedTiles;
 
         button = (Button)GetNode("checkbutton");
         selectedrect = (ColorRect)GetNode("selectedrect");
