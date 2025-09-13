@@ -80,7 +80,7 @@ namespace Mallet.src.Converters
         }
         public static XDocument SerializeTileTrees(Node3D TileNode)
         {
-            StormworksTree TreeNode = TileNode.GetNodeOrNull<StormworksTree>("TileTrees");
+            StormworksTileTrees TreeNode = TileNode.GetNodeOrNull<StormworksTileTrees>("TileTrees");
             if (TreeNode == null)
             {
                 GD.Print($"No Tree Object Found for Tile {TileNode.Name}");

@@ -84,10 +84,10 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void LoadFromXML()
 		{
-			string path = ProjectData.Instance.StormworksLocalPathExistsInMod($@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
-			XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
-			#region Load Tile Meshes
-			var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
+			string path = $@"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml";
+            XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
+            #region Load Tile Meshes
+            var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
 			var prematurePhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh");
 			var allPhysicsElements = prematurePhysicsElements.ToList();
 			foreach (XElement MeshElement in allMeshElements)
@@ -106,11 +106,13 @@ namespace Mallet.src.Classes.ObjectModels
 					//TODO: PhysID==MeshPath+_phys?? Are ID and filename always coorelated??
 					if (PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(MeshElement, PhysElement))
 					{
-                        StormworksPhys NewPhys = new();
-                        NewMesh.AddChild(NewPhys);
-                        NewPhys.LoadFromXML(PhysElement);
-                        NewPhys.AddToGroup(Name);
-						NewMesh.AssociateChildPhys(NewPhys, PhysID);
+						StormworksPhys NewPhys = new()
+						{
+							Visible = false
+						};
+						NewMesh.AddChild(NewPhys);
+						NewPhys.LoadFromXML(PhysElement);
+						NewPhys.AddToGroup(Name);
 						GD.Print($"Matched Phys Object {PhysID} with Mesh Element {NewMesh.Name}");
 						allPhysicsElements.Remove(PhysElement);
 						break; //Should only have one phys match.
@@ -154,13 +156,17 @@ namespace Mallet.src.Classes.ObjectModels
 			#endregion
 
 			#region Load Tile Trees
-			StormworksTree TileTrees = new StormworksTree();
-			AddChild(TileTrees);
-			TileTrees.AttributeName = TileName + "_instances" + ".xml";
-			TileTrees.MeshPath = $"{GlobalVariables.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh";
-			TileTrees.CreateEmptyArea();
-			TileTrees.LoadAllFromXML();
-
+			//TODO: ERROR HANDLING
+			string treeInstanceFileName = TileName + "_instances" + ".xml";
+			string treeInstanceFilePath = $"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/data/tiles/{treeInstanceFileName}";
+			if (File.Exists(treeInstanceFilePath))
+			{
+				string treeMeshPath = ProjectData.Instance.StormworksLocalPathExistsInMod($"{GlobalVariables.SteamAppFilepath}/rom/meshes/trees/fir_tree.mesh");
+				ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
+				StormworksTileTrees TileTrees = new(treeMesh);
+				TileTrees.LoadFromXML(treeInstanceFilePath);
+				AddChild(TileTrees);
+			}
 			#endregion
 
 			#region Load Interactables
@@ -184,7 +190,6 @@ namespace Mallet.src.Classes.ObjectModels
 				NewEdit.LoadFromXML(EditElement);
 			}
 			#endregion
-
 		}
 		public XDocument SerializeToXML()
 		{
@@ -193,16 +198,21 @@ namespace Mallet.src.Classes.ObjectModels
 			foreach (IStormworksLike stormworksObject in GetTree().GetNodesInGroup(Name))
 			{
 				XElement stormworksObjectXML = stormworksObject.SerializeToXML();
-                if (stormworksObject.DefaultTransformSerialization)
-                {
-					Transform3D localizedTransform = stormworksObject.Transform.LocalizeTransformPositionTo(GlobalTransform);
+				if (stormworksObject.DefaultTransformSerialization)
+				{
+					//TODO: THIS MIGHT FUCK UP
+					Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
 					XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
 					stormworksObjectXML.Add(transformElement);
-                }
-                XElement rootForObject = definition.Element(stormworksObject.ElementType);
+				}
+				XElement rootForObject = definition.Element(stormworksObject.ElementType);
 				rootForObject.Add(stormworksObjectXML);
 			};
 			return tileXml;
+		}
+		public XDocument SerializeTrees()
+		{
+			throw new NotImplementedException();
 		}
 		private static bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
 		{

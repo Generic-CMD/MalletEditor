@@ -49,7 +49,6 @@ namespace Mallet.src.Classes.Editor
 		{
 			if (TopIndex > CurrentIndex) //We are adding a new action, so we need to fully clear the above actions.
             {
-				GD.Print("clearing");
 				//Clear up until (NOT INCLUDING) the current action.
 				for (int i = TopIndex; i > CurrentIndex; i--)
 				{
@@ -64,8 +63,6 @@ namespace Mallet.src.Classes.Editor
                 ClearAction(actionToClear);
             }
             CurrentIndex = TopIndex;
-			GD.Print(CurrentIndex);
-			GD.Print(Actions.Count);
 		}
 		public void UndoTo(int index)
 		{
@@ -78,7 +75,6 @@ namespace Mallet.src.Classes.Editor
 				throw new InvalidOperationException("Cannot undo if there is no action to undo.");
 			}
 			IEditorAction action = Actions[CurrentIndex];
-			GD.Print($"Undo Action: {action.Name}");
             action.Undo();
             CurrentIndex -= 1;
 		}
@@ -93,7 +89,6 @@ namespace Mallet.src.Classes.Editor
 				throw new InvalidOperationException("Cannot redo if there is no action to redo.");
             }
 			//Current index is the "dummy" action pointer.
-			GD.Print(CurrentIndex);
 			if (CurrentIndex == -1)
 			{
 				CurrentIndex = 0;
@@ -104,7 +99,6 @@ namespace Mallet.src.Classes.Editor
             }
             IEditorAction action = Actions[CurrentIndex];
             action.Redo();
-            GD.Print($"Redo Action: {CurrentIndex}");
         }
 	}
 }

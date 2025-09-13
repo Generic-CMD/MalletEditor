@@ -22,7 +22,6 @@ namespace Mallet.src.Converters
         }
         public static ArrayMesh FromFile(Stream fileStream)
         {
-            //TODO: use overloading instead of function chaining
             //TODO: Make typecasts based on Convert class.
             ArgumentNullException.ThrowIfNull(fileStream, nameof(fileStream));
             var positions = new List<Vector3>();

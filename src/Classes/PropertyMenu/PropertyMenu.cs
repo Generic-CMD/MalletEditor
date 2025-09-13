@@ -7,7 +7,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Mallet.src.Classes.Editor
+namespace Mallet.src.Classes.PropertyMenu
 {
 	/// <summary>
 	/// Basic tree for all selectable elements.
@@ -15,25 +15,32 @@ namespace Mallet.src.Classes.Editor
 	[GlobalClass]
 	public partial class PropertyMenu : Tree
 	{
-		Node3D Selected { get; set; }
-		private TreeItem Root;
-		private TreeItem BaseRoot;
-		private TreeItem SpecificRoot;
-		public EventHandler SpecificPropertiesEdited;
-		public override void _Ready()
+		private Callable ItemEditedCallable => Callable.From(() => HandleItemListEdit());
+		private event EventHandler ExtensionItemEdited;
+
+		public ISelectable Selected { get; private set; }
+		private IPropertyMenuExtension MenuExtension;
+
+		private TreeItem HiddenRoot;
+		private TreeItem GenericRoot;
+		private TreeItem ExtensionRoot;
+
+		public PropertyMenu()
 		{
 			Columns = 2;
 			Name = "PropertyMenu";
 			Visible = false;
-			Root = CreateItem();
-			Root.SetText(0,"Properties");
-			Root.SetSelectable(1, false);
+			HideRoot = true;
+		}
+		public override void _Ready()
+		{
+			HiddenRoot = CreateItem();
 
-			BaseRoot = Root.CreateChild();
-			BaseRoot.SetText(0,"Transforms");
+			GenericRoot = HiddenRoot.CreateChild();
+			GenericRoot.SetText(0,"Transforms");
 
-			var positionElement = BaseRoot.CreateChild(0);
-			var rotationElement = BaseRoot.CreateChild(1);
+			var positionElement = GenericRoot.CreateChild();
+			var rotationElement = GenericRoot.CreateChild();
 
 			positionElement.SetText(0, "Position");
 			positionElement.SetSelectable(1, false);
@@ -47,76 +54,61 @@ namespace Mallet.src.Classes.Editor
 			{
 				string componentElementName = componentElementNames[i];
 
-				GD.Print(componentElementName);
 				var positionComponentElement = positionElement.CreateChild();
 				positionComponentElement.SetText(0, componentElementName);
-				positionComponentElement.SetText(1, "0");
 				positionComponentElement.SetSelectable(0, false);
 				positionComponentElement.SetEditable(1, true);
 				
-
 				var rotationComponentElement = rotationElement.CreateChild();
 				rotationComponentElement.SetText(0, componentElementName);
-				rotationComponentElement.SetText(1, "0");
 				rotationComponentElement.SetSelectable(0, false);
 				rotationComponentElement.SetEditable(1, true);
 
 			}
-			Connect(SignalName.ItemEdited, Callable.From(() => HandleItemListEdit()));
+
+			Connect(SignalName.ItemEdited, ItemEditedCallable);
 		}
 		public override void _ExitTree()
 		{
-			ISelectable selected = Selected as ISelectable;
-			selected.LocalTransformChanged -= HandleLocalTransformUpdate;
+			Disconnect(SignalName.ItemEdited, ItemEditedCallable);
+			ClearPreviousSelected();
 		}
 		private void ClearPreviousSelected()
 		{
-			GD.Print($"Specific root is {SpecificRoot}");
-			GD.Print($"Selected is {Selected}");
-			Root.RemoveChild(SpecificRoot);
-			SpecificRoot = null;
-			ISelectable previousSelected = Selected as ISelectable;
-			previousSelected.LocalTransformChanged -= HandleLocalTransformUpdate;
-			SpecificPropertiesEdited -= previousSelected.HandleItemEdited;
+			if (Selected is not null)
+			{
+                Selected.LocalTransformChanged -= HandleLocalTransformUpdate;
+                ExtensionItemEdited -= MenuExtension.HandleItemEdited;
+            }
 			Selected = null;
+			MenuExtension = null;
 		}
-		public void Select(Node3D selectedObject)
+		public void Select(ISelectable selected)
 		{
 			if (Selected is not null)
 			{
 				ClearPreviousSelected();
-			}
+			}			
+			Selected = selected;
+			MenuExtension = selected.GetMenuExtension();
+			ExtensionItemEdited += MenuExtension.HandleItemEdited;
+			//TODO: EVENT HANDLER DETACHING
+			selected.LocalTransformChanged += HandleLocalTransformUpdate;
+			//Update object specific properties
+			UpdateBaseProperties(); //Update the tree with new selected object.
+            ExtensionRoot = HiddenRoot.CreateChild();
+            UpdateExtensionProperties();
 			Visible = true;
-			if (selectedObject is ISelectable selected)
-			{
-				Selected = selectedObject;
-				SpecificPropertiesEdited += selected.HandleItemEdited;
-				//TODO: EVENT HANDLER DETACHING
-				GD.Print(selectedObject.Name);
-				selected.LocalTransformChanged += HandleLocalTransformUpdate;
-				//Update object specific properties
-				TreeItem root = GetRoot();
-				SpecificRoot = root.CreateChild();
-				selected.GetPropertyTree(SpecificRoot);
-				UpdateBaseProperties(); //Update the tree with new selected object.
-			}
-			else
-			{
-				throw new ArgumentException("Selected object is not an ISelectable");
-			}
 		}
 		public void Deselect()
 		{
-			Visible = false;
-			ClearPreviousSelected();
+            ClearPreviousSelected();
+            Visible = false;
 		}
 		private void UpdateBaseProperties()
 		{
-			var root = GetRoot();
-
-			var basePropertiesRoot = root.GetChild(0);
-			var positionElement = basePropertiesRoot.GetChild(0);
-			var rotationElement = basePropertiesRoot.GetChild(1);
+			var positionElement = GenericRoot.GetChild(0);
+			var rotationElement = GenericRoot.GetChild(1);
 
 			Vector3 euler = Selected.Transform.Basis.GetEuler();
 			for (int i = 0; i < 3; i++)
@@ -128,6 +120,10 @@ namespace Mallet.src.Classes.Editor
 				rotationComponentElement.SetText(1, $"{euler[i] * 180f / float.Pi}");
 			}
 
+		}
+		private void UpdateExtensionProperties()
+		{
+			MenuExtension.GetPropertyExtension(ExtensionRoot);
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
@@ -152,12 +148,10 @@ namespace Mallet.src.Classes.Editor
 		{
             if (editedItem.GetParent().GetIndex() == 0)
             {
-                //Positions
                 HandlePositionItemListEdited(editedItem);
             }
             else
             {
-                //Rotations
                 HandleRotationItemListEdited(editedItem);
             }
         }
@@ -177,13 +171,12 @@ namespace Mallet.src.Classes.Editor
 				{
 					return;
 				}
-				if (parent == SpecificRoot)
+				if (parent == ExtensionRoot)
 				{
-					GD.Print(SpecificPropertiesEdited);
-					SpecificPropertiesEdited?.Invoke(editedItem, EventArgs.Empty);
+					ExtensionItemEdited?.Invoke(editedItem, EventArgs.Empty);
 					break;
 				}
-				else if (parent == BaseRoot)
+				else if (parent == GenericRoot)
 				{
 					HandleTransformsEdited(editedItem);
 					break;

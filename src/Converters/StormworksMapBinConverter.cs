@@ -31,6 +31,7 @@ namespace Mallet.src.Converters
             "#3d8d9f", //blue 2nd darker shade
             "#327985" //blue 3rd darker shade
         ];
+        //TODO: fix sea shade rendering
         private readonly static VertexLayerType[] RenderOrder = [
             VertexLayerType.SeaShade0,
             VertexLayerType.SeaShade1,
@@ -126,7 +127,7 @@ namespace Mallet.src.Converters
                 groupElement.SetAttribute("stroke", colorCode);
                 groupElement.SetAttribute("id", $"{vertexLayerType}");
                 defsElement.AppendChild(groupElement);
-                //todo: improve robustness, if vertexLayer doesnt exist for layerType let it be known.
+                //todo: improve robustness, if vertexLayer doesnt exist for layerType have handling for it.
                 foreach (MapBinTriangle triangle in vertexLayer.Triangles)
                 {
                     var element = svgDocument.CreateElement("polygon");

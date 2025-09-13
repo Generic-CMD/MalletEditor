@@ -1,3 +1,4 @@
+using Godot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,5 +9,7 @@ namespace Mallet.src.Abstract
 {
     public interface IPropertyMenuExtension
     {
+        public void GetPropertyExtension(TreeItem extensionRoot);
+        public void HandleItemEdited(object editedItemObject, EventArgs _e);
     }
 }

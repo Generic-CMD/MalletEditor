@@ -1,13 +1,8 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
-using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
@@ -16,52 +11,44 @@ namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksMesh : MeshInstance3D, IStormworksLike, ISelectable
 	{
-		//TODO: NORMALIZE THE ORDER OF PROPERTIES ON ISTORMWORKSLIKE OBJECTS
 		public event EventHandler LocalTransformChanged;
-		private Tree PropertyTree;
-		//TODO: Eventually some of these will be put into an IPropertyMenuExtension object to separate ui concerns.
-		public string FilePath { set; get; }
-		public string PhysFilePath { set; get; }
-		public StormworksPhys ChildPhysicsObject { set; get; }
-		public string ParentID { set; get; }
-		public bool HasPhys { set; get; }
-		public SeasonalFlagType SeasonalFlag { set; get; }
+		public string FilePath { get; set; }
+		public StormworksPhys ChildPhysicsObject { get; private set; }
+		public string ParentID { get; set; }
+		public bool HasPhys { get; private set; }
+		public SeasonalFlagType SeasonalFlag { get; set; }
 		public string ElementType { get; } = "meshes";
 		public bool DefaultTransformSerialization { get; } = true;
 		public bool IsSelectable { get; set; } = true;
 		public StormworksMesh()
 		{
+			AddToGroup(ElementType);
 			SetNotifyLocalTransform(true);
 		}
 		public override void _Notification(int what)
 		{
 			if (what == NotificationLocalTransformChanged)
 			{
-				LocalTransformChanged?.Invoke(this,EventArgs.Empty);
+				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
 			}
 		}
 		public XElement SerializeToXML()
 		{
 			return new XElement("mesh",
-				new XAttribute("id",Name),
-				ParentID != null? new XAttribute("parent_id",ParentID) : null,
-				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags",(int)SeasonalFlag) : null,
+				new XAttribute("id", Name),
+				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XAttribute("file_name", FilePath)
 			);
 		}
 		public void LoadMesh(string filePath)
 		{
+			FilePath = filePath;
 			FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
 			filePath = FileCheckNode.CheckExistanceInMod(filePath);
 			ArgumentNullException.ThrowIfNull(filePath, nameof(filePath));
 			Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
 		}
-		/// <summary>
-		/// Loads a StormworksMesh from the <Mesh> xml element.
-		/// This involves a lot of IO, particularly with the mesh loading, so it should be called from a thread.
-		/// LoadFromXML should only be called after the StormworksMesh has entered the scene tree.
-		/// </summary>
-		/// <param name="meshXML"></param>
 		public void LoadFromXML(XElement meshXML)
 		{
 
@@ -79,127 +66,40 @@ namespace Mallet.src.Classes.ObjectModels
 
 			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
 			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
-  
+
 			LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);
 		}
-		public void AssociateChildPhys(StormworksPhys physics, string physicsFilepath)
+		/// <summary>
+		/// Gets the parented StormworksPhys or Null if there isn't one.
+		/// </summary>
+		/// <returns>StormworksPhys | Null</returns>
+		public StormworksPhys GetAttachedPhys()
 		{
-			ChildPhysicsObject = physics;
-			PhysFilePath = physicsFilepath;
+			foreach (Node potentialPhys in GetChildren())
+			{
+				if (potentialPhys is StormworksPhys phys)
+				{
+					return phys;
+				}
+			}
+			return null;
 		}
-		public StormworksPhys CreateNewPhys()
-		{
-			StormworksPhys PhysObject = new StormworksPhys();
-			AddChild(PhysObject);
-			PhysObject.Visible = false;
-			ChildPhysicsObject = PhysObject;
-			HasPhys = true;
-			return PhysObject;
-		}
+		//TODO: Rename to GetCollider() and make that the functionality in ISelectable
 		public CollisionShape3D CreateCollider()
 		{
-			StaticBody3D StaticBody3D = new StaticBody3D();   
+			StaticBody3D StaticBody3D = new StaticBody3D();
 			CollisionShape3D MeshCollider = new CollisionShape3D();
 			MeshCollider.Shape = Mesh.CreateTrimeshShape();
 			AddChild(StaticBody3D);
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;
 		}
-		public void GetPropertyTree(TreeItem specificRoot)
+		public IPropertyMenuExtension GetMenuExtension()
 		{
-			specificRoot.SetText(0,"Mesh");
-
-			TreeItem MeshIdentifier = specificRoot.CreateChild(2);
-			MeshIdentifier.SetText(0, "ID");
-			MeshIdentifier.SetText(1, Name);
-			MeshIdentifier.SetEditable(1, true);
-
-			TreeItem MeshPather = specificRoot.CreateChild(3);
-			MeshPather.SetText(0, "Mesh Filepath");
-			MeshPather.SetText(1, FilePath);
-			MeshPather.SetEditable(1, true);
-
-			TreeItem PhysFilePather = specificRoot.CreateChild(4);
-			PhysFilePather.SetText(0, "Phys Filepath");
-			PhysFilePather.SetText(1, PhysFilePath);
-			PhysFilePather.SetEditable(1, true);
-
-			TreeItem PhysSettings = specificRoot.CreateChild(5);
-			PhysSettings.SetText(0, "Has Phys");
-
-			PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
-			PhysSettings.SetEditable(1, true);
-			PhysSettings.SetChecked(1, HasPhys);
-
-			TreeItem ParentIDSettings = specificRoot.CreateChild(6);
-			ParentIDSettings.SetText(0, "Parent ID");
-			ParentIDSettings.SetText(1, ParentID);
-			ParentIDSettings.SetEditable(1, true);
-
-			//PhysSettings.IsChecked(1);
-			PropertyTree = specificRoot.GetTree();
-
-		}
-		private void CreatePhys()
-		{
-            StormworksPhys phys = new();
-            AddChild(phys);
-            string filepath = $"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}";
-            phys.LoadFromFile(filepath);
-            AssociateChildPhys(phys, filepath);
-        }
-		public void HandleItemEdited(object editedItemObject, EventArgs _e)
-		{
-			
-			TreeItem editedItem = editedItemObject as TreeItem;
-			if (editedItem.GetIndex() == 0)
-			{
-				Name = editedItem.GetText(1);
-			}
-			else if (editedItem.GetIndex() == 1)
-			{
-				FilePath = editedItem.GetText(1);
-
-				LoadMesh($"{GlobalVariables.SteamAppFilepath}/rom/{FilePath}");
-			}
-			else if (editedItem.GetIndex() == 2)
-			{
-				PhysFilePath = editedItem.GetText(1);
-				if (ChildPhysicsObject != null)
-				{
-					RemoveChild(ChildPhysicsObject);
-					ChildPhysicsObject.QueueFree();
-				}
-
-            }
-			else if (editedItem.GetIndex() == 3)
-			{
-				bool isChecked = editedItem.IsChecked(1);
-				HasPhys = isChecked;
-				if (!HasPhys)
-				{
-					if (ChildPhysicsObject != null)
-					{
-						RemoveChild(ChildPhysicsObject);
-						ChildPhysicsObject.QueueFree();
-					}
-				}
-				else
-				{
-                    StormworksPhys phys = new();
-                    AddChild(phys);
-					string filepath = $"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}";
-                    phys.LoadFromFile(filepath);
-					AssociateChildPhys(phys, filepath);
-                }
-			}
-			else if (editedItem.GetIndex() == 4)
-			{
-				ParentID = editedItem.GetText(1);
-			}
+			return new MeshPropertyExtension(this);
 		}
 	}
 }

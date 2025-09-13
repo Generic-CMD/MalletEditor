@@ -46,7 +46,6 @@ namespace Mallet.src.Classes.ObjectModels
             }
         }
 
-
         public CollisionShape3D CreateCollider()
         {
             StaticBody3D StaticBody3D = new StaticBody3D();
@@ -74,6 +73,7 @@ namespace Mallet.src.Classes.ObjectModels
             Mesh = StormworksPhysConverter.FromFile(filepath);
             Name = filepath.GetFile();
         }
+        //TODO: REWRITE TO USE NODE GROUPS
         public override void _ExitTree()
         {
             ViewMenuHandler viewMenuHandler;

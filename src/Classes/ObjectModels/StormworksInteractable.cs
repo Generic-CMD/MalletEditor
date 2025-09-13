@@ -13,7 +13,7 @@ namespace Mallet.src.Classes.ObjectModels
         public string ParentID { get; set; }
         public string ID { get; set; }
         public string Label { get; set; }
-        public InteractableTypes InteractType { get; set; }
+        public InteractableType InteractType { get; set; }
         public string TargetObjectID { get; set; }
         public string ElementType { get; } = "interactables";
         public bool DefaultTransformSerialization { get; } = true;
@@ -57,12 +57,10 @@ namespace Mallet.src.Classes.ObjectModels
             TargetObjectID = element.Attribute("target_object_id")?.Value ?? null;
             Label = element.Attribute("label")?.Value ?? string.Empty;
             var InteractInt = int.Parse(element.Attribute("interact_type")?.Value ?? "0");
-            InteractType = (InteractableTypes)InteractInt;
+            InteractType = (InteractableType)InteractInt;
 
             var transform = element.Element("transform");
             var size = element.Element("size");
-
-            
 
             CreateInteractableRepresenative();
             CreateCollider();
@@ -77,7 +75,7 @@ namespace Mallet.src.Classes.ObjectModels
                 SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
                 TargetObjectID != null ? new XAttribute("target_object_id", TargetObjectID) : null,
                 Label != string.Empty ? new XAttribute("label", Label) : null,
-                InteractType != InteractableTypes.Mechanical ? new XAttribute("interact_type", (int)InteractType) : null,
+                InteractType != InteractableType.Mechanical ? new XAttribute("interact_type", (int)InteractType) : null,
                 new XElement("size",
                     new XAttribute("x", Scale.X),
                     new XAttribute("y", Scale.Y),
@@ -170,7 +168,7 @@ namespace Mallet.src.Classes.ObjectModels
                         break;
                     case (int)TreeTypes.interacttype:
                         GD.Print($"Edited Text: {editedText}");
-                        InteractType = (InteractableTypes)TreeItem.GetRange(1);
+                        InteractType = (InteractableType)TreeItem.GetRange(1);
 
                         break;
                 }

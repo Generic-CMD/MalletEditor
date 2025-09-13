@@ -31,11 +31,11 @@ namespace Mallet.src.Singletons
 		*/
 		public void LoadFromJson(string path)
 		{
-
-		}
+            throw new NotImplementedException();
+        }
 		public void SaveToJson(string path)
 		{
-
-		}
+            throw new NotImplementedException();
+        }
     }
 }

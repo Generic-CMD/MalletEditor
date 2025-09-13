@@ -21,9 +21,7 @@ namespace Mallet.src.Converters
         {
             //TODO: this is naive and will explode if the user includes anything of this naming convention in their files.
             //good enough for e3.
-
             string rawXml = File.ReadAllText(filepath);
-
             //HACK: This should be a regex.
             rawXml = rawXml.Replace("30=", "m30=").Replace("31=", "m31=").Replace("32=", "m32=");
             rawXml = rawXml.Replace("00=", "m00=");
@@ -37,19 +35,7 @@ namespace Mallet.src.Converters
             rawXml = rawXml.Replace("22=", "m22=");
 
             XDocument Xdoc = XDocument.Parse(rawXml);
-
             return Xdoc;
-
-
-            //var matrixAttributeMatches = Regex.Matches(rawTileString, @"\d\d=");
-            //string convertedTileString = rawTileString;
-            //foreach (Match matrixAttributeMatch in matrixAttributeMatches)
-            //{
-            //    convertedTileString = convertedTileString.Insert(matrixAttributeMatch.Index, "matrix");
-            //}
-            //var doc = new XmlDocument();
-            //doc.LoadXml(convertedTileString);
-
         }
         public static string ToStormworksRepresentation(XDocument InputDocument)
         {

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Mallet.src.Enum
 {
-    public enum InteractableTypes
+    public enum InteractableType
     { 
         Mechanical,
         Sleep,
