@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Godot;
 using Mallet.src.Singletons;
 
-public partial class Tiletemplate : Panel
+public partial class MalletSelectorTileObject : Panel
 {   
     
     Button button;

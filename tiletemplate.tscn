@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dfhbfkgdce75t"]
 
-[ext_resource type="Script" uid="uid://dl3apql53b0mb" path="res://Tiletemplate.cs" id="1_3gmuj"]
+[ext_resource type="Script" uid="uid://vxxi53a8dix7" path="res://src/TileSelectorScripts/MalletSelectorTileObject.cs" id="1_3gmuj"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_3gmuj"]
 

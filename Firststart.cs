@@ -5,18 +5,14 @@ using MSenv = System.Environment;
 using System.Text.Json;
 using System.IO;
 using System.Collections.Generic;
-public class ConfigJSON
-{
-    public string swappdata {  get; set; }
-    public string swsteamdata { get; set; }
-}
+using Mallet.src.Classes.Editor;
 public partial class Firststart : Control
 {
     //TODO: Naming convention
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
     Panel titleScreen;
-    LineEdit appdataEdit;   
-    LineEdit steamdataEdit;
+    LineEdit AppDataEdit;   
+    LineEdit SteamEdit;
     Button continueMallet;
     List<string> potentialSWpaths = new List<string>()
     {
@@ -32,35 +28,27 @@ public partial class Firststart : Control
     public override void _Ready()
     {
         titleScreen = GetNode<Panel>("Panel");
-        appdataEdit = titleScreen.GetNode<LineEdit>("adata_edit");
-        steamdataEdit = titleScreen.GetNode<LineEdit>("stdata_edit");
+        AppDataEdit = titleScreen.GetNode<LineEdit>("adata_edit");
+        SteamEdit = titleScreen.GetNode<LineEdit>("stdata_edit");
         continueMallet = titleScreen.GetNode<Button>("Button");
 
         continueMallet.Pressed += advanceButton;
 
-        appdataEdit.Text = @$"{MSenv.GetFolderPath(MSenv.SpecialFolder.ApplicationData)}\Stormworks";
+        AppDataEdit.Text = @$"{MSenv.GetFolderPath(MSenv.SpecialFolder.ApplicationData)}\Stormworks";
         foreach (string s in potentialSWpaths)
         {   
             if (Directory.Exists(s))
             {
-                steamdataEdit.Text = s;
+                SteamEdit.Text = s;
             }
         }
 
     }
     private void advanceButton()
     {
-        
-        var configJSON = new ConfigJSON()
-        {
-            swappdata = appdataEdit.Text,
-            swsteamdata = steamdataEdit.Text
-        };
-        string serializedJSON = JsonSerializer.Serialize(configJSON);
-        File.Create(configDir).Close();
-        File.WriteAllText(configDir,serializedJSON);
-        Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://MapBinCache"));
+        MalletConfigJSONManager.CreateConfigJSON();
+        MalletConfigJSONManager.SaveToConfigJSON(AppDataEdit.Text, SteamEdit.Text);
         GetTree().ChangeSceneToFile("res://Start.tscn");
-
+        Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://MapBinCache"));
     }
 }

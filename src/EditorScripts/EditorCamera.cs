@@ -7,7 +7,7 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 using GodotCollections = Godot.Collections;
 
-public partial class Flycamera : Camera3D
+public partial class EditorCamera : Camera3D
 {
 	private PropertyMenu PropertyMenu;
 	private MeshInstance3D targetSphere;

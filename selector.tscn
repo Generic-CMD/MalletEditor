@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://badfyteq08uge"]
 
-[ext_resource type="Script" uid="uid://ehubeu1nvofi" path="res://src/UIScripts/SelectorScreen/MalletTileSelector.cs" id="1_sqkg4"]
-[ext_resource type="Script" uid="uid://by6kkx1lmf38q" path="res://Bottombar.cs" id="2_f82ba"]
+[ext_resource type="Script" uid="uid://bf7fl7mlh7v2b" path="res://src/TileSelectorScripts/MalletTileSelectController.cs" id="1_pl5vu"]
+[ext_resource type="Script" uid="uid://2ymr3tlreadm" path="res://src/TileSelectorScripts/SceneController.cs" id="3_sqkg4"]
 [ext_resource type="Script" uid="uid://bi0owxmobhir4" path="res://src/Converters/FileInteractionCheck.cs" id="4_sqkg4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pl5vu"]
@@ -18,7 +18,7 @@ grow_vertical = 2
 pivot_offset = Vector2(-1205, 1539)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("1_sqkg4")
+script = ExtResource("1_pl5vu")
 metadata/_edit_use_anchors_ = true
 
 [node name="FileInteractionCheck" type="Node" parent="."]
@@ -78,7 +78,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 theme_override_constants/separation = 50
-script = ExtResource("2_f82ba")
+script = ExtResource("3_sqkg4")
 
 [node name="backbutton" type="Button" parent="PanelContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 75)

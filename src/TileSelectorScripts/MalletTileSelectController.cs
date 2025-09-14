@@ -8,7 +8,7 @@ using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
-public partial class MalletTileSelector : Control
+public partial class MalletTileSelectController : Control
 {
     public enum SelectorTabs
     {
@@ -359,7 +359,7 @@ public partial class MalletTileSelector : Control
             if (selectionRect.Intersects(childRect))
             {
                 Button button = child.GetNode<Button>("checkbutton");
-                Tiletemplate InstancedTile = (Tiletemplate)child;
+                MalletSelector InstancedTile = (MalletSelector)child;
                 InstancedTile.buttonpressed();
                 if (button.ButtonPressed)
                 {

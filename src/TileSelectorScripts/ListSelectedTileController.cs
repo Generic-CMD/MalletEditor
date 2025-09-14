@@ -3,7 +3,7 @@ using Mallet.src.Singletons;
 using System;
 using System.Collections.Generic;
 
-public partial class Leftbar : ColorRect
+public partial class ListSelectedTileController : ColorRect
 {
 
     private List<string> tilesSelected;
