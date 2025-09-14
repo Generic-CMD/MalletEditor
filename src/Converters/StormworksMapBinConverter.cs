@@ -5,11 +5,8 @@ using Mallet.src.Extensions;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Mallet.src.Exceptions;
 using System.Xml;
+using Mallet.src.Exceptions.Converter;
 
 namespace Mallet.src.Converters
 {
@@ -75,7 +72,7 @@ namespace Mallet.src.Converters
                     UInt16 indexCount = reader.ReadUInt16();
                     if ((float)indexCount / 3 % 1 != 0)
                     {
-                        throw new CorruptFormatException(BinMarker,"index count is not divisible by 3. (bin)");
+                        throw new CorruptFormatException();
                     }
                     int triangleCount = indexCount / 3;
                     var triangles = new List<MapBinTriangle>();

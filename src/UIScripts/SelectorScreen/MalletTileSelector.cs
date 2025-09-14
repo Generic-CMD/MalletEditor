@@ -190,7 +190,7 @@ public partial class MalletTileSelector : Control
         {
             throw new FileNotFoundException(nameof(CachedBinsDirectory));
         }
-        var PotentialModBinPath = ProjectData.Instance.StormworksLocalPathExistsInMod(QueuedBins.Value);
+        var PotentialModBinPath = ProjectResourceResolver.FilePathExistsInMod(QueuedBins.Value);
         var ConditionalCachedWebPFilePath = $"{CachedBinsDirectory}/{ConditionalWebPFile}";
         if (!(QueuedBins.Value == PotentialModBinPath))
         {

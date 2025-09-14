@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Mallet.src.Exceptions;
 using Mallet.src.Extensions;
+using Mallet.src.Exceptions.Converter;
 
 namespace Mallet.src.Converters
 {
@@ -25,7 +25,7 @@ namespace Mallet.src.Converters
                 char[] fileTypeMarker = binaryReader.ReadChars(4);
                 if (!fileTypeMarker.SequenceEqual(PhysMarker.ToCharArray()))
                 {
-                    throw new IncorrectFormatException(PhysMarker);
+                    throw new IncorrectFormatException();
                 }
 
                 //Header 0
@@ -47,7 +47,7 @@ namespace Mallet.src.Converters
                         int index = (int)binaryReader.ReadUInt32();
                         if (index > vertexCount)
                         {
-                            throw new CorruptFormatException(PhysMarker,$"Invalid index ({index} > {vertexCount}) for phys.");
+                            throw new CorruptFormatException();
                         }
                         indices.Add(index);
                     }

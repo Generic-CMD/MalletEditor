@@ -1,88 +1,89 @@
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Exceptions.Mesh;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 using System;
-using System.Xml.Linq;
+using System.IO;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
-    public class MeshPropertyExtension : IPropertyMenuExtension
-    {
-        private readonly StormworksMesh AttachedMesh;
-        public MeshPropertyExtension(StormworksMesh attachedMesh)
-        {
-            AttachedMesh = attachedMesh;
-        }
-        public void GetPropertyExtension(TreeItem extensionRoot)
-        {
-            extensionRoot.SetText(0, "Mesh");
+	public class MeshPropertyExtension : IPropertyMenuExtension
+	{
+		private enum ExtensionRootChildren
+		{
+			MeshId = 0,
+			Filepath = 1,
+			HasPhys = 2
+		}
+		private readonly StormworksMesh AttachedMesh;
+		public MeshPropertyExtension(StormworksMesh attachedMesh)
+		{
+			AttachedMesh = attachedMesh;
+		}
+		public void GetPropertyExtension(TreeItem extensionRoot)
+		{
+			extensionRoot.SetText(0, "Mesh");
 
-            TreeItem MeshIdentifier = extensionRoot.CreateChild();
-            MeshIdentifier.SetText(0, "ID");
-            MeshIdentifier.SetText(1, AttachedMesh.Name);
-            MeshIdentifier.SetEditable(1, true);
+			TreeItem MeshIdentifier = extensionRoot.CreateChild();
+			MeshIdentifier.SetText(0, "ID");
+			MeshIdentifier.SetText(1, AttachedMesh.Name);
+			MeshIdentifier.SetEditable(1, true);
 
-            TreeItem MeshPather = extensionRoot.CreateChild();
-            MeshPather.SetText(0, "Mesh Filepath");
-            MeshPather.SetText(1, AttachedMesh.FilePath);
-            MeshPather.SetEditable(1, true);
+			TreeItem MeshPather = extensionRoot.CreateChild();
+			MeshPather.SetText(0, "Mesh Filepath");
+			MeshPather.SetText(1, AttachedMesh.RomPath);
+			MeshPather.SetEditable(1, true);
 
-            TreeItem PhysSettings = extensionRoot.CreateChild();
-            PhysSettings.SetText(0, "Has Phys");
-            PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
-            PhysSettings.SetEditable(1, true);
-            PhysSettings.SetChecked(1, AttachedMesh.HasPhys);
-        }
-        public void HandleItemEdited(object extensionItemObject, EventArgs _)
-        {
-            TreeItem editedItem = extensionItemObject as TreeItem;
-            if (editedItem.GetIndex() == 0)
-            {
-                AttachedMesh.Name = editedItem.GetText(1);
-            }
-            else if (editedItem.GetIndex() == 1)
-            {
-                //TODO: Figure out filepath vs filename EVERYWHERE
-                AttachedMesh.FilePath = editedItem.GetText(1);
+			TreeItem PhysSettings = extensionRoot.CreateChild();
+			PhysSettings.SetText(0, "Has Phys");
+			PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			PhysSettings.SetEditable(1, true);
+			if (AttachedMesh.GetAttachedPhys() is not null)
+			{
+				PhysSettings.SetChecked(1, true);
+			}
+		}
+		public void HandleItemEdited(object extensionItemObject, EventArgs _)
+		{
+			TreeItem editedItem = extensionItemObject as TreeItem;
+			int index = editedItem.GetIndex();
+			switch ((ExtensionRootChildren)index)
+			{
+				case ExtensionRootChildren.MeshId:
+                    AttachedMesh.Name = editedItem.GetText(1);
+                    break;
+				case ExtensionRootChildren.Filepath:
+                    string newFilePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{editedItem.GetText(1)}";
+                    newFilePath = ProjectResourceResolver.FilePathExistsInMod(newFilePath);
+                    if (!File.Exists(newFilePath))
+                    {
+                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH");
+                    }
+                    try
+                    {
+                        AttachedMesh.LoadMesh(newFilePath);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH");
+                    }
+                    break;
+				case ExtensionRootChildren.HasPhys:
+                    if (editedItem.IsChecked(1))
+                    {
+                        //Attach phys???
 
-                AttachedMesh.LoadMesh($"{EditorPreferences.Instance.Data.StormworksSteamDirectory}/rom/{AttachedMesh.FilePath}");
-            }
-            /*            else if (editedItem.GetIndex() == 2)
-                        {
-                            PhysFilePath = editedItem.GetText(1);
-                            if (ChildPhysicsObject != null)
-                            {
-                                RemoveChild(ChildPhysicsObject);
-                                ChildPhysicsObject.QueueFree();
-                            }
-
-                        }
-                        else if (editedItem.GetIndex() == 3)
-                        {
-                            bool isChecked = editedItem.IsChecked(1);
-                            HasPhys = isChecked;
-                            if (!HasPhys)
-                            {
-                                if (ChildPhysicsObject != null)
-                                {
-                                    RemoveChild(ChildPhysicsObject);
-                                    ChildPhysicsObject.QueueFree();
-                                }
-                            }
-                            else
-                            {
-                                StormworksPhys phys = new();
-                                AddChild(phys);
-                                string filepath = $"{GlobalVariables.SteamAppFilepath}/rom/{PhysFilePath}";
-                                phys.LoadFromFile(filepath);
-                                AssociateChildPhys(phys, filepath);
-                            }
-                        }
-                        else if (editedItem.GetIndex() == 4)
-                        {
-                            ParentID = editedItem.GetText(1);
-                        }*/
-        }
-    }
+                    }
+                    else
+                    {
+                        //Detach phys
+                        StormworksPhys attachedPhys = AttachedMesh.GetAttachedPhys();
+                    }
+                    break;
+			}
+		}
+		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
+	}
 }
