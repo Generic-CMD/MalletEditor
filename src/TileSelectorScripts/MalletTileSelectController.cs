@@ -359,7 +359,7 @@ public partial class MalletTileSelectController : Control
             if (selectionRect.Intersects(childRect))
             {
                 Button button = child.GetNode<Button>("checkbutton");
-                MalletSelector InstancedTile = (MalletSelector)child;
+                MalletSelectorTileObject InstancedTile = (MalletSelectorTileObject)child;
                 InstancedTile.buttonpressed();
                 if (button.ButtonPressed)
                 {

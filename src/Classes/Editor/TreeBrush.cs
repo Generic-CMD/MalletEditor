@@ -108,7 +108,7 @@ namespace Mallet.src.Classes.Editor
         #endregion
         public void MoveBrushArea()
         {
-            var camera = GetViewport().GetCamera3D() as Flycamera;
+            var camera = GetViewport().GetCamera3D() as EditorCamera;
             var raycast = camera.MouseRay();
             if (raycast.Count == 0)
             {

@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Windows.Forms.Design;
 using Godot;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
 
@@ -57,8 +58,8 @@ public partial class Start : Control
         {
             var rawJson = File.ReadAllText(configDir);
             var JSONread = JsonSerializer.Deserialize<ConfigJSON>(rawJson);
-            AppDataDirectory = JSONread.swappdata;
-            EditorPreferences.StormworksSteamDirectory = JSONread.swsteamdata;
+            AppDataDirectory = JSONread.SWAppDataDirectory;
+            EditorPreferences.StormworksSteamDirectory = JSONread.SWSteamDirectory;
             EditorPreferences.StormworksAppDataDirectory  = AppDataDirectory;
         }
 
@@ -122,11 +123,10 @@ public partial class Start : Control
             CreateDirectory(ProjectDir);
             var NewProjJson = File.Create(@$"{ProjectDir}\project.json");
             NewProjJson.Close();
-            var newJsonTemplate = new ProjectJSONProperties()
+            var newJsonTemplate = new ProjectJSON()
             {
                 LastSelectedTiles = [],
                 TilesSelectedEver = [],
-                FirstLaunch = false
             };
 
             File.WriteAllText(@$"{ProjectDir}\project.json",JsonSerializer.Serialize(newJsonTemplate));

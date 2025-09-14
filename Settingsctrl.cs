@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 using Godot;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 
 public partial class Settingsctrl : Panel
@@ -39,17 +40,18 @@ public partial class Settingsctrl : Panel
         }
         var jsonRaw = File.ReadAllText(configDir);
         var jsonData = JsonSerializer.Deserialize<ConfigJSON>(jsonRaw);
-        appdataEdit.Text = jsonData.swappdata;
-        steamdataEdit.Text = jsonData.swsteamdata;
-        EditorPreferences.StormworksSteamDirectory = jsonData.swsteamdata;
+        appdataEdit.Text = jsonData.SWAppDataDirectory;
+        steamdataEdit.Text = jsonData.SWSteamDirectory;
+        EditorPreferences.StormworksSteamDirectory = jsonData.SWSteamDirectory;
 
     }
+    //TODO: Convert to use JSON static class
     private void saved()
     {
         var configJSON = new ConfigJSON()
         {
-            swappdata = appdataEdit.Text,
-            swsteamdata = steamdataEdit.Text
+            SWAppDataDirectory = appdataEdit.Text,
+            SWSteamDirectory = steamdataEdit.Text
         };
 
         var jsonSerial = JsonSerializer.Serialize(configJSON);

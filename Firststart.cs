@@ -46,8 +46,8 @@ public partial class Firststart : Control
     }
     private void advanceButton()
     {
-        MalletConfigJSONManager.CreateConfigJSON();
-        MalletConfigJSONManager.SaveToConfigJSON(AppDataEdit.Text, SteamEdit.Text);
+        MalletConfigJSONManager.CreateEmptyJSON();
+        MalletConfigJSONManager.SerializeJSON(AppDataEdit.Text, SteamEdit.Text);
         GetTree().ChangeSceneToFile("res://Start.tscn");
         Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://MapBinCache"));
     }
