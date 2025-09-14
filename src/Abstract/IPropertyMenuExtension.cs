@@ -11,5 +11,6 @@ namespace Mallet.src.Abstract
     {
         public void GetPropertyExtension(TreeItem extensionRoot);
         public void HandleItemEdited(object editedItemObject, EventArgs _e);
+        public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex);
     }
 }

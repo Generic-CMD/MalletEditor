@@ -5,6 +5,8 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Exceptions.Converter;
+using Mallet.src.Exceptions.Mesh;
 using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
@@ -12,11 +14,11 @@ namespace Mallet.src.Classes.ObjectModels
 	public partial class StormworksMesh : MeshInstance3D, IStormworksLike, ISelectable
 	{
 		public event EventHandler LocalTransformChanged;
-		public string FilePath { get; set; }
+		public string RomPath { get; set; }
 		public StormworksPhys ChildPhysicsObject { get; private set; }
 		public string ParentID { get; set; }
 		public bool HasPhys { get; private set; }
-		public SeasonalFlagType SeasonalFlag { get; set; }
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public string ElementType { get; } = "meshes";
 		public bool DefaultTransformSerialization { get; } = true;
 		public bool IsSelectable { get; set; } = true;
@@ -38,16 +40,28 @@ namespace Mallet.src.Classes.ObjectModels
 				new XAttribute("id", Name),
 				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
 				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
-				new XAttribute("file_name", FilePath)
+				new XAttribute("file_name", RomPath)
 			);
 		}
+		//Note: responsibility of path resolving now falls on the caller.
 		public void LoadMesh(string filePath)
 		{
-			FilePath = filePath;
-			FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
-			filePath = FileCheckNode.CheckExistanceInMod(filePath);
-			ArgumentNullException.ThrowIfNull(filePath, nameof(filePath));
-			Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
+			try
+			{
+				//TODO: GlobalizePath???
+				Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
+			}
+			catch (Exception ConvertMeshException)
+			{
+				if (ConvertMeshException is CorruptFormatException)
+				{
+					throw new LoadMeshException(filePath,"The provided mesh file is corrupt.");
+				}
+				else if (ConvertMeshException is IncorrectFormatException)
+				{
+					throw new LoadMeshException(filePath, "The provided file is not a mesh.");
+				}
+			}
 		}
 		public void LoadFromXML(XElement meshXML)
 		{
@@ -58,7 +72,7 @@ namespace Mallet.src.Classes.ObjectModels
 			Name = meshIdAttribute.Value;
 
 			XAttribute pathAttribute = meshXML.Attribute("file_name");
-			FilePath = pathAttribute.Value;
+			RomPath = pathAttribute.Value;
 
 			XAttribute parent_id = meshXML.Attribute("parent_id");
 			ParentID = parent_id?.Value ?? null;
@@ -67,7 +81,7 @@ namespace Mallet.src.Classes.ObjectModels
 			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
 			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
   
-			LoadMesh($"{EditorPreferences.StormworksSteamDirectory}/rom/{FilePath}");
+			LoadMesh($"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}");
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);

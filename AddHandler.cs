@@ -5,6 +5,7 @@ using Godot;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 
 public partial class AddHandler : PopupMenu
 {
@@ -118,13 +119,15 @@ public partial class AddHandler : PopupMenu
 
     private void CreatedDialogPathSelected(string path)
     {
+        //TODO: If file exists outside of the project directory it needs to be copied (give notice to user)
+        string projectPath = ProjectResourceResolver.FilePathExistsInMod(path);
         switch (SelectedOption)
         {
             case (int)AddType.Mesh:
                 StormworksMesh NewMesh = new();
                 SubjectTile.AddChild(NewMesh);
                 NewMesh.LoadMesh(path);
-                NewMesh.FilePath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/",path);
+                NewMesh.RomPath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/",path);
                 NewMesh.SeasonalFlag = SeasonalFlagType.None;
                 NewMesh.CreateCollider();
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;

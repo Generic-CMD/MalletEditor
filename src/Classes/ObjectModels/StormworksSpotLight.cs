@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -154,79 +155,15 @@ namespace Mallet.src.Classes.ObjectModels
 			SubMesh = RepresentitiveMesh;
 			AddChild(RepresentitiveMesh);
 		}
-		public void GetPropertyTree(TreeItem root)
-		{
-			root.SetText(0, "Spot Light");
-
-			TreeItem LightIdentifier = root.CreateChild();
-			LightIdentifier.SetText(0, "ID");
-			LightIdentifier.SetText(1, Name);
-			LightIdentifier.SetEditable(1, true);
-
-			TreeItem TreeRange = root.CreateChild();
-			TreeRange.SetText(0, "Range");
-			TreeRange.SetText(1, LightRange.ToString());
-			TreeRange.SetEditable(1, true);
-
-			TreeItem TreeFOV = root.CreateChild();
-			TreeFOV.SetText(0, "FOV");
-			TreeFOV.SetText(1, LightFOV.ToString());
-			TreeFOV.SetEditable(1, true);
-
-			TreeItem TreeColor = root.CreateChild();
-			TreeColor.SetText(0, "Light Color");
-			TreeColor.SetText(1, LightColor.ToHtml(false));
-
-			TreeColor.SetEditable(1, true);
-		}
-
-		private enum SpotlightProperties
-		{
-			ID,
-			Range,
-			FOV,
-			Color
-
-		}
-		private void RecreateLight()
+		public void GenerateRepresentation()
 		{
 			CreateLightRepresentation();
 			UpdateLight();
 			CreateCollider();
 		}
-		public void HandleItemEdited(object editedItemObject, EventArgs _e)
+		public IPropertyMenuExtension GetMenuExtension()
 		{
-			
-			var TreeEdited = editedItemObject as TreeItem;
-			var TextValue = TreeEdited.GetText(1);
-			var EditedID = TreeEdited.GetIndex();
-
-			switch (EditedID) {
-				case (int)SpotlightProperties.ID:
-					Name = TextValue;
-					break;
-				case (int)SpotlightProperties.Range:
-					LightRange = float.Parse(TextValue);
-					break;
-				case (int)SpotlightProperties.FOV:
-					LightFOV = float.Parse(TextValue);
-					break;
-				case (int)SpotlightProperties.Color:
-					if (Color.HtmlIsValid(TextValue))
-					{
-						LightColor = Color.FromHtml(TextValue);
-					}
-					else
-					{
-						TreeEdited.SetText(1, LightColor.ToHtml(false));
-					}
-
-					break;
-			}
-			RecreateLight();
-
-
+			return new SpotLightPropertyExtension(this);
 		}
-
 	}
 }

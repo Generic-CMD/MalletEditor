@@ -4,6 +4,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Singletons;
 using GodotCollections = Godot.Collections;
 
@@ -125,7 +126,7 @@ public partial class EditorCamera : Camera3D
 						DeselectAllObjects();
 					}
 
-					PropertyMenu.Select(StormworksObject);
+					PropertyMenu.Select(SelectableObject);
 					GizmoInstance.Select(StormworksObject);
 					SelectedObjects.Add(StormworksObject);
 					GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");

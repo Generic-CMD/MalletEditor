@@ -7,6 +7,7 @@ using Mallet.src.Classes.Mesh;
 using Mallet.src.Extensions;
 using Mallet.src.Exceptions;
 using Mallet.src.Enum;
+using Mallet.src.Exceptions.Converter;
 
 namespace Mallet.src.Converters
 {
@@ -36,7 +37,7 @@ namespace Mallet.src.Converters
 
                 if (!fileMarker.SequenceEqual(MeshMarker.ToCharArray()))
                 {
-                    throw new IncorrectFormatException(MeshMarker);
+                    throw new IncorrectFormatException();
                 }
                 //Seek past Header0 and Header1
                 reader.BaseStream.Seek(4, SeekOrigin.Current);
@@ -60,7 +61,7 @@ namespace Mallet.src.Converters
                     
                     if (index > vertexCount)
                     {
-                        throw new CorruptFormatException(MeshMarker,$"Mesh Index out of Bounds, {index} > {vertexCount}");
+                        throw new CorruptFormatException();
                     }
                     indices.Add((int)index);
                 }
@@ -75,7 +76,7 @@ namespace Mallet.src.Converters
 
                     if ((float)indexBufferLength / 3 % 1 != 0)
                     {
-                        throw new CorruptFormatException(MeshMarker,$"index buffer length: {indexBufferLength} is not divisible by 3.");
+                        throw new CorruptFormatException();
                     }
 
                     //Header 2
@@ -85,7 +86,7 @@ namespace Mallet.src.Converters
                     ShaderType? shader = (ShaderType)shaderId;
                     if (!shader.HasValue)
                     {
-                        throw new CorruptFormatException(MeshMarker,$"ShaderId ${shaderId} was invalid.");
+                        throw new CorruptFormatException();
                     }
 
                     //Misc headers
@@ -94,7 +95,7 @@ namespace Mallet.src.Converters
                     UInt16 nameLengthBytes = reader.ReadUInt16();
                     if (nameLengthBytes > 1000)
                     {
-                        throw new CorruptFormatException(MeshMarker,$"Submesh name length corrupt. Length {nameLengthBytes}");
+                        throw new CorruptFormatException();
                     }
 
                     char[] nameBytes = reader.ReadChars(nameLengthBytes);

@@ -1,8 +1,7 @@
-[gd_scene load_steps=78 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=77 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_31ivd"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
-[ext_resource type="Script" uid="uid://bi0owxmobhir4" path="res://src/Converters/FileInteractionCheck.cs" id="2_eqr3n"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="4_00gtv"]
 [ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="5_4vdhj"]
 [ext_resource type="Texture2D" uid="uid://5seoh277tlju" path="res://icons/save_icon.svg" id="5_f2bxa"]
@@ -17,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://5gabrq7ond7w" path="res://icons/omni_icon.svg" id="9_00gtv"]
 [ext_resource type="Texture2D" uid="uid://cr0tm1alc4vxl" path="res://icons/redo_icon.svg" id="9_6i2yb"]
 [ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://mallet_dark.png" id="9_7py46"]
-[ext_resource type="Script" uid="uid://ci2cpcg20xl3u" path="res://TileLoader.cs" id="10_3btpq"]
 [ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="10_4vdhj"]
 [ext_resource type="Texture2D" uid="uid://dr5q7gneds2lw" path="res://icons/history_icon.svg" id="10_5kx52"]
 [ext_resource type="Texture2D" uid="uid://ddvia27v3hity" path="res://icons/settings_icon.svg" id="10_31ivd"]
@@ -47,7 +45,8 @@
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
-[ext_resource type="Script" uid="uid://d0oguw53dns7r" path="res://src/Classes/Editor/PropertyMenu.cs" id="42_jlrdv"]
+[ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="42_jlrdv"]
+[ext_resource type="Script" uid="uid://442jofa28phn" path="res://src/Classes/ObjectModels/StormworksScene.cs" id="48_eqr3n"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="49_31ivd"]
@@ -147,10 +146,6 @@ volumetric_fog_density = 0.0
 [node name="Root" type="Node3D"]
 script = ExtResource("1_31ivd")
 metadata/_edit_horizontal_guides_ = [-229.0]
-
-[node name="FileInteractionCheck" type="Node" parent="."]
-script = ExtResource("2_eqr3n")
-metadata/_custom_type_script = "uid://bi0owxmobhir4"
 
 [node name="ActionManager" type="Node" parent="."]
 script = ExtResource("2_3qshi")
@@ -489,7 +484,6 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
 script = ExtResource("42_jlrdv")
-metadata/_custom_type_script = "uid://d0oguw53dns7r"
 
 [node name="ToolContainer" type="Control" parent="CanvasLayer"]
 layout_mode = 3
@@ -768,6 +762,15 @@ metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
 
 [node name="Environment" type="Node3D" parent="."]
 
+[node name="StormworksScene" type="Node3D" parent="Environment"]
+script = ExtResource("48_eqr3n")
+metadata/_custom_type_script = "uid://442jofa28phn"
+
+[node name="ocean" type="MeshInstance3D" parent="Environment/StormworksScene"]
+transform = Transform3D(1, 8.74228e-08, 0, -8.74228e-08, 1, 0, 0, 0, -1, 0, 0, 0)
+material_override = ExtResource("12_7py46")
+skeleton = NodePath("../../..")
+
 [node name="cameraMain" type="Node3D" parent="Environment"]
 
 [node name="target" type="MeshInstance3D" parent="Environment/cameraMain"]
@@ -781,14 +784,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_1ys5w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
 far = 35000.0
 script = ExtResource("49_31ivd")
-
-[node name="Tiles" type="Node3D" parent="Environment"]
-transform = Transform3D(1, 8.74228e-08, 0, -8.74228e-08, 1, 0, 0, 0, -1, 0, 0, 0)
-script = ExtResource("10_3btpq")
-
-[node name="ocean" type="MeshInstance3D" parent="Environment/Tiles"]
-material_override = ExtResource("12_7py46")
-skeleton = NodePath("../../..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
 environment = SubResource("Environment_wrb8p")

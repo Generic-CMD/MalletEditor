@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
@@ -21,7 +22,6 @@ namespace Mallet.src.Classes.ObjectModels
         public bool IsSelectable { get; set; } = false;
         public bool IsChild { get; set; } = false;
         public SeasonalFlagType SeasonalFlag { get; set; }
-
         public event EventHandler LocalTransformChanged;
         public override void _EnterTree()
         {
@@ -66,9 +66,6 @@ namespace Mallet.src.Classes.ObjectModels
         }
         public void LoadFromFile(string filepath)
         {
-            FileInteractionCheck FileCheckNode = GetNode<FileInteractionCheck>("/root/Root/FileInteractionCheck");
-            filepath = FileCheckNode.CheckExistanceInMod(filepath);
-
             ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
             Mesh = StormworksPhysConverter.FromFile(filepath);
             Name = filepath.GetFile();
@@ -106,7 +103,6 @@ namespace Mallet.src.Classes.ObjectModels
             Transform = StormworksTransformConverter.FromTransformElement(transformElement);
             Visible = false;
         }
-
         public XElement SerializeToXML()
         {
             return new XElement("physics_mesh",
@@ -116,6 +112,9 @@ namespace Mallet.src.Classes.ObjectModels
                 new XAttribute("file_name", FilePath)
             );
         }
-
+        public IPropertyMenuExtension GetMenuExtension()
+        {
+            return new DummyPropertyExtension();
+        }
     }
 }
