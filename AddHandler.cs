@@ -35,7 +35,7 @@ public partial class AddHandler : PopupMenu
     {
         IdPressed += OptionSelected;
         CameraTarget = GetNode<Node3D>("/root/Root/Environment/cameraMain/target");
-        TileHolder = GetNode<Node3D>("/root/Root/Environment/Tiles");
+        TileHolder = GetNode<Node3D>("/root/Root/Environment/StormworksScene");
     }
 
     private void OptionSelected(long id)

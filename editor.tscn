@@ -410,6 +410,7 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
 
 [node name="PropertyMenu" type="Tree" parent="CanvasLayer/RightScreenPanel/VBoxContainer/PropertyContainer"]
+custom_minimum_size = Vector2(0, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
 script = ExtResource("42_jlrdv")

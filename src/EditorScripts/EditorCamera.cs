@@ -174,7 +174,7 @@ public partial class EditorCamera : Camera3D
 		Zoom = EditorState.Zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
-		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/PropertyContainer/PropertyMenu");
+		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/RightScreenPanel/VBoxContainer/PropertyContainer/PropertyMenu");
 
 		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
 		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
