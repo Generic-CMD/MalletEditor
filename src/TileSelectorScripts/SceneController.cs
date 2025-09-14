@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Bottombar : VBoxContainer
+public partial class SceneController : VBoxContainer
 {
     Button BackButton;
     Button ContinueButton;

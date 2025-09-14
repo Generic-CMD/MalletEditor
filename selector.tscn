@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://badfyteq08uge"]
+[gd_scene load_steps=4 format=3 uid="uid://badfyteq08uge"]
 
 [ext_resource type="Script" uid="uid://bf7fl7mlh7v2b" path="res://src/TileSelectorScripts/MalletTileSelectController.cs" id="1_pl5vu"]
 [ext_resource type="Script" uid="uid://2ymr3tlreadm" path="res://src/TileSelectorScripts/SceneController.cs" id="3_sqkg4"]
-[ext_resource type="Script" uid="uid://bi0owxmobhir4" path="res://src/Converters/FileInteractionCheck.cs" id="4_sqkg4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pl5vu"]
 
@@ -20,10 +19,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_pl5vu")
 metadata/_edit_use_anchors_ = true
-
-[node name="FileInteractionCheck" type="Node" parent="."]
-script = ExtResource("4_sqkg4")
-metadata/_custom_type_script = "uid://bi0owxmobhir4"
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1
