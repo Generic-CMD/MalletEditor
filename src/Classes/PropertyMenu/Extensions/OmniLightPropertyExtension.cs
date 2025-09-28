@@ -29,8 +29,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			SetColorButtonContainer = extensionRoot.CreateChild();
 			SetColorButtonContainer.SetText(0, "Set Color");
 			SetColorButtonContainer.SetEditable(0, false);
-			//TODO: Texture
-			SetColorButtonContainer.AddButton(1, new Texture2D());
+			//TODO: Texture fix
+			SetColorButtonContainer.AddButton(0,(Texture2D)GD.Load("res://icons/color_icon.svg"));
 
 			var radiusItem = extensionRoot.CreateChild();
 			radiusItem.SetText(0, "Radius");
@@ -46,13 +46,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 		private Action<Color> SetColorCallback => (Color newColor) => {
 			AttachedLight.Color = newColor;
+			AttachedLight.GenerateRepresentation();
 		};
         public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
-		{ 
+		{
 			if (clickedButton == SetColorButtonContainer)
 			{
-				new SelectColorDiag(SetColorCallback, AttachedLight.Color);
-			}
+
+            }
 		}
 		public void HandleItemEdited(object extensionItemObject, EventArgs _)
 		{

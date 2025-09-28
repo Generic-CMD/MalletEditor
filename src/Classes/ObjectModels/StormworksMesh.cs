@@ -17,7 +17,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public string RomPath { get; set; }
 		public StormworksPhys ChildPhysicsObject { get; private set; }
 		public string ParentID { get; set; }
-		public bool HasPhys { get; private set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public string ElementType { get; } = "meshes";
 		public bool DefaultTransformSerialization { get; } = true;

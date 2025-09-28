@@ -11,7 +11,7 @@ namespace Mallet.src.Extensions
 	{
 		public static Transform3D LocalizeTransformPositionTo(this Transform3D transform, Transform3D transformReference)
 		{
-			return new Transform3D(transform.Basis, transformReference.Origin * transform);
+			return transformReference.AffineInverse() * transform;
 		}
 	}
 }

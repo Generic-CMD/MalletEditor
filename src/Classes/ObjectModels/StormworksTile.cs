@@ -237,7 +237,6 @@ namespace Mallet.src.Classes.ObjectModels
 				XElement stormworksObjectXML = stormworksObject.SerializeToXML();
 				if (stormworksObject.DefaultTransformSerialization)
 				{
-					//TODO: THIS ISNT WORKING AS IT SHOULD
 					Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
 					XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
 					stormworksObjectXML.Add(transformElement);

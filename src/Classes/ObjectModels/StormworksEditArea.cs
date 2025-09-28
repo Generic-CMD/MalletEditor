@@ -30,6 +30,10 @@ namespace Mallet.src.Classes.ObjectModels
         public bool  IsInvisibleVehicle { set; get; }
         public bool IsSelectable { get; set; }
         public event EventHandler LocalTransformChanged;
+        public override void _Ready()
+        {
+            AddToGroup(ElementType);
+        }
         public CollisionShape3D CreateCollider()
         {
             StaticBody3D MeshStat = new();

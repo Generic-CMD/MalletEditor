@@ -47,6 +47,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksOmniLight()
 		{
 			SetNotifyLocalTransform(true);
+			AddToGroup(ElementType);
 		}
 		public XElement SerializeToXML()
 		{
