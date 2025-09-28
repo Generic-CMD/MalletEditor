@@ -27,7 +27,7 @@ namespace Mallet.src.Classes.ObjectModels
         {
             ViewMenuHandler viewMenuHandler;
 
-            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/MainEditorUI/EditorBar/HFlowContainer/MenuBar/View");
             GD.Print("Phys ReADY RAN");
 
             viewMenuHandler.ShowPhysChanged += PhysViewChanged;
@@ -75,7 +75,7 @@ namespace Mallet.src.Classes.ObjectModels
         {
             ViewMenuHandler viewMenuHandler;
 
-            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
+            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/MainEditorUI/EditorBar/HFlowContainer/MenuBar/View");
 
             viewMenuHandler.ShowPhysChanged -= PhysViewChanged;
         }

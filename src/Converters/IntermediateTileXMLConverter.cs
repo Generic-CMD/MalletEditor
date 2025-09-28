@@ -19,8 +19,6 @@ namespace Mallet.src.Converters
     {
         public static XDocument FromStormworksRepresentation(String filepath)
         {
-            //TODO: this is naive and will explode if the user includes anything of this naming convention in their files.
-            //good enough for e3.
             string rawXml = File.ReadAllText(filepath);
             //HACK: This should be a regex.
             rawXml = rawXml.Replace("30=", "m30=").Replace("31=", "m31=").Replace("32=", "m32=");
@@ -36,6 +34,12 @@ namespace Mallet.src.Converters
 
             XDocument Xdoc = XDocument.Parse(rawXml);
             return Xdoc;
+        }
+        public static string CreateTemplateModXML(string ProjectName)
+        {
+            //HACK: This should be a regex.
+            string xmlFormat = $"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<mod name=\"{ProjectName}\" author=\"None\" desc=\"Created by Mallet Editor\" />";
+            return xmlFormat;
         }
         public static string ToStormworksRepresentation(XDocument InputDocument)
         {

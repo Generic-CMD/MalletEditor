@@ -6,7 +6,7 @@
 transparency = 1
 albedo_color = Color(2.21, 1, 1, 0.315)
 albedo_texture = ExtResource("1_p8yjt")
-uv1_scale = Vector3(12, 12, 12)
+uv1_scale = Vector3(1.5, 1.5, 1.5)
 uv1_triplanar = true
 
 [resource]

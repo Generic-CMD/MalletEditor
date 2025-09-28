@@ -77,7 +77,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
                     }
                     else
-                    {
+                    {	
                         //Detach phys
                         StormworksPhys attachedPhys = AttachedMesh.GetAttachedPhys();
                     }

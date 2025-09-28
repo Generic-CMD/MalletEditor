@@ -25,6 +25,7 @@ public partial class EditorSceneParameterController : Node3D
                 TilesSelectedAtAnyPoint.Add(s);
             }
         }
-        MalletProjectJSONManager.SerializeToJSON(EditorState.LoadedTiles, TilesSelectedAtAnyPoint, null, null);
+        GD.Print(EditorState.LoadedTiles);
+        MalletProjectJSONManager.SerializeJSON(EditorState.LoadedTiles, TilesSelectedAtAnyPoint, null, null);
     }
 }

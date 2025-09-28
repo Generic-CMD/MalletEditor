@@ -1,4 +1,4 @@
-[gd_scene load_steps=77 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=87 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_31ivd"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://ddvia27v3hity" path="res://icons/settings_icon.svg" id="10_31ivd"]
 [ext_resource type="Texture2D" uid="uid://7m00nm0ygvno" path="res://icons/tube_icon.svg" id="11_x4q4l"]
 [ext_resource type="Script" uid="uid://cuv6owhbml3m3" path="res://src/UIScripts/SelectedProjectHeader.cs" id="12_5kx52"]
-[ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="12_7py46"]
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="12_f2bxa"]
 [ext_resource type="Texture2D" uid="uid://w5iajnvwkrxu" path="res://icons/interactable_icon.svg" id="13_iur40"]
 [ext_resource type="Texture2D" uid="uid://bawb6gd4gakue" path="res://icons/logic_icon.svg" id="14_p2lj5"]
@@ -45,6 +44,13 @@
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="32_w1ip7"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="34_p8rao"]
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="36_k4ldk"]
+[ext_resource type="Texture2D" uid="uid://dpor86plfvp1q" path="res://icons/file_icon.svg" id="37_31ivd"]
+[ext_resource type="Script" uid="uid://c2kd2oxfie44x" path="res://src/EditorScripts/RightPanelSlideController.cs" id="37_b14re"]
+[ext_resource type="Script" uid="uid://btf3iwn1snh6s" path="res://src/EditorScripts/AssetManager.cs" id="37_gpw3a"]
+[ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="37_t3b21"]
+[ext_resource type="Texture2D" uid="uid://cm3k55dstnnc6" path="res://icons/import_icon.svg" id="38_b2p7y"]
+[ext_resource type="Texture2D" uid="uid://ccnaaf2qnot06" path="res://icons/arrowl_icon.svg" id="38_b14re"]
+[ext_resource type="Theme" uid="uid://hwywdj50ocjs" path="res://MalletPropertyMenuTheme.tres" id="40_gpw3a"]
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="42_jlrdv"]
 [ext_resource type="Script" uid="uid://442jofa28phn" path="res://src/Classes/ObjectModels/StormworksScene.cs" id="48_eqr3n"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
@@ -61,13 +67,35 @@ bg_color = Color(0.252028, 0.252028, 0.252027, 1)
 
 [sub_resource type="Theme" id="Theme_kxsle"]
 PopupMenu/constants/icon_max_width = 24
+VSeparator/constants/separation = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxsle"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppjb3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50c5t"]
 bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+corner_radius_top_left = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b14re"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqr3n"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yoe3"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t3b21"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_p8rao"]
 keycode = 71
@@ -128,13 +156,13 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
 
-[sub_resource type="Sky" id="Sky_8yjtx"]
+[sub_resource type="Sky" id="Sky_b14re"]
 sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
 
 [sub_resource type="Environment" id="Environment_wrb8p"]
 background_mode = 2
 background_color = Color(1, 1, 1, 1)
-sky = SubResource("Sky_8yjtx")
+sky = SubResource("Sky_b14re")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.6
@@ -154,9 +182,9 @@ metadata/_custom_type_script = "uid://dj26n07jaqhcu"
 [node name="Gizmo3D" type="Node3D" parent="."]
 script = ExtResource("6_1ys5w")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="MainEditorUI" type="CanvasLayer" parent="."]
 
-[node name="HeaderBar" type="PanelContainer" parent="CanvasLayer"]
+[node name="HeaderBar" type="PanelContainer" parent="MainEditorUI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -165,29 +193,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/HeaderBar"]
+[node name="HFlowContainer" type="HFlowContainer" parent="MainEditorUI/HeaderBar"]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/HeaderBar/HFlowContainer"]
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/HeaderBar/HFlowContainer"]
 clip_contents = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HeaderBar/HFlowContainer"]
+[node name="TextureRect" type="TextureRect" parent="MainEditorUI/HeaderBar/HFlowContainer"]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 texture = ExtResource("9_7py46")
 expand_mode = 2
 
-[node name="MenuBar" type="MenuBar" parent="CanvasLayer/HeaderBar/HFlowContainer"]
+[node name="MenuBar" type="MenuBar" parent="MainEditorUI/HeaderBar/HFlowContainer"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("6_3v1c7")
 flat = true
 
-[node name="File" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
+[node name="File" type="PopupMenu" parent="MainEditorUI/HeaderBar/HFlowContainer/MenuBar"]
 size = Vector2i(242, 108)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
@@ -206,7 +234,7 @@ item_3/icon = ExtResource("10_31ivd")
 item_3/id = 3
 script = ExtResource("8_6i2yb")
 
-[node name="Edit" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
+[node name="Edit" type="PopupMenu" parent="MainEditorUI/HeaderBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(162, 108)
 theme_override_constants/icon_max_width = 17
@@ -222,7 +250,7 @@ item_2/text = "Undo History"
 item_2/icon = ExtResource("10_5kx52")
 item_2/id = 2
 
-[node name="Help" type="PopupMenu" parent="CanvasLayer/HeaderBar/HFlowContainer/MenuBar"]
+[node name="Help" type="PopupMenu" parent="MainEditorUI/HeaderBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(135, 100)
 theme_override_constants/icon_max_width = 17
@@ -235,7 +263,7 @@ item_1/id = 1
 item_2/text = "Other"
 item_2/id = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/HeaderBar"]
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/HeaderBar"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 mouse_filter = 2
@@ -244,7 +272,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("12_5kx52")
 
-[node name="EditorBar" type="PanelContainer" parent="CanvasLayer"]
+[node name="EditorBar" type="PanelContainer" parent="MainEditorUI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -254,16 +282,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7py46")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="CanvasLayer/EditorBar"]
+[node name="HFlowContainer" type="HFlowContainer" parent="MainEditorUI/EditorBar"]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/EditorBar/HFlowContainer"]
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/EditorBar/HFlowContainer"]
 clip_contents = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
-[node name="Scene" type="OptionButton" parent="CanvasLayer/EditorBar/HFlowContainer"]
+[node name="Scene" type="OptionButton" parent="MainEditorUI/EditorBar/HFlowContainer"]
 clip_contents = true
 custom_minimum_size = Vector2(162, 0)
 layout_mode = 2
@@ -280,19 +308,19 @@ popup/item_1/icon = ExtResource("5_4vdhj")
 popup/item_1/id = 1
 script = ExtResource("15_dmum5")
 
-[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/EditorBar/HFlowContainer"]
+[node name="VSeparator2" type="VSeparator" parent="MainEditorUI/EditorBar/HFlowContainer"]
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kxsle")
 
-[node name="MenuBar" type="MenuBar" parent="CanvasLayer/EditorBar/HFlowContainer"]
+[node name="MenuBar" type="MenuBar" parent="MainEditorUI/EditorBar/HFlowContainer"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("6_3v1c7")
 flat = true
 
-[node name="View" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
+[node name="View" type="PopupMenu" parent="MainEditorUI/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(263, 162)
 hide_on_checkable_item_selection = false
@@ -316,7 +344,7 @@ item_5/text = "Show/Hide Ocean"
 item_5/id = 5
 script = ExtResource("16_ppjb3")
 
-[node name="Add" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
+[node name="Add" type="PopupMenu" parent="MainEditorUI/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(176, 378)
 theme_override_constants/icon_max_width = 17
@@ -366,16 +394,16 @@ item_13/icon = ExtResource("20_p8rao")
 item_13/id = 13
 script = ExtResource("21_00gtv")
 
-[node name="Object" type="PopupMenu" parent="CanvasLayer/EditorBar/HFlowContainer/MenuBar"]
+[node name="Object" type="PopupMenu" parent="MainEditorUI/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
 size = Vector2i(200, 200)
 hide_on_checkable_item_selection = false
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/EditorBar"]
+[node name="CenterContainer" type="CenterContainer" parent="MainEditorUI/EditorBar"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Transform" type="OptionButton" parent="CanvasLayer/EditorBar/CenterContainer"]
+[node name="Transform" type="OptionButton" parent="MainEditorUI/EditorBar/CenterContainer"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme = SubResource("Theme_kxsle")
@@ -392,30 +420,121 @@ popup/item_1/icon = ExtResource("22_2ok6a")
 popup/item_1/id = 1
 script = ExtResource("32_w1ip7")
 
-[node name="RightScreenPanel" type="PanelContainer" parent="CanvasLayer"]
-anchors_preset = 15
+[node name="RightScreenPanel" type="PanelContainer" parent="MainEditorUI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1541.0
-offset_top = 78.0
-grow_horizontal = 2
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = -462.0
+offset_bottom = 548.0
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
+script = ExtResource("37_b14re")
+metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/RightScreenPanel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RightScreenPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer"]
+custom_minimum_size = Vector2(20, 55)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_50c5t")
+
+[node name="TextureButton" type="TextureButton" parent="MainEditorUI/RightScreenPanel/HBoxContainer/PanelContainer"]
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("37_t3b21")
+texture_pressed = ExtResource("38_b14re")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BackgroundPanel" type="PanelContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer"]
+custom_minimum_size = Vector2(395, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_b14re")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel"]
+custom_minimum_size = Vector2(0, 1000)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="AssetManagerContainer" type="PanelContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 398)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eqr3n")
+
+[node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer"]
+custom_minimum_size = Vector2(379, 0)
+layout_mode = 2
+script = ExtResource("37_gpw3a")
+
+[node name="Label" type="Label" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Asset Manager"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+alignment = 1
+
+[node name="AddAssetButton" type="Button" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/ButtonContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 21
+text = "Add Asset"
+icon = ExtResource("37_31ivd")
+
+[node name="ImportAsset" type="Button" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/ButtonContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 21
+text = "Import Asset from Project"
+icon = ExtResource("38_b2p7y")
+
+[node name="AssetScroll" type="ScrollContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor"]
+custom_minimum_size = Vector2(0, 330)
 layout_mode = 2
 
-[node name="PropertyContainer" type="PanelContainer" parent="CanvasLayer/RightScreenPanel/VBoxContainer"]
+[node name="AssetContainer" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/AssetScroll"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
+size_flags_vertical = 4
 
-[node name="PropertyMenu" type="Tree" parent="CanvasLayer/RightScreenPanel/VBoxContainer/PropertyContainer"]
-custom_minimum_size = Vector2(0, 500)
+[node name="PropertyContainer" type="PanelContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ppjb3")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6yoe3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer"]
+custom_minimum_size = Vector2(0, 590)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Property Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PropertyMenu" type="Tree" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 550)
+layout_mode = 2
+theme = ExtResource("40_gpw3a")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t3b21")
 script = ExtResource("42_jlrdv")
 
-[node name="Toolbar" type="VFlowContainer" parent="CanvasLayer"]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -429,7 +548,7 @@ size_flags_vertical = 4
 mouse_filter = 0
 script = ExtResource("34_p8rao")
 
-[node name="move" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="move" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -441,7 +560,7 @@ icon = ExtResource("24_00gtv")
 icon_alignment = 1
 expand_icon = true
 
-[node name="rotate" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="rotate" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -452,7 +571,7 @@ icon = ExtResource("25_4vdhj")
 icon_alignment = 1
 expand_icon = true
 
-[node name="scale" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="scale" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -463,7 +582,7 @@ icon = ExtResource("26_x4q4l")
 icon_alignment = 1
 expand_icon = true
 
-[node name="pen" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="pen" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -473,7 +592,7 @@ icon = ExtResource("27_f2bxa")
 icon_alignment = 1
 expand_icon = true
 
-[node name="tree" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="tree" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -483,7 +602,7 @@ icon = ExtResource("28_iur40")
 icon_alignment = 1
 expand_icon = true
 
-[node name="array" type="Button" parent="CanvasLayer/Toolbar"]
+[node name="array" type="Button" parent="MainEditorUI/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("14_rn3w2")
@@ -493,38 +612,28 @@ icon = ExtResource("29_p2lj5")
 icon_alignment = 1
 expand_icon = true
 
-[node name="ToolContainer" type="Control" parent="CanvasLayer"]
-layout_mode = 3
-anchor_top = 0.707
-anchor_right = 0.196
-anchor_bottom = 1.0
-offset_left = -62.0
-offset_top = 203.44
-offset_right = -398.32
-offset_bottom = -73.0
-grow_vertical = 0
-metadata/_edit_use_anchors_ = true
+[node name="ToolContainer" type="CanvasLayer" parent="."]
 
-[node name="TreeConfig" type="PanelContainer" parent="CanvasLayer/ToolContainer"]
+[node name="TreeConfig" type="PanelContainer" parent="ToolContainer"]
 visible = false
-layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 135.0
-offset_top = -262.0
-offset_right = 435.0
+offset_left = 73.0
+offset_top = -335.0
+offset_right = 373.0
+offset_bottom = -73.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_f8yt5")
 
-[node name="tooltitle" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig"]
+[node name="tooltitle" type="Label" parent="ToolContainer/TreeConfig"]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.517184, 0.517184, 0.517184, 1)
 text = "Tree Brush"
 horizontal_alignment = 1
 
-[node name="settings" type="VBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig"]
+[node name="settings" type="VBoxContainer" parent="ToolContainer/TreeConfig"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -532,20 +641,21 @@ theme = SubResource("Theme_b2p7y")
 theme_override_constants/separation = 7
 alignment = 1
 
-[node name="buttons" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="buttons" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 layout_mode = 2
 theme = SubResource("Theme_gpw3a")
 alignment = 1
 
-[node name="add" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/settings/buttons"]
+[node name="add" type="Button" parent="ToolContainer/TreeConfig/settings/buttons"]
 custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.662452, 0.662452, 0.662452, 1)
 toggle_mode = true
+button_pressed = true
 button_group = SubResource("ButtonGroup_31ivd")
 text = "Add"
 
-[node name="erase" type="Button" parent="CanvasLayer/ToolContainer/TreeConfig/settings/buttons"]
+[node name="erase" type="Button" parent="ToolContainer/TreeConfig/settings/buttons"]
 custom_minimum_size = Vector2(80, 30)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.662452, 0.662452, 0.662452, 1)
@@ -553,7 +663,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_31ivd")
 text = "Erase"
 
-[node name="strength" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="strength" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -562,7 +672,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/strength"]
+[node name="Label" type="Label" parent="ToolContainer/TreeConfig/settings/strength"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -570,15 +680,16 @@ theme_override_font_sizes/font_size = 11
 text = "Brush Strength"
 horizontal_alignment = 2
 
-[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/strength"]
+[node name="Edit" type="LineEdit" parent="ToolContainer/TreeConfig/settings/strength"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
+text = "1"
 alignment = 2
 
-[node name="density" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="density" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -587,7 +698,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/density"]
+[node name="Label" type="Label" parent="ToolContainer/TreeConfig/settings/density"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -595,15 +706,16 @@ theme_override_font_sizes/font_size = 11
 text = "Tree Density"
 horizontal_alignment = 2
 
-[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/density"]
+[node name="Edit" type="LineEdit" parent="ToolContainer/TreeConfig/settings/density"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
+text = "12"
 alignment = 2
 
-[node name="min" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="min" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -612,7 +724,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/min"]
+[node name="Label" type="Label" parent="ToolContainer/TreeConfig/settings/min"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -620,15 +732,16 @@ theme_override_font_sizes/font_size = 11
 text = "Min Tree Height"
 horizontal_alignment = 2
 
-[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/min"]
+[node name="Edit" type="LineEdit" parent="ToolContainer/TreeConfig/settings/min"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
+text = "0.8"
 alignment = 2
 
-[node name="max" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="max" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -637,7 +750,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/max"]
+[node name="Label" type="Label" parent="ToolContainer/TreeConfig/settings/max"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -645,15 +758,16 @@ theme_override_font_sizes/font_size = 11
 text = "Max Tree Height"
 horizontal_alignment = 2
 
-[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/max"]
+[node name="Edit" type="LineEdit" parent="ToolContainer/TreeConfig/settings/max"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
+text = "1.3"
 alignment = 2
 
-[node name="size" type="HBoxContainer" parent="CanvasLayer/ToolContainer/TreeConfig/settings"]
+[node name="size" type="HBoxContainer" parent="ToolContainer/TreeConfig/settings"]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -662,7 +776,7 @@ theme = SubResource("Theme_gpw3a")
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/ToolContainer/TreeConfig/settings/size"]
+[node name="Label" type="Label" parent="ToolContainer/TreeConfig/settings/size"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.501407, 0.501406, 0.501406, 1)
@@ -670,13 +784,14 @@ theme_override_font_sizes/font_size = 11
 text = "Brush Size"
 horizontal_alignment = 2
 
-[node name="Edit" type="LineEdit" parent="CanvasLayer/ToolContainer/TreeConfig/settings/size"]
+[node name="Edit" type="LineEdit" parent="ToolContainer/TreeConfig/settings/size"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = SubResource("Theme_6yoe3")
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
+text = "1"
 alignment = 2
 
 [node name="EditorSettings" type="CanvasLayer" parent="."]
@@ -771,13 +886,9 @@ metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
 [node name="Environment" type="Node3D" parent="."]
 
 [node name="StormworksScene" type="Node3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("48_eqr3n")
 metadata/_custom_type_script = "uid://442jofa28phn"
-
-[node name="ocean" type="MeshInstance3D" parent="Environment/StormworksScene"]
-transform = Transform3D(1, 8.74228e-08, 0, -8.74228e-08, 1, 0, 0, 0, -1, 0, 0, 0)
-material_override = ExtResource("12_7py46")
-skeleton = NodePath("../../..")
 
 [node name="cameraMain" type="Node3D" parent="Environment"]
 

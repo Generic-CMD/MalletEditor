@@ -10,9 +10,9 @@ namespace Mallet.src.Classes.ObjectModels
 {
     internal partial class EditAreaRepresentative : BoxMesh
     {
-        internal EditAreaRepresentative()
+        internal EditAreaRepresentative(Vector3 ProvidedSize)
         {
-            Size = new Vector3(1, 1, 1);
+            Size = ProvidedSize;
             Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/EditMaterial.tres");
      
         }
@@ -34,19 +34,19 @@ namespace Mallet.src.Classes.ObjectModels
         {
             StaticBody3D MeshStat = new();
             CollisionShape3D Collider = new();
-            Collider.Shape = new EditAreaRepresentative().CreateTrimeshShape();
+            Collider.Shape = Mesh.CreateTrimeshShape();
             MeshStat.AddChild(Collider);
             AddChild(MeshStat);
             return Collider;
         }
-        public void CreateInteractableRepresenative()
+        public void CreateInteractableRepresenative(Vector3 Size)
         {
-            Mesh = new EditAreaRepresentative();
+            Mesh = new EditAreaRepresentative(Size);
         }
-        public void PlaceEditArea(XElement transform, XElement size)
+        public Vector3 PlaceEditArea(XElement transform, XElement size)
         {
             Transform = StormworksTransformConverter.FromTransformElement(transform);
-            Scale = new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0"), float.Parse(size.Attribute("z")?.Value ?? "0"));
+            return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0"), float.Parse(size.Attribute("z")?.Value ?? "0"));
         }
         public void LoadFromXML(XElement element)
         {
@@ -62,9 +62,8 @@ namespace Mallet.src.Classes.ObjectModels
             var transform = element.Element("transform");
             var size = element.Element("size");
 
-            PlaceEditArea(transform,size);
+            CreateInteractableRepresenative(PlaceEditArea(transform, size));
             CreateCollider();
-            CreateInteractableRepresenative();
         }
         public XElement SerializeToXML()
         {

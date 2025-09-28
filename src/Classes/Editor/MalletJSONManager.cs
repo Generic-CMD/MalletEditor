@@ -22,7 +22,55 @@ namespace Mallet.src.Classes.Editor
     {
         public string SWAppDataDirectory { get; set; }
         public string SWSteamDirectory { get; set; }
+    }   
+
+    public class AssetJSON
+    {
+        public string AssetType { get; set; }
+        public string AssetName { get; set; }
+        public string AssetDirectory { get; set; }
     }
+
+    public static class MalletAssetJSONManager
+    {
+        //TODO: Throw an error here if this is not found --> suggest something about running first start(this should never fail anyway, since FS will run if config doesnt exist earlier... but just incase)
+        private static string AssetJSONDirectory = ProjectSettings.GlobalizePath($"user://Projects//{EditorState.ActiveProjectName}//assets");
+        public static void CreateEmptyJSON(string AssetName)
+        {
+            var NewAssetJSON = new AssetJSON()
+            {
+                AssetType = "",
+                AssetName = "",
+                AssetDirectory = ""
+            };
+            string EmptyConfigJSON = JsonSerializer.Serialize(AssetJSONDirectory);
+            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+
+            File.Create(NewJSONPath).Close();
+            File.WriteAllText(NewJSONPath, EmptyConfigJSON);
+        }
+        public static AssetJSON SerializeJSON(string AssetType, string AssetName, string AssetDirectory)
+        {
+            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+            var EmptyString = string.Empty;
+            var UpdatedAssetJSON = new AssetJSON()
+            {
+                AssetType = AssetType,
+                AssetName = AssetName,
+                AssetDirectory = AssetDirectory
+            };
+            string GeneratedAssetJSON = JsonSerializer.Serialize(UpdatedAssetJSON);
+            File.WriteAllText(NewJSONPath, GeneratedAssetJSON);
+            return UpdatedAssetJSON;
+        }
+        public static AssetJSON DeserializeJSON(string AssetName)
+        {
+            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+            var RawAssetJSON = File.ReadAllText(NewJSONPath);
+            return JsonSerializer.Deserialize<AssetJSON>(RawAssetJSON);
+        }
+    }
+
     public static class MalletConfigJSONManager 
     {
         //TODO: Throw an error here if this is not found --> suggest something about running first start(this should never fail anyway, since FS will run if config doesnt exist earlier... but just incase)
@@ -61,12 +109,12 @@ namespace Mallet.src.Classes.Editor
     }
     public static class MalletProjectJSONManager
     {
-        private static string ProjectJSONDirectory = $"user://projects//{EditorState.ActiveProjectName}//project.json";
+        private static string ProjectJSONDirectory = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json") ;
 
         public static void CreateEmptyJSON()
         {
             var NewProjectJSON = new ProjectJSON()
-            {
+            {  
                 LastSelectedTiles = new List<string>(),
                 TilesSelectedEver = new List<string>(),
                 CameraXSensitivity = 0f,
@@ -81,7 +129,7 @@ namespace Mallet.src.Classes.Editor
         /// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
         /// </summary>
         ///
-        public static void SerializeToJSON(List<string> CurrentlySelectedTiles, List<string> TilesSelectedEver, float? CameraXSensitivity, float? CameraYSensitivity)
+        public static void SerializeJSON(List<string> CurrentlySelectedTiles, List<string> TilesSelectedEver, float? CameraXSensitivity, float? CameraYSensitivity)
         {
             var EmptyList = new List<string>();
             var OldProjectParams = DeserializeJSON();
@@ -94,6 +142,8 @@ namespace Mallet.src.Classes.Editor
                 CameraYSensitivity = (CameraXSensitivity != null) ? (float)CameraYSensitivity : OldProjectParams.CameraYSensitivity,
 
             };
+            string GeneratedProjectJSON = JsonSerializer.Serialize(UpdatedProjectJSON);
+            File.WriteAllText(ProjectJSONDirectory, GeneratedProjectJSON);
         }
         public static ProjectJSON DeserializeJSON()
         {

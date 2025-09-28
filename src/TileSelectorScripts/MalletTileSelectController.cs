@@ -7,7 +7,6 @@ using Godot;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
 public partial class MalletTileSelectController : Control
 {
     public enum SelectorTabs
@@ -33,11 +32,13 @@ public partial class MalletTileSelectController : Control
         TileObject = GD.Load<PackedScene>("tiletemplate.tscn");
         TabContainer = GetNode<TabContainer>("PanelContainer/TabContainer");
         TabContainer.TabChanged += SelectorTabChanged;
-        var _ = LoadTileGrid();
+        EditorState.TargetContinent = "mega_island";
+var _ = LoadTileGrid();
     }
 
     private void SelectorTabChanged(long tab)
     {
+        EditorState.LoadedTiles.Clear();
         switch ((SelectorTabs)tab)
         {
             case SelectorTabs.Sawyer:
@@ -61,7 +62,7 @@ public partial class MalletTileSelectController : Control
             default:
                 return;
         }
-
+        EditorState.TargetContinent = Continent;
         var _  = LoadTileGrid();
     }
 
@@ -128,8 +129,11 @@ public partial class MalletTileSelectController : Control
             var FileName = Path.GetFileNameWithoutExtension(file);
             if (file.Contains("map_geometry") || file.Contains("instances")) continue;
             // gonna introduce some special handing here for "misc" tiles, because its the easiest way to do it in this system
-            if (!file.Contains(Continent) && Continent != "Misc") continue;
-            else if (Continent == "Misc")
+            if (Continent != "Misc")
+            {
+                if (!file.Contains(Continent) && !(Continent == "arctic" && file.Contains("island_42"))) continue;
+            }
+            else
             {
                 if (StormworksTilesPositions.TileIsPresentInMajorLandmass(FileName))
                 {
@@ -137,24 +141,27 @@ public partial class MalletTileSelectController : Control
                 }
             }
             
+            
             var TileObjectInstance = TileObject.Instantiate();
             TileObjectInstance.GetNode<Label>("tilename").Text = FileName.Replace(Continent + '_', string.Empty);
             TileObjectInstance.Name = FileName;
-           
-            //HACK: THIS IS BAD!
-            //TODO: MAKE THIS HANDLE MOD PROJECT FILE PATH TOO
 
             if (File.Exists(file.GetBaseName() + "_map_geometry" + ".bin"))
             {
                 BinsToLoad.Add(TileObjectInstance, file.GetBaseName() + "_map_geometry" + ".bin");
             }
             TGrid.AddChild(TileObjectInstance);
-
+            if (ProjectState.TilesSelectedLastSession.Contains(FileName))
+            {
+                EnableTargetTile(TileObjectInstance);
+                EditorState.LoadedTiles.Add(FileName);
+            }
             int ContinentXSize;
+
             if (Continent != "Misc")
             {
                 //Annoying special handing I have to do, because arid island starts at 2 instead of 0 for some reason..?
-                ContinentXSize = Continent == "arid_island" ? DetermineGridXColumnCount(FileName) - 3 : DetermineGridXColumnCount(FileName);
+                ContinentXSize = Continent == "arid_island" ? DetermineGridXColumnCount(FileName) - 3 : Continent == "mega_island" ? DetermineGridXColumnCount(FileName) : DetermineGridXColumnCount(FileName) + 1;
                 ContinentXSize *= 57; // im multiplying by 57 here since the width of an individual instanced "tile instance" scene is 57 when including spacing
             }
             else
@@ -162,8 +169,7 @@ public partial class MalletTileSelectController : Control
                 ContinentXSize = 850;
             }
 
-
-                TGrid.CustomMinimumSize = new Vector2(ContinentXSize, 0);
+            TGrid.CustomMinimumSize = new Vector2(ContinentXSize, 0);
         }
         FillGapsInContainer(TGrid);
         SortChildrenOfGrid(TGrid);
@@ -174,7 +180,6 @@ public partial class MalletTileSelectController : Control
         });
 
     }
-
     private void LoadMapBin(KeyValuePair<Node, string> QueuedBins)
     {
         ImageTexture AppliedImageTexture;
@@ -202,11 +207,9 @@ public partial class MalletTileSelectController : Control
             var CachedImage = new Image();
             CachedImage.Load(ConditionalCachedWebPFilePath);
             AppliedImageTexture = ImageTexture.CreateFromImage(CachedImage);
-            GD.Print("Using Cached Image");
         }
         else
         {
-            GD.Print("Generating MapBin");
             AppliedImageTexture = StormworksMapBinConverter.FromFile(QueuedBins.Value);
             var ImageToBeCached = AppliedImageTexture.GetImage();
             ImageToBeCached.SaveWebp(ConditionalCachedWebPFilePath);
@@ -237,64 +240,40 @@ public partial class MalletTileSelectController : Control
             return File;
         }
     }
-    public bool CheckForFormatBypass(float x, float y)
-    {
-        //HACK: for loop & table w/ Vector3s...
-        if (x == 9 && y == 1)
-        {
-            return true;
-        }
-        else if (x == 10 && y == 1)
-        {
-            return true;
-        }
-        else if (x == 10 && y == 2)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
     public void FillGapsInContainer(Control Grid)
     {
         if (Continent == "Misc") return;
 
         var CurrentTiles = Grid.GetChildren();
 
-        var minX = CurrentTiles.Min(item => StormworksTilesPositions.DeriveRelativeTilePosition(item.Name).X);
-        var maxX = CurrentTiles.Max(item => StormworksTilesPositions.DeriveRelativeTilePosition(item.Name).X);
-        var minY = CurrentTiles.Min(item => StormworksTilesPositions.DeriveRelativeTilePosition(item.Name).Y);
-        var maxY = CurrentTiles.Max(item => StormworksTilesPositions.DeriveRelativeTilePosition(item.Name).Y);
+        var Positions = CurrentTiles
+            .Select(item => StormworksTilesPositions.DeriveRelativeTilePosition(item.Name))
+            .ToList();
+
+        var minX = Positions.Min(p => p.X);
+        var maxX = Positions.Max(p => p.X);
+        var minY = Positions.Min(p => p.Y);
+        var maxY = Positions.Max(p => p.Y);
 
         for (float y = maxY; y >= minY; y--)
         {
             for (float x = minX; x <= maxX; x++)
             {
-                //stupidly long conditional statement that has to exist because the devs decided to have inconsistent naming conventions
-                if (Grid.GetNodeOrNull($"{Continent}_{x}_{y}") == null && Grid.GetNodeOrNull($"{Continent}_{y}{x+1}") == null && Grid.GetNodeOrNull($"{Continent}_{y}{x}") == null && Grid.GetNodeOrNull($"{Continent}_tile_{y}{x}") == null && Grid.GetNodeOrNull($"{Continent}_tile_{y}{x+1}") == null)
-                {
-                    if (Continent == "arctic" && StormworksTilesPositions.ArcticTilePositions.ContainsValue(new Vector2(x, y))) continue;
-                    else
-                    {
-                        if (CheckForFormatBypass(x, y))
-                        {
-                            continue;
-                        }
-                    }
-
-                    //HACK: Specific bypasses that ill fix later
+                //these have to exist because the devs decided to have inconsistent naming conventions
 
 
-                    var EmptyTile = new Panel()
+                if (Continent == "arctic" && StormworksTilesPositions.ArcticTilePositions.ContainsValue(new Vector2(x, y))) continue;
+                else if (Continent == "island_33_tile" && StormworksTilesPositions.DonkkTilePositions.ContainsValue(new Vector2(x, y))) continue;
+                else if ((Continent == "mega_island" || Continent == "arid_island" || Continent == "volcanic") && Grid.GetNodeOrNull($"{Continent}_{x}_{y}") != null) continue;
+
+                var EmptyTile = new Panel()
                     {
                         Size = new Vector2(49, 49),
                         CustomMinimumSize = new Vector2(49, 49),
                         Name = $"{Continent}_{x}_{y}_empty"
                     };
-                    Grid.AddChild(EmptyTile);
-                }
+                Grid.AddChild(EmptyTile);
+
             }
         }
 
@@ -322,7 +301,6 @@ public partial class MalletTileSelectController : Control
         for (int i = 0; i < SortedChildren.Count; i++)
         {
             Grid.MoveChild(SortedChildren[i], i);
-            //GD.Print("Sorting Child " + SortedChildren[i].Name + "to slot " + i);
         }
 
     }
@@ -358,20 +336,17 @@ public partial class MalletTileSelectController : Control
             Rect2 childRect = PanelChild.GetGlobalRect();
             if (selectionRect.Intersects(childRect))
             {
-                Button button = child.GetNode<Button>("checkbutton");
-                MalletSelectorTileObject InstancedTile = (MalletSelectorTileObject)child;
-                InstancedTile.buttonpressed();
-                if (button.ButtonPressed)
-                {
-                    button.ButtonPressed = false;
-                }
-                else
-                {
-                    button.ButtonPressed = true;
-                }
+                EnableTargetTile(child);
             }
             else { continue; }
 
         }
+    }
+    private void EnableTargetTile(Node TileObject)
+    {
+        Button button = TileObject.GetNode<Button>("checkbutton");
+        MalletSelectorTileObject InstancedTile = (MalletSelectorTileObject)TileObject;
+        InstancedTile.buttonpressed();
+        button.ButtonPressed = !button.ButtonPressed;
     }
 }

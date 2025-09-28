@@ -31,7 +31,7 @@ namespace Mallet.src.Classes.ObjectModels
                 NewTile.PositionTileByFile();
 
             }
-            // Position them so they are center to the camera.
+            // Position them so they are center to the camera
             float minX = float.MaxValue, maxX = float.MinValue;
             float minZ = float.MaxValue, maxZ = float.MinValue;
             foreach (Node3D tile in GetChildren())

@@ -174,7 +174,7 @@ public partial class EditorCamera : Camera3D
 		Zoom = EditorState.Zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
 
-		PropertyMenu = GetNode<PropertyMenu>("/root/Root/CanvasLayer/RightScreenPanel/VBoxContainer/PropertyContainer/PropertyMenu");
+		PropertyMenu = GetNode<PropertyMenu>("/root/Root/MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer/VBoxContainer/PropertyMenu");
 
 		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
 		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
@@ -188,13 +188,11 @@ public partial class EditorCamera : Camera3D
 
 	private void HandleTransformBegin(int mode)
 	{
-		GD.Print("BEGIN");
 		partialTransform = new TransformAction();
 		partialTransform.CaptureStartingTransforms(SelectedObjects);
 	}
 	private void HandleTransformEnd(int mode)
 	{
-		GD.Print("END");
 		partialTransform.CaptureEndingTransforms(SelectedObjects);
 		actionManager.Add(partialTransform);
 	}
@@ -240,12 +238,6 @@ public partial class EditorCamera : Camera3D
 		rayQuery.From = from;
 		rayQuery.To = to;
 		var raycastResult = space.IntersectRay(rayQuery);
-		//var collider = (Node)raycastResult["collider"];
-		//if (collider.Name == "x_arrow" || collider.Name == "y_arrow" || collider.Name == "z_arrow")
-		//{
-		//    return new GodotCollections::Dictionary();
-		//}
-		GD.Print($"Mouse ray result: {raycastResult}");	
 		return raycastResult;
 	}
 

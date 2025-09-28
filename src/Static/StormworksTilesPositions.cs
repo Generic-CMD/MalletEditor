@@ -11,11 +11,12 @@ namespace Mallet.src.Static
     {
         public static List<string> PotentialLandmasses = new List<string>()
         {
-            "mega_island","arid_island", "island_33", "volcanic", "arctic_tile", "moon" // Moon is here right now because i want it exempted, no need to edit moon for most people (Im too lazy to implement it..)
+            "mega_island","arid_island", "island_33", "volcanic", "arctic_tile", "moon", "island_42_volcano_tile" // Moon is here right now because i want it exempted, no need to edit moon for most people (Im too lazy to implement it..)
         };
 
         public static Dictionary<string, Vector2> ArcticTilePositions = new Dictionary<string, Vector2>()
         {
+            // main arctic island
             ["arctic_island_playerbase"] = new Vector2(0,0),
 
             ["arctic_tile_11"] = new Vector2(1, 0),
@@ -31,9 +32,23 @@ namespace Mallet.src.Static
             ["arctic_tile_32"] = new Vector2(2, 2),
             ["arctic_tile_33"] = new Vector2(3, 2),
 
-            ["arctic_island_survey"] = new Vector2(4, 0),
-            ["arctic_island_shipbreaking"] = new Vector2(4, 1),
-            ["arctic_island_oil_refinery"] = new Vector2(4, 2)
+            ["arctic_island_survey"] = new Vector2(5, 0),
+            ["arctic_island_shipbreaking"] = new Vector2(5, 1),
+            ["arctic_island_oil_refinery"] = new Vector2(5, 2),
+
+            // volcanic island in the arctic 
+            ["island_42_volcano_tile_11"] = new Vector2(8,0),
+            ["island_42_volcano_tile_12"] = new Vector2(9, 0),
+            ["island_42_volcano_tile_13"] = new Vector2(10, 0),
+
+            ["island_42_volcano_tile_21"] = new Vector2(8, 1),
+            ["island_42_volcano_tile_22"] = new Vector2(9, 1),
+            ["island_42_volcano_tile_23"] = new Vector2(10, 1),
+
+            ["island_42_volcano_tile_31"] = new Vector2(8, 2),
+            ["island_42_volcano_tile_32"] = new Vector2(9, 2),
+            ["island_42_volcano_tile_33"] = new Vector2(10, 2)
+
 
         };
 
@@ -50,13 +65,13 @@ namespace Mallet.src.Static
             ["island_33_tile_11"] = new Vector2(0, 1),
             ["island_33_tile_12"] = new Vector2(1, 1),
             ["island_33_tile_13"] = new Vector2(2, 1),
-            ["island_33_tile_end"] = new Vector2(9, 1),
-            ["island_33_tile_end_1"] = new Vector2(10, 1),
+            ["island_33_tile_end"] = new Vector2(8, 1),
+            ["island_33_tile_end_1"] = new Vector2(9, 1),
 
             ["island_33_tile_21"] = new Vector2(0, 2),
             ["island_33_tile_22"] = new Vector2(1, 2),
             ["island_33_tile_23"] = new Vector2(2, 2),
-            ["island_33_tile_end_2"] = new Vector2(10, 2),
+            ["island_33_tile_end_2"] = new Vector2(9, 2),
 
             ["island_33_tile_31"] = new Vector2(0, 3),
             ["island_33_tile_32"] = new Vector2(1, 3),
@@ -82,7 +97,7 @@ namespace Mallet.src.Static
                     return DonkkTiles[FileName];
                 }
             }
-            else if (FileName.Contains("arctic"))
+            else if (FileName.Contains("arctic") || FileName.Contains("island_42"))
             {
                 var ArcticTiles = ArcticTilePositions;
                 if (!ArcticTiles.ContainsKey(FileName))

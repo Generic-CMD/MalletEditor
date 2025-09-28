@@ -18,7 +18,7 @@ public partial class RandomTileSelector : Node3D
         //TODO: goto is kind of bad practice, should probably just use a loop and continue; to select randomly.
     SKIPMOON:
         var RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
-        if (RandomSelection.Contains("moon") || RandomSelection.Contains("island_33") || RandomSelection.Contains("mega_island") || RandomSelection.Contains("arid_island") || RandomSelection.Contains("arctic") || RandomSelection.Contains("volcanic"))
+        if (RandomSelection.Contains("moon") || RandomSelection.Contains("track") ||RandomSelection.Contains("island_33") || RandomSelection.Contains("mega_island") || RandomSelection.Contains("arid_island") || RandomSelection.Contains("arctic") || RandomSelection.Contains("volcanic"))
         {
             goto SKIPMOON;
         }

@@ -5,10 +5,11 @@ using System.Text.Json;
 using System.Windows.Forms.Design;
 using Godot;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
 
-public partial class Start : Control
+public partial class MalletStartScreen : Control
 {
     Panel root;
     Button projbutton;
@@ -22,8 +23,6 @@ public partial class Start : Control
     string AppDataDirectory;
     public FileDialog GlobalSelector;
     public string GlobalProjectPath;
-
-
 
     private string ProjectsDir = ProjectSettings.GlobalizePath("user://projects//");
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");
@@ -65,7 +64,6 @@ public partial class Start : Control
 
         repoButton.Pressed += openRepo;
         prefButton.Pressed += openPref;
-        GD.Print("Run");
         RandomTileSelector TileOrbitObject = GetNode<RandomTileSelector>("RNGTile");
         TileOrbitObject.SelectRandomTile();
     }
@@ -82,18 +80,21 @@ public partial class Start : Control
     }
     private void ProjectSelected(string path)
     {
-        GD.Print("Selected Project Path" + path);
-        string dirName = Path.GetFileName(path);
-        GD.Print($"Project Selected: {dirName}");
-
-        EditorState.ActiveProjectName = dirName;
-
+        string ProjectName = Path.GetFileNameWithoutExtension(path);
+        GD.Print($"{path}/project.json");
+        if (!File.Exists($"{path}/project.json"))
+        {
+            //TODO: Once error handling is complete, throw a message here about it not being a valid project file.
+            return;
+        }
+        EditorState.ActiveProjectName = ProjectName;
+        var JSON = MalletProjectJSONManager.DeserializeJSON();
+        ProjectState.TilesSelectedLastSession = JSON.LastSelectedTiles;
         GetTree().ChangeSceneToFile("selector.tscn");
     }
 
     private void ProjectPressed()
     {
-        GD.Print("Project Press File Path" + ProjectsDir);
         GlobalSelector.SetCurrentDir(ProjectsDir);
         GlobalSelector.Visible = true;
     }
@@ -105,58 +106,24 @@ public partial class Start : Control
     }
     private void SubmitName()
     {
-        GD.Print("Submit");
         var projectData = nameEdit;
         var ProjectName = projectData.Text;
-        GD.Print(ProjectName);
+        EditorState.ActiveProjectName = ProjectName;
         var ProjectDir = ProjectsDir + ProjectName;
-        GD.Print(ProjectDir);
-
-        if (Exists(ProjectDir))
+        string SwModPath = $@"{AppDataDirectory}\data\mods\{ProjectName}";
+        if (Exists(ProjectDir) || Exists(SwModPath))
         {
             existsText.Visible = true;
             return;
         }
 
-        try
-        {
-            CreateDirectory(ProjectDir);
-            var NewProjJson = File.Create(@$"{ProjectDir}\project.json");
-            NewProjJson.Close();
-            var newJsonTemplate = new ProjectJSON()
-            {
-                LastSelectedTiles = [],
-                TilesSelectedEver = [],
-            };
+        CreateDirectory($@"{ProjectDir}\assets");
+        CreateDirectory($@"{SwModPath}\data\tiles");
+        CreateDirectory($@"{SwModPath}\meshes");
 
-            File.WriteAllText(@$"{ProjectDir}\project.json",JsonSerializer.Serialize(newJsonTemplate));
-
-            string SwModPath = $@"{AppDataDirectory}\data\mods\{ProjectName}";
-
-            CreateDirectory(SwModPath);
-            CreateDirectory($@"{SwModPath}\data");
-            CreateDirectory($@"{SwModPath}\data\tiles");
-            CreateDirectory($@"{SwModPath}\meshes");
-            FileStream ModXMLConfig = File.Create(@$"{SwModPath}\mod.xml");
-
-            string xmlFormat = $"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<mod name=\"{ProjectName}\" author=\"None\" desc=\"Created by Mallet Editor\" />";
-
-            ModXMLConfig.Write(Encoding.ASCII.GetBytes(xmlFormat));
-            
-            string dirName =  ProjectName;
-            GD.Print("Directory Name B" + dirName);
-            EditorState.ActiveProjectName = dirName;
-
-            GetTree().ChangeSceneToFile("selector.tscn");
-            
-            GD.Print("Success");
-        }
-        catch (UnauthorizedAccessException e)
-        {
-            GD.PrintErr(e);
-            return;
-        }
-
-
+        var ModXML = IntermediateTileXMLConverter.CreateTemplateModXML(ProjectName);
+        File.WriteAllText($@"{SwModPath}\mod.xml", ModXML);
+        GetTree().ChangeSceneToFile("selector.tscn");
+        
     }
 }

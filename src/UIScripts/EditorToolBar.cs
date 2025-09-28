@@ -94,7 +94,6 @@ public partial class EditorToolBar : VFlowContainer
 
         CurrentTool = TreeTool;
         EditorState.ActiveTool = Mallet.src.Enum.ToolType.Tree;
-        TreeTool.FetchToolMenu();
         TreeTool.ToolActive();
         TreeTool.CreateBrushArea();
     }

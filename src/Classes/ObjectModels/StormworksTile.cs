@@ -70,7 +70,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void PositionTileByFile()
 		{
-			int TileLocationBaseIndex; // will help to parse positions when placing tile (assuming there is no manual override)
+            int TileLocationBaseIndex; // will help to parse positions when placing tile (assuming there is no manual override)
 			//Edgecase handling since the devs naming conventions are difficult to parse consistantly, if at all:
 			if (TileName.Contains("volcanic"))
 			{
@@ -82,10 +82,30 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 
 			string[] TilePositionInfo = TileName.Split("_");
-			GD.Print("TilePositionInfo" + TileName);
-			Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
-			Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
-		}
+			Vector2 RelativeTileOffset;
+			// doing this so that we can load tiles that exist in the dictionaries instead of being derived
+			if (EditorState.TargetContinent == "arctic" || EditorState.TargetContinent == "island_33_tile")
+			{
+				var DerivedPositon = StormworksTilesPositions.DeriveRelativeTilePosition(TileName);
+				RelativeTileOffset = new Vector2(DerivedPositon.X, -DerivedPositon.Y);
+			}
+			else if (EditorState.TargetContinent == "Misc")
+			{
+				var Children = GetParent().GetChildren();
+				var OtherTiles = Children.OfType<Node3D>().ToList();
+
+				var XMax = OtherTiles.Max(tile => tile.Position.X);
+				var YMax = OtherTiles.Max(tile => tile.Position.Y);
+
+				RelativeTileOffset = new Vector2(XMax/1000 + 1, YMax/1000 + 1);
+			}
+			else
+			{
+				RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
+			}
+			
+            Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
+        }
 		public void LoadFromXML()
 		{
 			string path = ProjectResourceResolver.FilePathExistsInMod($@"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{TileName}.xml");
@@ -124,7 +144,18 @@ namespace Mallet.src.Classes.ObjectModels
 				}
 			}
 			#endregion
+			//Create Ocean 1x1km
+			MeshInstance3D OceanMesh = new()
+			{
+				Mesh = new PlaneMesh()
+				{
+					Size = new Vector2(1000, 1000)
+				},
+				MaterialOverride = GD.Load<StandardMaterial3D>("res://ocean.tres")
+			};
+			AddChild(OceanMesh);
 
+			//TODO: Implement adding phys support (menu)
 			#region Load Tile Phys
 			if (!IsVisualOnly)
 			{
@@ -163,20 +194,21 @@ namespace Mallet.src.Classes.ObjectModels
 			//TODO: ERROR HANDLING
 			string treeInstanceFileName = TileName + "_instances" + ".xml";
 			string treeInstanceFilePath = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{treeInstanceFileName}");
-			if (File.Exists(treeInstanceFilePath))
+            string treeMeshPath = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/meshes/trees/fir_tree_lod_2.mesh");
+            ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
+            StormworksTileTrees TileTrees = new(treeMesh);
+            if (File.Exists(treeInstanceFilePath))
 			{
-				string treeMeshPath = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/meshes/trees/fir_tree.mesh");
-				ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
-				StormworksTileTrees TileTrees = new(treeMesh);
 				TileTrees.LoadFromXML(treeInstanceFilePath);
-				Trees = TileTrees;
-				AddChild(TileTrees);
+
 			}
-			#endregion
+            Trees = TileTrees;
+            AddChild(TileTrees);
+            #endregion
 
-			#region Load Interactables
+            #region Load Interactables
 
-			var allInteractableElements = tileXML.Descendants("interactables").Elements("interactable");
+            var allInteractableElements = tileXML.Descendants("interactables").Elements("interactable");
 			foreach (XElement InteractableElement in allInteractableElements)
 			{
 				StormworksInteractable NewInteractable = new();

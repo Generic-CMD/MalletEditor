@@ -30,7 +30,6 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_pl5vu")
 layout_mode = 2
 tab_alignment = 1
 current_tab = 0
-drag_to_rearrange_enabled = true
 
 [node name="Sawyer" type="CenterContainer" parent="PanelContainer/TabContainer"]
 custom_minimum_size = Vector2(1920, 1080)

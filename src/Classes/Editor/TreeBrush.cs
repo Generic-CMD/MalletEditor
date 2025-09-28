@@ -1,4 +1,4 @@
-using Godot;
+    using Godot;
 using System;
 using System.Collections.Generic;
 using Mallet.src.Abstract;
@@ -30,7 +30,7 @@ namespace Mallet.src.Classes.Editor
 
         public void FetchToolMenu()
         {
-            var root = GetNode("/root/Root/CanvasLayer/ToolContainer/TreeConfig/");
+            var root = GetNode("/root/Root/ToolContainer/TreeConfig/");
             GD.Print(root);
             TreeUI = (Control)root;
             var settings = root.GetNode("settings");
@@ -59,13 +59,9 @@ namespace Mallet.src.Classes.Editor
         public override void _Ready()
         {
             Random = new Random();
+            FetchToolMenu();
         }
 
-        public void CloseToolMenu()
-        {
-            TreeUI.Visible = false;
-            DestroyBrushArea();
-        }
 
         #region ToolMenuActions
         private void StrengthChanged(string newText)
@@ -115,14 +111,25 @@ namespace Mallet.src.Classes.Editor
                 return;
             }
             BrushObject.Position = (Vector3)raycast["position"];
-            Node3D Collider = (Node3D)raycast["Collider"];
+            Node3D Collider = (Node3D)raycast["collider"];
             var IntermediateTreeObject = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
             if (IntermediateTreeObject != null)
             {
                 TargetTrees = IntermediateTreeObject;
             }
         }
-        
+        public bool ToolIsActive = false;
+        public override void _UnhandledInput(InputEvent @event)
+        {
+            if (Input.IsActionPressed("mouse_left"))
+            {
+                if (ToolIsActive)
+                {
+                    ToolActive();
+                }
+
+            }
+        }
         public MeshInstance3D CreateBrushArea()
         {
             MeshInstance3D MeshInstance = new();
@@ -141,33 +148,32 @@ namespace Mallet.src.Classes.Editor
             AddChild(MeshInstance);
             return MeshInstance;
         }
-
+        public override void _Process(double delta)
+        {
+            if (ToolIsActive)
+            {
+                MoveBrushArea();
+            }
+        }
+        public void CloseToolMenu()
+        {
+            TreeUI.Visible = false;
+            DestroyBrushArea();
+            ToolIsActive = false;
+        }
         public void DestroyBrushArea()
         {
             BrushObject.QueueFree();
             BrushObject = null; 
         }
-
-        private int tickCounter = 0;
         public void ToolActive()
         {
             TreeUI.Visible = true;
-            tickCounter++;
-
-            if (tickCounter % 2 != 0)
-            {
-                return;
-            }
-
+            ToolIsActive = true;
             if (TargetTrees == null)
             {
                 return;
             }
-            if (!Input.IsActionPressed("mouse_left") && !IsProcessingUnhandledInput())
-            {
-                return;
-            }
-
             switch (ModeSelected)
             {
                 case TreeToolState.Erase:

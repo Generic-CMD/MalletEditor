@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection.Metadata.Ecma335;
 using Godot;
 using Mallet.src.Classes.ObjectModels;
@@ -64,11 +66,13 @@ public partial class AddHandler : PopupMenu
         switch (id)
         {
             case (int)AddType.Mesh:
-                FileBrowser = CreateFileDialog("meshes/", "*.mesh");
+                FileBrowser = new AddDialog(["*.mesh"]);
+                FileBrowser.FileSelected += CreatedDialogPathSelected;
                 break;
 
             case (int)AddType.PhysicsMesh:
-                FileBrowser = CreateFileDialog("meshes/", "*.phys");
+                FileBrowser = new AddDialog(["*.phys"]);
+                FileBrowser.FileSelected += CreatedDialogPathSelected;
                 break;
 
             case (int)AddType.OmniLight:
@@ -120,45 +124,60 @@ public partial class AddHandler : PopupMenu
     private void CreatedDialogPathSelected(string path)
     {
         //TODO: If file exists outside of the project directory it needs to be copied (give notice to user)
-        string projectPath = ProjectResourceResolver.FilePathExistsInMod(path);
+        string CheckInMod = ProjectResourceResolver.FilePathExistsInMod(path);
+        var FilePathInMod = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/meshes/{path.GetFile()}";
+        var StormworksVanillaMeshesDirectory = $"{EditorPreferences.StormworksSteamDirectory}/rom/meshes/";
+        if (CheckInMod == path && Directory.GetFiles(StormworksVanillaMeshesDirectory, "*.*",SearchOption.AllDirectories).Contains(path.GetFile()))
+        {
+            File.Copy(path, FilePathInMod);
+        }
+
         switch (SelectedOption)
         {
             case (int)AddType.Mesh:
-                StormworksMesh NewMesh = new();
-                SubjectTile.AddChild(NewMesh);
+                StormworksMesh NewMesh = new()
+                {
+                    RomPath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/", path),
+                    SeasonalFlag = SeasonalFlagType.None
+                };
                 NewMesh.LoadMesh(path);
-                NewMesh.RomPath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/",path);
-                NewMesh.SeasonalFlag = SeasonalFlagType.None;
                 NewMesh.CreateCollider();
+                SubjectTile.AddChild(NewMesh);
+                NewMesh.AddToGroup(SubjectTile.Name);
+                GD.Print(SubjectTile.Name);
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
             case (int)AddType.PhysicsMesh:
+                StormworksPhys NewPhys = new()
+                {
+                    SeasonalFlag = SeasonalFlagType.None,
+                    GlobalPosition = CameraTarget.GlobalPosition,
+                };
+                NewPhys.LoadFromFile(path);
+                NewPhys.CreateCollider();
+                SubjectTile.AddChild(NewPhys);
+                NewPhys.AddToGroup(SubjectTile.Name);
+                NewPhys.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
         }
         FileBrowser.QueueFree();
 
-
     }
 
-        
-    private FileDialog CreateFileDialog(string PathRelativeToProject, string FileType)
+    internal partial class AddDialog : FileDialog
     {
-        FileDialog CreatedFileDialog = new FileDialog();
-        CreatedFileDialog.UseNativeDialog = true;
-        CreatedFileDialog.Access = FileDialog.AccessEnum.Filesystem;
-        CreatedFileDialog.FileMode = FileDialog.FileModeEnum.OpenFile;
-        CreatedFileDialog.Title = "Select File to Add";
-        CreatedFileDialog.OkButtonText = "Select File";
-        CreatedFileDialog.AddFilter(FileType);
-
-        CreatedFileDialog.CurrentDir = $"{EditorPreferences.StormworksAppDataDirectory }/data/mods/{EditorState.ActiveProjectName}/{PathRelativeToProject}";
-
-        CreatedFileDialog.Visible = true;
-
-        CreatedFileDialog.FileSelected += CreatedDialogPathSelected;
-        return CreatedFileDialog;
+        internal AddDialog(string[] Filter)
+        {
+            UseNativeDialog = true;
+            Access = FileDialog.AccessEnum.Filesystem;
+            FileMode = FileDialog.FileModeEnum.OpenFile;
+            Title = "Select File to Add";
+            OkButtonText = "Select File";
+            Filters = Filter;
+            Visible = true;
+        }
     }
-
-
 }
+
+

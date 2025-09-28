@@ -1,4 +1,5 @@
 using System;
+using System.DirectoryServices.ActiveDirectory;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -22,34 +23,34 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; }
 		internal partial class InteractableRepresentative : BoxMesh
 		{
-			internal InteractableRepresentative()
+			internal InteractableRepresentative(Vector3 DefinedSize)
 			{
-				Size = new Vector3(1, 1, 1);
-				Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/InteractableMaterial.tres");
+				Size = DefinedSize;
+                Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/InteractableMaterial.tres");
 			}
 		}
 
 		//TODO: Implement Transform change event invocation
 		public event EventHandler LocalTransformChanged;
 
-		public void CreateInteractableRepresenative()
+		public void CreateInteractableRepresenative(Vector3 Size)
 		{
-			Mesh = new InteractableRepresentative();
+			Mesh = new InteractableRepresentative(Size);
 		}
 		public CollisionShape3D CreateCollider()
 		{
 			StaticBody3D MeshStat = new();
 			CollisionShape3D Collider = new();
-			Collider.Shape = new InteractableRepresentative().CreateTrimeshShape();
+			Collider.Shape = Mesh.CreateTrimeshShape();
 			MeshStat.AddChild(Collider);
 			AddChild(MeshStat);
 			return Collider;
 
 		}
-		private void PlaceInteractable(XElement transform, XElement size)
+		private Vector3 PlaceInteractable(XElement transform, XElement size)
 		{
 			Transform = StormworksTransformConverter.FromTransformElement(transform);
-			Scale = new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0" ), float.Parse(size.Attribute("z")?.Value ?? "0"));
+			return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0" ), float.Parse(size.Attribute("z")?.Value ?? "0"));
 		}
 		public void LoadFromXML(XElement element)
 		{
@@ -63,9 +64,9 @@ namespace Mallet.src.Classes.ObjectModels
 			var transform = element.Element("transform");
 			var size = element.Element("size");
 
-			CreateInteractableRepresenative();
+			CreateInteractableRepresenative(PlaceInteractable(transform, size));
 			CreateCollider();
-			PlaceInteractable(transform, size);
+
 		}
 		public XElement SerializeToXML()
 		{
