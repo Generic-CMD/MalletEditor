@@ -21,7 +21,11 @@ namespace Mallet.src.Classes.ObjectModels
 			};
             VisibilityRangeEnd = 5000;
         }
-		private Transform3D ConvertTreeTransform(XElement TreeElement)
+        public override void _Ready()
+        {
+            AddToGroup("trees");
+        }
+        private Transform3D ConvertTreeTransform(XElement TreeElement)
 		{
 			Vector3 PositionVec = new Vector3(float.Parse(TreeElement.Attribute("x")?.Value ?? "0"), float.Parse(TreeElement.Attribute("y")?.Value ?? "0"), float.Parse(TreeElement.Attribute("z")?.Value ?? "0"));
 			float ScaleFloat = float.Parse(TreeElement.Attribute("w")?.Value ?? "1");

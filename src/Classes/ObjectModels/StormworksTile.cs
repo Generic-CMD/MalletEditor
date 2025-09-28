@@ -83,6 +83,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 			string[] TilePositionInfo = TileName.Split("_");
 			GD.Print("TilePositionInfo" + TileName);
+			//HACK: This breaks.
 			Vector2 RelativeTileOffset = new Vector2(float.Parse(TilePositionInfo?[TileLocationBaseIndex] ?? "0"), float.Parse(TilePositionInfo?[TileLocationBaseIndex + 1] ?? "0"));
 			Position = new Vector3(RelativeTileOffset.X * 1000, 0, RelativeTileOffset.Y * 1000);
 		}
@@ -205,7 +206,6 @@ namespace Mallet.src.Classes.ObjectModels
 				XElement stormworksObjectXML = stormworksObject.SerializeToXML();
 				if (stormworksObject.DefaultTransformSerialization)
 				{
-					//TODO: THIS ISNT WORKING AS IT SHOULD
 					Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
 					XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
 					stormworksObjectXML.Add(transformElement);

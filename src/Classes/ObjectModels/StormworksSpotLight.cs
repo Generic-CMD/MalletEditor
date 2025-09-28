@@ -49,6 +49,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksSpotLight()
 		{
 			SetNotifyLocalTransform(true);
+			AddToGroup(ElementType);
 		}
 		public override void _Ready()
 		{

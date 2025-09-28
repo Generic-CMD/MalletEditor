@@ -12,6 +12,8 @@ namespace Mallet.src.Converters
         /// If the provided transform is null, the return is transform.Identity
         /// </summary>
         /// <param name="transform"></param>
+        
+        //TODO: DEFAULT VALUES SHOULD BE COMPRESSED: SEE 01,22
         public static Transform3D FromTransformElement(XElement transform)
         {
             if (transform == null)

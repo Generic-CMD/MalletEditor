@@ -13,108 +13,88 @@ using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-    public partial class StormworksPhys : MeshInstance3D, IStormworksLike, ISelectable
-    {
-        public string ParentID { get; set; }
-        public string ElementType { get; } = "physics_meshes";
-        public bool DefaultTransformSerialization { get; } = true;
-        public string FilePath { get; set; }
-        public bool IsSelectable { get; set; } = false;
-        public bool IsChild { get; set; } = false;
-        public SeasonalFlagType SeasonalFlag { get; set; }
-        public event EventHandler LocalTransformChanged;
-        public override void _EnterTree()
-        {
-            ViewMenuHandler viewMenuHandler;
-
-            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
-            GD.Print("Phys ReADY RAN");
-
-            viewMenuHandler.ShowPhysChanged += PhysViewChanged;
-        }
-
-        private void PhysViewChanged(object sender, ViewMenuEventArgs e)
-        {
-
-            if (e.ShowPhys)
-            {
-                Visible = true;
-            }
-            else
-            {
-                Visible = false;
-            }
-        }
-
-        public CollisionShape3D CreateCollider()
-        {
-            StaticBody3D StaticBody3D = new StaticBody3D();
-            CollisionShape3D MeshCollider = new CollisionShape3D();
-            MeshCollider.Shape = Mesh.CreateTrimeshShape();
-            AddChild(StaticBody3D);
-            StaticBody3D.AddChild(MeshCollider);
-            return MeshCollider;
-        }
-
-        public void GetPropertyTree(TreeItem specificRoot)
-        {
-            throw new NotImplementedException();
-        }
-        public void HandleItemEdited(object editedItemObject, EventArgs _e)
-        {
-            throw new NotImplementedException();
-        }
-        public void LoadFromFile(string filepath)
-        {
-            ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
-            Mesh = StormworksPhysConverter.FromFile(filepath);
-            Name = filepath.GetFile();
-        }
-        //TODO: REWRITE TO USE NODE GROUPS
-        public override void _ExitTree()
-        {
-            ViewMenuHandler viewMenuHandler;
-
-            viewMenuHandler = GetNode<ViewMenuHandler>("/root/Root/CanvasLayer/EditorBar/HFlowContainer/MenuBar/View");
-
-            viewMenuHandler.ShowPhysChanged -= PhysViewChanged;
-        }
-        public void LoadFromXML(XElement element)
-        {
+	public partial class StormworksPhys : MeshInstance3D, IStormworksLike, ISelectable
+	{
+		public string ParentID { get; set; }
+		public string ElementType { get; } = "physics_meshes";
+		public bool DefaultTransformSerialization { get; } = true;
+		public string RomPath { get; set; }
+		public bool IsSelectable { get; set; } = false;
+		public bool IsChild { get; set; } = false;
+		public override void _Ready()
+		{
+			AddToGroup(ElementType);
+		}
+		public SeasonalFlagType SeasonalFlag { get; set; }
+		public event EventHandler LocalTransformChanged;
+		public CollisionShape3D CreateCollider()
+		{
+			StaticBody3D StaticBody3D = new StaticBody3D();
+			CollisionShape3D MeshCollider = new CollisionShape3D();
+			MeshCollider.Shape = Mesh.CreateTrimeshShape();
+			AddChild(StaticBody3D);
+			StaticBody3D.AddChild(MeshCollider);
+			return MeshCollider;
+		}
+		public void LoadFromFile(string filepath)
+		{
+			ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
+			Mesh = StormworksPhysConverter.FromFile(filepath);
+			Name = filepath.GetFile();
+		}
+		private bool IsParentedToTile()
+		{
+			Node parent = GetParent();
+			if (parent is StormworksTile)
+			{
+				return true;
+			}
+			else
+			{
+				return false;
+			}
+		}
+		public void LoadFromXML(XElement element)
+		{
   
-            ArgumentNullException.ThrowIfNull(element, nameof(element));
+			ArgumentNullException.ThrowIfNull(element, nameof(element));
 
-            XAttribute meshIdAttribute = element.Attribute("id");
-            Name = meshIdAttribute.Value;
+			//TODO: ERROR HANDLING FOR INVALID ATTRIBUTES
+			XAttribute meshIdAttribute = element.Attribute("id");
+			Name = meshIdAttribute.Value;
 
-            XAttribute pathAttribute = element.Attribute("file_name");
-            FilePath = pathAttribute.Value;
+			XAttribute pathAttribute = element.Attribute("file_name");
+			RomPath = pathAttribute.Value;
 
-            XAttribute parent_id = element.Attribute("parent_id");
-            ParentID = parent_id?.Value ?? null;
+			XAttribute parent_id = element.Attribute("parent_id");
+			ParentID = parent_id?.Value ?? null;
 
 
-            XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
-            SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
+			XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
+			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-            LoadFromFile($"{EditorPreferences.StormworksSteamDirectory}/rom/{FilePath}");
+			LoadFromFile($"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}");
 
-            XElement transformElement = element.Element("transform");
-            Transform = StormworksTransformConverter.FromTransformElement(transformElement);
-            Visible = false;
-        }
-        public XElement SerializeToXML()
-        {
-            return new XElement("physics_mesh",
-                new XAttribute("id", Name),
-                ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
-                new XAttribute("file_name", FilePath)
-            );
-        }
-        public IPropertyMenuExtension GetMenuExtension()
-        {
-            return new DummyPropertyExtension();
-        }
-    }
+			//Only set the transform if this physics isnt attached to anything.
+			if (IsParentedToTile())
+			{
+				XElement transformElement = element.Element("transform");
+				Transform = StormworksTransformConverter.FromTransformElement(transformElement);
+			}
+			Visible = false;
+		}
+		public XElement SerializeToXML()
+		{
+			return new XElement("physics_mesh",
+				new XAttribute("id", Name),
+				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
+				new XAttribute("file_name", RomPath)
+			);
+		}
+		public IPropertyMenuExtension GetMenuExtension()
+		{
+			return new DummyPropertyExtension();
+		}
+	}
 }

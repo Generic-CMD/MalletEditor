@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmlnl5dtdnuqj"]
+
+[ext_resource type="Script" uid="uid://t17urh1rp8gt" path="res://src/Classes/Editor/ColorPickerWindow.cs" id="1_t5i88"]
+
+[node name="ColorPickerWindow" type="Window"]
+title = "Choose Color"
+initial_position = 1
+size = Vector2i(298, 502)
+unresizable = true
+popup_window = true
+script = ExtResource("1_t5i88")
+metadata/_custom_type_script = "uid://t17urh1rp8gt"
+
+[node name="ColorPicker" type="ColorPicker" parent="."]
+offset_right = 298.0
+offset_bottom = 572.0
+presets_visible = false

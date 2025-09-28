@@ -8,30 +8,22 @@ using System.Threading.Tasks;
 namespace Mallet.src.Classes.Editor
 {
 	[GlobalClass]
-	public partial class SelectColorDiag : Window
+	public partial class ColorPickerWindow : Window
 	{
 		private ColorPicker ColorPicker;
-		private Color StartingColor;
-		private Action<Color> Callback { get; }
-		public SelectColorDiag(Action<Color> callback, Color startingColor)
-		{
-			StartingColor = startingColor;
-			Title = "Enter a Color";
-			Size = new Vector2I(298,500);
-			Unresizable = true;
-			PopupWindow = true;
-			Callback = callback;
-		}
+		public Color StartingColor { get; set; }
+		public Action<Color> Callback { get; set; }
 		public override void _Ready()
 		{
-			ColorPicker = new ColorPicker();
+			ColorPicker = GetChild<ColorPicker>(0);
 			ColorPicker.Color = StartingColor;
-            AddChild(ColorPicker);
+            CloseRequested += CloseRequestedHandler;
         }
         private void CloseRequestedHandler()
 		{
 			Callback(ColorPicker.Color);
-			Free();
+			Hide();
+			QueueFree();
 		}
         public override void _ExitTree()
         {

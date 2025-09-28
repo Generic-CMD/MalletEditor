@@ -29,12 +29,11 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         public void GetPropertyExtension(TreeItem extensionRoot)
         {
             extensionRoot.SetText(0, "Spot Light");
-
             SetColorButtonContainer = extensionRoot.CreateChild();
             SetColorButtonContainer.SetText(0, "Set Color");
             SetColorButtonContainer.SetEditable(0, false);
-            //TODO: Texture
-            SetColorButtonContainer.AddButton(1, new Texture2D());
+            //TODO: Texture fix
+            SetColorButtonContainer.AddButton(0, (Texture2D)GD.Load("res://icons/color_icon.svg"));
 
             TreeItem TreeRange = extensionRoot.CreateChild();
             TreeRange.SetText(0, "Range");
@@ -53,12 +52,16 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         }
         private Action<Color> SetColorCallback => (Color newColor) => {
             AttachedLight.Color = newColor;
+            AttachedLight.GenerateRepresentation();
         };
         public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
         {
             if (clickedButton == SetColorButtonContainer)
             {
-                new SelectColorDiag(SetColorCallback, AttachedLight.Color);
+                var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://ColorPickerWindow.tscn").Instantiate();
+                colorPicker.Callback = SetColorCallback;
+                colorPicker.StartingColor = AttachedLight.Color;
+                AttachedLight.GetTree().Root.AddChild(colorPicker);
             }
         }
         public void HandleItemEdited(object extensionItemObject, EventArgs _) 

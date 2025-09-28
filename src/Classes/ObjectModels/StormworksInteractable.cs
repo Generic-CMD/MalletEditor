@@ -20,7 +20,11 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ElementType { get; } = "interactables";
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { get; set; }
-		internal partial class InteractableRepresentative : BoxMesh
+        public override void _Ready()
+        {
+            AddToGroup(ElementType);
+        }
+        internal partial class InteractableRepresentative : BoxMesh
 		{
 			internal InteractableRepresentative()
 			{
@@ -31,7 +35,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 		//TODO: Implement Transform change event invocation
 		public event EventHandler LocalTransformChanged;
-
+		
 		public void CreateInteractableRepresenative()
 		{
 			Mesh = new InteractableRepresentative();
