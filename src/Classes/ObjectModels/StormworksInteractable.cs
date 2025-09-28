@@ -1,5 +1,7 @@
 using System;
 using System.DirectoryServices.ActiveDirectory;
+using System.Drawing;
+using System.Security.Policy;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -37,9 +39,9 @@ namespace Mallet.src.Classes.ObjectModels
 		//TODO: Implement Transform change event invocation
 		public event EventHandler LocalTransformChanged;
 		
-		public void CreateInteractableRepresenative()
+		public void CreateInteractableRepresenative(Vector3 size)
 		{
-			Mesh = new InteractableRepresentative(Size);
+			Mesh = new InteractableRepresentative(size);
 		}
 		public CollisionShape3D CreateCollider()
 		{
