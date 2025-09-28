@@ -1,11 +1,13 @@
-[gd_scene load_steps=18 format=3 uid="uid://5xufdcuvepnl"]
+[gd_scene load_steps=20 format=3 uid="uid://5xufdcuvepnl"]
 
 [ext_resource type="Script" uid="uid://b60opxclssofv" path="res://src/EditorScripts/AssetObjectController.cs" id="1_bvr3m"]
 [ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="1_gtwk3"]
 [ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="3_mxw2t"]
 [ext_resource type="Texture2D" uid="uid://cgjk4cfsnokik" path="res://icons/preview_icon.svg" id="3_wjxgp"]
+[ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="5_m8ubw"]
 [ext_resource type="Script" uid="uid://onrsd6haqerj" path="res://StartScreenOrbit.cs" id="5_mxw2t"]
 [ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://EditorMaterials/WorldGrid.gdshader" id="5_wjxgp"]
+[ext_resource type="Texture2D" uid="uid://5seoh277tlju" path="res://icons/save_icon.svg" id="6_i8emt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjxgp"]
 bg_color = Color(0.0807833, 0.0807834, 0.0807833, 1)
@@ -68,7 +70,7 @@ layout_mode = 2
 
 [node name="HorizontalOrganizer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 11
 
 [node name="Panel2" type="Panel" parent="VBoxContainer/HorizontalOrganizer"]
 custom_minimum_size = Vector2(5, 0)
@@ -106,6 +108,7 @@ icon_alignment = 1
 [node name="Preview" type="Button" parent="VBoxContainer/HorizontalOrganizer"]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
+tooltip_text = "Preview Asset"
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
 toggle_mode = true
@@ -115,9 +118,31 @@ icon_alignment = 1
 [node name="DeleteAsset" type="Button" parent="VBoxContainer/HorizontalOrganizer"]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
+tooltip_text = "Delete Asset
+"
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
 icon = ExtResource("3_mxw2t")
+icon_alignment = 1
+
+[node name="EditAsset" type="Button" parent="VBoxContainer/HorizontalOrganizer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+tooltip_text = "Edit Asset
+"
+theme_override_constants/icon_max_width = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
+icon = ExtResource("5_m8ubw")
+icon_alignment = 1
+
+[node name="SaveAsset" type="Button" parent="VBoxContainer/HorizontalOrganizer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+tooltip_text = "Edit Asset
+"
+theme_override_constants/icon_max_width = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
+icon = ExtResource("6_i8emt")
 icon_alignment = 1
 
 [node name="AssetPreviewContainer" type="PanelContainer" parent="VBoxContainer"]
@@ -152,7 +177,7 @@ transform = Transform3D(1, 0, 0, 0, 0.688355, 0.725374, 0, -0.725374, 0.688354, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1010)
 script = ExtResource("5_mxw2t")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="VBoxContainer/AssetPreviewContainer/PreviewViewport/SubViewport/cameraMain/cameraorbit/Camera3D"]
+[node name="GridView" type="MeshInstance3D" parent="VBoxContainer/AssetPreviewContainer/PreviewViewport/SubViewport/cameraMain/cameraorbit/Camera3D"]
 transform = Transform3D(5, 0, 0, 0, 5, 1.49012e-07, 0, -1.49012e-07, 5, -0.009, 0.047, -0.1)
 mesh = SubResource("QuadMesh_wjxgp")
 skeleton = NodePath("../..")

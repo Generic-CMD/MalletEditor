@@ -25,10 +25,10 @@ public partial class AssetObjectController : PanelContainer
     private Button AddAssetToProject;
     private Button Preview;
     private Button DeleteAssetFromProject;
+    private Button EditAsset;
+    public Button SaveAsset;
     private PanelContainer ViewportContainer;
     private SubViewport AssetSubViewport;
-    public string AssetDirectory {  get; set; }
-
     public string AssetSaveFilePath { get; set; }
     public override void _Ready()
     {
@@ -43,6 +43,34 @@ public partial class AssetObjectController : PanelContainer
         ViewportContainer = root.GetNode<PanelContainer>("AssetPreviewContainer");
         AssetSubViewport = ViewportContainer.GetNode<SubViewport>("PreviewViewport/SubViewport");
         Preview.Toggled += PreviewToggle;
+        EditAsset = AssetObjectRoot.GetNode<Button>("EditAsset");
+        SaveAsset = AssetObjectRoot.GetNode<Button>("SaveAsset");
+        SaveAsset.Disabled = true;
+        EditAsset.Toggled += EditAssetToggle;
+        EditAsset.Disabled = true;
+        ProjectState.ArtificalSceneChanged += SceneChanged;
+    }
+    private void EditAssetToggle(bool toggledOn)
+    {
+        if (!toggledOn) return;
+        AssetEditorState.NotifyTargetAssetChanged(this);
+    }
+    private void SceneChanged(Node3D Scene)
+    {
+        if (Scene is AssetRoot)
+        {
+            AddAssetToProject.Disabled = true;
+            Preview.Disabled = true;
+            EditAsset.Disabled = false;
+            SaveAsset.Disabled = false;
+        }
+        else if (Scene is EditorRoot)
+        {
+            AddAssetToProject.Disabled = false;
+            Preview.Disabled = false;
+            EditAsset.Disabled = true;
+            SaveAsset.Disabled = true;
+        }
     }
 
     private void PreviewToggle(bool toggledOn)
@@ -63,28 +91,23 @@ public partial class AssetObjectController : PanelContainer
         QueueFree();
     }
 
-    public void InititiateAssetObject(string AssetType, string AssetName, string ProvidedAssetDirectory)
+    public void InititiateAssetObject(string AssetType, string AssetName)
     {
         AssetTypeLabel.Text = AssetType;
         AssetNameObject.Text = AssetName;
-        AssetDirectory = ProvidedAssetDirectory;
-        AssetSaveFilePath = ProjectSettings.GlobalizePath($"user://Projects//{EditorState.ActiveProjectName}//assets//{AssetName}.json");
+        Name = AssetName;
+        AssetSaveFilePath = ProjectSettings.GlobalizePath($"{AssetEditorState.AssetStorageDirectory}//{AssetName}.json");
         Camera3D Camera = AssetSubViewport.GetCamera3D();
-        if (AssetType.ToLower() == "mesh")
-        {
-            var NewMesh = new StormworksMesh()
-            {
-                RomPath = ProvidedAssetDirectory
-            };
-            NewMesh.LoadMesh(ProvidedAssetDirectory);
-            AssetSubViewport.AddChild(NewMesh);
-            var MeshBox = NewMesh.Mesh.GetAabb();
-            NewMesh.Position = new Vector3(0, 2, 0);
-            var NewZ = Mathf.Max(MeshBox.Size.X, Mathf.Max(MeshBox.Size.Y, MeshBox.Size.Z));
-            Camera.Position = new Vector3(0, 0, NewZ + 5);
+
+        //    NewMesh.LoadMesh(ProvidedAssetDirectory);
+        //    AssetSubViewport.AddChild(NewMesh);
+        //    var MeshBox = NewMesh.Mesh.GetAabb();
+        //    NewMesh.Position = new Vector3(0, 2, 0);
+        //    var NewZ = Mathf.Max(MeshBox.Size.X, Mathf.Max(MeshBox.Size.Y, MeshBox.Size.Z));
+        //    Camera.Position = new Vector3(0, 0, NewZ + 5);
 
 
-        }
+        //}
     }
 
 

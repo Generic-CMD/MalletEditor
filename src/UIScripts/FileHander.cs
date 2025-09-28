@@ -20,7 +20,7 @@ public partial class FileHander : PopupMenu
 		switch((FileMenuTabs)id)
 		{
 			case FileMenuTabs.Save:
-				var stormworksScene = GetNode<StormworksScene>("/root/Root/Environment/StormworksScene");
+				var stormworksScene = GetNode<StormworksScene>("/root/Root/EditorRoot/StormworksScene");
 				stormworksScene.Save();
 				return;
 			case FileMenuTabs.Discard:

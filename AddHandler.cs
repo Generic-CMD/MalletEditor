@@ -9,10 +9,25 @@ using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
+internal partial class AddDialog : FileDialog
+{
+    internal AddDialog(string[] Filter)
+    {
+        UseNativeDialog = true;
+        Access = FileDialog.AccessEnum.Filesystem;
+        FileMode = FileDialog.FileModeEnum.OpenFile;
+        Title = "Select File to Add";
+        OkButtonText = "Select File";
+        Filters = Filter;
+        Visible = true;
+    }
+}
 public partial class AddHandler : PopupMenu
 {
+
     Node3D CameraTarget;
     Node3D TileHolder;
+    Node3D ParentNode;
     FileDialog FileBrowser;
     Node3D SubjectTile;
     long SelectedOption;
@@ -36,28 +51,34 @@ public partial class AddHandler : PopupMenu
     public override void _Ready()
     {
         IdPressed += OptionSelected;
-        CameraTarget = GetNode<Node3D>("/root/Root/Environment/cameraMain/target");
-        TileHolder = GetNode<Node3D>("/root/Root/Environment/StormworksScene");
+        CameraTarget = GetNode<Node3D>("/root/Root/EditorCamera/TargetPointer");
+        TileHolder = GetNode<Node3D>("/root/Root/EditorRoot/StormworksScene");
     }
 
     private void OptionSelected(long id)
     {
         var Camera2DPosition = new Vector2(CameraTarget.GlobalPosition.X, CameraTarget.GlobalPosition.Z);
         SelectedOption = id;
-        foreach (Node3D Tile in TileHolder.GetChildren())
+        if (ProjectState.CurrentArtificalScene is EditorRoot)
         {
-            var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
-            var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
-            var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
-
-            if (XDifference <= 500 && YDifference <= 500)
+            foreach (Node3D Tile in TileHolder.GetChildren())
             {
-                SubjectTile = Tile;
-                break;
+                var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
+                var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
+                var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
+
+                if (XDifference <= 500 && YDifference <= 500)
+                {
+                    ParentNode = Tile;
+                    break;
+                }
             }
         }
-
-        if (SubjectTile is null)
+        else if (ProjectState.CurrentArtificalScene is AssetRoot)
+        {
+            ParentNode = GetNode<Node3D>("/root/Root/AssetEditorRoot/MalletAssetScene");
+        }
+        if (ParentNode is null)
         {
             GD.Print("No parent tile was found, cancelling operation");
             return;
@@ -77,14 +98,14 @@ public partial class AddHandler : PopupMenu
 
             case (int)AddType.OmniLight:
                 StormworksOmniLight NewLight = new();
-                SubjectTile.AddChild(NewLight);
+                ParentNode.AddChild(NewLight);
                 NewLight.CreateLightRepresenation();
                 NewLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
             case (int)AddType.SpotLight:
                 StormworksSpotLight NewSpotLight = new();
-                SubjectTile.AddChild(NewSpotLight);
+                ParentNode.AddChild(NewSpotLight);
                 NewSpotLight.CreateLightRepresentation();
                 NewSpotLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
@@ -142,9 +163,9 @@ public partial class AddHandler : PopupMenu
                 };
                 NewMesh.LoadMesh(path);
                 NewMesh.CreateCollider();
-                SubjectTile.AddChild(NewMesh);
-                NewMesh.AddToGroup(SubjectTile.Name);
-                GD.Print(SubjectTile.Name);
+                ParentNode.AddChild(NewMesh);
+                NewMesh.AddToGroup(ParentNode.Name);
+                GD.Print(ParentNode.Name);
                 NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
@@ -156,7 +177,7 @@ public partial class AddHandler : PopupMenu
                 };
                 NewPhys.LoadFromFile(path);
                 NewPhys.CreateCollider();
-                SubjectTile.AddChild(NewPhys);
+                ParentNode.AddChild(NewPhys);
                 NewPhys.AddToGroup(SubjectTile.Name);
                 NewPhys.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
@@ -165,19 +186,6 @@ public partial class AddHandler : PopupMenu
 
     }
 
-    internal partial class AddDialog : FileDialog
-    {
-        internal AddDialog(string[] Filter)
-        {
-            UseNativeDialog = true;
-            Access = FileDialog.AccessEnum.Filesystem;
-            FileMode = FileDialog.FileModeEnum.OpenFile;
-            Title = "Select File to Add";
-            OkButtonText = "Select File";
-            Filters = Filter;
-            Visible = true;
-        }
-    }
 }
 
 

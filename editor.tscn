@@ -1,4 +1,4 @@
-[gd_scene load_steps=87 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=93 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_31ivd"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
@@ -56,6 +56,10 @@
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="49_31ivd"]
+[ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://EditorMaterials/WorldGrid.gdshader" id="55_50c5t"]
+[ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="57_8k32p"]
+[ext_resource type="Script" uid="uid://but5w30vnv51u" path="res://src/AssetEditor/AssetRoot.cs" id="59_8cebv"]
+[ext_resource type="Script" uid="uid://c3w3fqed185gc" path="res://src/AssetEditor/MalletAssetScene.cs" id="60_8cebv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.147673, 0.147672, 0.147671, 1)
@@ -154,6 +158,23 @@ height = 1.5
 transparency = 1
 albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 
+[sub_resource type="QuadMesh" id="QuadMesh_skj4x"]
+size = Vector2(30, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8k32p"]
+render_priority = 0
+shader = ExtResource("55_50c5t")
+shader_parameter/gridColor = Color(0.212305, 0.212305, 0.212305, 1)
+shader_parameter/checkerColor = Color(0.377919, 0.377919, 0.377919, 0.3)
+shader_parameter/fadeStart = 0.0
+shader_parameter/fadeEnd = 300.0
+shader_parameter/unitSize = 5.0
+shader_parameter/subdivisions = 5
+shader_parameter/majorLineThickness = 2.0
+shader_parameter/minorLineThickness = 1.0
+shader_parameter/minorLineAlpha = 0.3
+shader_parameter/centerOffset = Vector3(0, 0, 0)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
 
 [sub_resource type="Sky" id="Sky_b14re"]
@@ -161,7 +182,7 @@ sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
 
 [sub_resource type="Environment" id="Environment_wrb8p"]
 background_mode = 2
-background_color = Color(1, 1, 1, 1)
+background_color = Color(0.288518, 0.288518, 0.288518, 1)
 sky = SubResource("Sky_b14re")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
@@ -461,7 +482,7 @@ size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_b14re")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel"]
-custom_minimum_size = Vector2(0, 1000)
+custom_minimum_size = Vector2(379, 1000)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -493,7 +514,7 @@ alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 21
-text = "Add Asset"
+text = "New Asset"
 icon = ExtResource("37_31ivd")
 
 [node name="ImportAsset" type="Button" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/ButtonContainer"]
@@ -502,6 +523,27 @@ layout_mode = 2
 theme_override_constants/icon_max_width = 21
 text = "Import Asset from Project"
 icon = ExtResource("38_b2p7y")
+
+[node name="NewAssetArgs" type="HBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/NewAssetArgs"]
+layout_mode = 2
+text = "New Asset Name:"
+
+[node name="LineEdit" type="LineEdit" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/NewAssetArgs"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+max_length = 15
+
+[node name="Submit" type="Button" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/NewAssetArgs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Submit
+"
 
 [node name="AssetScroll" type="ScrollContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor"]
 custom_minimum_size = Vector2(0, 330)
@@ -513,6 +555,7 @@ size_flags_vertical = 4
 
 [node name="PropertyContainer" type="PanelContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_6yoe3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer"]
@@ -877,37 +920,52 @@ text = "Editor Preferences"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="EditorCamera" type="Node3D" parent="."]
+
+[node name="TargetPointer" type="MeshInstance3D" parent="EditorCamera"]
+mesh = SubResource("SphereMesh_4s0cy")
+skeleton = NodePath("../CameraCenter/Camera3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_1ys5w")
+
+[node name="CameraCenter" type="Node3D" parent="EditorCamera"]
+
+[node name="Camera3D" type="Camera3D" parent="EditorCamera/CameraCenter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
+far = 35000.0
+script = ExtResource("49_31ivd")
+
+[node name="GridView" type="MeshInstance3D" parent="EditorCamera/CameraCenter/Camera3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 1.49012e-07, 0, -1.49012e-07, 5, 0, 0, -0.324615)
+visible = false
+mesh = SubResource("QuadMesh_skj4x")
+surface_material_override/0 = SubResource("ShaderMaterial_8k32p")
+
 [node name="Tools" type="Node3D" parent="."]
 
 [node name="TreeBrush" type="Node3D" parent="Tools"]
 script = ExtResource("49_5i8rk")
 metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="EditorRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339569, 7.62939e-06, -0.31234)
+script = ExtResource("57_8k32p")
 
-[node name="StormworksScene" type="Node3D" parent="Environment"]
+[node name="StormworksScene" type="Node3D" parent="EditorRoot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("48_eqr3n")
 metadata/_custom_type_script = "uid://442jofa28phn"
 
-[node name="cameraMain" type="Node3D" parent="Environment"]
+[node name="AssetEditorRoot" type="Node3D" parent="."]
+script = ExtResource("59_8cebv")
 
-[node name="target" type="MeshInstance3D" parent="Environment/cameraMain"]
-mesh = SubResource("SphereMesh_4s0cy")
-skeleton = NodePath("../cameraorbit/camera")
-surface_material_override/0 = SubResource("StandardMaterial3D_1ys5w")
+[node name="MalletAssetScene" type="Node3D" parent="AssetEditorRoot"]
+script = ExtResource("60_8cebv")
+metadata/_custom_type_script = "uid://c3w3fqed185gc"
 
-[node name="cameraorbit" type="Node3D" parent="Environment/cameraMain"]
-
-[node name="camera" type="Camera3D" parent="Environment/cameraMain/cameraorbit"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
-far = 35000.0
-script = ExtResource("49_31ivd")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_wrb8p")
 camera_attributes = SubResource("CameraAttributesPractical_q0a35")
 
-[node name="Sun" type="DirectionalLight3D" parent="Environment/WorldEnvironment"]
+[node name="Sun" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10000, 0)
 shadow_enabled = true

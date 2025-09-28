@@ -45,12 +45,26 @@ public partial class EditorToolBar : VFlowContainer
         tree.Pressed += TreeSelected;
         array.Pressed += ArraySelected;
 
-
+        ProjectState.ArtificalSceneChanged +=  DisableEditorTools;
 
         gizmo.Mode = Gizmo3D.ToolMode.Move;
 
         ToolNode = GetNode<Node3D>("/root/Root/Tools/");
         TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
+    }
+
+    private void DisableEditorTools(Node3D node)
+    {
+        if (node is EditorRoot)
+        {
+            pen.Disabled = false;
+            tree.Disabled = false;  
+        }
+        else if (node is AssetRoot)
+        {
+            pen.Disabled = true;
+            tree.Disabled = true;
+        }
     }
 
     private void ToolChanged()

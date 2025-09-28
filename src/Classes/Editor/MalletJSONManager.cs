@@ -24,52 +24,52 @@ namespace Mallet.src.Classes.Editor
         public string SWSteamDirectory { get; set; }
     }   
 
-    public class AssetJSON
-    {
-        public string AssetType { get; set; }
-        public string AssetName { get; set; }
-        public string AssetDirectory { get; set; }
-    }
+    //public class AssetJSON
+    //{
+    //    public string AssetType { get; set; }
+    //    public string AssetName { get; set; }
+    //    public string AssetDirectory { get; set; }
+    //}
 
-    public static class MalletAssetJSONManager
-    {
-        //TODO: Throw an error here if this is not found --> suggest something about running first start(this should never fail anyway, since FS will run if config doesnt exist earlier... but just incase)
-        private static string AssetJSONDirectory = ProjectSettings.GlobalizePath($"user://Projects//{EditorState.ActiveProjectName}//assets");
-        public static void CreateEmptyJSON(string AssetName)
-        {
-            var NewAssetJSON = new AssetJSON()
-            {
-                AssetType = "",
-                AssetName = "",
-                AssetDirectory = ""
-            };
-            string EmptyConfigJSON = JsonSerializer.Serialize(AssetJSONDirectory);
-            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+    //public static class MalletAssetJSONManager
+    //{
+    //    //TODO: Throw an error here if this is not found --> suggest something about running first start(this should never fail anyway, since FS will run if config doesnt exist earlier... but just incase)
+    //    private static string AssetJSONDirectory = ProjectSettings.GlobalizePath($"user://Projects//{EditorState.ActiveProjectName}//assets");
+    //    public static void CreateEmptyJSON(string AssetName)
+    //    {
+    //        var NewAssetJSON = new AssetJSON()
+    //        {
+    //            AssetType = "",
+    //            AssetName = "",
+    //            AssetDirectory = ""
+    //        };
+    //        string EmptyConfigJSON = JsonSerializer.Serialize(AssetJSONDirectory);
+    //        var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
 
-            File.Create(NewJSONPath).Close();
-            File.WriteAllText(NewJSONPath, EmptyConfigJSON);
-        }
-        public static AssetJSON SerializeJSON(string AssetType, string AssetName, string AssetDirectory)
-        {
-            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
-            var EmptyString = string.Empty;
-            var UpdatedAssetJSON = new AssetJSON()
-            {
-                AssetType = AssetType,
-                AssetName = AssetName,
-                AssetDirectory = AssetDirectory
-            };
-            string GeneratedAssetJSON = JsonSerializer.Serialize(UpdatedAssetJSON);
-            File.WriteAllText(NewJSONPath, GeneratedAssetJSON);
-            return UpdatedAssetJSON;
-        }
-        public static AssetJSON DeserializeJSON(string AssetName)
-        {
-            var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
-            var RawAssetJSON = File.ReadAllText(NewJSONPath);
-            return JsonSerializer.Deserialize<AssetJSON>(RawAssetJSON);
-        }
-    }
+    //        File.Create(NewJSONPath).Close();
+    //        File.WriteAllText(NewJSONPath, EmptyConfigJSON);
+    //    }
+    //    public static AssetJSON SerializeJSON(string AssetType, string AssetName, string AssetDirectory)
+    //    {
+    //        var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+    //        var EmptyString = string.Empty;
+    //        var UpdatedAssetJSON = new AssetJSON()
+    //        {
+    //            AssetType = AssetType,
+    //            AssetName = AssetName,
+    //            AssetDirectory = AssetDirectory
+    //        };
+    //        string GeneratedAssetJSON = JsonSerializer.Serialize(UpdatedAssetJSON);
+    //        File.WriteAllText(NewJSONPath, GeneratedAssetJSON);
+    //        return UpdatedAssetJSON;
+    //    }
+    //    public static AssetJSON DeserializeJSON(string AssetName)
+    //    {
+    //        var NewJSONPath = $"{AssetJSONDirectory}//{AssetName}.json";
+    //        var RawAssetJSON = File.ReadAllText(NewJSONPath);
+    //        return JsonSerializer.Deserialize<AssetJSON>(RawAssetJSON);
+    //    }
+    //}
 
     public static class MalletConfigJSONManager 
     {

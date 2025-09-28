@@ -44,7 +44,7 @@ public partial class TileLoader : Node3D
         }
 
         Position = new Vector3(-(minX + maxX) / 2, 0, (minZ + maxZ) / 2);
-        MeshInstance3D OceanMesh = GetNode<MeshInstance3D>("/root/Root/Environment/Tiles/ocean");
+        MeshInstance3D OceanMesh = GetNode<MeshInstance3D>("/root/Root/EditorRoot/Tiles/ocean");
 
         OceanMesh.Mesh = new PlaneMesh()
         {

@@ -172,7 +172,7 @@ public partial class EditorCamera : Camera3D
 		SelectedObjects = new List<Node3D>();
 		
 		Zoom = EditorState.Zoom;
-		targetSphere = (MeshInstance3D)cameramain.GetNode("target");
+		targetSphere = (MeshInstance3D)cameramain.GetNode("TargetPointer");
 
 		PropertyMenu = GetNode<PropertyMenu>("/root/Root/MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer/VBoxContainer/PropertyMenu");
 
