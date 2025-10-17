@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://badfyteq08uge"]
 
 [ext_resource type="Script" uid="uid://bf7fl7mlh7v2b" path="res://src/TileSelectorScripts/MalletTileSelectController.cs" id="1_pl5vu"]
-[ext_resource type="Script" uid="uid://2ymr3tlreadm" path="res://src/TileSelectorScripts/SceneController.cs" id="3_sqkg4"]
+[ext_resource type="Script" uid="uid://cdjq13b6s87en" path="res://src/TileSelectorScripts/SelectorSceneController.cs" id="2_f82ba"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pl5vu"]
 
@@ -72,7 +72,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 theme_override_constants/separation = 50
-script = ExtResource("3_sqkg4")
+script = ExtResource("2_f82ba")
 
 [node name="backbutton" type="Button" parent="PanelContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 75)

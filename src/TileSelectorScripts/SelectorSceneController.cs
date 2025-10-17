@@ -1,7 +1,9 @@
 using Godot;
+using Mallet.src.Classes.Editor;
+using Mallet.src.Singletons;
 using System;
 
-public partial class SceneController : VBoxContainer
+public partial class SelectorSceneController : VBoxContainer
 {
     Button BackButton;
     Button ContinueButton;

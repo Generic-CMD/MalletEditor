@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dg2hruismv7sq"]
 
-[ext_resource type="Script" uid="uid://tf3iaglcnvqk" path="res://Firststart.cs" id="1_8t5v2"]
+[ext_resource type="Script" uid="uid://6n1soi1h1gmk" path="res://src/StartScripts/MalletFirstStart.cs" id="1_8t5v2"]
 
 [node name="Control" type="Control"]
 layout_mode = 3

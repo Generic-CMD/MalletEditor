@@ -6,6 +6,7 @@ using System;
 using System.Xml.Linq;
 using Mallet.src.Static;
 using Mallet.src.Classes.Editor;
+using System.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -24,7 +25,11 @@ namespace Mallet.src.Classes.ObjectModels
                 //Todo: figure out a better error for this
 				throw new NotImplementedException("Tiles already initialized.");
 			}
+            //check for duplicate references to same tile in the tile list (should never happen, but who knows)
+            EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
+
             // Load Tiles
+     
             foreach (string tileFilename in EditorState.LoadedTiles)
             {
                 //Todo: error handling
@@ -67,6 +72,7 @@ namespace Mallet.src.Classes.ObjectModels
 				if (potentialTile is StormworksTile tile)
 				{
                     XDocument serializedTile = tile.SerializeToXML();
+                    
                     string intermediateTile = IntermediateTileXMLConverter.ToStormworksRepresentation(serializedTile);
                     File.WriteAllText(Path.Join(initialPath, tile.Name+".xml"), intermediateTile);
                     if (tile.HasTrees())

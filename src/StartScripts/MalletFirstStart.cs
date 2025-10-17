@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.IO;
 using System.Collections.Generic;
 using Mallet.src.Classes.Editor;
-public partial class Firststart : Control
+public partial class MalletFirstStart : Control
 {
     //TODO: Naming convention
     private string configDir = ProjectSettings.GlobalizePath("user://config.json");

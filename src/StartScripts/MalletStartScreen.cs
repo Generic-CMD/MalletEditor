@@ -64,7 +64,7 @@ public partial class MalletStartScreen : Control
 
         repoButton.Pressed += openRepo;
         prefButton.Pressed += openPref;
-        RandomTileSelector TileOrbitObject = GetNode<RandomTileSelector>("RNGTile");
+        StartScreenTileLoader TileOrbitObject = GetNode<StartScreenTileLoader>("RNGTile");
         TileOrbitObject.SelectRandomTile();
     }
 

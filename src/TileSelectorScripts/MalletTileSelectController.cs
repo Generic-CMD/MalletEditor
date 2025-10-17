@@ -154,7 +154,6 @@ var _ = LoadTileGrid();
             if (ProjectState.TilesSelectedLastSession.Contains(FileName))
             {
                 EnableTargetTile(TileObjectInstance);
-                EditorState.LoadedTiles.Add(FileName);
             }
             int ContinentXSize;
 

@@ -5,7 +5,7 @@ using Godot;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 
-public partial class Settingsctrl : Panel
+public partial class StartScreenSettings : Panel
 {
     LineEdit appdataEdit;
     LineEdit steamdataEdit;
