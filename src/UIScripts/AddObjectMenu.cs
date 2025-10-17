@@ -1,30 +1,28 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata.Ecma335;
 using Godot;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
-internal partial class AddDialog : FileDialog
-{
-    internal AddDialog(string[] Filter)
-    {
-        UseNativeDialog = true;
-        Access = FileDialog.AccessEnum.Filesystem;
-        FileMode = FileDialog.FileModeEnum.OpenFile;
-        Title = "Select File to Add";
-        OkButtonText = "Select File";
-        Filters = Filter;
-        Visible = true;
-    }
-}
-public partial class AddHandler : PopupMenu
-{
 
+public partial class AddObjectMenu : PopupMenu
+{
+    private partial class AddDialog : FileDialog
+    {
+        public AddDialog(string[] Filter)
+        {
+            UseNativeDialog = true;
+            Access = FileDialog.AccessEnum.Filesystem;
+            FileMode = FileDialog.FileModeEnum.OpenFile;
+            Title = "Select File to Add";
+            OkButtonText = "Select File";
+            Filters = Filter;
+            Visible = true;
+        }
+    }
     Node3D CameraTarget;
     Node3D TileHolder;
     Node3D ParentNode;
@@ -54,7 +52,6 @@ public partial class AddHandler : PopupMenu
         CameraTarget = GetNode<Node3D>("/root/Root/EditorCamera/TargetPointer");
         TileHolder = GetNode<Node3D>("/root/Root/EditorRoot/StormworksScene");
     }
-
     private void OptionSelected(long id)
     {
         var Camera2DPosition = new Vector2(CameraTarget.GlobalPosition.X, CameraTarget.GlobalPosition.Z);
