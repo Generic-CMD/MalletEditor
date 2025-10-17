@@ -1,10 +1,10 @@
 [gd_scene load_steps=14 format=3 uid="uid://dubxas5vjhf3u"]
 
-[ext_resource type="Script" uid="uid://kpi2f1eny326" path="res://MalletStartScreen.cs" id="1_4a3qj"]
+[ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_4a3qj"]
 [ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_qn1rc"]
-[ext_resource type="Script" uid="uid://buy5u4ksl7n85" path="res://Settingsctrl.cs" id="3_1n0d2"]
-[ext_resource type="Script" uid="uid://onrsd6haqerj" path="res://StartScreenOrbit.cs" id="4_y5hus"]
-[ext_resource type="Script" uid="uid://nwksmbdner52" path="res://RandomTileSelector.cs" id="5_oiuna"]
+[ext_resource type="Script" uid="uid://fpf6j41xmkdp" path="res://src/StartScripts/StartScreenSettings.cs" id="3_1n0d2"]
+[ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_y5hus"]
+[ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_oiuna"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_4a3qj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
@@ -279,17 +279,17 @@ text = "[color=#FF0000]FOR INTERNAL USE ONLY - NOT FOR PUBLIC RELEASE[/color]"
 environment = SubResource("Environment_1n0d2")
 camera_attributes = SubResource("CameraAttributesPractical_y5hus")
 
-[node name="cameraMain" type="Node3D" parent="."]
+[node name="StartSceneCamera" type="Node3D" parent="."]
 
-[node name="target" type="MeshInstance3D" parent="cameraMain"]
+[node name="target" type="MeshInstance3D" parent="StartSceneCamera"]
 visible = false
 mesh = SubResource("SphereMesh_1n0d2")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_y5hus")
 
-[node name="cameraorbit" type="Node3D" parent="cameraMain"]
+[node name="cameraorbit" type="Node3D" parent="StartSceneCamera"]
 
-[node name="Camera3D" type="Camera3D" parent="cameraMain/cameraorbit"]
+[node name="Camera3D" type="Camera3D" parent="StartSceneCamera/cameraorbit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1500)
 script = ExtResource("4_y5hus")
 

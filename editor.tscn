@@ -56,7 +56,7 @@
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="49_31ivd"]
-[ext_resource type="Shader" path="res://EditorMaterials/WorldGrid.gdshader" id="55_50c5t"]
+[ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://EditorMaterials/WorldGrid.gdshader" id="55_50c5t"]
 [ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="57_8k32p"]
 [ext_resource type="Script" uid="uid://c1c7mgy1ebhcf" path="res://src/AssetEditor/AssetEditorRoot.cs" id="59_8cebv"]
 

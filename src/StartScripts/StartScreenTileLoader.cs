@@ -7,7 +7,7 @@ using Godot;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
-public partial class RandomTileSelector : Node3D
+public partial class StartScreenTileLoader : Node3D
 {
     private string TileDirectory;
     public void SelectRandomTile()
