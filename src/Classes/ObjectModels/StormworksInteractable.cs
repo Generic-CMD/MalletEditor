@@ -19,7 +19,8 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ID { get; set; }
 		public string Label { get; set; }
 		public InteractableType InteractType { get; set; }
-		public string TargetObjectID { get; set; }
+        public StormworksLoadable LoadableContainer { get; set; }
+        public string TargetObjectID { get; set; }
 		public string ElementType { get; } = "interactables";
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { get; set; }
@@ -43,7 +44,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			Mesh = new InteractableRepresentative(size);
 		}
-		public CollisionShape3D CreateCollider()
+		public CollisionShape3D BuildCollider()
 		{
 			StaticBody3D MeshStat = new();
 			CollisionShape3D Collider = new();
@@ -71,7 +72,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var size = element.Element("size");
 
 			CreateInteractableRepresenative(PlaceInteractable(transform, size));
-			CreateCollider();
+			BuildCollider();
 
 		}
 		public XElement SerializeToXML()

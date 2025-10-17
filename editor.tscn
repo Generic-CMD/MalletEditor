@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=92 format=3 uid="uid://btuuhb8gqpxbe"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_31ivd"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]
@@ -56,10 +56,9 @@
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="48_gpw3a"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="49_5i8rk"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="49_31ivd"]
-[ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://EditorMaterials/WorldGrid.gdshader" id="55_50c5t"]
+[ext_resource type="Shader" path="res://EditorMaterials/WorldGrid.gdshader" id="55_50c5t"]
 [ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="57_8k32p"]
-[ext_resource type="Script" uid="uid://but5w30vnv51u" path="res://src/AssetEditor/AssetRoot.cs" id="59_8cebv"]
-[ext_resource type="Script" uid="uid://c3w3fqed185gc" path="res://src/AssetEditor/MalletAssetScene.cs" id="60_8cebv"]
+[ext_resource type="Script" uid="uid://c1c7mgy1ebhcf" path="res://src/AssetEditor/AssetEditorRoot.cs" id="59_8cebv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.147673, 0.147672, 0.147671, 1)
@@ -957,10 +956,6 @@ metadata/_custom_type_script = "uid://442jofa28phn"
 
 [node name="AssetEditorRoot" type="Node3D" parent="."]
 script = ExtResource("59_8cebv")
-
-[node name="MalletAssetScene" type="Node3D" parent="AssetEditorRoot"]
-script = ExtResource("60_8cebv")
-metadata/_custom_type_script = "uid://c3w3fqed185gc"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_wrb8p")

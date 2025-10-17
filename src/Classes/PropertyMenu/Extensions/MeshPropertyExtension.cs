@@ -59,7 +59,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                     newFilePath = ProjectResourceResolver.FilePathExistsInMod(newFilePath);
                     if (!File.Exists(newFilePath))
                     {
-                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH");
+                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH1");
                     }
                     try
                     {
@@ -67,7 +67,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                     }
                     catch (Exception ex)
                     {
-                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH");
+                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH2");
                     }
                     break;
 				case ExtensionRootChildren.HasPhys:

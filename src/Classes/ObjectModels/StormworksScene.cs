@@ -4,6 +4,8 @@ using Mallet.src.Singletons;
 using System.IO;
 using System;
 using System.Xml.Linq;
+using Mallet.src.Static;
+using Mallet.src.Classes.Editor;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -19,19 +21,27 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			if (InitializedTiles)
 			{
+                //Todo: figure out a better error for this
 				throw new NotImplementedException("Tiles already initialized.");
 			}
             // Load Tiles
             foreach (string tileFilename in EditorState.LoadedTiles)
             {
-
-                StormworksTile NewTile = new(tileFilename);
+                //Todo: error handling
+                StormworksTile NewTile = new(tileFilename,false);
+                GD.Print(tileFilename);
+                string path = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{tileFilename}.xml");
+                NewTile.LoadFromXML(path);
+                NewTile.PositionByFilename();
+                NewTile.InstanceOcean();
                 AddChild(NewTile);
-                NewTile.LoadFromXML();
-                NewTile.PositionTileByFile();
-
             }
             // Position them so they are center to the camera
+            PositionContents();
+			InitializedTiles = true;
+        }
+        private void PositionContents()
+        {
             float minX = float.MaxValue, maxX = float.MinValue;
             float minZ = float.MaxValue, maxZ = float.MinValue;
             foreach (Node3D tile in GetChildren())
@@ -42,7 +52,6 @@ namespace Mallet.src.Classes.ObjectModels
                 maxZ = Mathf.Max(tile.Position.Z, maxZ);
             }
             Position = new Vector3(-(minX + maxX) / 2, 0, (minZ + maxZ) / 2);
-			InitializedTiles = true;
         }
 		public void Save()
 		{
@@ -60,7 +69,7 @@ namespace Mallet.src.Classes.ObjectModels
                     XDocument serializedTile = tile.SerializeToXML();
                     string intermediateTile = IntermediateTileXMLConverter.ToStormworksRepresentation(serializedTile);
                     File.WriteAllText(Path.Join(initialPath, tile.Name+".xml"), intermediateTile);
-                    if (tile.HasTrees)
+                    if (tile.HasTrees())
                     {
                         XDocument tileTrees = tile.Trees.SerializeToXML();
                         string intermediateTrees = IntermediateTileXMLConverter.ToStormworksRepresentation(tileTrees);

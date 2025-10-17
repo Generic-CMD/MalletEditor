@@ -74,7 +74,7 @@ public partial class AddHandler : PopupMenu
                 }
             }
         }
-        else if (ProjectState.CurrentArtificalScene is AssetRoot)
+        else if (ProjectState.CurrentArtificalScene is AssetEditorRoot)
         {
             ParentNode = GetNode<Node3D>("/root/Root/AssetEditorRoot/MalletAssetScene");
         }
@@ -162,7 +162,7 @@ public partial class AddHandler : PopupMenu
                     SeasonalFlag = SeasonalFlagType.None
                 };
                 NewMesh.LoadMesh(path);
-                NewMesh.CreateCollider();
+                NewMesh.BuildCollider();
                 ParentNode.AddChild(NewMesh);
                 NewMesh.AddToGroup(ParentNode.Name);
                 GD.Print(ParentNode.Name);
@@ -176,7 +176,7 @@ public partial class AddHandler : PopupMenu
                     GlobalPosition = CameraTarget.GlobalPosition,
                 };
                 NewPhys.LoadFromFile(path);
-                NewPhys.CreateCollider();
+                NewPhys.BuildCollider();
                 ParentNode.AddChild(NewPhys);
                 NewPhys.AddToGroup(SubjectTile.Name);
                 NewPhys.GlobalPosition = CameraTarget.GlobalPosition;

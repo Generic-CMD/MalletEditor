@@ -20,14 +20,14 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool DefaultTransformSerialization { get; } = true;
 		public string RomPath { get; set; }
 		public bool IsSelectable { get; set; } = false;
-		public bool IsChild { get; set; } = false;
-		public override void _Ready()
+        public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
+        public StormworksLoadable LoadableContainer { get; set; }
+        public event EventHandler LocalTransformChanged;
+        public override void _Ready()
 		{
 			AddToGroup(ElementType);
 		}
-		public SeasonalFlagType SeasonalFlag { get; set; }
-		public event EventHandler LocalTransformChanged;
-		public CollisionShape3D CreateCollider()
+		public CollisionShape3D BuildCollider()
 		{
 			StaticBody3D StaticBody3D = new StaticBody3D();
 			CollisionShape3D MeshCollider = new CollisionShape3D();

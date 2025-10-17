@@ -14,7 +14,7 @@ public partial class RandomTileSelector : Node3D
     {
         TileDirectory = $"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles";
         string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");
-        Random RandomClass = new Random();
+        Random RandomClass = new();
         //TODO: goto is kind of bad practice, should probably just use a loop and continue; to select randomly.
     SKIPMOON:
         var RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
@@ -22,9 +22,10 @@ public partial class RandomTileSelector : Node3D
         {
             goto SKIPMOON;
         }
-        StormworksTile stormworksTile = new StormworksTile(RandomSelection.GetFile().Split('.')[0],true);
+        StormworksTile stormworksTile = new(RandomSelection.GetBaseName(),true);
+        GD.Print("RANDOM: " + RandomSelection);
+        stormworksTile.LoadFromXML(RandomSelection);
         AddChild(stormworksTile);
-        stormworksTile.LoadFromXML();
     }
 }
 

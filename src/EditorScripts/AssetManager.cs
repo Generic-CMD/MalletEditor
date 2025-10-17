@@ -67,7 +67,7 @@ public partial class AssetManager : VBoxContainer
 
     private void SceneChanged(Node3D Scene)
     {
-        if (Scene is AssetRoot)
+        if (Scene is AssetEditorRoot)
         {
             AddAsset.Disabled = false;
         }

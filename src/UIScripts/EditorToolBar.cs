@@ -60,7 +60,7 @@ public partial class EditorToolBar : VFlowContainer
             pen.Disabled = false;
             tree.Disabled = false;  
         }
-        else if (node is AssetRoot)
+        else if (node is AssetEditorRoot)
         {
             pen.Disabled = true;
             tree.Disabled = true;

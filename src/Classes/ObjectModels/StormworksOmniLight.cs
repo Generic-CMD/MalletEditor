@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -34,7 +30,8 @@ namespace Mallet.src.Classes.ObjectModels
 		private Node3D ColInter { get; set; }
 		public string ParentID { set; get; }
 		public SeasonalFlagType SeasonalFlag { set; get; }
-		public float Radius { get; set; } = 1.0f;
+        public StormworksLoadable LoadableContainer { get; set; }
+        public float Radius { get; set; } = 1.0f;
 		public Color Color { get; set; } = new Color(1, 1, 1, 1);
 		public bool IsSelectable { get; set; } = true;
 		public override void _Notification(int what)
@@ -43,11 +40,6 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
 			}
-		}
-		public StormworksOmniLight()
-		{
-			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
 		}
 		public XElement SerializeToXML()
 		{
@@ -67,8 +59,9 @@ namespace Mallet.src.Classes.ObjectModels
 		public override void _Ready()
 		{
 			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
-		}
-		public CollisionShape3D CreateCollider()
+			GenerateRepresentation();
+        }
+		public CollisionShape3D BuildCollider()
 		{
 			if (ColInter != null)
 			{
@@ -126,9 +119,6 @@ namespace Mallet.src.Classes.ObjectModels
 
 			LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
 			Color = LightColor;
-			CreateLightRepresenation();
-			CreateCollider();
-			UpdateLight();
 		}
 		public void UpdateLight()
 		{
@@ -139,7 +129,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			CreateLightRepresenation();
 			UpdateLight();
-			CreateCollider();
+			BuildCollider();
 		}
 		public IPropertyMenuExtension GetMenuExtension()
 		{

@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Godot;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Static
 {
@@ -76,10 +73,7 @@ namespace Mallet.src.Static
             ["island_33_tile_31"] = new Vector2(0, 3),
             ["island_33_tile_32"] = new Vector2(1, 3),
             ["island_33_tile_33"] = new Vector2(2, 3),
-
-
         };
-
 
         public static Vector2 DeriveRelativeTilePosition(string FileName)
         {

@@ -38,8 +38,9 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ElementType { set; get; } = "lights_spot";
 		public bool DefaultTransformSerialization { get; } = true;
 		public string ParentID { set; get; }
-		public SeasonalFlagType SeasonalFlag { set; get; }
-		public float LightRange { set; get; } = 0.2f;
+		public SeasonalFlagType SeasonalFlag { set; get; } = SeasonalFlagType.None;
+		public StormworksLoadable LoadableContainer { get; set; }
+        public float LightRange { set; get; } = 0.2f;
 		public float LightFOV { set; get; } = 2.0f;
 		public bool IsSelectable { get; set; } = true;
 		public Color Color { set; get; } = new Color(1, 1, 1, 1);
@@ -55,7 +56,10 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 
 			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
-		}
+            CreateLightRepresentation();
+            BuildCollider();
+            UpdateLight();
+        }
 		public override void _Notification(int what)
 		{
 			if (what == NotificationLocalTransformChanged)
@@ -71,6 +75,8 @@ namespace Mallet.src.Classes.ObjectModels
 			SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 			new XAttribute("range", LightRange),
 			new XAttribute("fov", LightFOV),
+			//TODO: theoretically this is moddable, but i have yet to see anyone change it.
+			//also i dont know if the game crashes if this is ommited.
 			new XAttribute("texture", "graphics/ies/ies_default.txtr"),
 			new XAttribute("is_render_halo", false),
 				new XElement("color",
@@ -80,7 +86,7 @@ namespace Mallet.src.Classes.ObjectModels
 				)
 			);
 		}
-		public CollisionShape3D CreateCollider()
+		public CollisionShape3D BuildCollider()
 		{
 			if (SubCollider != null)
 			{
@@ -122,13 +128,7 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement ColorElement = LightElement.Element("color");
 			// Take color as an overbright -- considering a brightness reduction factor at a later point.
 			LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
-
-			CreateLightRepresentation();
-			CreateCollider();
-			UpdateLight();
-
 		}
-
 		public void UpdateLight()
 		{
 			//SpotRange = LightRange;
@@ -160,7 +160,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			CreateLightRepresentation();
 			UpdateLight();
-			CreateCollider();
+			BuildCollider();
 		}
 		public IPropertyMenuExtension GetMenuExtension()
 		{

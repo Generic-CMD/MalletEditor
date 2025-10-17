@@ -57,7 +57,7 @@ public partial class AssetObjectController : PanelContainer
     }
     private void SceneChanged(Node3D Scene)
     {
-        if (Scene is AssetRoot)
+        if (Scene is AssetEditorRoot)
         {
             AddAssetToProject.Disabled = true;
             Preview.Disabled = true;

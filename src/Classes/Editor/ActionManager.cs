@@ -1,4 +1,4 @@
-	using Godot;
+using Godot;
 using Mallet.src.Abstract;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.Editor
 {
-	//This class has a lot of gpt-esque comments because actions are weird and require thinking about timelines and stacks and stuff...
+	//This class has a lot of gpt-esque comments (this is not GPT code) because actions are weird and require thinking about timelines and stacks and stuff...
 	[GlobalClass]
 	public partial class ActionManager : Node
 	{

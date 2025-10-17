@@ -3,14 +3,11 @@ using System;
 
 namespace Mallet.src.Abstract
 {
-    public interface ISelectable
+    public interface ISelectable : INode3D
     {
         public event EventHandler LocalTransformChanged;
-        public Transform3D Transform { get; set; }
-        public Vector3 Position { get; set; }
-        public Transform3D GlobalTransform { get; set; }
         public IPropertyMenuExtension GetMenuExtension();
-        public CollisionShape3D CreateCollider();
+        public CollisionShape3D BuildCollider();
         public bool IsSelectable { get; set; }
     }
 }

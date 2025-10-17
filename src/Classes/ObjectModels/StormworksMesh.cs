@@ -18,14 +18,10 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksPhys ChildPhysicsObject { get; private set; }
 		public string ParentID { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-		public string ElementType { get; } = "meshes";
+        public StormworksLoadable LoadableContainer { get; set; }
+        public string ElementType { get; } = "meshes";
 		public bool DefaultTransformSerialization { get; } = true;
 		public bool IsSelectable { get; set; } = true;
-		public StormworksMesh()
-		{
-			AddToGroup(ElementType);
-			SetNotifyLocalTransform(true);
-		}
 		public override void _Notification(int what)
 		{
 			if (what == NotificationLocalTransformChanged)
@@ -49,7 +45,8 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				//TODO: GlobalizePath???
 				Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
-			}
+                BuildCollider();
+            }
 			catch (Exception ConvertMeshException)
 			{
 				if (ConvertMeshException is CorruptFormatException)
@@ -76,7 +73,6 @@ namespace Mallet.src.Classes.ObjectModels
 			XAttribute parent_id = meshXML.Attribute("parent_id");
 			ParentID = parent_id?.Value ?? null;
 
-
 			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
 			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
   
@@ -84,6 +80,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);
+
 		}
 		/// <summary>
 		/// Gets the parented StormworksPhys or Null if there isn't one.
@@ -100,11 +97,10 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			return null;
 		}
-		//TODO: Rename to GetCollider() and make that the functionality in ISelectable
-		public CollisionShape3D CreateCollider()
+		public CollisionShape3D BuildCollider()
 		{
-			StaticBody3D StaticBody3D = new StaticBody3D();
-			CollisionShape3D MeshCollider = new CollisionShape3D();
+			StaticBody3D StaticBody3D = new();
+			CollisionShape3D MeshCollider = new();
 			MeshCollider.Shape = Mesh.CreateTrimeshShape();
 			AddChild(StaticBody3D);
 			StaticBody3D.AddChild(MeshCollider);

@@ -14,7 +14,6 @@ namespace Mallet.src.Classes.ObjectModels
         {
             Size = ProvidedSize;
             Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/EditMaterial.tres");
-     
         }
     }
     public partial class StormworksEditArea : MeshInstance3D, IStormworksLike, ISelectable
@@ -24,6 +23,7 @@ namespace Mallet.src.Classes.ObjectModels
         public bool IsStatic { set; get; }
         public string ParentID { set; get; }
         public string ElementType { get; } = "edit_areas";
+        public StormworksLoadable LoadableContainer { get; set; } 
         public bool DefaultTransformSerialization { get; } = true;
         public SeasonalFlagType SeasonalFlag { set; get; }
         public string DefaultVehicle {  set; get; }
@@ -34,7 +34,7 @@ namespace Mallet.src.Classes.ObjectModels
         {
             AddToGroup(ElementType);
         }
-        public CollisionShape3D CreateCollider()
+        public CollisionShape3D BuildCollider()
         {
             StaticBody3D MeshStat = new();
             CollisionShape3D Collider = new();
@@ -67,7 +67,7 @@ namespace Mallet.src.Classes.ObjectModels
             var size = element.Element("size");
 
             CreateInteractableRepresenative(PlaceEditArea(transform, size));
-            CreateCollider();
+            BuildCollider();
         }
         public XElement SerializeToXML()
         {

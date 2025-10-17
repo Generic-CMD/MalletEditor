@@ -11,7 +11,7 @@ using Mallet.src.Static;
 namespace Mallet.src.Classes.Editor
 {
     [GlobalClass]
-    public partial class MalletAssetScene : Node3D
+    public partial class AssetEditorScene : Node3D
     {
         public override void _Ready()
         {
@@ -23,7 +23,7 @@ namespace Mallet.src.Classes.Editor
             ClearAsset();
             string path = $@"{AssetEditorState.AssetStorageDirectory}/{AssetVariables.Name}.malletasset";
             XDocument tileXML = IntermediateTileXMLConverter.FromStormworksRepresentation(path);
-            StormworksTile.LoadFromXml(tileXML,false,AssetVariables.Name,this);
+            
             AssetVariables.SaveAsset.Pressed += SaveAsset;
         }
         public void SaveAsset()
