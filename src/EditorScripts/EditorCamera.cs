@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Gizmo3DPlugin;
@@ -10,6 +11,7 @@ using GodotCollections = Godot.Collections;
 
 public partial class EditorCamera : Camera3D
 {
+	[Export]
 	private PropertyMenu PropertyMenu;
 	private MeshInstance3D targetSphere;
 	private List<Node3D> SelectedObjects;
@@ -67,9 +69,9 @@ public partial class EditorCamera : Camera3D
 			{
 				return;
 			}
-            ActionManager actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
-            var DeletedList = new List<Node3D>();
-            foreach (var obj in SelectedObjects.ToList())
+			ActionManager actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
+			var DeletedList = new List<Node3D>();
+			foreach (var obj in SelectedObjects.ToList())
 			{
 				
 
@@ -83,12 +85,12 @@ public partial class EditorCamera : Camera3D
 					SelectedObjects.Remove(obj);
 				}   
 			}
-            DeleteAction deleteA = new DeleteAction(DeletedList);
-            deleteA.Redo();
+			DeleteAction deleteA = new DeleteAction(DeletedList);
+			deleteA.Redo();
 
-            actionManager.Add(deleteA);
-            PropertyMenu.Deselect();
-        }
+			actionManager.Add(deleteA);
+			PropertyMenu.Deselect();
+		}
 
 		bool GroupSelect = Input.IsActionPressed("group_select", true);
 		bool SingleSelect = Input.IsActionJustPressed("mouse_left",true);
@@ -174,7 +176,7 @@ public partial class EditorCamera : Camera3D
 		Zoom = EditorState.Zoom;
 		targetSphere = (MeshInstance3D)cameramain.GetNode("TargetPointer");
 
-		PropertyMenu = GetNode<PropertyMenu>("/root/Root/MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/PropertyContainer/VBoxContainer/PropertyMenu");
+		PropertyMenu = PropertyMenu ?? throw new MissingNodeReferenceException("PropertyMenu");
 
 		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
 		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
@@ -201,31 +203,31 @@ public partial class EditorCamera : Camera3D
 	{
 	}
 
-    public override void _Process(double delta)
-    {
+	public override void _Process(double delta)
+	{
 		UpdateCamera(delta);
-    }
+	}
 
 	private void UpdateCamera(double delta)
 	{
 		var fDelta = (float)delta;
-        if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
-        {
-            var mouseDelta = Input.GetLastMouseVelocity();
+		if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
+		{
+			var mouseDelta = Input.GetLastMouseVelocity();
 			var CameraSpeedX = 0.01f * EditorPreferences.CameraXSens;
-            var CameraSpeedY = 0.009f * EditorPreferences.CameraYSens;
-            var rot_x = -mouseDelta.X;
-            var rot_y = -mouseDelta.Y;
+			var CameraSpeedY = 0.009f * EditorPreferences.CameraYSens;
+			var rot_x = -mouseDelta.X;
+			var rot_y = -mouseDelta.Y;
 
 		
 			float cameramainRotX = cameramain.Rotation.X;
 			float cameraorbitRotY = cameraorbit.Rotation.Y;
 
-            cameramain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameramainRotX,(float)rot_x,-fDelta* CameraSpeedX));
-            cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,-fDelta* CameraSpeedY));
+			cameramain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameramainRotX,(float)rot_x,-fDelta* CameraSpeedX));
+			cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,-fDelta* CameraSpeedY));
 
-        }
-    }
+		}
+	}
 
 	public GodotCollections::Dictionary MouseRay()
 	{
@@ -307,5 +309,3 @@ public partial class EditorCamera : Camera3D
 
 	//}
 }
-
-

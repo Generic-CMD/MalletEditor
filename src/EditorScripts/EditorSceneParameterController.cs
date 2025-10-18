@@ -10,22 +10,22 @@ using Mallet.src.Singletons;
 
 public partial class EditorSceneParameterController : Node3D
 {
-    
-    
-    public override void _Ready()
-    {
+	
+	
+	public override void _Ready()
+	{
 
-        ProjectJSON DeserializedProjectJSON = MalletProjectJSONManager.DeserializeJSON();
+		ProjectJSON DeserializedProjectJSON = MalletProjectJSONManager.DeserializeJSON();
 
-        List<string> TilesSelectedAtAnyPoint = DeserializedProjectJSON.TilesSelectedEver;
-        foreach (string s in EditorState.LoadedTiles)
-        {
-            if (!TilesSelectedAtAnyPoint.Contains(s))
-            {
-                TilesSelectedAtAnyPoint.Add(s);
-            }
-        }
-        GD.Print(EditorState.LoadedTiles);
-        MalletProjectJSONManager.SerializeJSON(EditorState.LoadedTiles, TilesSelectedAtAnyPoint, null, null);
-    }
+		List<string> TilesSelectedAtAnyPoint = DeserializedProjectJSON.TilesSelectedEver;
+		foreach (string s in EditorState.LoadedTiles)
+		{
+			if (!TilesSelectedAtAnyPoint.Contains(s))
+			{
+				TilesSelectedAtAnyPoint.Add(s);
+			}
+		}
+		GD.Print(EditorState.LoadedTiles);
+		MalletProjectJSONManager.SerializeJSON(EditorState.LoadedTiles, TilesSelectedAtAnyPoint, null, null);
+	}
 }
