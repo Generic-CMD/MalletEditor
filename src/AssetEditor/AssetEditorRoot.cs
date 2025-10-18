@@ -1,10 +1,13 @@
-using Godot;
-using Mallet.src.Classes.ObjectModels;
 using System;
-using System.Xml.Linq;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Godot;
 
-[GlobalClass]
-public partial class AssetEditorRoot : Node3D
+namespace Mallet.src.AssetEditor
 {
-
+	public partial class AssetEditorRoot : Node3D
+	{
+	}
 }

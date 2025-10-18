@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dubxas5vjhf3u"]
+[gd_scene load_steps=14 format=3 uid="uid://ce4m0dh34ghey"]
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_4a3qj"]
 [ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_qn1rc"]

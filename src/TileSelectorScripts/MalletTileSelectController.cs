@@ -29,7 +29,7 @@ public partial class MalletTileSelectController : Control
     Vector2 MousePositionOnSelection;
     public override void _Ready()
     {
-        TileObject = GD.Load<PackedScene>("tiletemplate.tscn");
+        TileObject = GD.Load<PackedScene>("res://src/GodotScenes/tiletemplate.tscn");
         TabContainer = GetNode<TabContainer>("PanelContainer/TabContainer");
         TabContainer.TabChanged += SelectorTabChanged;
         EditorState.TargetContinent = "mega_island";

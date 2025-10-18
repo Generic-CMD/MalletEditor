@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Godot;
+using Mallet.src.AssetEditor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;

@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://btuuhb8gqpxbe"]
+[gd_scene load_steps=91 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_31ivd"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_3qshi"]

@@ -2,6 +2,7 @@ using System;
 using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.AssetEditor;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 using static Gizmo3DPlugin.Gizmo3D;

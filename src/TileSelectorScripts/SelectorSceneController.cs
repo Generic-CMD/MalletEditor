@@ -19,10 +19,10 @@ public partial class SelectorSceneController : VBoxContainer
     }
     private void BackPressed()
     {
-        GetTree().ChangeSceneToFile("start.tscn");
+        GetTree().ChangeSceneToFile("res://src/GodotScenes/start.tscn");
     }
     private void ContinuePressed()
     {
-        GetTree().ChangeSceneToFile("editor.tscn");
+        GetTree().ChangeSceneToFile("res://src/GodotScenes/editor.tscn");
     }
 }

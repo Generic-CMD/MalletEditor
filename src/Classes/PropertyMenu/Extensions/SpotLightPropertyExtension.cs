@@ -58,7 +58,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         {
             if (clickedButton == SetColorButtonContainer)
             {
-                var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://ColorPickerWindow.tscn").Instantiate();
+                var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate();
                 colorPicker.Callback = SetColorCallback;
                 colorPicker.StartingColor = AttachedLight.Color;
                 AttachedLight.GetTree().Root.AddChild(colorPicker);

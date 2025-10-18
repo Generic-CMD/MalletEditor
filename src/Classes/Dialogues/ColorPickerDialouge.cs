@@ -29,7 +29,7 @@ namespace Mallet.src.Classes.Dialogues
     {
         public static void Instance(Action<Color> callback, Color startingColor)
         {
-            var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://ColorPickerWindow.tscn").Instantiate();
+            var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate();
             colorPicker.Callback = callback;
             colorPicker.StartingColor = startingColor;
         }

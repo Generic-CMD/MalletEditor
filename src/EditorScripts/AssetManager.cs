@@ -3,6 +3,7 @@ using System.Media;
 using System.Timers;
 using System.Xml.Linq;
 using Godot;
+using Mallet.src.AssetEditor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
@@ -47,7 +48,7 @@ public partial class AssetManager : VBoxContainer
     private Button SubmitedNewName;
     public override void _Ready()
     {
-        AssetObject = GD.Load<PackedScene>("res://AssetObject.tscn");
+        AssetObject = GD.Load<PackedScene>("res://src/GodotScenes/AssetObject.tscn");
         ProjectAssetDirectory = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//assets");
         AssetContainer = GetNode<VBoxContainer>("AssetScroll/AssetContainer");
 

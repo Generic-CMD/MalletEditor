@@ -142,14 +142,6 @@ public partial class EditorCamera : Camera3D
 						SelectedObjects.Remove(StormworksObject);
 					}
 				}
-				//else
-				//{
-				//    GizmoInstance.Deselect(StormworksObject);
-				//    SelectedObjects.Remove(StormworksObject);
-				//    PropertyMenu.Deselect();
-				//    GD.Print($"Deselected Object {StormworksObject} new Selected List is {SelectedObjects}");
-				//}
-
 			}
 
 		}

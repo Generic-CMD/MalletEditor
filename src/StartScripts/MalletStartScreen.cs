@@ -51,7 +51,7 @@ public partial class MalletStartScreen : Control
         }
         if (!File.Exists(configDir))
         {
-            GetTree().ChangeSceneToFile("firststart.tscn");
+            GetTree().ChangeSceneToFile("res://src/GodotScenes/firststart.tscn");
         }
         else
         {
@@ -90,7 +90,7 @@ public partial class MalletStartScreen : Control
         EditorState.ActiveProjectName = ProjectName;
         var JSON = MalletProjectJSONManager.DeserializeJSON();
         ProjectState.TilesSelectedLastSession = JSON.LastSelectedTiles;
-        GetTree().ChangeSceneToFile("selector.tscn");
+        GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
     }
 
     private void ProjectPressed()
@@ -123,7 +123,7 @@ public partial class MalletStartScreen : Control
 
         var ModXML = IntermediateTileXMLConverter.CreateTemplateModXML(ProjectName);
         File.WriteAllText($@"{SwModPath}\mod.xml", ModXML);
-        GetTree().ChangeSceneToFile("selector.tscn");
+        GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
         
     }
 }

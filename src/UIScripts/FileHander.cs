@@ -30,7 +30,7 @@ public partial class FileHander : PopupMenu
 			case FileMenuTabs.ReturnTo:
 				//TODO: Ensure anything that needs to be set to nothing is, ie does editorstate.selected tiles need to be?
 				//TODO: Confirmation Dialog (you will lose all unsaved changes)
-				GetTree().ChangeSceneToFile("selector.tscn");
+				GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
 				return;
 			case FileMenuTabs.Settings:
 				settingsContainer.Visible = !settingsContainer.Visible;
