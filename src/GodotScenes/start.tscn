@@ -1,11 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://dubxas5vjhf3u"]
+[gd_scene load_steps=14 format=3 uid="uid://ce4m0dh34ghey"]
 
-[ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_4a3qj"]
-[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_qn1rc"]
-[ext_resource type="Script" uid="uid://fpf6j41xmkdp" path="res://src/StartScripts/StartScreenSettings.cs" id="3_1n0d2"]
-[ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_y5hus"]
-[ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_oiuna"]
-[ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_4a3qj"]
+[ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_10hvs"]
+[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_uluat"]
+[ext_resource type="Script" uid="uid://fpf6j41xmkdp" path="res://src/StartScripts/StartScreenSettings.cs" id="3_bgotp"]
+[ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_ic6y7"]
+[ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_vlinr"]
+[ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_yom1p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
 sky_top_color = Color(0.171492, 0.211955, 0.268227, 1)
@@ -45,7 +45,7 @@ offset_right = -960.0
 offset_bottom = -540.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_4a3qj")
+script = ExtResource("1_10hvs")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -145,7 +145,7 @@ offset_top = 16.0
 offset_right = 68.5
 offset_bottom = 153.0
 grow_horizontal = 2
-texture = ExtResource("2_qn1rc")
+texture = ExtResource("2_uluat")
 expand_mode = 1
 
 [node name="title" type="Label" parent="CanvasLayer/Panel"]
@@ -178,7 +178,7 @@ offset_bottom = 329.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
-script = ExtResource("3_1n0d2")
+script = ExtResource("3_bgotp")
 
 [node name="adata_label" type="Label" parent="CanvasLayer/Settings"]
 layout_mode = 1
@@ -291,13 +291,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_y5hus")
 
 [node name="Camera3D" type="Camera3D" parent="StartSceneCamera/cameraorbit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1500)
-script = ExtResource("4_y5hus")
+script = ExtResource("4_ic6y7")
 
 [node name="RNGTile" type="Node3D" parent="."]
-script = ExtResource("5_oiuna")
+script = ExtResource("5_vlinr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RNGTile"]
-material_override = ExtResource("6_4a3qj")
+material_override = ExtResource("6_yom1p")
 mesh = SubResource("PlaneMesh_g38d0")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]

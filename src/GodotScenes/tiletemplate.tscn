@@ -1,6 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://dfhbfkgdce75t"]
+[gd_scene load_steps=6 format=3 uid="uid://bli0db5p64yop"]
 
-[ext_resource type="Script" uid="uid://vxxi53a8dix7" path="res://src/TileSelectorScripts/MalletSelectorTileObject.cs" id="1_3gmuj"]
+[ext_resource type="Script" uid="uid://vxxi53a8dix7" path="res://src/TileSelectorScripts/MalletSelectorTileObject.cs" id="1_hsdnf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gmuj"]
 bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
@@ -107,7 +107,7 @@ anchor_bottom = 0.045
 offset_right = -0.920002
 offset_bottom = 0.399998
 theme_override_styles/panel = SubResource("StyleBoxFlat_3gmuj")
-script = ExtResource("1_3gmuj")
+script = ExtResource("1_hsdnf")
 
 [node name="tilesvg" type="TextureRect" parent="."]
 layout_mode = 1
