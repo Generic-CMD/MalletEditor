@@ -23,6 +23,7 @@ namespace Mallet.src.Abstract
             //For highlighting functionality
             obj.AddToGroup(obj.ElementType);
             obj.SetNotifyLocalTransform(true);
+			obj.LoadableContainer = this;
             AddChild(obj);
             return obj;
         }

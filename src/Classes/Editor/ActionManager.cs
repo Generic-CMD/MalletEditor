@@ -17,7 +17,7 @@ namespace Mallet.src.Classes.Editor
 
 		//IF an action (or several) are undo'd, and then another action is created the above actions in the list are cleared until
 		//the current point. Otherwise we have essentially broken the fabric of time.
-		public List<IEditorAction> Actions { get; private set; } = new List<IEditorAction>();
+		public List<IEditorAction> Actions { get; private set; } = [];
 		//WARNING: this value cannot always be used to get the latest action, as it can be -1
 		//in the edge case that we have undone the last action in the stack and are now referring to a 
 		//"dummy" (not real) action. In this case just take Actions[0] as the action to interact with for redo operations.
