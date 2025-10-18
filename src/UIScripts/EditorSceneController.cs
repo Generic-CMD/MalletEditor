@@ -9,6 +9,7 @@ public partial class EditorSceneController : OptionButton
     private MeshInstance3D GridFilter;
     private Godot.Environment WorldEnvironment;
     private Camera3D EditorCamera;
+	[Export]
     private Control AssetManagerUI;
     private enum EditorSceneStates
     {
@@ -23,8 +24,8 @@ public partial class EditorSceneController : OptionButton
         WorldEnvironment = GetViewport().GetWorld3D().Environment;
         EditorScene = GetNode<Node3D>("/root/Root/EditorRoot");
         AssetScene = GetNode<Node3D>("/root/Root/AssetEditorRoot");
-        AssetManagerUI = GetNode<Control>("/root/Root/MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer");
-        ItemSelected += NewStateSelected;
+		AssetManagerUI = AssetManagerUI ?? throw new MissingNodeReferenceException("Asset manager ui");
+		ItemSelected += NewStateSelected;
 
     }
     public void NewStateSelected(long index)

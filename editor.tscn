@@ -308,7 +308,7 @@ clip_contents = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
-[node name="Scene" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer"]
+[node name="Scene" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer" node_paths=PackedStringArray("AssetManagerUI")]
 clip_contents = true
 custom_minimum_size = Vector2(162, 0)
 layout_mode = 2
@@ -324,6 +324,7 @@ popup/item_1/text = " Asset Editor"
 popup/item_1/icon = ExtResource("5_4vdhj")
 popup/item_1/id = 1
 script = ExtResource("15_dmum5")
+AssetManagerUI = NodePath("../../../ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer")
 
 [node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer"]
 custom_minimum_size = Vector2(5, 0)
@@ -564,10 +565,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_eqr3n")
 
-[node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer"]
+[node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer" node_paths=PackedStringArray("NewAssetInfoContainer")]
 custom_minimum_size = Vector2(379, 0)
 layout_mode = 2
 script = ExtResource("37_gpw3a")
+NewAssetInfoContainer = NodePath("NewAssetArgs")
 
 [node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer/Constructor"]
 custom_minimum_size = Vector2(0, 30)

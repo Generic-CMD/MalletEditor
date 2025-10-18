@@ -40,7 +40,9 @@ public partial class AssetManager : VBoxContainer
     private Button AddAsset;
     private Button ImportAsset;
     private string ProjectAssetDirectory;
+	[Export]
     private HBoxContainer NewAssetInfoContainer;
+
     private LineEdit NewAssetNameLineEdit;
     private Button SubmitedNewName;
     public override void _Ready()
@@ -56,8 +58,8 @@ public partial class AssetManager : VBoxContainer
         AddAsset.Pressed += AddNewButtonPressed;
         ImportAsset.Pressed += ImportAssetButtonPressed;
         ProjectState.ArtificalSceneChanged += SceneChanged;
-        NewAssetInfoContainer = GetNode<HBoxContainer>("/root/Root/MainEditorUI/RightScreenPanel/HBoxContainer/BackgroundPanel/VBoxContainer/AssetManagerContainer/Constructor/NewAssetArgs");
-        NewAssetNameLineEdit = NewAssetInfoContainer.GetNode<LineEdit>("LineEdit");
+        NewAssetInfoContainer = NewAssetInfoContainer ?? throw new MissingNodeReferenceException("Asset Info Container");
+		NewAssetNameLineEdit = NewAssetInfoContainer.GetNode<LineEdit>("LineEdit");
         SubmitedNewName = NewAssetInfoContainer.GetNode<Button>("Submit");
         SubmitedNewName.Pressed += NewNameSubmited;
         PopulateAssetManager();

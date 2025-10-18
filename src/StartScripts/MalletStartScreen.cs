@@ -8,7 +8,7 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
-
+//TODO: Refactor to use static JSON class
 public partial class MalletStartScreen : Control
 {
     Panel root;
@@ -108,7 +108,6 @@ public partial class MalletStartScreen : Control
     {
         var projectData = nameEdit;
         var ProjectName = projectData.Text;
-        EditorState.ActiveProjectName = ProjectName;
         var ProjectDir = ProjectsDir + ProjectName;
         string SwModPath = $@"{AppDataDirectory}\data\mods\{ProjectName}";
         if (Exists(ProjectDir) || Exists(SwModPath))
@@ -116,8 +115,9 @@ public partial class MalletStartScreen : Control
             existsText.Visible = true;
             return;
         }
-
+        EditorState.ActiveProjectName = ProjectName;
         CreateDirectory($@"{ProjectDir}\assets");
+        MalletProjectJSONManager.CreateEmptyJSON();
         CreateDirectory($@"{SwModPath}\data\tiles");
         CreateDirectory($@"{SwModPath}\meshes");
 

@@ -18,8 +18,11 @@ public partial class EditorSceneParameterController : Node3D
 		ProjectJSON DeserializedProjectJSON = MalletProjectJSONManager.DeserializeJSON();
 
 		List<string> TilesSelectedAtAnyPoint = DeserializedProjectJSON.TilesSelectedEver;
+		GD.Print($"Tiles selected any time {TilesSelectedAtAnyPoint}");
+		GD.Print($"LoadedTiles {EditorState.LoadedTiles}");
 		foreach (string s in EditorState.LoadedTiles)
 		{
+			GD.Print(s);
 			if (!TilesSelectedAtAnyPoint.Contains(s))
 			{
 				TilesSelectedAtAnyPoint.Add(s);
