@@ -1,9 +1,12 @@
+using System.Windows.Forms;
 using Godot;
 using Mallet.src.Classes.ObjectModels;
 public partial class FileHander : PopupMenu
 {
-	private PopupMenu FileButton;
-
+	[Export]
+	private Godot.Control settingsContainer;
+	[Export]
+	private StormworksScene stormworksScene;
 	public override void _Ready()
 	{
 		IdPressed += ItemWasPressed;
@@ -20,16 +23,17 @@ public partial class FileHander : PopupMenu
 		switch((FileMenuTabs)id)
 		{
 			case FileMenuTabs.Save:
-				var stormworksScene = GetNode<StormworksScene>("/root/Root/EditorRoot/StormworksScene");
 				stormworksScene.Save();
 				return;
 			case FileMenuTabs.Discard:
 				return;
 			case FileMenuTabs.ReturnTo:
+				//TODO: Ensure anything that needs to be set to nothing is, ie does editorstate.selected tiles need to be?
+				//TODO: Confirmation Dialog (you will lose all unsaved changes)
+				GetTree().ChangeSceneToFile("selector.tscn");
 				return;
 			case FileMenuTabs.Settings:
-				var SettingsContainer = GetNode<CanvasLayer>("/root/Root/EditorSettings");
-				SettingsContainer.Visible = !SettingsContainer.Visible;
+				settingsContainer.Visible = !settingsContainer.Visible;
 				return;
 		}
 	}

@@ -238,7 +238,7 @@ size_flags_vertical = 4
 theme = ExtResource("6_3v1c7")
 flat = true
 
-[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar"]
+[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" node_paths=PackedStringArray("settingsContainer", "stormworksScene")]
 size = Vector2i(242, 108)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
@@ -256,6 +256,8 @@ item_3/text = "Editor Preferences"
 item_3/icon = ExtResource("10_31ivd")
 item_3/id = 3
 script = ExtResource("8_6i2yb")
+settingsContainer = NodePath("../../../../../../EditorSettings/SettingsContainer")
+stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 
 [node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1
