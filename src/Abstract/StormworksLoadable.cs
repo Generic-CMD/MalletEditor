@@ -37,7 +37,7 @@ namespace Mallet.src.Abstract
             XDocument xml = IntermediateTileXMLConverter.FromStormworksRepresentation(xmlPath);
             LoadFromXML(xml);
         }
-        private void LoadFromXML(XDocument tileXML)
+        public void LoadFromXML(XDocument tileXML)
         {
             //TODO: This can probably be done better but for now it works.
             var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
