@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4ahcaga17d1o"
-path="res://.godot/imported/mallet_dark.png-f84fbbe9a6b63c117e8d68f5ec4dd6d1.ctex"
+path="res://.godot/imported/mallet_dark.png-ce44f3d5eb50bb9e7bec52bd4ad1cbe4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mallet_dark.png"
-dest_files=["res://.godot/imported/mallet_dark.png-f84fbbe9a6b63c117e8d68f5ec4dd6d1.ctex"]
+source_file="res://icons/malletlogos/mallet_dark.png"
+dest_files=["res://.godot/imported/mallet_dark.png-ce44f3d5eb50bb9e7bec52bd4ad1cbe4.ctex"]
 
 [params]
 

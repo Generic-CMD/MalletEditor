@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://4c2phedqgrsf" path="res://icons/undo_icon.svg" id="8_jhv33"]
 [ext_resource type="Texture2D" uid="uid://5gabrq7ond7w" path="res://icons/omni_icon.svg" id="9_00gtv"]
 [ext_resource type="Texture2D" uid="uid://cr0tm1alc4vxl" path="res://icons/redo_icon.svg" id="9_6i2yb"]
-[ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://mallet_dark.png" id="9_7py46"]
+[ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://icons/malletlogos/mallet_dark.png" id="9_7py46"]
 [ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="10_4vdhj"]
 [ext_resource type="Texture2D" uid="uid://dr5q7gneds2lw" path="res://icons/history_icon.svg" id="10_5kx52"]
 [ext_resource type="Texture2D" uid="uid://ddvia27v3hity" path="res://icons/settings_icon.svg" id="10_31ivd"]

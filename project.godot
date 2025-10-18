@@ -15,6 +15,10 @@ run/main_scene="uid://dubxas5vjhf3u"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 config/icon="uid://bubxm8rxig4xe"
 
+[audio]
+
+buses/default_bus_layout=""
+
 [debug]
 
 file_logging/enable_file_logging=true

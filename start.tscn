@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://ce4m0dh34ghey"]
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_4a3qj"]
-[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_qn1rc"]
+[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_qn1rc"]
 [ext_resource type="Script" uid="uid://fpf6j41xmkdp" path="res://src/StartScripts/StartScreenSettings.cs" id="3_1n0d2"]
 [ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_y5hus"]
 [ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_oiuna"]

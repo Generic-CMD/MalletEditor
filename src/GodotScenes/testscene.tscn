@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://Testscene.cs" id="1_b56k5"]
 [ext_resource type="Script" path="res://teastloader.cs" id="1_jotil"]
-[ext_resource type="Script" uid="uid://cte4jalives85" path="res://GeneriAssets/addons/sk_fly_camera/src/fly_camera.gd" id="2_44gc5"]
+[ext_resource type="Script" path="res://GeneriAssets/addons/sk_fly_camera/src/fly_camera.gd" id="2_44gc5"]
 [ext_resource type="Script" path="res://teastloader2.cs" id="2_612pj"]
-[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://mallet_big.png" id="2_mawog"]
+[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_mawog"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_44gc5"]
 
