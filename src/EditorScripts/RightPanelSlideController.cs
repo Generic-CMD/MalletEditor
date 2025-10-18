@@ -19,13 +19,6 @@ public partial class RightPanelSlideController : PanelContainer
 
 	private void SlideButtonToggled(bool toggledOn)
 	{
-		if (toggledOn)
-		{
-			contentPanel.Show();
-		}
-		else
-		{
-			contentPanel.Hide();
-		}
+		contentPanel.Visible=!toggledOn;
 	}
 }
