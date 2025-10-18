@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=92 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -58,6 +58,7 @@
 [ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="56_wuxpb"]
 [ext_resource type="Script" uid="uid://442jofa28phn" path="res://src/Classes/ObjectModels/StormworksScene.cs" id="57_owuil"]
 [ext_resource type="Script" uid="uid://c1c7mgy1ebhcf" path="res://src/AssetEditor/AssetEditorRoot.cs" id="58_nhrnf"]
+[ext_resource type="Script" uid="uid://brv3elhn7fqst" path="res://src/AssetEditor/AssetEditorScene.cs" id="59_67cks"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.147673, 0.147672, 0.147671, 1)
@@ -939,6 +940,10 @@ metadata/_custom_type_script = "uid://442jofa28phn"
 
 [node name="AssetEditorRoot" type="Node3D" parent="."]
 script = ExtResource("58_nhrnf")
+
+[node name="AssetEditorScene" type="Node3D" parent="AssetEditorRoot"]
+script = ExtResource("59_67cks")
+metadata/_custom_type_script = "uid://brv3elhn7fqst"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_wrb8p")
