@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Static;
 
 namespace Mallet.src.AssetEditor
 {
@@ -22,7 +23,27 @@ namespace Mallet.src.AssetEditor
 		}
 		public CollisionShape3D BuildCollider()
 		{
-			throw new NotImplementedException();
+			Aabb mergedBounds = new Aabb();
+			var children = GetChildren();
+			var stormworksChildren = children.OfType<Node3D>().ToList();
+			foreach (var child in stormworksChildren)
+			{
+				Aabb bounds = ProjectResourceResolver.CalculateSpatialBounds(child);
+				mergedBounds.Merge(bounds);
+			}
+
+			var collisionMesh = new BoxShape3D()
+			{
+				Size = mergedBounds.Size
+			};
+			var area = new Area3D();
+			var collisionObject = new CollisionShape3D()
+			{
+				Shape = collisionMesh
+			};
+			AddChild(area);
+			area.AddChild(collisionObject);
+			return collisionObject;
 		}
 
 		public IPropertyMenuExtension GetMenuExtension()
