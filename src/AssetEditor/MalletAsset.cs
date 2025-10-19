@@ -22,13 +22,7 @@ namespace Mallet.src.AssetEditor
 		}
 		public CollisionShape3D BuildCollider()
 		{
-			var children = GetChildren();
-			//TODO: Maybe linq
-			foreach (var child in children)
-			{
-
-			}
-			var rect3D = Node3D.GetAAB
+			throw new NotImplementedException();
 		}
 
 		public IPropertyMenuExtension GetMenuExtension()
