@@ -1,11 +1,14 @@
 using System;
 using Godot;
+using Mallet.src.AssetEditor;
 
 namespace Mallet.src.Singletons
 {
     public static class AssetEditorState
     {
         public static AssetObjectController SelectedAsset { get; set; }
+		
+		public static MalletAsset CurrentAsset { get; set; }	
 
         public static event Action<AssetObjectController> TargetAssetChanged;
         public static void NotifyTargetAssetChanged(AssetObjectController Asset)
