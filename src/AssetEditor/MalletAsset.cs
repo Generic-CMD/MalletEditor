@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,10 +13,25 @@ namespace Mallet.src.AssetEditor
 {
 	public partial class MalletAsset : StormworksLoadable, ISelectable
 	{
+		public MalletAsset() 
+		{ 
+			InitializeAsset();
+		}
 		public bool IsSelectable { get; set; }
+		public string assetFilePath{get; set;}
 
 		public event EventHandler LocalTransformChanged;
 
+
+		public void SerializeAsset()
+		{
+			var xDocument = SerializeToXML();
+			File.WriteAllText(assetFilePath, xDocument.ToString());
+		}
+		public void InitializeAsset()
+		{
+			LoadFromXML(assetFilePath);
+		}
 		public void LoadAsset(XDocument assetDocument)
 		{
 			LoadFromXML(assetDocument);

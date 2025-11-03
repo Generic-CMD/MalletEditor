@@ -59,7 +59,7 @@ volumetric_fog_density = 0.0
 
 [node name="ObjectAssetContainer" type="PanelContainer"]
 custom_minimum_size = Vector2(375, 0)
-offset_right = 405.0
+offset_right = 375.0
 offset_bottom = 25.0
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_wjxgp")
