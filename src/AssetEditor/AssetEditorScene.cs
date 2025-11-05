@@ -20,18 +20,22 @@ namespace Mallet.src.AssetEditor
 
 		private void NewAssetSelected(AssetObjectController controller)
 		{
+			GD.Print($"New Asset Selected! Path: {controller.AssetSaveFilePath}");
 			if (prevAsset != null)
 			{
 				RemoveChild(prevAsset);
 				prevAsset.QueueFree();
 				prevAsset = null;
 			}
-			var assetHolder = new MalletAsset()
+			if (controller == null) return;
+			var assetHolder = new MalletAsset(controller.AssetSaveFilePath, controller.Name)
 			{
-				assetFilePath = controller.AssetSaveFilePath,
-				IsSelectable = false,
+				IsSelectable = true,
+				Name = controller.Name,
 			};
+			GD.Print(assetHolder);
 			AddChild(assetHolder);
+			prevAsset = assetHolder;
 			AssetEditorState.CurrentAsset = assetHolder;
 		}
 	}

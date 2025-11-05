@@ -132,6 +132,7 @@ tooltip_text = "Edit Asset
 "
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
+toggle_mode = true
 icon = ExtResource("5_m8ubw")
 icon_alignment = 1
 

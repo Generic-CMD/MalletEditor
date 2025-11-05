@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.IO;
 using System.Runtime.CompilerServices;
 using Godot;
@@ -6,6 +7,7 @@ using Mallet.src.AssetEditor;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Singletons;
+using static Godot.Window;
 
 internal partial class ConfirmDeletion : ConfirmationDialog
 {
@@ -16,6 +18,16 @@ internal partial class ConfirmDeletion : ConfirmationDialog
         InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
         Visible = true;
     }
+}
+internal partial class CannotSave : AcceptDialog
+{
+	internal CannotSave()
+	{
+		DialogText = "You cannot save an asset if you are not curren	tly editing it!";
+		Size = new Vector2I(520, 100);
+		InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
+		Visible = true;
+	}
 }
 
 public partial class AssetObjectController : PanelContainer
@@ -33,7 +45,7 @@ public partial class AssetObjectController : PanelContainer
     public string AssetSaveFilePath { get; set; }
     public override void _Ready()
     {
-        var root = GetNode("VBoxContainer");
+		var root = GetNode("VBoxContainer");
         AssetObjectRoot = root.GetNode("HorizontalOrganizer");
         AssetNameObject = AssetObjectRoot.GetNode<LineEdit>("AssetName");
         AssetTypeLabel = AssetObjectRoot.GetNode<Label>("AssetType");
@@ -47,14 +59,38 @@ public partial class AssetObjectController : PanelContainer
         EditAsset = AssetObjectRoot.GetNode<Button>("EditAsset");
         SaveAsset = AssetObjectRoot.GetNode<Button>("SaveAsset");
         SaveAsset.Disabled = true;
+		SaveAsset.Pressed += SaveAssetPressed;
         EditAsset.Toggled += EditAssetToggle;
         EditAsset.Disabled = true;
         ProjectState.ArtificalSceneChanged += SceneChanged;
     }
-    private void EditAssetToggle(bool toggledOn)
+
+	private void SaveAssetPressed()
+	{
+		GD.Print(AssetEditorState.CurrentAsset.Name);
+		GD.Print(AssetNameObject.Text);
+		if (AssetNameObject.Text != AssetEditorState.CurrentAsset.Name) //HACK:: interesting thing going on here
+		{
+			var _cannotSave = new CannotSave();
+			AddChild(_cannotSave);
+			return;
+		}
+		AssetEditorState.CurrentAsset.SerializeAsset();
+	}
+
+	private void EditAssetToggle(bool toggledOn)
     {
-        if (!toggledOn) return;
-        AssetEditorState.NotifyTargetAssetChanged(this);
+		GD.Print("Edit button 1");
+		if (toggledOn)
+		{
+			GD.Print("Attempt to edit asset");
+			AssetEditorState.NotifyTargetAssetChanged(this);
+		}
+		else
+		{
+			AssetEditorState.NotifyTargetAssetChanged(null);
+		}
+
     }
     private void SceneChanged(Node3D Scene)
     {
@@ -97,7 +133,7 @@ public partial class AssetObjectController : PanelContainer
         AssetTypeLabel.Text = AssetType;
         AssetNameObject.Text = AssetName;
         Name = AssetName;
-        AssetSaveFilePath = ProjectSettings.GlobalizePath($"{AssetEditorState.AssetStorageDirectory}//{AssetName}.json");
+        AssetSaveFilePath = ProjectSettings.GlobalizePath($"{AssetEditorState.AssetStorageDirectory}{AssetName}.malletasset");
         Camera3D Camera = AssetSubViewport.GetCamera3D();
 
         //    NewMesh.LoadMesh(ProvidedAssetDirectory);

@@ -5,6 +5,7 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.AssetEditor;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
@@ -135,7 +136,7 @@ public partial class AssetManager : VBoxContainer
             //TODO: Upgrade this to check if it is an asset JSON, not just a json file
             if (AssetFile.GetExtension().ToLower() != "malletasset") continue;
             var AssetName = Path.GetFileNameWithoutExtension(AssetFile);
-            var AssetXDocument = XDocument.Load(AssetFile);
+            var AssetXDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFile);
             CreateNewAssetObject(AssetXDocument);
         }
     }
@@ -144,10 +145,7 @@ public partial class AssetManager : VBoxContainer
         //TODO: Check if already existing, error handling?
 
         XDocument BaseDoc = StormworksTile.CreateEmptyTileDefinition();
-        var DataElement = new XElement("MalletData");
-            DataElement.Add(new XElement("Type", AssetType));
-            DataElement.Add(new XElement("Name", AssetName));
-            BaseDoc.Root.Add(DataElement);
+			BaseDoc.Root.Add(new XElement("MalletAssetName", AssetName));
         BaseDoc.Save($"{AssetEditorState.AssetStorageDirectory}/{AssetName}.malletasset");
         return BaseDoc;
     }
@@ -155,9 +153,6 @@ public partial class AssetManager : VBoxContainer
     {
         var _AssetObject = AssetObject.Instantiate() as AssetObjectController;
         AssetContainer.AddChild(_AssetObject);
-        var Data = xDoc.Root.Element("MalletData");
-        GD.Print(Data.Element("Type").Value);
-        GD.Print(Data.Element("Name").Value);
-        _AssetObject.InititiateAssetObject(Data.Element("Type").Value, Data.Element("Name").Value);
+        _AssetObject.InititiateAssetObject("MALLETASSET", xDoc.Root.Element("MalletAssetName").Value);
     }
 }
