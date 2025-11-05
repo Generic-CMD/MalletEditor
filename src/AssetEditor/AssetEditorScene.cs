@@ -32,6 +32,7 @@ namespace Mallet.src.AssetEditor
 				IsSelectable = false,
 			};
 			AddChild(assetHolder);
+			AssetEditorState.CurrentAsset = assetHolder;
 		}
 	}
 }
