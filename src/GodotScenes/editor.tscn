@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=93 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="31_ntaat"]
 [ext_resource type="Texture2D" uid="uid://d21tv22rt3bwh" path="res://icons/mineral_icon.svg" id="32_5nnt3"]
 [ext_resource type="Texture2D" uid="uid://lsmdvm5qmhn5" path="res://icons/global_move.svg" id="33_q6dyo"]
+[ext_resource type="Script" uid="uid://dgtgkstfofqsr" path="res://src/UIScripts/AddObjectMenu.cs" id="33_ror7c"]
 [ext_resource type="Texture2D" uid="uid://djyrph2p4fqky" path="res://icons/local_arrows.svg" id="34_camm7"]
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="35_sdxfw"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="36_nenav"]
@@ -347,7 +348,7 @@ size = Vector2i(263, 162)
 hide_on_checkable_item_selection = false
 script = ExtResource("18_nydbk")
 
-[node name="Add" type="PopupMenu" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer/MenuBar"]
+[node name="Add" type="PopupMenu" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer/MenuBar" node_paths=PackedStringArray("CameraTarget", "StormworksScene")]
 auto_translate_mode = 1
 size = Vector2i(176, 378)
 theme_override_constants/icon_max_width = 17
@@ -395,6 +396,9 @@ item_12/id = 12
 item_13/text = "Mineral Rocks"
 item_13/icon = ExtResource("32_5nnt3")
 item_13/id = 13
+script = ExtResource("33_ror7c")
+CameraTarget = NodePath("../../../../../../EditorCamera/TargetPointer")
+StormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 
 [node name="Object" type="PopupMenu" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer/MenuBar"]
 auto_translate_mode = 1

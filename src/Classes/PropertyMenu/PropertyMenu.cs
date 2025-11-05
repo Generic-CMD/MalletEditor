@@ -95,7 +95,6 @@ namespace Mallet.src.Classes.PropertyMenu
 			MenuExtension = selected.GetMenuExtension();
 			ExtensionItemEdited += MenuExtension.HandleItemEdited;
 			ButtonClicked += MenuExtension.HandleButtonClicked;
-			//TODO: EVENT HANDLER DETACHING
 			selected.LocalTransformChanged += HandleLocalTransformUpdate;
 			//Update object specific properties
 			UpdateBaseProperties(); //Update the tree with new selected object.
@@ -164,6 +163,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			}
 			TreeItem editedItem = GetEdited();
 			TreeItem previousParent = editedItem;
+			//HACK: this is a bit yucky but it works
 			while (true)
 			{
 				TreeItem parent = previousParent.GetParent();

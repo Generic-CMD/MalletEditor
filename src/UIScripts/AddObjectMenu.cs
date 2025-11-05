@@ -7,7 +7,7 @@ using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-
+using Mallet.src.Abstract;
 
 public partial class AddObjectMenu : PopupMenu
 {
@@ -24,34 +24,37 @@ public partial class AddObjectMenu : PopupMenu
             Visible = true;
         }
     }
-    Node3D CameraTarget;
-    Node3D TileHolder;
-    Node3D ParentNode;
+	private enum AddType
+	{
+		Mesh,
+		PhysicsMesh,
+		OmniLight,
+		SpotLight,
+		TubeLight,
+		EditArea,
+		Interactable,
+		LogicNode,
+		TileMarker,
+		Ladder,
+		Perch,
+		Fire,
+		TrainTracks,
+		Mineral
+	}
+	[Export]
+	Node3D CameraTarget;
+	[Export]
+    StormworksScene StormworksScene;
+    StormworksLoadable ParentNode;
     FileDialog FileBrowser;
     Node3D SubjectTile;
     long SelectedOption;
-    private enum AddType
-    {
-        Mesh,
-        PhysicsMesh,
-        OmniLight,
-        SpotLight,
-        TubeLight,
-        EditArea,
-        Interactable,
-        LogicNode,
-        TileMarker,
-        Ladder,
-        Perch,
-        Fire,
-        TrainTracks,
-        Mineral
-    }
     public override void _Ready()
     {
+		StormworksScene = StormworksScene ?? throw new MissingNodeReferenceException("StormworksScene");
+		CameraTarget = CameraTarget ?? throw new MissingNodeReferenceException("CameraTarget");
+
         IdPressed += OptionSelected;
-        CameraTarget = GetNode<Node3D>("/root/Root/EditorCamera/TargetPointer");
-        TileHolder = GetNode<Node3D>("/root/Root/EditorRoot/StormworksScene");
     }
     private void OptionSelected(long id)
     {
@@ -59,7 +62,7 @@ public partial class AddObjectMenu : PopupMenu
         SelectedOption = id;
         if (ProjectState.CurrentArtificalScene is EditorRoot)
         {
-            foreach (Node3D Tile in TileHolder.GetChildren())
+            foreach (StormworksTile Tile in StormworksScene.GetChildren())
             {
                 var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
                 var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
@@ -74,14 +77,13 @@ public partial class AddObjectMenu : PopupMenu
         }
         else if (ProjectState.CurrentArtificalScene is AssetEditorRoot)
         {
-            ParentNode = GetNode<Node3D>("/root/Root/AssetEditorRoot/MalletAssetScene");
+			ParentNode = AssetEditorState.CurrentAsset;
         }
         if (ParentNode is null)
         {
             GD.Print("No parent tile was found, cancelling operation");
             return;
         }
-
         switch (id)
         {
             case (int)AddType.Mesh:
@@ -150,38 +152,23 @@ public partial class AddObjectMenu : PopupMenu
         {
             File.Copy(path, FilePathInMod);
         }
-
-        switch (SelectedOption)
+		switch (SelectedOption)
         {
-            case (int)AddType.Mesh:
-                StormworksMesh NewMesh = new()
-                {
-                    RomPath = Path.GetRelativePath($@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/", path),
-                    SeasonalFlag = SeasonalFlagType.None
-                };
-                NewMesh.LoadMesh(path);
-                NewMesh.BuildCollider();
-                ParentNode.AddChild(NewMesh);
-                NewMesh.AddToGroup(ParentNode.Name);
-                GD.Print(ParentNode.Name);
-                NewMesh.GlobalPosition = CameraTarget.GlobalPosition;
-                break;
 
+            case (int)AddType.Mesh:
+				var newMesh = ParentNode.InstansiateObject<StormworksMesh>();
+                newMesh.LoadMesh(path);
+                newMesh.BuildCollider();
+				newMesh.GlobalPosition = CameraTarget.GlobalPosition;
+                break;
             case (int)AddType.PhysicsMesh:
-                StormworksPhys NewPhys = new()
-                {
-                    SeasonalFlag = SeasonalFlagType.None,
-                    GlobalPosition = CameraTarget.GlobalPosition,
-                };
-                NewPhys.LoadFromFile(path);
-                NewPhys.BuildCollider();
-                ParentNode.AddChild(NewPhys);
-                NewPhys.AddToGroup(SubjectTile.Name);
-                NewPhys.GlobalPosition = CameraTarget.GlobalPosition;
+				var newPhys = ParentNode.InstansiateObject<StormworksPhys>();
+				newPhys.LoadFromFile(path);
+				newPhys.BuildCollider();
+                newPhys.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
         }
         FileBrowser.QueueFree();
-
     }
 
 }

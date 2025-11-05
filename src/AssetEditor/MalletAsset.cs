@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Static;
 
 namespace Mallet.src.AssetEditor
@@ -21,7 +22,6 @@ namespace Mallet.src.AssetEditor
 		public string assetFilePath{get; set;}
 
 		public event EventHandler LocalTransformChanged;
-
 
 		public void SerializeAsset()
 		{
@@ -64,7 +64,7 @@ namespace Mallet.src.AssetEditor
 
 		public IPropertyMenuExtension GetMenuExtension()
 		{
-			throw new NotImplementedException();
+			return new DummyPropertyExtension();
 		}
 	}
 }
