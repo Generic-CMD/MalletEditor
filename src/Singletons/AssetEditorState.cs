@@ -16,6 +16,12 @@ namespace Mallet.src.Singletons
             SelectedAsset = Asset;
             TargetAssetChanged.Invoke(Asset);
         }
+
+		public static event Action<AssetObjectController> RequestToAddAsset;
+		public static void NotifyRequestToAddAsset(AssetObjectController Asset)
+		{
+			RequestToAddAsset.Invoke(Asset);
+		}
         //TODO: error handling/error screen if this doesnt exist
         public static string AssetStorageDirectory = ProjectSettings.GlobalizePath($"user://projects/{EditorState.ActiveProjectName}/assets/");
     }

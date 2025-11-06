@@ -36,7 +36,12 @@ public partial class AssetObjectController : PanelContainer
     private LineEdit AssetNameObject;
     private Label AssetTypeLabel;
     private Button AddAssetToProject;
+
     private Button Preview;
+
+	[Export]
+	private Node3D AssetHolderViewport;
+
     private Button DeleteAssetFromProject;
     private Button EditAsset;
     public Button SaveAsset;
@@ -50,6 +55,7 @@ public partial class AssetObjectController : PanelContainer
         AssetNameObject = AssetObjectRoot.GetNode<LineEdit>("AssetName");
         AssetTypeLabel = AssetObjectRoot.GetNode<Label>("AssetType");
         AddAssetToProject = AssetObjectRoot.GetNode<Button>("AddToProject");
+		AddAssetToProject.Pressed += AddAssetPressed;
         Preview = AssetObjectRoot.GetNode<Button>("Preview");
         DeleteAssetFromProject = AssetObjectRoot.GetNode<Button>("DeleteAsset");
         DeleteAssetFromProject.Pressed += DeleteThisAsset;
@@ -63,7 +69,13 @@ public partial class AssetObjectController : PanelContainer
         EditAsset.Toggled += EditAssetToggle;
         EditAsset.Disabled = true;
         ProjectState.ArtificalSceneChanged += SceneChanged;
+		
     }
+
+	private void AddAssetPressed()
+	{
+		
+	}
 
 	private void SaveAssetPressed()
 	{
@@ -112,7 +124,18 @@ public partial class AssetObjectController : PanelContainer
 
     private void PreviewToggle(bool toggledOn)
     {
-        ViewportContainer.Visible = toggledOn; 
+        ViewportContainer.Visible = toggledOn;
+		var assetRepHolder = AssetHolderViewport as SubViewportRep;
+		if (toggledOn)
+		{
+			assetRepHolder.RenderAsset(AssetSaveFilePath);
+		}
+		else
+		{
+			assetRepHolder.DestroyAsset();
+		}
+
+
     }
 
     private void DeleteThisAsset()

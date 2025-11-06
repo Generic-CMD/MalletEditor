@@ -30,12 +30,10 @@ namespace Mallet.src.AssetEditor
 		}
 		public void SerializeAsset()
 		{
-			var stringDocument = IntermediateTileXMLConverter.ToStormworksRepresentation(SerializeToXML());
-			var xDocument = XDocument.Parse(stringDocument); //HACK:: Refactor ToSWRep.
+			var xDocument = SerializeToXML();
 			xDocument.Root.Add(new XElement("MalletAssetName", Name));
-			var fileStream = File.OpenWrite(AssetFilePath);
-			xDocument.Save(fileStream);
-			fileStream.Close();
+			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
+			File.WriteAllText(AssetFilePath, stringDoc);
 		}
 		public void InitializeAsset()
 		{

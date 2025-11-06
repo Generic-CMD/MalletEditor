@@ -24,6 +24,18 @@ public partial class AddObjectMenu : PopupMenu
             Visible = true;
         }
     }
+	private partial class InformMove : AcceptDialog
+	{
+		public InformMove()
+		{
+			DialogText = "Selected file was moved to mod directory!";
+			Size = new Vector2I(520, 100);
+			InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
+			Visible = true;
+		}
+
+	}
+
 	private enum AddType
 	{
 		Mesh,
@@ -144,13 +156,18 @@ public partial class AddObjectMenu : PopupMenu
 
     private void CreatedDialogPathSelected(string path)
     {
-        //TODO: If file exists outside of the project directory it needs to be copied (give notice to user)
-        string CheckInMod = ProjectResourceResolver.FilePathExistsInMod(path);
-        var FilePathInMod = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/meshes/{path.GetFile()}";
-        var StormworksVanillaMeshesDirectory = $"{EditorPreferences.StormworksSteamDirectory}/rom/meshes/";
-        if (CheckInMod == path && Directory.GetFiles(StormworksVanillaMeshesDirectory, "*.*",SearchOption.AllDirectories).Contains(path.GetFile()))
+		//TODO: If file exists outside of the project directory it needs to be copied (give notice to user)
+		string checkInMod = ProjectResourceResolver.FilePathExistsInMod(path); //HACK: All of this isnt great.. (only allows this to go in meshes base folder)
+		string file = path.GetFile();
+		var FilePathInMod = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/meshes/{file}";
+		var pathToRom = $"{EditorPreferences.StormworksSteamDirectory}/rom";
+		var StormworksVanillaMeshesDirectory = $"{pathToRom}/meshes/";
+		string correctRomPath = $"meshes/{file}";
+		if (checkInMod == path && !Directory.GetFiles(StormworksVanillaMeshesDirectory, "*.*",SearchOption.AllDirectories).Contains(file))
         {
             File.Copy(path, FilePathInMod);
+			var moveDialog = new InformMove();
+			AddChild(moveDialog);
         }
 		switch (SelectedOption)
         {
@@ -158,13 +175,14 @@ public partial class AddObjectMenu : PopupMenu
             case (int)AddType.Mesh:
 				var newMesh = ParentNode.InstansiateObject<StormworksMesh>();
                 newMesh.LoadMesh(path);
-				newMesh.RomPath = FilePathInMod; //HACK:: Not actually the rom path
+				newMesh.RomPath = correctRomPath; //HACK:: Not actually the rom path
                 newMesh.BuildCollider();
 				newMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
             case (int)AddType.PhysicsMesh:
 				var newPhys = ParentNode.InstansiateObject<StormworksPhys>();
 				newPhys.LoadFromFile(path);
+				newPhys.RomPath = correctRomPath;
 				newPhys.BuildCollider();
                 newPhys.GlobalPosition = CameraTarget.GlobalPosition;
                 break;

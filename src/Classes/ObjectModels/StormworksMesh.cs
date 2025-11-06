@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.Intrinsics.Arm;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -8,6 +9,7 @@ using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
 using Mallet.src.Exceptions.Mesh;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -75,8 +77,23 @@ namespace Mallet.src.Classes.ObjectModels
 
 			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
 			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
-  
-			LoadMesh($"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}");
+			string loadPath;
+			var potentialGamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}";
+			var potentialModPath = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/{RomPath}";
+			var file = RomPath.GetFile();
+			var checkInMod = ProjectResourceResolver.FilePathExistsInMod(potentialGamePath); //HACK: we need to refactor filepath exists in mod to be a boolean or something
+			if (checkInMod == potentialGamePath) //HACK: this will be cleaned up ALOT once i refactor filepathexistsinmod
+			{
+				loadPath = potentialGamePath;
+			}
+			else
+			{
+				loadPath = potentialModPath;
+			}
+			GD.Print($"Mesh Object w/ Name {Name} has resolved {RomPath} to be located at {loadPath}\n Attempted to check for presence w/ output: {checkInMod}");
+
+
+			LoadMesh(loadPath);
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);
