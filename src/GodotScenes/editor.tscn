@@ -937,9 +937,10 @@ metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339569, 7.62939e-06, -0.31234)
 script = ExtResource("56_wuxpb")
 
-[node name="StormworksScene" type="Node3D" parent="EditorRoot"]
+[node name="StormworksScene" type="Node3D" parent="EditorRoot" node_paths=PackedStringArray("CameraTarget")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("57_owuil")
+CameraTarget = NodePath("../../EditorCamera/TargetPointer")
 metadata/_custom_type_script = "uid://442jofa28phn"
 
 [node name="AssetEditorRoot" type="Node3D" parent="."]

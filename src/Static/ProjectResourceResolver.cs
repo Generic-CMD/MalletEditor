@@ -22,7 +22,6 @@ namespace Mallet.src.Static
                 return file;
             }
         }
-
 		public static Aabb CalculateSpatialBounds(Node3D parent, bool omitTopLevel = false, Transform3D boundsOrientation = default)
 		{
 			Aabb bounds;

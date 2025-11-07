@@ -74,7 +74,7 @@ public partial class AssetObjectController : PanelContainer
 
 	private void AddAssetPressed()
 	{
-		
+		AssetEditorState.NotifyRequestToAddAsset(this);
 	}
 
 	private void SaveAssetPressed()

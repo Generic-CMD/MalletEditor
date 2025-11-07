@@ -175,7 +175,7 @@ public partial class AddObjectMenu : PopupMenu
             case (int)AddType.Mesh:
 				var newMesh = ParentNode.InstansiateObject<StormworksMesh>();
                 newMesh.LoadMesh(path);
-				newMesh.RomPath = correctRomPath; //HACK:: Not actually the rom path
+				newMesh.RomPath = correctRomPath; 
                 newMesh.BuildCollider();
 				newMesh.GlobalPosition = CameraTarget.GlobalPosition;
                 break;

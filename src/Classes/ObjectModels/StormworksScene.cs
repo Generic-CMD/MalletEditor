@@ -7,17 +7,64 @@ using System.Xml.Linq;
 using Mallet.src.Static;
 using Mallet.src.Classes.Editor;
 using System.Linq;
+using Mallet.src.AssetEditor;
 
 namespace Mallet.src.Classes.ObjectModels
 {
 	[GlobalClass]
+	public partial class DeriveFailed : AcceptDialog //TODO: CREATE A CLASS FOR ALL OF THESE AND MAKE DIALOG TEXT A VARIABLE..
+	{
+		public DeriveFailed()
+		{
+			DialogText = "Could not find a tile to place the asset in. Make sure you're pointer is placed on a tile!";
+			Size = new Vector2I(520, 100);
+			InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
+			Visible = true;
+		}
+	}
+
 	public partial class StormworksScene : Node3D
 	{
+		[Export]
+		public Node3D CameraTarget;
+
 		private bool InitializedTiles = false;
 		public override void _Ready()
 		{
 			LoadTiles();
+			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 		}
+
+		private void AddNewAssetToTargetTile(AssetObjectController controller)
+		{
+			Node3D ParentNode = null;
+			var Camera2DPosition = new Vector2(CameraTarget.GlobalPosition.X, CameraTarget.GlobalPosition.Z);
+			foreach (StormworksTile Tile in GetChildren()) //HACK: exact code exists in addobjectmenu.. potentially create a class?
+			{
+				var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
+				var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
+				var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
+
+				if (XDifference <= 500 && YDifference <= 500)
+				{
+					ParentNode = Tile;
+					break;
+				}
+			}
+
+			if (ParentNode == null)
+			{
+				var warning = new DeriveFailed();
+				AddChild(warning);
+				return;
+			}
+
+			var assetObject = new MalletAsset(controller.AssetSaveFilePath, controller.Name);
+			assetObject.BuildCollider();
+			ParentNode.AddChild(assetObject);
+			assetObject.GlobalPosition = CameraTarget.GlobalPosition;
+		}
+
 		public void LoadTiles()
 		{
 			if (InitializedTiles)

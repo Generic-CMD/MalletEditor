@@ -47,7 +47,6 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				//TODO: GlobalizePath???
 				Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
-                BuildCollider();
             }
 			catch (Exception ConvertMeshException)
 			{

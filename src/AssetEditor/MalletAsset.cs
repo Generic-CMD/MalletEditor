@@ -49,7 +49,7 @@ namespace Mallet.src.AssetEditor
 			foreach (var child in stormworksChildren)
 			{
 				Aabb bounds = ProjectResourceResolver.CalculateSpatialBounds(child);
-				mergedBounds.Merge(bounds);
+				mergedBounds = mergedBounds.Merge(bounds);
 			}
 
 			var collisionMesh = new BoxShape3D()
