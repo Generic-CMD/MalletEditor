@@ -73,7 +73,6 @@ namespace Mallet.src.Classes.ObjectModels
 
 			CreateInteractableRepresenative(PlaceInteractable(transform, size));
 			BuildCollider();
-
 		}
 		public XElement SerializeToXML()
 		{
@@ -88,7 +87,6 @@ namespace Mallet.src.Classes.ObjectModels
 					new XAttribute("x", Scale.X),
 					new XAttribute("y", Scale.Y),
 					new XAttribute("z", Scale.Z)
-
 				)
 			);
 		}

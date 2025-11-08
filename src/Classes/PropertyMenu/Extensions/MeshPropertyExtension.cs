@@ -67,6 +67,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                     }
                     catch (Exception ex)
                     {
+						GD.Print(ex);
                         throw new NotImplementedException("ERROR HANDLING FOR BAD MESH2");
                     }
                     break;
