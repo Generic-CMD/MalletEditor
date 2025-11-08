@@ -957,3 +957,9 @@ camera_attributes = SubResource("CameraAttributesPractical_q0a35")
 [node name="Sun" type="DirectionalLight3D" parent="WorldEnvironment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10000, 0)
 shadow_enabled = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="Button" type="Button" parent="SubViewport"]
+offset_right = 8.0
+offset_bottom = 8.0

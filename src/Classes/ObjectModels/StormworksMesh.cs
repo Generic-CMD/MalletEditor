@@ -93,6 +93,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 
 			LoadMesh(loadPath);
+			BuildCollider();
 
 			XElement transformElement = meshXML.Element("transform");
 			Transform = StormworksTransformConverter.FromTransformElement(transformElement);

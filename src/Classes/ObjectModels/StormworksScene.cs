@@ -59,7 +59,10 @@ namespace Mallet.src.Classes.ObjectModels
 				return;
 			}
 
-			var assetObject = new MalletAsset(controller.AssetSaveFilePath, controller.Name);
+			var assetObject = new MalletAsset(controller.AssetSaveFilePath, controller.Name)
+			{
+				IsPacked = true
+			};
 			assetObject.BuildCollider();
 			ParentNode.AddChild(assetObject);
 			assetObject.GlobalPosition = CameraTarget.GlobalPosition;

@@ -20,7 +20,6 @@ namespace Mallet.src.AssetEditor
 
 		private void NewAssetSelected(AssetObjectController controller)
 		{
-			GD.Print($"New Asset Selected! Path: {controller.AssetSaveFilePath}");
 			if (prevAsset != null)
 			{
 				RemoveChild(prevAsset);
@@ -32,6 +31,7 @@ namespace Mallet.src.AssetEditor
 			{
 				IsSelectable = true,
 				Name = controller.Name,
+				IsPacked = false
 			};
 			GD.Print(assetHolder);
 			AddChild(assetHolder);

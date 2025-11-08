@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Static;
@@ -21,13 +22,39 @@ namespace Mallet.src.AssetEditor
 			SerializationIdentifier = serializationIdentifier;
 			InitializeAsset();
 		}
+		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
 		public bool IsSelectable { get; set; }
 		public string AssetFilePath{get; set;}
 
 		public event EventHandler LocalTransformChanged;
 		public override void _Ready()
 		{
+			if (!IsPacked)
+			{
+				UnpackAsset();
+			}
 		}
+		public void UnpackAsset() //TODO: potentially make this undoable?
+		{
+			var parentTile = GetParent();
+			if (parentTile is not StormworksTile)
+			{
+				throw new Exception("Asset parent is not StormworksTile");
+				//TODO: Window for this
+			}
+
+			var children = GetChildren();
+			foreach (var child in children)
+			{
+				if (child is ISelectable selectableChild)
+				{
+					selectableChild.BuildCollider();
+					RemoveChild(child);
+					parentTile.AddChild(child);
+				}
+			}
+		}
+
 		public void SerializeAsset()
 		{
 			var xDocument = SerializeToXML();
