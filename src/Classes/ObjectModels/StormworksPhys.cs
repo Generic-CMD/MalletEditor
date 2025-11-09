@@ -3,19 +3,26 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading.Tasks.Sources;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Exceptions.Mesh;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksPhys : MeshInstance3D, IStormworksLike, ISelectable
+	public partial class StormworksPhys : 
+		MeshInstance3D,
+		IStormworksLike<StormworksPhys>, 
+		ISelectable
 	{
-		public string ParentID { get; set; }
+		public string Id { get; set; }
+		public string ParentId { get; set; }
 		public string ElementType { get; } = "physics_meshes";
 		public bool DefaultTransformSerialization { get; } = true;
 		public string RomPath { get; set; }
@@ -23,6 +30,10 @@ namespace Mallet.src.Classes.ObjectModels
         public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
         public StormworksLoadable LoadableContainer { get; set; }
         public event EventHandler LocalTransformChanged;
+		private StormworksPhys(string romPath)
+		{
+			RomPath = romPath;
+		}
         public override void _Ready()
 		{
 			AddToGroup(ElementType);
@@ -36,11 +47,14 @@ namespace Mallet.src.Classes.ObjectModels
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;
 		}
-		public void LoadFromFile(string filepath)
+		private string GetGlobalPath()
 		{
-			ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
-			Mesh = StormworksPhysConverter.FromFile(filepath);
-			Name = filepath.GetFile();
+			return ProjectResourceResolver.ResolveRomPath(RomPath) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+		}
+		public void LoadFromFile()
+		{
+			var path = GetGlobalPath();
+			Mesh = StormworksPhysConverter.FromFile(path);
 		}
 		private bool IsParentedToTile()
 		{
@@ -53,6 +67,38 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				return false;
 			}
+		}
+		public static StormworksPhys LoadFromXML(XElement xml, bool isParented = false)
+		{
+			ArgumentNullException.ThrowIfNull(xml, nameof(xml));
+
+			var idAttribute = xml.Attribute("id");
+			var id = idAttribute?.Value ?? null;
+
+			var pathAttribute = xml.Attribute("file_name");
+			//TODO: MESH EXCEPTIONS
+			string path = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
+
+			var parentIdElement = xml.Attribute("parent_id");
+			string parentId = parentIdElement?.Value ?? null;
+
+			var seasonalFlagAttribute = xml.Attribute("seasonal_flags");
+			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
+
+			XElement transformElement = xml.Element("transform");
+			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
+			var mesh = new StormworksPhys(path)
+			{
+				Id = id,
+				SeasonalFlag = seasonalFlag,
+				ParentId = parentId,
+			};
+			mesh.LoadFromFile();
+			if (!isParented)
+			{
+				mesh.Transform = transform;
+			}
+			return mesh;
 		}
 		public void LoadFromXML(XElement element)
 		{
@@ -67,7 +113,7 @@ namespace Mallet.src.Classes.ObjectModels
 			RomPath = pathAttribute.Value;
 
 			XAttribute parent_id = element.Attribute("parent_id");
-			ParentID = parent_id?.Value ?? null;
+			ParentId = parent_id?.Value ?? null;
 
 
 			XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
@@ -87,7 +133,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			return new XElement("physics_mesh",
 				new XAttribute("id", Name),
-				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+				ParentId != null ? new XAttribute("parent_id", ParentId) : null,
 				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XAttribute("file_name", RomPath)
 			);

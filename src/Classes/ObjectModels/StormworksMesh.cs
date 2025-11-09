@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Runtime.Intrinsics.Arm;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -14,17 +15,22 @@ using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksMesh : MeshInstance3D, IStormworksLike, ISelectable
+	public partial class StormworksMesh : 
+		MeshInstance3D,
+		IStormworksLike<StormworksMesh>,
+		ISelectable
 	{
-		public event EventHandler LocalTransformChanged;
-		public string RomPath { get; set; }
-		public StormworksPhys ChildPhysicsObject { get; private set; }
-		public string ParentID { get; set; }
+		#region IStormworksLike Properties Implementation
+		public string ElementType { get; } = "meshes";
+		public string ParentId { get; set; }
+		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-        public StormworksLoadable LoadableContainer { get; set; }
-        public string ElementType { get; } = "meshes";
 		public bool DefaultTransformSerialization { get; } = true;
+		public StormworksLoadable LoadableContainer { get; set; }
+		#endregion
+		#region ISelectable Properties Implementation
 		public bool IsSelectable { get; set; } = true;
+		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
 			if (what == NotificationLocalTransformChanged)
@@ -32,72 +38,94 @@ namespace Mallet.src.Classes.ObjectModels
 				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
 			}
 		}
+		#endregion
+		//StormworksMesh properties
+		/// <summary>
+		/// The rom-relative path for this mesh
+		/// </summary>
+		public string RomPath { get; set; }
+		public StormworksPhys ChildPhysicsObject { get; private set; }
+		private StormworksMesh(string romPath)
+		{
+			RomPath = romPath;
+		}
 		public XElement SerializeToXML()
 		{
 			return new XElement("mesh",
 				new XAttribute("id", Name),
-				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
+				ParentId != null ? new XAttribute("parent_id", ParentId) : null,
 				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XAttribute("file_name", RomPath)
 			);
 		}
-		//Note: responsibility of path resolving now falls on the caller.
-		public void LoadMesh(string filePath)
+		private string GetGlobalPath()
+		{
+			return ProjectResourceResolver.ResolveRomPath(RomPath) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+		}
+		public void LoadMesh()
 		{
 			try
 			{
-				//TODO: GlobalizePath???
-				Mesh = StormworksMeshConverter.FromFile(ProjectSettings.GlobalizePath(filePath));
+				var globalPath = GetGlobalPath();
+				Mesh = StormworksMeshConverter.FromFile(globalPath);
             }
 			catch (Exception ConvertMeshException)
 			{
 				if (ConvertMeshException is CorruptFormatException)
 				{
-					throw new LoadMeshException(filePath,"The provided mesh file is corrupt.");
+					throw new LoadMeshException("The provided mesh file is corrupt.");
 				}
 				else if (ConvertMeshException is IncorrectFormatException)
 				{
-					throw new LoadMeshException(filePath, "The provided file is not a mesh.");
+					throw new LoadMeshException("The provided file is not a mesh.");
 				}
 			}
 		}
-		public void LoadFromXML(XElement meshXML)
+		/// <summary>
+		/// Creates the mesh from a <paramref name="meshXML"/> element
+		/// </summary>
+		/// <param name="meshXML"></param>
+		/// <returns>The created StormworksMesh</returns>
+		/// <exception cref="LoadMeshException"></exception>
+		public static StormworksMesh LoadFromXML(XElement meshXML)
 		{
-
 			ArgumentNullException.ThrowIfNull(meshXML, nameof(meshXML));
 
-			XAttribute meshIdAttribute = meshXML.Attribute("id");
-			Name = meshIdAttribute.Value;
+			var meshIdAttribute = meshXML.Attribute("id");
+			var id = meshIdAttribute?.Value ?? null;
 
-			XAttribute pathAttribute = meshXML.Attribute("file_name");
-			RomPath = pathAttribute.Value;
+			var pathAttribute = meshXML.Attribute("file_name");
+			string path = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
 
-			XAttribute parent_id = meshXML.Attribute("parent_id");
-			ParentID = parent_id?.Value ?? null;
+			var parentIdElement = meshXML.Attribute("parent_id");
+			string parentId = parentIdElement?.Value ?? null;
 
-			XAttribute seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
-			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
-			string loadPath;
-			var potentialGamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}";
-			var potentialModPath = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/{RomPath}";
-			var file = RomPath.GetFile();
-			var checkInMod = ProjectResourceResolver.FilePathExistsInMod(potentialGamePath); //HACK: we need to refactor filepath exists in mod to be a boolean or something
-			if (checkInMod == potentialGamePath) //HACK: this will be cleaned up ALOT once i refactor filepathexistsinmod
-			{
-				loadPath = potentialGamePath;
-			}
-			else
-			{
-				loadPath = potentialModPath;
-			}
-			GD.Print($"Mesh Object w/ Name {Name} has resolved {RomPath} to be located at {loadPath}\n Attempted to check for presence w/ output: {checkInMod}");
-
-
-			LoadMesh(loadPath);
-			BuildCollider();
+			var seasonalFlagAttribute = meshXML.Attribute("seasonal_flags");
+			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
 			XElement transformElement = meshXML.Element("transform");
-			Transform = StormworksTransformConverter.FromTransformElement(transformElement);
+			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
+
+			var globalPath = ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+
+			StormworksMesh mesh = new StormworksMesh(globalPath)
+			{
+				Id = id,
+				ParentId = parentId,
+				SeasonalFlag = seasonalFlag,
+				Transform = transform
+			};
+			mesh.LoadMesh();
+			return mesh;
+		}
+		/// <summary>
+		/// Creates a mesh using the specified <paramref name="romPath"/>
+		/// </summary>
+		/// <param name="romPath"></param>
+		/// <returns></returns>
+		/// <exception cref="LoadMeshException"></exception>
+		public static StormworksMesh CreateFromMesh(string romPath)
+		{
 
 		}
 		/// <summary>

@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Singletons;
+using System;
 using System.IO;
 using System.Linq;
 
@@ -7,21 +8,47 @@ namespace Mallet.src.Static
 {
 	public static class ProjectResourceResolver
 	{
+		/// <summary>
+		/// Resolves the rom-relative (i.e: /rom/meshes/ex.mesh) path to a global path that exists either in the stormworks directory or mod directory
+		/// Note: This will ALWAYS prefer the mod folder over the stormworks directory to avoid conflict.
+		/// </summary>
+		/// <param name="filepath">The rom-relative path</param>
+		/// <returns>
+		/// The global path of the rom-relative path, or Null if it doesn't exist.
+		/// </returns>
+		public static string ResolveRomPath(string filepath)
+		{
+			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
+			string modPath = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/{filepath}";
+			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/{filepath}";
+			if (File.Exists(modPath))
+			{
+				return modPath;
+			}
+			else if (File.Exists(gamePath))
+			{
+				return gamePath;
+			}
+			else
+			{
+				return null;
+			}
+		}
 		public static string FilePathExistsInMod(string filepath)
 		{
-            var filename = filepath.GetFile();
+			var filename = filepath.GetFile();
 
-            string ModBasePath = $@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/";
-            var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
-            if (file == null)
-            {
-                return filepath;
-            }
-            else
-            {
-                return file;
-            }
-        }
+			string ModBasePath = $@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/";
+			var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
+			if (file == null)
+			{
+				return filepath;
+			}
+			else
+			{
+				return file;
+			}
+		}
 		public static Aabb CalculateSpatialBounds(Node3D parent, bool omitTopLevel = false, Transform3D boundsOrientation = default)
 		{
 			Aabb bounds;

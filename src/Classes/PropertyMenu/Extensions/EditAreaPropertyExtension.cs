@@ -37,7 +37,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
             TreeItem TreePID = extensionRoot.CreateChild();
             TreePID.SetText(0, "Parent ID");
-            TreePID.SetText(1, AttachedEditArea.ParentID);
+            TreePID.SetText(1, AttachedEditArea.ParentId);
             TreePID.SetEditable(1, true);
             #region Scale Specific Tree
             TreeItem TreeScaleParent = extensionRoot.CreateChild();
@@ -89,7 +89,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                     case (int)TreeTypes.id:
                         AttachedEditArea.Name = editedText; break;
                     case (int)TreeTypes.parentid:
-                        AttachedEditArea.ParentID = editedText; break;
+                        AttachedEditArea.ParentId = editedText; break;
                     case (int)TreeTypes.gridsize:
                         AttachedEditArea.GridSize = int.Parse(editedText); break;
                     case (int)TreeTypes.isstatic:

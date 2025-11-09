@@ -39,28 +39,16 @@ namespace Mallet.src.Abstract
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="obj"></param>
-		public void AddStormworksObject<T>(T obj) where T: Node3D, IStormworksLike
+		public void AddStormworksObject<T>(T obj) where T: Node3D, IStormworksLike<T>
 		{
 			obj.AddToGroup(SerializationIdentifier);
 			obj.LoadableContainer = this;
 			AddChild(obj);
 		}
-        public virtual T InstansiateObject<T>() where T : Node3D, IStormworksLike, new()
+        public T InstansiateObjectFromXML<T>(XElement xml) where T : Node3D, IStormworksLike<T>
         {
-            var obj = new T();
-            //For serialization
-            obj.AddToGroup(SerializationIdentifier);
-            //For highlighting functionality
-            obj.AddToGroup(obj.ElementType);
-            obj.SetNotifyLocalTransform(true);
-			obj.LoadableContainer = this;
-            AddChild(obj);
-            return obj;
-        }
-        public T InstansiateObjectFromXML<T>(XElement xml) where T : Node3D, IStormworksLike, new()
-        {
-            var obj = InstansiateObject<T>();
-            obj.LoadFromXML(xml);
+			var obj = T.LoadFromXML(xml);
+			AddStormworksObject(obj);
             return obj;
         }
         public void LoadFromXML(string xmlPath)
@@ -70,6 +58,7 @@ namespace Mallet.src.Abstract
         }
         public void LoadFromXML(XDocument tileXML)
         {
+
             //TODO: This can probably be done better but for now it works.
             var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
             var allPhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh").ToList();
@@ -83,7 +72,7 @@ namespace Mallet.src.Abstract
                     string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
                     string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
                     if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
-                    var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
+					StormworksPhys.LoadFromXML(physicsElement, true);
                     allPhysicsElements.Remove(physicsElement);
                     //can only find one match
                     break;
