@@ -14,11 +14,10 @@ namespace Mallet.src.Classes.ObjectModels
 	{
 		public StormworksTileTrees Trees { get; private set; }
 		public string TileName { get; private set; }
-		public StormworksTile(string tileName, bool isDemoTile)
+		public StormworksTile(string tileName, bool isDemoTile) : base(tileName, isDemoTile)
 		{
-			SerializationIdentifier = tileName;
-			IgnorePhysics = isDemoTile;
 			TileName = tileName;
+			Name = tileName;
 		}
         public bool HasTrees()
 		{

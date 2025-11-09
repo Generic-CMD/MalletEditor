@@ -126,7 +126,6 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
-
 			int componentIndex = editedItem.GetIndex();
 			string newPositionString = editedItem.GetText(1);
 			float newPositionComponent;

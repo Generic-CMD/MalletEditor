@@ -12,7 +12,6 @@ namespace Mallet.src.Abstract
 		public string ElementType { get; }
 		public bool DefaultTransformSerialization { get; }
 		public XElement SerializeToXML();
-		public void LoadFromXML(XElement element);
 		//This should only be set by the object instanciator
 		public StormworksLoadable LoadableContainer { get; set; }
 	}

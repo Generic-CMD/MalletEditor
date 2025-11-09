@@ -10,7 +10,8 @@ using System.Xml.Linq;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
-    public class EditAreaPropertyExtension : IPropertyMenuExtension
+	//TODO: PRESETS FOR SIZE
+	public class EditAreaPropertyExtension : IPropertyMenuExtension
     {
         private enum TreeTypes
         {

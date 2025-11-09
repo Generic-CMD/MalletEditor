@@ -5,16 +5,46 @@ using Mallet.src.Converters;
 using Mallet.src.Extensions;
 using Mallet.src.Classes.ObjectModels;
 using Godot;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Mallet.src.Abstract
 {
-    //Base class to represent any class that can be loaded from a stormworks tile-like XML.
-    //used for assets and tiles.
-    //TODO: maybe there is a better name for this?
+	/// <summary>
+	/// An Abstract class used to represent a tile-like object which is loaded from XML.
+	/// Primarily used for MalletAsset and StormworksTile.
+	/// </summary>
     public abstract partial class StormworksLoadable : Node3D
     {
+		/// <summary>
+		/// Used to identify objects that are to be serialized with this loadable.
+		/// </summary>
         public string SerializationIdentifier { get; protected set; }
+		/// <summary>
+		/// Ignore loading physics (Used for demo tiles)
+		/// </summary>
         public bool IgnorePhysics { get; protected set; }
+		/// <summary>
+		/// Creates a new StormworksLoadable
+		/// </summary>
+		/// <param name="serializationIdentifier"></param>
+		/// <param name="ignorePhysics"></param>
+		public StormworksLoadable(string serializationIdentifier, bool ignorePhysics) 
+		{
+			SerializationIdentifier = serializationIdentifier;
+			IgnorePhysics = ignorePhysics;
+		}
+		/// <summary>
+		/// Parents the IStormworksLike object to this StormworksLoadable. Sets the appropriate Serializationidentifier and LoadableContainer on the object.
+		/// This should be used instead of Node3D.AddChild() when parenting IStormworksLike Nodes.
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="obj"></param>
+		public void AddStormworksObject<T>(T obj) where T: Node3D, IStormworksLike
+		{
+			obj.AddToGroup(SerializationIdentifier);
+			obj.LoadableContainer = this;
+			AddChild(obj);
+		}
         public virtual T InstansiateObject<T>() where T : Node3D, IStormworksLike, new()
         {
             var obj = new T();

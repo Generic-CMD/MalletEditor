@@ -9,5 +9,6 @@ namespace Mallet.src.Abstract
         public IPropertyMenuExtension GetMenuExtension();
         public CollisionShape3D BuildCollider();
         public bool IsSelectable { get; set; }
+		//public bool IsLocked { get; set; }
     }
 }

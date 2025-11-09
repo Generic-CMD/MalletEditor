@@ -16,10 +16,9 @@ namespace Mallet.src.AssetEditor
 {
 	public partial class MalletAsset : StormworksLoadable, ISelectable
 	{
-		public MalletAsset(string filePath, string serializationIdentifier) //TODO:: maybe refactor not use constructor
+		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier,false) //TODO: maybe refactor not use constructor
 		{
 			AssetFilePath = filePath;
-			SerializationIdentifier = serializationIdentifier;
 			InitializeAsset();
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
