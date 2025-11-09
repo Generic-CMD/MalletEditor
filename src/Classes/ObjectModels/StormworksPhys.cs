@@ -16,10 +16,7 @@ using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksPhys : 
-		MeshInstance3D,
-		IStormworksLike<StormworksPhys>, 
-		ISelectable
+	public partial class StormworksPhys : MeshInstance3D, IStormworksLike<StormworksPhys>, ISelectable
 	{
 		public string Id { get; set; }
 		public string ParentId { get; set; }

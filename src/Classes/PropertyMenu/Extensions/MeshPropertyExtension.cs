@@ -74,7 +74,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				case ExtensionRootChildren.HasPhys:
                     if (editedItem.IsChecked(1))
                     {
-                        //Attach phys???
+                        //TODO: Attach phys???
 
                     }
                     else

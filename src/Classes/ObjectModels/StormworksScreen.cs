@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Enum;
 using static Mallet.src.Classes.ObjectModels.StormworksInteractable;
 
@@ -63,11 +64,11 @@ namespace Mallet.src.Classes.ObjectModels
 			var colorElement = xml.Element("background_color");
 			var _screen = new StormworksScreen()
 			{
-				Width = (float)xml.Attribute("width"),
-				Height = (float)xml.Attribute("height"),
-				ResolutionX = (int)xml.Attribute("resolution_x"),
-				ResolutionY = (int)xml.Attribute("resolution_y"),
-				BackgroundColor = new Color((float)colorElement.Attribute("x"),(float)colorElement.Attribute("y"), (float)colorElement.Attribute("z"))
+				Width = (float?)xml.Attribute("width") ?? 0f,
+				Height = (float?)xml.Attribute("height") ?? 0f,
+				ResolutionX = (int?)xml.Attribute("resolution_x") ?? 0,
+				ResolutionY = (int?)xml.Attribute("resolution_y") ?? 0,
+				BackgroundColor = new Color((float?)colorElement.Attribute("x") ?? 0f,(float?)colorElement.Attribute("y") ?? 0f, (float?)colorElement.Attribute("z") ?? 0f)
 			};
 			_screen.CreateRepresentative(new Vector3(_screen.Width, _screen.Height, 1));
 			return _screen;
@@ -89,12 +90,27 @@ namespace Mallet.src.Classes.ObjectModels
 
 		public IPropertyMenuExtension GetMenuExtension()
 		{
-			throw new NotImplementedException();
+			return new ScreenPropertyExtension(this);
 		}
 
 		public XElement SerializeToXML()
 		{
-			throw new NotImplementedException();
+			var element = new XElement("screen");
+			var colorElement = new XElement("background_color");
+			colorElement.Add(
+				new XAttribute("x",BackgroundColor.R),
+				new XAttribute("y",BackgroundColor.G),
+				new XAttribute("z",BackgroundColor.B)
+			);
+
+			element.Add(
+				new XAttribute("width", Width), 
+				new XAttribute("height", Height),
+				new XAttribute("resolution_x", ResolutionX),
+				new XAttribute("resolution_y", ResolutionY),
+				colorElement
+			);
+			return element;
 		}
 	}
 }
