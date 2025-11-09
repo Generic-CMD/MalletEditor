@@ -36,17 +36,18 @@ public partial class AddObjectMenu : PopupMenu
 
 	}
 
-	private enum AddType
+	private enum AddType	
 	{
 		Mesh,
 		PhysicsMesh,
 		OmniLight,
 		SpotLight,
 		TubeLight,
+		Screen,
 		EditArea,
 		Interactable,
 		LogicNode,
-		TileMarker,
+		TileMarker, 
 		Ladder,
 		Perch,
 		Fire,

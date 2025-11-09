@@ -13,7 +13,7 @@ namespace Mallet.src.Classes.ObjectModels
         internal EditAreaRepresentative(Vector3 ProvidedSize)
         {
             Size = ProvidedSize;
-            Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/EditMaterial.tres");
+            Material = GD.Load<StandardMaterial3D>(@"res://src//EditorMaterials/EditMaterial.tres");
         }
     }
     public partial class StormworksEditArea : 

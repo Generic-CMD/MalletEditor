@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=97 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://5gabrq7ond7w" path="res://icons/omni_icon.svg" id="21_sqw5l"]
 [ext_resource type="Texture2D" uid="uid://qss6uk2dxyx5" path="res://icons/spot_icon.svg" id="22_fx6vq"]
 [ext_resource type="Texture2D" uid="uid://7m00nm0ygvno" path="res://icons/tube_icon.svg" id="23_vc3dm"]
+[ext_resource type="Texture2D" uid="uid://b7oxmxikdiks" path="res://icons/screen_icon.svg" id="24_qk1u3"]
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="24_yn301"]
 [ext_resource type="Texture2D" uid="uid://w5iajnvwkrxu" path="res://icons/interactable_icon.svg" id="25_3drae"]
 [ext_resource type="Texture2D" uid="uid://bawb6gd4gakue" path="res://icons/logic_icon.svg" id="26_p2wg2"]
@@ -55,7 +56,7 @@
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="51_w0fic"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="52_aqobj"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="53_f3goy"]
-[ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://EditorMaterials/WorldGrid.gdshader" id="54_6tb6t"]
+[ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://src/EditorMaterials/WorldGrid.gdshader" id="54_6tb6t"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="55_45l1p"]
 [ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="56_wuxpb"]
 [ext_resource type="Script" uid="uid://442jofa28phn" path="res://src/Classes/ObjectModels/StormworksScene.cs" id="57_owuil"]
@@ -368,7 +369,7 @@ auto_translate_mode = 1
 size = Vector2i(176, 378)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
-item_count = 14
+item_count = 15
 item_0/text = "Mesh"
 item_0/icon = ExtResource("19_e5d7d")
 item_0/id = 0
@@ -384,33 +385,36 @@ item_3/id = 3
 item_4/text = "Tube Light"
 item_4/icon = ExtResource("23_vc3dm")
 item_4/id = 4
-item_5/text = "Edit Area"
-item_5/icon = ExtResource("24_yn301")
+item_5/text = "Screen"
+item_5/icon = ExtResource("24_qk1u3")
 item_5/id = 5
-item_6/text = "Interactable"
-item_6/icon = ExtResource("25_3drae")
+item_6/text = "Edit Area"
+item_6/icon = ExtResource("24_yn301")
 item_6/id = 6
-item_7/text = "Logic Node"
-item_7/icon = ExtResource("26_p2wg2")
+item_7/text = "Interactable"
+item_7/icon = ExtResource("25_3drae")
 item_7/id = 7
-item_8/text = "Tile Marker"
-item_8/icon = ExtResource("27_m7dx3")
+item_8/text = "Logic Node"
+item_8/icon = ExtResource("26_p2wg2")
 item_8/id = 8
-item_9/text = "Ladder"
-item_9/icon = ExtResource("28_us6fx")
+item_9/text = "Tile Marker"
+item_9/icon = ExtResource("27_m7dx3")
 item_9/id = 9
-item_10/text = "Perch"
-item_10/icon = ExtResource("29_5mm8q")
+item_10/text = "Ladder"
+item_10/icon = ExtResource("28_us6fx")
 item_10/id = 10
-item_11/text = "Fire"
-item_11/icon = ExtResource("30_al4mp")
+item_11/text = "Perch"
+item_11/icon = ExtResource("29_5mm8q")
 item_11/id = 11
-item_12/text = "Train Tracks Group"
-item_12/icon = ExtResource("31_ntaat")
+item_12/text = "Fire"
+item_12/icon = ExtResource("30_al4mp")
 item_12/id = 12
-item_13/text = "Mineral Rocks"
-item_13/icon = ExtResource("32_5nnt3")
+item_13/text = "Train Tracks Group"
+item_13/icon = ExtResource("31_ntaat")
 item_13/id = 13
+item_14/text = "Mineral Rocks"
+item_14/icon = ExtResource("32_5nnt3")
+item_14/id = 14
 script = ExtResource("33_ror7c")
 CameraTarget = NodePath("../../../../../../EditorCamera/TargetPointer")
 StormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
