@@ -98,16 +98,16 @@ namespace Mallet.src.Classes.ObjectModels
 			var element = new XElement("screen");
 			var colorElement = new XElement("background_color");
 			colorElement.Add(
-				new XAttribute("x",BackgroundColor.R),
-				new XAttribute("y",BackgroundColor.G),
-				new XAttribute("z",BackgroundColor.B)
+				BackgroundColor.R != 0 ? new XAttribute("x",BackgroundColor.R) : null,
+				BackgroundColor.G != 0 ? new XAttribute("y", BackgroundColor.G) : null,
+				BackgroundColor.B != 0 ? new XAttribute("z", BackgroundColor.B) : null
 			);
 
 			element.Add(
-				new XAttribute("width", Width), 
-				new XAttribute("height", Height),
-				new XAttribute("resolution_x", ResolutionX),
-				new XAttribute("resolution_y", ResolutionY),
+				Width != 0 ? new XAttribute("width", Width) : null, 
+				Height != 0 ? new XAttribute("height", Height) : null,
+				ResolutionX != 0 ? new XAttribute("resolution_x", ResolutionX) : null,
+				ResolutionY != 0 ? new XAttribute("resolution_y", ResolutionY) : null,
 				colorElement
 			);
 			return element;
