@@ -154,5 +154,6 @@ public partial class AssetManager : VBoxContainer
         var _AssetObject = AssetObject.Instantiate() as AssetObjectController;
         AssetContainer.AddChild(_AssetObject);
         _AssetObject.InititiateAssetObject("MALLETASSET", xDoc.Root.Element("MalletAssetName").Value);
+		AssetEditorState.NotifyTargetAssetChanged(_AssetObject);
     }
 }
