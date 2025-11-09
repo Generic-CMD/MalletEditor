@@ -16,10 +16,12 @@ public partial class SelectedProjectHeader : RichTextLabel
 
 	private void NewAssetSelected(AssetObjectController asset)
 	{
+		var newName = "None";
 		if (ProjectState.CurrentArtificalScene is AssetEditorRoot)
 		{
-			Text = $"Asset Selected: {asset.Name}";
+			newName = asset.Name;
 		}
+		Text = $"Asset Selected: {newName}";
 	}
 
 	private void ChangedScene(Node3D scene)

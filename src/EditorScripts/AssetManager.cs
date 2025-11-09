@@ -117,14 +117,14 @@ public partial class AssetManager : VBoxContainer
             return;
         }
         var NewXDoc = CreateNewAssetXML("MALLETASSET", NewName);
-        CreateNewAssetObject(NewXDoc);
+        CreateNewAssetObject(NewXDoc, false);
     }
 
     private void AssetSelected(string path)
     {
-        GD.Print($"Asset selected at path {path}");
+        GD.Print($"Asset selected at path {path}"); //TODO: check if mallet asset
         var NewXDoc = CreateNewAssetXML(path.GetExtension().ToUpper(), Path.GetFileNameWithoutExtension(path));
-        CreateNewAssetObject(NewXDoc);
+        CreateNewAssetObject(NewXDoc, false);
     }
     #endregion
     public void PopulateAssetManager()
@@ -137,7 +137,7 @@ public partial class AssetManager : VBoxContainer
             if (AssetFile.GetExtension().ToLower() != "malletasset") continue;
             var AssetName = Path.GetFileNameWithoutExtension(AssetFile);
             var AssetXDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFile);
-            CreateNewAssetObject(AssetXDocument);
+            CreateNewAssetObject(AssetXDocument, true);
         }
     }
     public static XDocument CreateNewAssetXML(string AssetType, string AssetName)
@@ -149,11 +149,11 @@ public partial class AssetManager : VBoxContainer
         BaseDoc.Save($"{AssetEditorState.AssetStorageDirectory}/{AssetName}.malletasset");
         return BaseDoc;
     }
-    public void CreateNewAssetObject(XDocument xDoc)
+    public void CreateNewAssetObject(XDocument xDoc,bool isPopulated)
     {
         var _AssetObject = AssetObject.Instantiate() as AssetObjectController;
         AssetContainer.AddChild(_AssetObject);
         _AssetObject.InititiateAssetObject("MALLETASSET", xDoc.Root.Element("MalletAssetName").Value);
-		AssetEditorState.NotifyTargetAssetChanged(_AssetObject);
+		if (!isPopulated) AssetEditorState.NotifyTargetAssetChanged(_AssetObject);
     }
 }
