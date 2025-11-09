@@ -50,6 +50,7 @@ public partial class AssetObjectController : PanelContainer
     public string AssetSaveFilePath { get; set; }
     public override void _Ready()
     {
+		var inAssetEditor = ProjectState.CurrentArtificalScene is AssetEditorRoot;
 		var root = GetNode("VBoxContainer");
         AssetObjectRoot = root.GetNode("HorizontalOrganizer");
         AssetNameObject = AssetObjectRoot.GetNode<LineEdit>("AssetName");
@@ -64,10 +65,11 @@ public partial class AssetObjectController : PanelContainer
         Preview.Toggled += PreviewToggle;
         EditAsset = AssetObjectRoot.GetNode<Button>("EditAsset");
         SaveAsset = AssetObjectRoot.GetNode<Button>("SaveAsset");
-        SaveAsset.Disabled = true;
+        SaveAsset.Disabled = !inAssetEditor;
 		SaveAsset.Pressed += SaveAssetPressed;
         EditAsset.Toggled += EditAssetToggle;
-        EditAsset.Disabled = true;
+        EditAsset.Disabled = !inAssetEditor;
+		AddAssetToProject.Disabled = inAssetEditor;
         ProjectState.ArtificalSceneChanged += SceneChanged;
 		
     }
@@ -109,14 +111,12 @@ public partial class AssetObjectController : PanelContainer
         if (Scene is AssetEditorRoot)
         {
             AddAssetToProject.Disabled = true;
-            Preview.Disabled = true;
             EditAsset.Disabled = false;
             SaveAsset.Disabled = false;
         }
         else if (Scene is EditorRoot)
         {
             AddAssetToProject.Disabled = false;
-            Preview.Disabled = false;
             EditAsset.Disabled = true;
             SaveAsset.Disabled = true;
         }

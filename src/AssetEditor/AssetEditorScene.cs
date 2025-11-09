@@ -31,10 +31,10 @@ namespace Mallet.src.AssetEditor
 			{
 				IsSelectable = true,
 				Name = controller.Name,
-				IsPacked = false
+				IsPacked = true
 			};
 			GD.Print(assetHolder);
-			AddChild(assetHolder);
+			AddChild(assetHolder);	
 			prevAsset = assetHolder;
 			AssetEditorState.CurrentAsset = assetHolder;
 		}

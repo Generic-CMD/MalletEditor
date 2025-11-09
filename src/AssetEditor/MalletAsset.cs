@@ -31,10 +31,10 @@ namespace Mallet.src.AssetEditor
 		{
 			if (!IsPacked)
 			{
-				UnpackAsset();
+				UnpackAsset(); //HACK: tries to unpack in asset editor but will throw error if "unpacked". technically, an asset is still packed in the asset editor..
 			}
 		}
-		public void UnpackAsset() //TODO: potentially make this undoable?
+		public void UnpackAsset() //TODO: potentially make this undoable? 
 		{
 			var parentTile = GetParent();
 			if (parentTile is not StormworksTile)
