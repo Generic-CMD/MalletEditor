@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=95 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -74,6 +74,8 @@ PopupMenu/constants/icon_max_width = 24
 VSeparator/constants/separation = 4
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxsle"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ror7c"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_p8rao"]
 keycode = 71
@@ -443,24 +445,21 @@ script = ExtResource("35_sdxfw")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RemainingViewport" type="Control" parent="MainEditorUI/RootLayout/ViewportLayout"]
+[node name="PanelContainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 50.0
-grow_vertical = 2
-size_flags_horizontal = 3
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 4
 mouse_filter = 0
 alignment = 1
 script = ExtResource("36_nenav")
 
-[node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -472,7 +471,7 @@ icon = ExtResource("33_q6dyo")
 icon_alignment = 1
 expand_icon = true
 
-[node name="rotate" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="rotate" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -483,7 +482,7 @@ icon = ExtResource("39_jvilf")
 icon_alignment = 1
 expand_icon = true
 
-[node name="scale" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="scale" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -494,7 +493,7 @@ icon = ExtResource("40_7kcos")
 icon_alignment = 1
 expand_icon = true
 
-[node name="pen" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="pen" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -504,7 +503,7 @@ icon = ExtResource("41_pfwdd")
 icon_alignment = 1
 expand_icon = true
 
-[node name="tree" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="tree" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -514,7 +513,7 @@ icon = ExtResource("42_a7vw1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="array" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="array" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -524,22 +523,14 @@ icon = ExtResource("43_ehpx1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -100.0
-offset_right = 256.0
-offset_bottom = 100.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer"]
+custom_minimum_size = Vector2(0, 175)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_ror7c")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/NoAssetSelected"]
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/PanelContainer/NoAssetSelected"]
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 2
 size_flags_horizontal = 4
