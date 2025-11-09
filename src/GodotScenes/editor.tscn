@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=94 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -96,6 +96,18 @@ unicode = 83
 
 [sub_resource type="Shortcut" id="Shortcut_ppjb3"]
 events = [SubResource("InputEventKey_jlrdv")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ror7c"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
 
@@ -511,6 +523,30 @@ button_group = ExtResource("38_xr4ja")
 icon = ExtResource("43_ehpx1")
 icon_alignment = 1
 expand_icon = true
+
+[node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -100.0
+offset_right = 256.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ror7c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/NoAssetSelected"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "You do not have an asset selected! Either create a new asset by pressing \"New Asset\" on the right or select an asset to edit by pressing the \"Edit\" button on an existing asset!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RightScreenPanel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout" node_paths=PackedStringArray("button", "contentPanel")]
 layout_mode = 2
