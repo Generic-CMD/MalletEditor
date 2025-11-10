@@ -8,18 +8,11 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Enum;
+using Mallet.src.Static;
 using static Mallet.src.Classes.ObjectModels.StormworksInteractable;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	internal partial class ObjectRepresentitive : BoxMesh
-	{
-		internal ObjectRepresentitive(Vector3 size)
-		{
-			Size = size;
-			Material = GD.Load<StandardMaterial3D>("res://src/EditorMaterials/ScreenMaterial.tres");
-		}
-	}
 
 	public partial class StormworksScreen : MeshInstance3D, IStormworksLike<StormworksScreen>, ISelectable
 	{		
@@ -62,7 +55,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public static StormworksScreen LoadFromXML(XElement xml)
 		{
 			var colorElement = xml.Element("background_color");
-			var _screen = new StormworksScreen()
+			var screen = new StormworksScreen()
 			{
 				Width = (float?)xml.Attribute("width") ?? 0f,
 				Height = (float?)xml.Attribute("height") ?? 0f,
@@ -70,14 +63,10 @@ namespace Mallet.src.Classes.ObjectModels
 				ResolutionY = (int?)xml.Attribute("resolution_y") ?? 0,
 				BackgroundColor = new Color((float?)colorElement.Attribute("x") ?? 0f,(float?)colorElement.Attribute("y") ?? 0f, (float?)colorElement.Attribute("z") ?? 0f)
 			};
-			_screen.CreateRepresentative(new Vector3(_screen.Width, _screen.Height, 1));
-			return _screen;
+			screen.Mesh = ProjectResourceResolver.CreateObjectRepresentitive(new Vector3(screen.Width, screen.Height, 1), "res://src/EditorMaterials/ScreenMaterial.tres");
+			return screen;
 		}
 
-		public void CreateRepresentative(Vector3 size) //TODO: Indicate which way is front
-		{
-			Mesh = new ObjectRepresentitive(size);
-		}
 		public CollisionShape3D BuildCollider()
 		{
 			StaticBody3D staticBody = new();

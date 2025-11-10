@@ -3,6 +3,7 @@ using Mallet.src.Singletons;
 using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Mallet.src.Static
 {
@@ -16,6 +17,7 @@ namespace Mallet.src.Static
 		/// <returns>
 		/// The global path of the rom-relative path, or Null if it doesn't exist.
 		/// </returns>
+		/// 
 		public static string ResolveRomPath(string filepath)
 		{
 			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
@@ -34,6 +36,16 @@ namespace Mallet.src.Static
 				return null;
 			}
 		}
+		public static BoxMesh CreateObjectRepresentitive(Vector3 size, string material)
+		{
+			var mesh = new BoxMesh()
+			{
+				Size = size,
+				Material = GD.Load<StandardMaterial3D>(material)
+			};
+			return mesh;
+		}
+
 		public static string FilePathExistsInMod(string filepath)
 		{
 			var filename = filepath.GetFile();

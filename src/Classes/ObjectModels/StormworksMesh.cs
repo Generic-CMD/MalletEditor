@@ -30,6 +30,7 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool IsSelectable { get; set; } = true;
+
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
