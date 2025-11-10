@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Enum;
 using Mallet.src.Static;
 
@@ -14,11 +15,11 @@ namespace Mallet.src.Classes.ObjectModels
 	public partial class StormworksPerch :
 		GenericStormworksObject,
 		IStormworksLike,
-		IStormworksLoadable<StormworksFire>, 
+		IStormworksLoadable<StormworksPerch>, 
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "fires";
+		public string ElementType { get; } = "perches";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -54,17 +55,17 @@ namespace Mallet.src.Classes.ObjectModels
 			
 		public IPropertyMenuExtension GetMenuExtension()
 		{
-			throw new NotImplementedException();
+			return new PerchPropertyExtension(this);
 		}
 
 		public XElement SerializeToXML()
 		{
-			throw new NotImplementedException();
-		}
-
-		static StormworksFire IStormworksLoadable<StormworksFire>.LoadFromXML(XElement xml)
-		{
-			throw new NotImplementedException();
+			var element = new XElement("perch");
+			element.Add(
+				new XAttribute("id",Id),
+				new XAttribute("parent_id",ParentId)
+			);
+			return element;
 		}
 	}
 }
