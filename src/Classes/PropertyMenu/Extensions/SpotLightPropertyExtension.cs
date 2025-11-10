@@ -51,8 +51,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             LightIdentifier.SetEditable(1, true);
         }
         private Action<Color> SetColorCallback => (Color newColor) => {
-            AttachedLight.Color = newColor;
-            AttachedLight.GenerateRepresentation();
+			AttachedLight.SetColor(newColor);
         };
         public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
         {
@@ -60,13 +59,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             {
                 var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate();
                 colorPicker.Callback = SetColorCallback;
-                colorPicker.StartingColor = AttachedLight.Color;
+                colorPicker.StartingColor = AttachedLight.LightColor;
                 AttachedLight.GetTree().Root.AddChild(colorPicker);
             }
         }
-        public void HandleItemEdited(object extensionItemObject, EventArgs _) 
+        public void HandleItemEdited(TreeItem editedItem) 
         {
-            var editedItem = extensionItemObject as TreeItem;
             int index = editedItem.GetIndex();
             string editedText = editedItem.GetText(1);
             switch ((TreeItems)index)
@@ -84,8 +82,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                         break;
                     }
                     AttachedLight.LightRange = newRange;
-                    //TODO: This should be handled by something like a "SetRange" method or a setter on LightRange
-                    AttachedLight.GenerateRepresentation();
+					//TODO: This should be handled by something like a "SetRange" method or a setter on LightRange
+					throw new NotImplementedException("Spotlight set range");
                     break;
                 case TreeItems.FieldOfView:
                     float newFov;
@@ -97,10 +95,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                         break;
                     }
                     AttachedLight.LightFOV = newFov;
-                    AttachedLight.GenerateRepresentation();
+					throw new NotImplementedException("Spotlight set fov");
                     break;
             }
-            AttachedLight.GenerateRepresentation();
         }
     }
 }

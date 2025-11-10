@@ -45,19 +45,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             idItem.SetEditable(1, true);
 		}
 		private Action<Color> SetColorCallback => (Color newColor) => {
-			AttachedLight.Color = newColor;
-			AttachedLight.GenerateRepresentation();
+			AttachedLight.SetColor(newColor);
 		};
-        public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
+		public void HandleItemEdited(TreeItem editedItem)
 		{
-			if (clickedButton == SetColorButtonContainer)
-			{
-
-            }
-		}
-		public void HandleItemEdited(object extensionItemObject, EventArgs _)
-		{
-            TreeItem editedItem = extensionItemObject as TreeItem;
             int index = editedItem.GetIndex();
 			string editedText = editedItem.GetText(1);
 			switch ((TreeItems)index)
@@ -71,16 +62,22 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						editedItem.SetText(1,AttachedLight.Radius.ToString());
 						break;
 					}
-					AttachedLight.Radius = outRadius;
-					AttachedLight.GenerateRepresentation();
+					AttachedLight.SetRadius(outRadius);
 					break;
 				case TreeItems.IdField:
 					AttachedLight.Name = editedText;
 					break;
 				case TreeItems.ParentIdField:
-					AttachedLight.ParentID = editedText;
+					AttachedLight.ParentId = editedText;
 					break;
 			}
         }
+		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
+		{
+			if (clickedButton == SetColorButtonContainer)
+			{
+
+			}
+		}
 	}
 }

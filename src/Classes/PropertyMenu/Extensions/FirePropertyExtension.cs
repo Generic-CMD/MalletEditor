@@ -54,9 +54,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			Magnitude,
 			Size,
 		}
-		public void HandleItemEdited(object extensionItemObject, EventArgs _)
+		public void HandleItemEdited(TreeItem editedItem)
 		{
-			var editedItem = extensionItemObject as TreeItem;
 			var parentText = editedItem.GetParent().GetText(0);
 			int index = editedItem.GetIndex();
 			if (parentText == "Fire")
@@ -85,7 +84,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				}
 			}
 		}
-
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
 	}
 }

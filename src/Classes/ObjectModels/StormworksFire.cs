@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Enum;
 using Mallet.src.Static;
@@ -64,9 +65,11 @@ namespace Mallet.src.Classes.ObjectModels
 			newFire.Mesh = CreateObjectRepresentitive(new Vector3(newFire.Size, newFire.Magnitude, newFire.Size), "res://src/EditorMaterials/FireMaterial.tres");
 			return newFire;
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new FirePropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new FirePropertyExtension(this)
+			);
 		}
 	}
 }

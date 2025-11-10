@@ -26,7 +26,6 @@ namespace Mallet.src.Classes.ObjectModels
 				Size = size,
 				Material = GD.Load<StandardMaterial3D>(material)
 			};
-			Mesh = mesh;
 			return mesh;
 		}
 	}

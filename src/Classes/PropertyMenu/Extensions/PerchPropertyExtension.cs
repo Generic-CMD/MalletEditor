@@ -34,9 +34,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			ID,
 			ParentID
 		}
-		public void HandleItemEdited(object extensionItemObject, EventArgs _)
+		public void HandleItemEdited(TreeItem editedItem)
 		{
-			TreeItem editedItem = extensionItemObject as TreeItem;
 			int index = editedItem.GetIndex();
 			switch ((ExtensionRootChildren)index)
 			{

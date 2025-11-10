@@ -5,6 +5,7 @@ using System.Security.Policy;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -30,6 +31,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public override void _Ready()
         {
             AddToGroup(ElementType);
+			SetNotifyLocalTransform(true);
         }
         internal partial class InteractableRepresentative : BoxMesh
 		{
@@ -42,7 +44,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 		//TODO: Implement Transform change event invocation
 		public event EventHandler LocalTransformChanged;
-		public void CreateInteractableRepresenative(Vector3 size)
+		private void CreateInteractableRepresenative(Vector3 size)
 		{
 			Mesh = new InteractableRepresentative(size);
 		}
@@ -90,9 +92,11 @@ namespace Mallet.src.Classes.ObjectModels
 				)
 			);
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new InteractablePropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new InteractablePropertyExtension(this)
+			);
 		}
 	}
 }

@@ -5,6 +5,7 @@ using Mallet.src.Abstract;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.PropertyMenu;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -95,9 +96,11 @@ namespace Mallet.src.Classes.ObjectModels
                 IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null
             );
         }
-        public IPropertyMenuExtension GetMenuExtension()
+        public PropertyExtensionGroup GetMenuExtension()
         {
-            return new EditAreaPropertyExtension(this);
+            return new PropertyExtensionGroup(
+				new EditAreaPropertyExtension(this)
+			);
         }
     }
 }

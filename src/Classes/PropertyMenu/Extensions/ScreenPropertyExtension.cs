@@ -68,9 +68,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             ResolutionY
         }
 
-        public void HandleItemEdited(object extensionItemObject, EventArgs _) 
+        public void HandleItemEdited(TreeItem editedItem) 
         {
-            TreeItem editedItem = extensionItemObject as TreeItem;
             var parentText = editedItem.GetParent().GetText(0);
             int index = editedItem.GetIndex();
             if (parentText == "Screen")

@@ -2,6 +2,7 @@ using System;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -148,9 +149,11 @@ namespace Mallet.src.Classes.ObjectModels
 				new XAttribute("file_name", RomPath)
 			);
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new DummyPropertyExtension();
+			return new PropertyExtensionGroup(
+				new DummyPropertyExtension()
+			);
 		}
 	}
 }

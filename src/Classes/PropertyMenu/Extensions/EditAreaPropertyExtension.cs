@@ -75,14 +75,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             TreeInvis.SetChecked(1, AttachedEditArea.IsInvisibleVehicle);
             TreeInvis.SetEditable(1, true);
         }
-        public void HandleItemEdited(object extensionItemObject, EventArgs _)
+        public void HandleItemEdited(TreeItem editedItem)
         {
-            var TreeItem = extensionItemObject as TreeItem;
-            var editedText = TreeItem.GetText(1);
-            var editedBool = TreeItem.IsChecked(1);
-            var TreeIndex = TreeItem.GetIndex();
-            GD.Print(TreeItem.GetText(0));
-            if (TreeItem.GetParent().GetText(0) != "Edit Area Size") // special handling since i have a tree in a tree
+            var editedText = editedItem.GetText(1);
+            var editedBool = editedItem.IsChecked(1);
+            var TreeIndex = editedItem.GetIndex();
+            GD.Print(editedItem.GetText(0));
+            if (editedItem.GetParent().GetText(0) != "Edit Area Size") // special handling since i have a tree in a tree
             {
                 switch (TreeIndex)
                 {

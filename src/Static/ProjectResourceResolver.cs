@@ -22,7 +22,7 @@ namespace Mallet.src.Static
 		{
 			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
 			string modPath = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/{filepath}";
-			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/{filepath}";
+			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{filepath}";
 			if (File.Exists(modPath))
 			{
 				return modPath;
@@ -36,7 +36,11 @@ namespace Mallet.src.Static
 				return null;
 			}
 		}
-
+		/// <summary>
+		/// Checks if the global <paramref name="path"/> is inside a rom directory.
+		/// </summary>
+		/// <param name="path"></param>
+		/// <returns>True if the path is inside a rom directory.</returns>
 		public static string FilePathExistsInMod(string filepath)
 		{
 			var filename = filepath.GetFile();

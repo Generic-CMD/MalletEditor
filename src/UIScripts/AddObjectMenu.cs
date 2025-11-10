@@ -110,16 +110,16 @@ public partial class AddObjectMenu : PopupMenu
                 break;
 
             case (int)AddType.OmniLight:
+				throw new NotImplementedException("fix light addobject");
                 StormworksOmniLight NewLight = new();
                 ParentNode.AddChild(NewLight);
-                NewLight.CreateLightRepresenation();
                 NewLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
             case (int)AddType.SpotLight:
-                StormworksSpotLight NewSpotLight = new();
+				throw new NotImplementedException("fix light addobject");
+				StormworksSpotLight NewSpotLight = new();
                 ParentNode.AddChild(NewSpotLight);
-                NewSpotLight.CreateLightRepresentation();
                 NewSpotLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 
@@ -180,11 +180,10 @@ public partial class AddObjectMenu : PopupMenu
 				ParentNode.AddStormworksObject(newMesh);
                 break;
             case (int)AddType.PhysicsMesh:
-				var newPhys = ParentNode.InstansiateObject<StormworksPhys>();
-				newPhys.LoadFromFile(path);
-				newPhys.RomPath = correctRomPath;
+				var newPhys = StormworksPhys.LoadFromMesh(path);
 				newPhys.BuildCollider();
                 newPhys.GlobalPosition = CameraTarget.GlobalPosition;
+				ParentNode.AddStormworksObject(newPhys);
                 break;
         }
         FileBrowser.QueueFree();

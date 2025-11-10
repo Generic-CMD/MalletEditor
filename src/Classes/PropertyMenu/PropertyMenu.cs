@@ -10,20 +10,33 @@ using System.Threading.Tasks;
 namespace Mallet.src.Classes.PropertyMenu
 {
 	/// <summary>
-	/// Basic tree for all selectable elements.
+	/// Basic tree for all selectable objects.
+	/// <code>
+	/// The structure of the tree is as follows;
+	/// 
+	/// HiddenRoot (0)
+	///		->GenericRoot(0)
+	///		->ExtensionRoot(1)
+	///		->ExtensionRoot(2)
+	///		->ExtensionRoot(3)
+	///		...
+	/// </code>
 	/// </summary>
 	[GlobalClass]
 	public partial class PropertyMenu : Tree
 	{
-		private event EventHandler ExtensionItemEdited;
-		private event EventHandler ExtensionButtonClicked;
-
 		public ISelectable Selected { get; private set; }
-		private IPropertyMenuExtension MenuExtension;
+		private PropertyExtensionGroup MenuExtensions;
 
 		private TreeItem HiddenRoot;
 		private TreeItem GenericRoot;
-		private TreeItem ExtensionRoot;
+		/// <summary>
+		/// The roots of extensions on the property menu, corresponding with the order of the <see cref="PropertyExtensionGroup"></see>
+		/// </summary>
+		/// <remarks>
+		/// When accessing MenuExtensions using the indexes from ExtensionRoot TreeItems, accessors should subtract the index by 1 to account for the <see cref="GenericRoot"/>
+		/// </remarks>
+		private readonly List<TreeItem> ExtensionRoots = [];
 
 		public PropertyMenu()
 		{
@@ -64,7 +77,7 @@ namespace Mallet.src.Classes.PropertyMenu
 				rotationComponentElement.SetSelectable(0, false);
 				rotationComponentElement.SetEditable(1, true);
 
-            }
+			}
 			ItemEdited += HandleItemListEdit;
 		}
 		public override void _ExitTree()
@@ -74,38 +87,42 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private void ClearPreviousSelected()
 		{
-			HiddenRoot.RemoveChild(ExtensionRoot);
-            ExtensionRoot.Free();
-            ExtensionRoot = null;
+			foreach (TreeItem extensionRoot in ExtensionRoots)
+			{
+				HiddenRoot.RemoveChild(extensionRoot);
+				extensionRoot.Free();
+			}
+			ExtensionRoots.Clear();
 			if (Selected is not null)
 			{
-                Selected.LocalTransformChanged -= HandleLocalTransformUpdate;
-                ExtensionItemEdited -= MenuExtension.HandleItemEdited;
-            }
+				Selected.LocalTransformChanged -= HandleLocalTransformUpdate;
+			}
 			Selected = null;
-			MenuExtension = null;
+			MenuExtensions = null;
 		}
-        public void Select(ISelectable selected)
+		public void Select(ISelectable selected)
 		{
 			if (Selected is not null)
 			{
 				ClearPreviousSelected();
 			}			
 			Selected = selected;
-			MenuExtension = selected.GetMenuExtension();
-			ExtensionItemEdited += MenuExtension.HandleItemEdited;
-			ButtonClicked += MenuExtension.HandleButtonClicked;
+			MenuExtensions = selected.GetMenuExtension();
 			selected.LocalTransformChanged += HandleLocalTransformUpdate;
-			//Update object specific properties
 			UpdateBaseProperties(); //Update the tree with new selected object.
-            ExtensionRoot = HiddenRoot.CreateChild();
-			MenuExtension.GetPropertyExtension(ExtensionRoot);
+			foreach (IPropertyMenuExtension menuExtension in MenuExtensions)
+			{
+				//Create an extension root for every MenuExtension in the group.
+				var extensionRoot = HiddenRoot.CreateChild();
+				ExtensionRoots.Add(extensionRoot);
+				menuExtension.GetPropertyExtension(extensionRoot);
+			}
 			Visible = true;
 		}
-        public void Deselect()
+		public void Deselect()
 		{
-            ClearPreviousSelected();
-            Visible = false;
+			ClearPreviousSelected();
+			Visible = false;
 		}
 		private void UpdateBaseProperties()
 		{
@@ -115,14 +132,13 @@ namespace Mallet.src.Classes.PropertyMenu
 			Vector3 euler = Selected.Transform.Basis.GetEuler();
 			for (int i = 0; i < 3; i++)
 			{
-				//MAKE POSITION ALWAYS RELATIVE TO TILE
+				//TODO: MAKE POSITION ALWAYS RELATIVE TO TILE
 				var positionComponentElement = positionElement.GetChild(i);
 				positionComponentElement.SetText(1, $"{Selected.Position[i]}");
 
 				var rotationComponentElement = rotationElement.GetChild(i);
 				rotationComponentElement.SetText(1, $"{euler[i] * 180f / float.Pi}");
 			}
-
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
@@ -131,6 +147,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			bool parseResult = float.TryParse(newPositionString, out float newPositionComponent);
 			if (!parseResult)   
 			{
+				editedItem.SetText(1, Selected.Transform.Origin[componentIndex].ToString());
 				return;
 			}
 			Transform3D newPosition = Selected.Transform;
@@ -143,15 +160,15 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private void HandleTransformsEdited(TreeItem editedItem)
 		{
-            if (editedItem.GetParent().GetIndex() == 0)
-            {
-                HandlePositionItemListEdited(editedItem);
-            }
-            else
-            {
-                HandleRotationItemListEdited(editedItem);
-            }
-        }
+			if (editedItem.GetParent().GetIndex() == 0)
+			{
+				HandlePositionItemListEdited(editedItem);
+			}
+			else
+			{
+				HandleRotationItemListEdited(editedItem);
+			}
+		}
 		private void HandleItemListEdit()
 		{ 
 			if (Selected is null)
@@ -167,11 +184,14 @@ namespace Mallet.src.Classes.PropertyMenu
 				TreeItem parent = previousParent.GetParent();
 				if (parent is null)
 				{
+					//Reached tree root, node doesn't exist?
 					return;
 				}
-				if (parent == ExtensionRoot)
+				if (ExtensionRoots.Contains(parent))
 				{
-					ExtensionItemEdited?.Invoke(editedItem, EventArgs.Empty);
+					int index = parent.GetIndex();
+					IPropertyMenuExtension extension = MenuExtensions[index-1];
+					extension.HandleItemEdited(editedItem);
 					break;
 				}
 				else if (parent == GenericRoot)

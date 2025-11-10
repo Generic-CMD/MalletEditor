@@ -1,12 +1,20 @@
 using Godot;
+using Mallet.src.Classes.PropertyMenu;
 using System;
+using System.Collections.Generic;
 
 namespace Mallet.src.Abstract
 {
     public interface ISelectable : INode3D
     {
         public event EventHandler LocalTransformChanged;
-        public IPropertyMenuExtension GetMenuExtension();
+		/// <summary>
+		/// The property menu extensions returned by the object.
+		/// </summary>
+		/// <remarks>
+		/// The first extension in the list will be rendered first and so on.
+		/// </remarks>
+        public PropertyExtensionGroup GetMenuExtension();
 		/// <summary>
 		/// Builds the collider for the object to be selected in-editor
 		/// </summary>

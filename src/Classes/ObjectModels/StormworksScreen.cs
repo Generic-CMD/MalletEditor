@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Enum;
 using Mallet.src.Static;
@@ -69,9 +70,11 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 
 
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new ScreenPropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new ScreenPropertyExtension(this)
+			);
 		}
 
 		public XElement SerializeToXML()

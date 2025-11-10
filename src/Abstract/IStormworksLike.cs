@@ -15,6 +15,12 @@ namespace Mallet.src.Abstract
 		/// The <c>parent_id</c> attribute in the XML, used for logic functionality.
 		/// </summary>
 		public string ParentId { get; set; }
+		/// <summary>
+		/// The seasonal flag for the object
+		/// </summary>
+		/// <remarks>
+		/// Implementors should use <see cref="SeasonalFlagType.None"/> as the default value.
+		/// </remarks>
 		public SeasonalFlagType SeasonalFlag { get; set; }
 		/// <summary>
 		/// The xml "group" this object is apart of. ex: "fires"

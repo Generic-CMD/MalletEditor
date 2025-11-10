@@ -8,6 +8,7 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Static;
@@ -92,9 +93,11 @@ namespace Mallet.src.AssetEditor
 			return collisionObject;
 		}
 
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new DummyPropertyExtension();
+			return new PropertyExtensionGroup(
+				new DummyPropertyExtension()
+			);
 		}
 	}
 }

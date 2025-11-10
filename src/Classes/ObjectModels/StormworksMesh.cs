@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -65,6 +66,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		private static string GetGlobalPath(string path)
 		{
+			GD.Print(path);
 			return ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
 		}
 		/// <summary>
@@ -166,9 +168,11 @@ namespace Mallet.src.Classes.ObjectModels
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new MeshPropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new MeshPropertyExtension(this)
+			);
 		}
 	}
 }

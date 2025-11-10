@@ -45,14 +45,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				PhysSettings.SetChecked(1, true);
 			}
 		}
-		public void HandleItemEdited(object extensionItemObject, EventArgs _)
+		public void HandleItemEdited(TreeItem editedItem)
 		{
-			TreeItem editedItem = extensionItemObject as TreeItem;
 			int index = editedItem.GetIndex();
 			switch ((ExtensionRootChildren)index)
 			{
 				case ExtensionRootChildren.MeshId:
-                    AttachedMesh.Name = editedItem.GetText(1);
+					//TODO: id validation
+                    AttachedMesh.Id = editedItem.GetText(1);
                     break;
 				case ExtensionRootChildren.Filepath:
 					throw new NotImplementedException();

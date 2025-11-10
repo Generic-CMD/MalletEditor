@@ -14,7 +14,15 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
     public class InteractablePropertyExtension : IPropertyMenuExtension
     {
         private readonly StormworksInteractable AttachedInteractable;
-        public InteractablePropertyExtension(StormworksInteractable interactable)
+		private enum TreeTypes
+		{
+			Id,
+			ParentId,
+			DisplayLabel,
+			TargetObjectId,
+			InteractType
+		}
+		public InteractablePropertyExtension(StormworksInteractable interactable)
         {
             AttachedInteractable = interactable;
         }
@@ -29,7 +37,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
             TreeItem TreePID = extensionRoot.CreateChild();
             TreePID.SetText(0, "Parent ID");
-            TreePID.SetText(1, AttachedInteractable.ParentID);
+            TreePID.SetText(1, AttachedInteractable.ParentId);
             TreePID.SetEditable(1, true);
 
             #region Scale Specific Tree
@@ -58,7 +66,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
             TreeItem TreeTarget = extensionRoot.CreateChild();
             TreeTarget.SetText(0, "Target Object ID");
-            TreeTarget.SetText(1, AttachedInteractable.TargetObjectID);
+            TreeTarget.SetText(1, AttachedInteractable.TargetObjectId);
             TreeTarget.SetEditable(1, true);
 
             //TODO: REFACTOR TO CUSTOM MENU
@@ -69,39 +77,29 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             TreeInteract.SetText(1, "Mechanical,Sleep,Workbench,Purchase,Wardrobe");
             TreeInteract.SetEditable(1, true);
         }
-        private enum TreeTypes
+        public void HandleItemEdited(TreeItem editedItem)
         {
-            Id,
-            ParentId,
-            DisplayLabel,
-            TargetObjectId,
-            InteractType
-        }
-        public void HandleItemEdited(object extensionItemObject, EventArgs _)
-        {
-            var TreeItem = extensionItemObject as TreeItem;
-            var editedText = TreeItem.GetText(1);
-            var TreeIndex = TreeItem.GetIndex();
-            if (TreeItem.GetParent().GetText(0) != "Interactable Size") // special handling since i have a tree in a tree
+            var editedText = editedItem.GetText(1);
+            var TreeIndex = editedItem.GetIndex();
+            if (editedItem.GetParent().GetText(0) != "Interactable Size") // special handling since i have a tree in a tree
             {
                 switch ((TreeTypes)TreeIndex)
                 {
                     case TreeTypes.Id:
-                        AttachedInteractable.Name = editedText;
-                        AttachedInteractable.ID = editedText;
+                        AttachedInteractable.Id = editedText;
                         break;
                     case TreeTypes.ParentId:
-                        AttachedInteractable.ParentID = editedText;
+                        AttachedInteractable.ParentId = editedText;
                         break;
                     case TreeTypes.DisplayLabel:
                         AttachedInteractable.Label = editedText;
                         break;
                     case TreeTypes.TargetObjectId:
-                        AttachedInteractable.TargetObjectID = editedText;
+                        AttachedInteractable.TargetObjectId = editedText;
                         break;
                     case TreeTypes.InteractType:
                         GD.Print($"Edited Text: {editedText}");
-                        AttachedInteractable.InteractType = (InteractableType)TreeItem.GetRange(1);
+                        AttachedInteractable.InteractType = (InteractableType)editedItem.GetRange(1);
                         break;
                 }
             }

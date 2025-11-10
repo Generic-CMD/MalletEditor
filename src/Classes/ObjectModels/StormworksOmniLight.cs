@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -50,11 +51,10 @@ namespace Mallet.src.Classes.ObjectModels
 		private MeshInstance3D LightRepresentation { get; set; }
 		private Node3D Collider { get; set; }
 		public float Radius { get; set; } = 1.0f;
-		public StormworksOmniLight(Color color)
+		public StormworksOmniLight()
 		{
 			SetNotifyLocalTransform(true);
 			AddToGroup(ElementType);
-			LightColor = color;
 		}
 		public XElement SerializeToXML()
 		{
@@ -137,8 +137,9 @@ namespace Mallet.src.Classes.ObjectModels
 				float.Parse(ColorElement.Attribute("z")?.Value ?? "0")
 			);
 
-			var light = new StormworksOmniLight(color)
+			var light = new StormworksOmniLight()
 			{
+				LightColor = color,
 				Transform = transform,
 				Radius = radius,
 				ParentId = parentId,
@@ -159,9 +160,11 @@ namespace Mallet.src.Classes.ObjectModels
 			CreateLightRepresenation();
 			BuildCollider();
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new OmniLightPropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new OmniLightPropertyExtension(this)
+			);
 		}
 	}
 }

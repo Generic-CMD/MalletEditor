@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -57,9 +58,8 @@ namespace Mallet.src.Classes.ObjectModels
 		private MeshInstance3D LightRepresentation { set; get; }
 		private Node3D SubCollider { set; get; }
 
-		public StormworksSpotLight(Color color)
+		public StormworksSpotLight()
 		{
-			LightColor = color;
 			SetNotifyLocalTransform(true);
 			AddToGroup(ElementType);
 		}
@@ -130,8 +130,9 @@ namespace Mallet.src.Classes.ObjectModels
 				float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), 
 				float.Parse(ColorElement.Attribute("z")?.Value ?? "0")
 			);
-			var light = new StormworksSpotLight(color)
+			var light = new StormworksSpotLight()
 			{
+				LightColor = color,
 				LightRange = range,
 				LightFOV = fov,
 				Id = id,
@@ -164,9 +165,11 @@ namespace Mallet.src.Classes.ObjectModels
 			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
 			shader.SetShaderParameter("albedo", LightColor);
 		}
-		public IPropertyMenuExtension GetMenuExtension()
+		public PropertyExtensionGroup GetMenuExtension()
 		{
-			return new SpotLightPropertyExtension(this);
+			return new PropertyExtensionGroup(
+				new SpotLightPropertyExtension(this)
+			);
 		}
 	}
 }
