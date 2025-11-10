@@ -174,11 +174,10 @@ public partial class AddObjectMenu : PopupMenu
         {
 
             case (int)AddType.Mesh:
-				var newMesh = ParentNode.InstansiateObject<StormworksMesh>();
-                newMesh.LoadMesh(path);
-				newMesh.RomPath = correctRomPath; 
+				var newMesh = StormworksMesh.CreateFromMesh(path);
                 newMesh.BuildCollider();
 				newMesh.GlobalPosition = CameraTarget.GlobalPosition;
+				ParentNode.AddStormworksObject(newMesh);
                 break;
             case (int)AddType.PhysicsMesh:
 				var newPhys = ParentNode.InstansiateObject<StormworksPhys>();

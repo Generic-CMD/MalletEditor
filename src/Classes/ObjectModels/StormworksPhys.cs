@@ -117,14 +117,29 @@ namespace Mallet.src.Classes.ObjectModels
 
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
-			var mesh = new StormworksPhys()
+
+			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(path));
+
+			var stormworksMesh = new StormworksPhys()
 			{
 				Id = id,
 				SeasonalFlag = seasonalFlag,
 				ParentId = parentId,
+				Mesh = mesh,
+				RomPath = path,
+				Transform = transform
 			};
-			mesh.LoadMesh(path);
-			mesh.Transform = transform;
+			return stormworksMesh;
+		}
+		/// <summary>
+		/// Creates a StormworksPhys from the specified <paramref name="romPath"/>
+		/// </summary>
+		/// <exception cref="LoadMeshException"></exception>
+		/// <returns><see cref="StormworksPhys"/></returns>
+		public static StormworksPhys LoadFromMesh(string romPath)
+		{
+			var mesh = new StormworksPhys();
+			mesh.LoadMesh(romPath);
 			return mesh;
 		}
 		public XElement SerializeToXML()

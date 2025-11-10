@@ -18,29 +18,38 @@ namespace Mallet.src.Classes.ObjectModels
     }
     public partial class StormworksEditArea : 
 		MeshInstance3D,
-		IStormworksLike<StormworksEditArea>, 
+		IStormworksLike,
+		IStormworksLoadable<StormworksEditArea>,
 		ISelectable
     {
-        public string Id { get; set; }
+		#region IStormworksLike Properties Implementation
+		public string Id { get; set; }
         public int GridSize { set; get; }
         public bool IsStatic { set; get; }
         public string ParentId { set; get; }
         public string ElementType { get; } = "edit_areas";
-        public StormworksLoadable LoadableContainer { get; set; } 
-        public bool DefaultTransformSerialization { get; } = true;
-        public SeasonalFlagType SeasonalFlag { set; get; }
-        public string DefaultVehicle {  set; get; }
-        public bool  IsInvisibleVehicle { set; get; }
-        public bool IsSelectable { get; set; }
-        public event EventHandler LocalTransformChanged;
-		public StormworksEditArea()
+        public StormworksLoadable LoadableContainer { get; set; }
+		public bool DefaultTransformSerialization { get; } = true;
+		public SeasonalFlagType SeasonalFlag { set; get; }
+		#endregion
+		#region ISelectable Properties Implementation
+		public bool IsSelectable { get; set; }
+		public event EventHandler LocalTransformChanged;
+		public override void _Notification(int what)
 		{
-
+			if (what == NotificationLocalTransformChanged)
+			{
+				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
+			}
 		}
-        public override void _Ready()
-        {
-            AddToGroup(ElementType);
-        }
+		#endregion
+		public string DefaultVehicle { set; get; }
+        public bool IsInvisibleVehicle { set; get; }
+		private StormworksEditArea()
+		{
+			SetNotifyLocalTransform(true);
+			AddToGroup(ElementType);
+		}
         public CollisionShape3D BuildCollider()
         {
             StaticBody3D MeshStat = new();
@@ -59,35 +68,27 @@ namespace Mallet.src.Classes.ObjectModels
             Transform = StormworksTransformConverter.FromTransformElement(transform);
             return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0"), float.Parse(size.Attribute("z")?.Value ?? "0"));
         }
-		public StormworksEditArea LoadFromXML(XElement xml)
+		public static StormworksEditArea LoadFromXML(XElement element)
 		{
-			var idElement = xml.Attribute("id") ?? throw new NotImplementedException("uh oh");
-			string id = idElement.Value;
-			throw new NotImplementedException();
+			var editArea = new StormworksEditArea()
+			{
+				//TODO: is this a default?
+				Id = element.Attribute("id")?.Value ?? "editarea",
+				ParentId = element.Attribute("parent_id")?.Value ?? null,
+				SeasonalFlag = (SeasonalFlagType)int.Parse(element.Attribute("seasonal_flags")?.Value ?? "0"),
+				GridSize = int.Parse(element.Attribute("grid_size")?.Value ?? "0"),
+				IsStatic = bool.Parse(element.Attribute("is_static")?.Value ?? "false"),
+				DefaultVehicle = element.Attribute("default_vehicle")?.Value ?? null,
+				IsInvisibleVehicle = bool.Parse(element.Attribute("is_invisible_vehicle")?.Value ?? "false")
+			};
+			var transform = element.Element("transform");
+			var size = element.Element("size");
+			editArea.CreateInteractableRepresenative(editArea.PlaceEditArea(transform, size));
+			return editArea;
 		}
-        public void LoadFromXML(XElement element)
-        {
-            Id = element.Attribute("id")?.Value ?? "editarea";
-            Name = Id;
-            ParentId = element.Attribute("parent_id")?.Value ?? null;
-            SeasonalFlag = (SeasonalFlagType)int.Parse(element.Attribute("seasonal_flags")?.Value ?? "0");
-            GridSize = int.Parse(element.Attribute("grid_size")?.Value ?? "0");
-            IsStatic = bool.Parse(element.Attribute("is_static")?.Value ?? "false");
-            DefaultVehicle = element.Attribute("default_vehicle")?.Value ?? null;
-            IsInvisibleVehicle = bool.Parse(element.Attribute("is_invisible_vehicle")?.Value ?? "false");
-
-            var transform = element.Element("transform");
-            var size = element.Element("size");
-
-            CreateInteractableRepresenative(PlaceEditArea(transform, size));
-            BuildCollider();
-        }
         public XElement SerializeToXML()
         {
             return new XElement("edit_area",
-                new XAttribute("id", Name),
-                ParentId != null ? new XAttribute("parent_id", ParentId) : null,
-                SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
                 GridSize != 0 ? new XAttribute("grid_size", GridSize) : null,
                 IsStatic != false ? new XAttribute("is_static", IsStatic) : null,
                 DefaultVehicle != null ? new XAttribute("default_vehicle", DefaultVehicle) : null,

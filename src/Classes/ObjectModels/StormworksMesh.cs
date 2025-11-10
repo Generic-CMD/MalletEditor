@@ -52,7 +52,11 @@ namespace Mallet.src.Classes.ObjectModels
 		/// Private constructor for StormworksMesh.
 		/// Use static methods to instance publicly.
 		/// </summary>
-		private StormworksMesh() {}
+		private StormworksMesh() 
+		{
+			SetNotifyLocalTransform(true);
+			AddToGroup(ElementType);
+		}
 		public XElement SerializeToXML()
 		{
 			return new XElement("mesh",
@@ -102,7 +106,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var id = meshIdAttribute?.Value ?? null;
 
 			var pathAttribute = meshXML.Attribute("file_name");
-			string path = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
+			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
 
 			var parentIdElement = meshXML.Attribute("parent_id");
 			string parentId = parentIdElement?.Value ?? null;
@@ -113,15 +117,18 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = meshXML.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = new StormworksMesh()
+			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
+
+			var stormworksMesh = new StormworksMesh()
 			{
 				Id = id,
 				ParentId = parentId,
 				SeasonalFlag = seasonalFlag,
+				RomPath = romPath,
+				Mesh = mesh,
 				Transform = transform
 			};
-			mesh.LoadMesh(path);
-			return mesh;
+			return stormworksMesh;
 		}
 		/// <summary>
 		/// Creates a mesh using the specified <paramref name="romPath"/>

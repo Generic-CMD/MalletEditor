@@ -26,7 +26,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksLoadable LoadableContainer { get; set; }
 		#endregion
-
 		#region ISelectable Properties Implementation
 		public bool IsSelectable { get; set; } = true;
 
@@ -39,7 +38,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-
 		private StormworksPerch() { }
 		public static StormworksPerch LoadFromXML(XElement xml)
 		{

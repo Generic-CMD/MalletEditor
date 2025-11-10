@@ -28,7 +28,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
 			TreeItem MeshIdentifier = extensionRoot.CreateChild();
 			MeshIdentifier.SetText(0, "ID");
-			MeshIdentifier.SetText(1, AttachedMesh.Name);
+			MeshIdentifier.SetText(1, AttachedMesh.Id);
 			MeshIdentifier.SetEditable(1, true);
 
 			TreeItem MeshPather = extensionRoot.CreateChild();
@@ -55,21 +55,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
                     AttachedMesh.Name = editedItem.GetText(1);
                     break;
 				case ExtensionRootChildren.Filepath:
-                    string newFilePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{editedItem.GetText(1)}";
-                    newFilePath = ProjectResourceResolver.FilePathExistsInMod(newFilePath);
-                    if (!File.Exists(newFilePath))
-                    {
-                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH1");
-                    }
-                    try
-                    {
-                        AttachedMesh.LoadMesh(newFilePath);
-                    }
-                    catch (Exception ex)
-                    {
-						GD.Print(ex);
-                        throw new NotImplementedException("ERROR HANDLING FOR BAD MESH2");
-                    }
+					throw new NotImplementedException();
                     break;
 				case ExtensionRootChildren.HasPhys:
                     if (editedItem.IsChecked(1))

@@ -11,20 +11,23 @@ using Mallet.src.Enum;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksInteractable : MeshInstance3D, IStormworksLike, ISelectable
+	public partial class StormworksInteractable : 
+		MeshInstance3D, 
+		IStormworksLike,
+		IStormworksLoadable<StormworksInteractable>,
+		ISelectable
 	{
-		public bool IsSelectable { get; set; } = true;
-		public string ParentID { get; set; }
-		//TODO: USE NAME TO BE CONSISTENT WITH OTHER ISTORMWORKSLIKE
-		public string ID { get; set; }
+		public string ParentId { get; set; }
+		public string Id { get; set; }
 		public string Label { get; set; }
 		public InteractableType InteractType { get; set; }
         public StormworksLoadable LoadableContainer { get; set; }
-        public string TargetObjectID { get; set; }
+        public string TargetObjectId { get; set; }
 		public string ElementType { get; } = "interactables";
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { get; set; }
-        public override void _Ready()
+		public bool IsSelectable { get; set; } = true;
+		public override void _Ready()
         {
             AddToGroup(ElementType);
         }
@@ -39,7 +42,6 @@ namespace Mallet.src.Classes.ObjectModels
 
 		//TODO: Implement Transform change event invocation
 		public event EventHandler LocalTransformChanged;
-		
 		public void CreateInteractableRepresenative(Vector3 size)
 		{
 			Mesh = new InteractableRepresentative(size);
@@ -52,35 +54,33 @@ namespace Mallet.src.Classes.ObjectModels
 			MeshStat.AddChild(Collider);
 			AddChild(MeshStat);
 			return Collider;
-
 		}
 		private Vector3 PlaceInteractable(XElement transform, XElement size)
 		{
 			Transform = StormworksTransformConverter.FromTransformElement(transform);
 			return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0" ), float.Parse(size.Attribute("z")?.Value ?? "0"));
 		}
-		public void LoadFromXML(XElement element)
+		public static StormworksInteractable LoadFromXML(XElement element)
 		{
-			ID = element.Attribute("id")?.Value ?? "interactable";
-			Name = ID;
-			TargetObjectID = element.Attribute("target_object_id")?.Value ?? null;
-			Label = element.Attribute("label")?.Value ?? string.Empty;
 			var InteractInt = int.Parse(element.Attribute("interact_type")?.Value ?? "0");
-			InteractType = (InteractableType)InteractInt;
+			var interactable = new StormworksInteractable()
+			{
+				Id = element.Attribute("id")?.Value ?? "interactable",
+				TargetObjectId = element.Attribute("target_object_id")?.Value ?? null,
+				Label = element.Attribute("label")?.Value ?? string.Empty,
+				InteractType = (InteractableType)InteractInt
+			};
 
 			var transform = element.Element("transform");
 			var size = element.Element("size");
 
-			CreateInteractableRepresenative(PlaceInteractable(transform, size));
-			BuildCollider();
+			interactable.CreateInteractableRepresenative(interactable.PlaceInteractable(transform, size));
+			return interactable;
 		}
 		public XElement SerializeToXML()
 		{
 			return new XElement("interactable",
-				new XAttribute("id", Name),
-				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
-				TargetObjectID != null ? new XAttribute("target_object_id", TargetObjectID) : null,
+				TargetObjectId != null ? new XAttribute("target_object_id", TargetObjectId) : null,
 				Label != string.Empty ? new XAttribute("label", Label) : null,
 				InteractType != InteractableType.Mechanical ? new XAttribute("interact_type", (int)InteractType) : null,
 				new XElement("size",
