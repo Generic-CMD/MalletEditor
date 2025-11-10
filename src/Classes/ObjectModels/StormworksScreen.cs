@@ -15,7 +15,7 @@ namespace Mallet.src.Classes.ObjectModels
 {
 
 	public partial class StormworksScreen : 
-		MeshInstance3D, 
+		GenericStormworksObject, 
 		IStormworksLike,
 		IStormworksLoadable<StormworksScreen>,
 		ISelectable
@@ -64,19 +64,10 @@ namespace Mallet.src.Classes.ObjectModels
 				ResolutionY = (int?)xml.Attribute("resolution_y") ?? 0,
 				BackgroundColor = new Color((float?)colorElement.Attribute("x") ?? 0f,(float?)colorElement.Attribute("y") ?? 0f, (float?)colorElement.Attribute("z") ?? 0f)
 			};
-			screen.Mesh = ProjectResourceResolver.CreateObjectRepresentitive(new Vector3(screen.Width, screen.Height, 1), "res://src/EditorMaterials/ScreenMaterial.tres");
+			screen.Mesh = CreateObjectRepresentitive(new Vector3(screen.Width, screen.Height, 1), "res://src/EditorMaterials/ScreenMaterial.tres");
 			return screen;
 		}
 
-		public CollisionShape3D BuildCollider()
-		{
-			StaticBody3D staticBody = new();
-			CollisionShape3D collider = new();
-			collider.Shape = Mesh.CreateTrimeshShape();
-			staticBody.AddChild(collider);
-			AddChild(staticBody);
-			return collider;
-		}
 
 		public IPropertyMenuExtension GetMenuExtension()
 		{

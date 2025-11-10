@@ -36,15 +36,6 @@ namespace Mallet.src.Static
 				return null;
 			}
 		}
-		public static BoxMesh CreateObjectRepresentitive(Vector3 size, string material)
-		{
-			var mesh = new BoxMesh()
-			{
-				Size = size,
-				Material = GD.Load<StandardMaterial3D>(material)
-			};
-			return mesh;
-		}
 
 		public static string FilePathExistsInMod(string filepath)
 		{

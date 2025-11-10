@@ -12,7 +12,11 @@ using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksFire : MeshInstance3D, IStormworksLike<StormworksFire>, ISelectable
+	public partial class StormworksFire : 
+		GenericStormworksObject, 
+		IStormworksLike,
+		IStormworksLoadable<StormworksFire>, 
+		ISelectable
 	{
 
 		#region IStormworksLike Properties Implementation
@@ -40,15 +44,6 @@ namespace Mallet.src.Classes.ObjectModels
 		//Stormworks Fire properties
 		public float Magnitude { get; set; }
 		public float Size { get; set; }
-		public CollisionShape3D BuildCollider()
-		{
-			StaticBody3D staticBody = new();
-			CollisionShape3D collider = new();
-			collider.Shape = Mesh.CreateTrimeshShape();
-			staticBody.AddChild(collider);
-			AddChild(staticBody);
-			return collider;
-		}
 		public XElement SerializeToXML()
 		{
 			var fireElement = new XElement("fire");
@@ -70,7 +65,7 @@ namespace Mallet.src.Classes.ObjectModels
 				Magnitude = (float?)xml.Attribute("magnitude") ?? 0f,
 				Size = (float?)xml.Attribute("size") ?? 0f,
 			};
-			newFire.Mesh = ProjectResourceResolver.CreateObjectRepresentitive(new Vector3(newFire.Size, newFire.Magnitude, 1), "res://src/EditorMaterials/FireMaterial.tres");
+			newFire.Mesh = CreateObjectRepresentitive(new Vector3(newFire.Size, newFire.Magnitude, newFire.Size), "res://src/EditorMaterials/FireMaterial.tres");
 			return newFire;
 
 		}
