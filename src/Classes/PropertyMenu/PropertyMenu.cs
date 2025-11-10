@@ -128,8 +128,7 @@ namespace Mallet.src.Classes.PropertyMenu
 		{
 			int componentIndex = editedItem.GetIndex();
 			string newPositionString = editedItem.GetText(1);
-			float newPositionComponent;
-			bool parseResult = float.TryParse(newPositionString,out newPositionComponent);
+			bool parseResult = float.TryParse(newPositionString, out float newPositionComponent);
 			if (!parseResult)   
 			{
 				return;

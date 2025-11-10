@@ -1,16 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
-using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using System;
+using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -18,7 +12,7 @@ namespace Mallet.src.Classes.ObjectModels
 	{
 		//TODO: Might want to change this out for just a sphere, since really big spotlights can be accidentally selected(?).
 
-		internal SpotLightMeshRepresentation(float lightRange,float spotFov)
+		internal SpotLightMeshRepresentation(float lightRange, float spotFov)
 		{
 			Height = lightRange;
 			BottomRadius = 0;
@@ -30,46 +24,50 @@ namespace Mallet.src.Classes.ObjectModels
 			CapTop = false;
 		}
 	}
-	public partial class StormworksSpotLight : 
-		SpotLight3D, 
-		IStormworksLike, 
+	public partial class StormworksSpotLight :
+		SpotLight3D,
+		IStormworksLike,
 		IStormworksLoadable<StormworksSpotLight>,
+		IStormworksLight,
 		ISelectable
 	{
-
-		ShaderMaterial WireframeMaterial;
-		public event EventHandler LocalTransformChanged;
-		public string ElementType { set; get; } = "lights_spot";
+		#region IStormworksLike Properties Implementation
+		public string ElementType { get; } = "lights_spot";
+		public string ParentId { get; set; }
+		public string Id { get; set; }
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
-		public string ParentID { set; get; }
-		public SeasonalFlagType SeasonalFlag { set; get; } = SeasonalFlagType.None;
 		public StormworksLoadable LoadableContainer { get; set; }
-        public float LightRange { set; get; } = 0.2f;
-		public float LightFOV { set; get; } = 2.0f;
+		#endregion
+		#region ISelectable Properties Implementation
 		public bool IsSelectable { get; set; } = true;
-		public Color Color { set; get; } = new Color(1, 1, 1, 1);
-		private Node3D SubMesh { set; get; } 
-		private Node3D SubCollider { set; get; }
 
-		public StormworksSpotLight()
-		{
-			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
-		}
-		public override void _Ready()
-		{
-
-			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
-            CreateLightRepresentation();
-            BuildCollider();
-            UpdateLight();
-        }
+		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
 			if (what == NotificationLocalTransformChanged)
 			{
 				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
 			}
+		}
+		#endregion
+		ShaderMaterial WireframeMaterial;
+		public float LightRange { set; get; } = 0.2f;
+		public float LightFOV { set; get; } = 2.0f;
+		private MeshInstance3D LightRepresentation { set; get; }
+		private Node3D SubCollider { set; get; }
+
+		public StormworksSpotLight(Color color)
+		{
+			LightColor = color;
+			SetNotifyLocalTransform(true);
+			AddToGroup(ElementType);
+		}
+		public override void _Ready()
+		{
+			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
+			CreateLightRepresentation();
+			BuildCollider();
 		}
 		public XElement SerializeToXML()
 		{
@@ -81,9 +79,9 @@ namespace Mallet.src.Classes.ObjectModels
 			new XAttribute("texture", "graphics/ies/ies_default.txtr"),
 			new XAttribute("is_render_halo", false),
 				new XElement("color",
-					new XAttribute("x", Color.R),
-					new XAttribute("y", Color.G),
-					new XAttribute("z", Color.B)
+					new XAttribute("x", LightColor.R),
+					new XAttribute("y", LightColor.G),
+					new XAttribute("z", LightColor.B)
 				)
 			);
 		}
@@ -97,7 +95,7 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			StaticBody3D StaticBody3D = new StaticBody3D();
 			CollisionShape3D MeshCollider = new CollisionShape3D();
-			CylinderMesh colliderShape = new SpotLightMeshRepresentation(LightRange,LightFOV);
+			CylinderMesh colliderShape = new SpotLightMeshRepresentation(LightRange, LightFOV);
 			MeshCollider.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			MeshCollider.Position = new Vector3(0, 0, LightRange / 2);
 			MeshCollider.Shape = colliderShape.CreateTrimeshShape();
@@ -106,66 +104,65 @@ namespace Mallet.src.Classes.ObjectModels
 			SubCollider = StaticBody3D;
 			return MeshCollider;
 		}
-		public static StormworksSpotLight LoadFromXML()
+		public static StormworksSpotLight LoadFromXML(XElement lightElement)
 		{
-
-		}
-		public void LoadFromXML(XElement LightElement)
-		{
-			XElement TransformElement = LightElement.Element("transform");
+			XElement TransformElement = lightElement.Element("transform");
 			//define position of light - refer to StormworksTransformConverter, but basically just creating a basis 
 
-			Name = LightElement.Attribute("id").Value;
+			var idElement = lightElement.Attribute("id");
+			var id = idElement?.Value ?? null;
 
-			float range = float.Parse(LightElement.Attribute("range")?.Value ?? "0");
-			float fov = float.Parse(LightElement.Attribute("fov")?.Value ?? "0");
+			float range = float.Parse(lightElement.Attribute("range")?.Value ?? "0");
+			float fov = float.Parse(lightElement.Attribute("fov")?.Value ?? "0");
 
-			Transform = StormworksTransformConverter.FromTransformElement(TransformElement);
+			var transform = StormworksTransformConverter.FromTransformElement(TransformElement);
 
-			XAttribute parent_id = LightElement.Attribute("parent_id");
-			ParentID = parent_id?.Value ?? null;
+			XAttribute parent_id = lightElement.Attribute("parent_id");
+			var parentId = parent_id?.Value ?? null;
 
-			XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
-			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
+			XAttribute seasonalFlagAttribute = lightElement.Attribute("seasonal_flags");
+			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
-			LightRange = range;
-			LightFOV = fov;
-			XElement ColorElement = LightElement.Element("color");
+			XElement ColorElement = lightElement.Element("color");
 			// Take color as an overbright -- considering a brightness reduction factor at a later point.
-			LightColor = new Color(float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), float.Parse(ColorElement.Attribute("z")?.Value ?? "0"));
-		}
-		public void UpdateLight()
-		{
-			//SpotRange = LightRange;
-			//SpotAngle = Mathf.RadToDeg(LightFOV);
-			//Color = LightColor;
-
-		}
-		public void CreateLightRepresentation()
-		{
-			if (SubMesh != null)
+			var color = new Color(
+				float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), 
+				float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), 
+				float.Parse(ColorElement.Attribute("z")?.Value ?? "0")
+			);
+			var light = new StormworksSpotLight(color)
 			{
-				RemoveChild(SubMesh);
-				SubMesh.QueueFree();
-				SubMesh = null;
+				LightRange = range,
+				LightFOV = fov,
+				Id = id,
+				ParentId = parentId
+			};
+			return light;
+		}
+		private void CreateLightRepresentation()
+		{
+			if (LightRepresentation != null)
+			{
+				RemoveChild(LightRepresentation);
+				LightRepresentation.QueueFree();
+				LightRepresentation = null;
 			}
-
 			MeshInstance3D RepresentitiveMesh = new MeshInstance3D();
 			ShaderMaterial CustomColoredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
 			CustomColoredWireframe.SetShaderParameter("albedo", LightColor);
 
-			RepresentitiveMesh.Mesh = new SpotLightMeshRepresentation(LightRange,LightFOV);
+			RepresentitiveMesh.Mesh = new SpotLightMeshRepresentation(LightRange, LightFOV);
 			RepresentitiveMesh.MaterialOverride = CustomColoredWireframe;
-			RepresentitiveMesh.RotateObjectLocal(new Vector3(1,0,0),Mathf.DegToRad(90));
-			RepresentitiveMesh.Position = new Vector3(0,0,LightRange/2);
-			SubMesh = RepresentitiveMesh;
+			RepresentitiveMesh.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
+			RepresentitiveMesh.Position = new Vector3(0, 0, LightRange / 2);
+			LightRepresentation = RepresentitiveMesh;
 			AddChild(RepresentitiveMesh);
 		}
-		public void GenerateRepresentation()
+		public new void SetColor(Color color)
 		{
-			CreateLightRepresentation();
-			UpdateLight();
-			BuildCollider();
+			LightColor = color;
+			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
+			shader.SetShaderParameter("albedo", LightColor);
 		}
 		public IPropertyMenuExtension GetMenuExtension()
 		{

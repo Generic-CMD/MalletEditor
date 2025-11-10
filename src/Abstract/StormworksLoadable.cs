@@ -114,6 +114,12 @@ namespace Mallet.src.Abstract
             {
                 InstansiateObjectFromXML<StormworksInteractable>(element);
             }
+
+			var fires = tileXML.Descendants("fires").Elements("fire");
+			foreach (XElement element in fires)
+			{
+				InstansiateObjectFromXML<StormworksFire>(element);
+			}
         }
         public XDocument SerializeToXML()
         {

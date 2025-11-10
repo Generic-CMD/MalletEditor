@@ -18,7 +18,6 @@ namespace Mallet.src.Classes.ObjectModels
 		IStormworksLoadable<StormworksFire>, 
 		ISelectable
 	{
-
 		#region IStormworksLike Properties Implementation
 		public string ElementType { get; } = "fires";
 		public string ParentId { get; set; }
@@ -48,14 +47,11 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var fireElement = new XElement("fire");
 			fireElement.Add(
-				new XAttribute("id", Id),
-				ParentId != null ? new XAttribute("parent_id", ParentId) : null,
 				Magnitude != 0 ? new XAttribute("magnitude", Magnitude) : null,
 				Size != 0 ? new XAttribute("Size", Size) : null
 			);
 			return fireElement;
 		}
-
 		public static StormworksFire LoadFromXML(XElement xml)
 		{
 			var newFire = new StormworksFire()
@@ -67,7 +63,6 @@ namespace Mallet.src.Classes.ObjectModels
 			};
 			newFire.Mesh = CreateObjectRepresentitive(new Vector3(newFire.Size, newFire.Magnitude, newFire.Size), "res://src/EditorMaterials/FireMaterial.tres");
 			return newFire;
-
 		}
 		public IPropertyMenuExtension GetMenuExtension()
 		{
