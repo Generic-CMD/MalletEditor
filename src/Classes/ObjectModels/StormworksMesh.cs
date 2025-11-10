@@ -10,14 +10,17 @@ using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
 using Mallet.src.Exceptions.Mesh;
-using Mallet.src.Singletons;
 using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
+	/// <summary>
+	/// Represents a Stormworks Mesh. Instance with static methods.
+	/// </summary>
 	public partial class StormworksMesh : 
 		MeshInstance3D,
-		IStormworksLike<StormworksMesh>,
+		IStormworksLike,
+		IStormworksLoadable<StormworksMesh>,
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
@@ -39,43 +42,46 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		//StormworksMesh properties
 		/// <summary>
 		/// The rom-relative path for this mesh
 		/// </summary>
-		public string RomPath { get; set; }
+		public string RomPath { get; private set; }
 		public StormworksPhys ChildPhysicsObject { get; private set; }
-		private StormworksMesh(string romPath)
-		{
-			RomPath = romPath;
-		}
+		/// <summary>
+		/// Private constructor for StormworksMesh.
+		/// Use static methods to instance publicly.
+		/// </summary>
+		private StormworksMesh() {}
 		public XElement SerializeToXML()
 		{
 			return new XElement("mesh",
-				new XAttribute("id", Name),
-				ParentId != null ? new XAttribute("parent_id", ParentId) : null,
-				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XAttribute("file_name", RomPath)
 			);
 		}
-		private string GetGlobalPath()
+		private static string GetGlobalPath(string path)
 		{
-			return ProjectResourceResolver.ResolveRomPath(RomPath) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+			return ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
 		}
-		public void LoadMesh()
+		/// <summary>
+		/// Loads a mesh using the specified <paramref name="romPath"/>
+		/// </summary>
+		/// <param name="romPath"></param>
+		/// <exception cref="LoadMeshException"></exception>
+		public void LoadMesh(string romPath)
 		{
 			try
 			{
-				var globalPath = GetGlobalPath();
+				var globalPath = GetGlobalPath(romPath);
 				Mesh = StormworksMeshConverter.FromFile(globalPath);
-            }
-			catch (Exception ConvertMeshException)
+				RomPath = romPath;
+			}
+			catch (Exception LoadException)
 			{
-				if (ConvertMeshException is CorruptFormatException)
+				if (LoadException is CorruptFormatException)
 				{
 					throw new LoadMeshException("The provided mesh file is corrupt.");
 				}
-				else if (ConvertMeshException is IncorrectFormatException)
+				else if (LoadException is IncorrectFormatException)
 				{
 					throw new LoadMeshException("The provided file is not a mesh.");
 				}
@@ -106,16 +112,14 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = meshXML.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var globalPath = ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
-
-			StormworksMesh mesh = new StormworksMesh(globalPath)
+			var mesh = new StormworksMesh()
 			{
 				Id = id,
 				ParentId = parentId,
 				SeasonalFlag = seasonalFlag,
 				Transform = transform
 			};
-			mesh.LoadMesh();
+			mesh.LoadMesh(path);
 			return mesh;
 		}
 		/// <summary>
@@ -126,7 +130,9 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <exception cref="LoadMeshException"></exception>
 		public static StormworksMesh CreateFromMesh(string romPath)
 		{
-
+			var mesh = new StormworksMesh();
+			mesh.LoadMesh(romPath);
+			return mesh;
 		}
 		/// <summary>
 		/// Gets the parented StormworksPhys or Null if there isn't one.

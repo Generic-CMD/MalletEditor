@@ -6,6 +6,7 @@ using Mallet.src.Extensions;
 using Mallet.src.Classes.ObjectModels;
 using Godot;
 using System.Security.Cryptography.X509Certificates;
+using Mallet.src.Enum;
 
 namespace Mallet.src.Abstract
 {
@@ -39,13 +40,18 @@ namespace Mallet.src.Abstract
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="obj"></param>
-		public void AddStormworksObject<T>(T obj) where T: Node3D, IStormworksLike<T>
+		public void AddStormworksObject<T>(T obj) where T: 
+			Node3D, 
+			IStormworksLike
 		{
 			obj.AddToGroup(SerializationIdentifier);
 			obj.LoadableContainer = this;
 			AddChild(obj);
 		}
-        public T InstansiateObjectFromXML<T>(XElement xml) where T : Node3D, IStormworksLike<T>
+        private T InstansiateObjectFromXML<T>(XElement xml) where T : 
+			Node3D, 
+			IStormworksLike,
+			IStormworksLoadable<T>
         {
 			var obj = T.LoadFromXML(xml);
 			AddStormworksObject(obj);
@@ -72,7 +78,10 @@ namespace Mallet.src.Abstract
                     string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
                     string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
                     if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
-					StormworksPhys.LoadFromXML(physicsElement, true);
+					var phys = StormworksPhys.LoadFromXML(physicsElement);
+					//clear it's transform since its parented
+					phys.Transform = Transform3D.Identity;
+					mesh.AddChild(phys);
                     allPhysicsElements.Remove(physicsElement);
                     //can only find one match
                     break;
@@ -119,6 +128,12 @@ namespace Mallet.src.Abstract
                     XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
                     stormworksObjectXML.Add(transformElement);
                 }
+				//Serialize default attributes
+				stormworksObjectXML.Add(
+					stormworksObject.Id != null ? new XAttribute("id", stormworksObject.Id): null,
+					stormworksObject.ParentId != null ? new XAttribute("parent_id", stormworksObject.ParentId): null,
+					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null
+				);
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
                 rootForObject.Add(stormworksObjectXML);
             };

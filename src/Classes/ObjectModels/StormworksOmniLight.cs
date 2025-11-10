@@ -28,7 +28,8 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool DefaultTransformSerialization { get; } = true;
 		private Node3D LightRep { get; set; }
 		private Node3D ColInter { get; set; }
-		public string ParentID { set; get; }
+		public string Id { get; set; }
+		public string ParentId { set; get; }
 		public SeasonalFlagType SeasonalFlag { set; get; }
         public StormworksLoadable LoadableContainer { get; set; }
         public float Radius { get; set; } = 1.0f;
@@ -44,11 +45,8 @@ namespace Mallet.src.Classes.ObjectModels
 		public XElement SerializeToXML()
 		{
 			return new XElement("light",
-				new XAttribute("id", Name),
 				new XAttribute("radius", Radius),
 				new XAttribute("is_render_halo", false),
-				ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XElement("color",
 					new XAttribute("x", Color.R),
 					new XAttribute("y", Color.G),

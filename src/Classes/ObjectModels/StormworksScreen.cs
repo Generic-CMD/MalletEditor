@@ -21,18 +21,19 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 	}
 
-	public partial class StormworksScreen : MeshInstance3D, IStormworksLike<StormworksScreen>, ISelectable
+	public partial class StormworksScreen : 
+		MeshInstance3D, 
+		IStormworksLike,
+		IStormworksLoadable<StormworksScreen>,
+		ISelectable
 	{		
 		
 		#region IStormworksLike Properties Implementation
 		public string Id { get; set; }
 		public string ParentId { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; }
-
 		public string ElementType {get;} = "screens";
-
 		public bool DefaultTransformSerialization { get; } = true;
-
 		public StormworksLoadable LoadableContainer { get; set; }
 
 

@@ -1,35 +1,39 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Threading.Tasks.Sources;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Exceptions.Converter;
 using Mallet.src.Exceptions.Mesh;
-using Mallet.src.Singletons;
 using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksPhys : MeshInstance3D, IStormworksLike<StormworksPhys>, ISelectable
+	public partial class StormworksPhys : 
+		MeshInstance3D,
+		IStormworksLike,
+		IStormworksLoadable<StormworksPhys>,
+		ISelectable
 	{
+		#region IStormworksLike Property Implementation
 		public string Id { get; set; }
 		public string ParentId { get; set; }
 		public string ElementType { get; } = "physics_meshes";
 		public bool DefaultTransformSerialization { get; } = true;
 		public string RomPath { get; set; }
+		public StormworksLoadable LoadableContainer { get; set; }
+		#endregion
+		#region ISelectable Property Implementation
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool IsSelectable { get; set; } = false;
-        public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-        public StormworksLoadable LoadableContainer { get; set; }
         public event EventHandler LocalTransformChanged;
-		private StormworksPhys(string romPath)
+		#endregion
+		//StormworksPhys should be instanced using the static methods to guarantee it's validity.
+		private StormworksPhys()
 		{
-			RomPath = romPath;
+			Visible = false;
 		}
         public override void _Ready()
 		{
@@ -44,14 +48,34 @@ namespace Mallet.src.Classes.ObjectModels
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;
 		}
-		private string GetGlobalPath()
+		private static string GetGlobalPath(string path)
 		{
-			return ProjectResourceResolver.ResolveRomPath(RomPath) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+			return ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
 		}
-		public void LoadFromFile()
+		/// <summary>
+		/// Loads a physics mesh using the specified <paramref name="romPath"/>
+		/// </summary>
+		/// <param name="romPath"></param>
+		/// <exception cref="LoadMeshException"></exception>
+		public void LoadMesh(string romPath)
 		{
-			var path = GetGlobalPath();
-			Mesh = StormworksPhysConverter.FromFile(path);
+			try
+			{
+				var path = GetGlobalPath(romPath);
+				Mesh = StormworksPhysConverter.FromFile(path);
+				RomPath = romPath;
+			}
+			catch (Exception LoadException)
+			{
+				if (LoadException is CorruptFormatException)
+				{
+					throw new Exception("The provided phys file is corrupt.");
+				}
+				else if (LoadException is IncorrectFormatException)
+				{
+					throw new LoadMeshException("The provided file is not a phys");
+				}
+			}
 		}
 		private bool IsParentedToTile()
 		{
@@ -65,7 +89,16 @@ namespace Mallet.src.Classes.ObjectModels
 				return false;
 			}
 		}
-		public static StormworksPhys LoadFromXML(XElement xml, bool isParented = false)
+		/// <summary>
+		/// Creates a StormworksPhys from the XElement.
+		/// </summary>
+		/// <remarks>
+		/// Note: If this phys is parented it's transform will have to be cleared by the caller.
+		/// </remarks>
+		/// <param name="xml"></param>
+		/// <returns></returns>
+		/// <exception cref="LoadMeshException"></exception>
+		public static StormworksPhys LoadFromXML(XElement xml)
 		{
 			ArgumentNullException.ThrowIfNull(xml, nameof(xml));
 
@@ -84,54 +117,19 @@ namespace Mallet.src.Classes.ObjectModels
 
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
-			var mesh = new StormworksPhys(path)
+			var mesh = new StormworksPhys()
 			{
 				Id = id,
 				SeasonalFlag = seasonalFlag,
 				ParentId = parentId,
 			};
-			mesh.LoadFromFile();
-			if (!isParented)
-			{
-				mesh.Transform = transform;
-			}
+			mesh.LoadMesh(path);
+			mesh.Transform = transform;
 			return mesh;
-		}
-		public void LoadFromXML(XElement element)
-		{
-  
-			ArgumentNullException.ThrowIfNull(element, nameof(element));
-
-			//TODO: ERROR HANDLING FOR INVALID ATTRIBUTES
-			XAttribute meshIdAttribute = element.Attribute("id");
-			Name = meshIdAttribute.Value;
-
-			XAttribute pathAttribute = element.Attribute("file_name");
-			RomPath = pathAttribute.Value;
-
-			XAttribute parent_id = element.Attribute("parent_id");
-			ParentId = parent_id?.Value ?? null;
-
-
-			XAttribute seasonalFlagAttribute = element.Attribute("seasonal_flags");
-			SeasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
-
-			LoadFromFile($"{EditorPreferences.StormworksSteamDirectory}/rom/{RomPath}");
-
-			//Only set the transform if this physics isnt attached to anything.
-			if (IsParentedToTile())
-			{
-				XElement transformElement = element.Element("transform");
-				Transform = StormworksTransformConverter.FromTransformElement(transformElement);
-			}
-			Visible = false;
 		}
 		public XElement SerializeToXML()
 		{
 			return new XElement("physics_mesh",
-				new XAttribute("id", Name),
-				ParentId != null ? new XAttribute("parent_id", ParentId) : null,
-				SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 				new XAttribute("file_name", RomPath)
 			);
 		}

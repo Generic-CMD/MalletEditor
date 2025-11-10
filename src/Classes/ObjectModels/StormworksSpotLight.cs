@@ -30,7 +30,11 @@ namespace Mallet.src.Classes.ObjectModels
 			CapTop = false;
 		}
 	}
-	public partial class StormworksSpotLight : SpotLight3D, IStormworksLike, ISelectable
+	public partial class StormworksSpotLight : 
+		SpotLight3D, 
+		IStormworksLike, 
+		IStormworksLoadable<StormworksSpotLight>,
+		ISelectable
 	{
 
 		ShaderMaterial WireframeMaterial;
@@ -70,9 +74,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public XElement SerializeToXML()
 		{
 			return new XElement("light",
-			new XAttribute("id", Name),
-			ParentID != null ? new XAttribute("parent_id", ParentID) : null,
-			SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)SeasonalFlag) : null,
 			new XAttribute("range", LightRange),
 			new XAttribute("fov", LightFOV),
 			//TODO: theoretically this is moddable, but i have yet to see anyone change it.
@@ -104,6 +105,10 @@ namespace Mallet.src.Classes.ObjectModels
 			AddChild(StaticBody3D);
 			SubCollider = StaticBody3D;
 			return MeshCollider;
+		}
+		public static StormworksSpotLight LoadFromXML()
+		{
+
 		}
 		public void LoadFromXML(XElement LightElement)
 		{
