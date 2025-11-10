@@ -19,6 +19,10 @@ namespace Mallet.src.Classes.ObjectModels
 			TileName = tileName;
 			Name = tileName;
 		}
+		public void BuildColliders()
+		{
+
+		}
         public bool HasTrees()
 		{
 			return (Trees is not null && Trees.Multimesh.InstanceCount != 0);
