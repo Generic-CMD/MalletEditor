@@ -16,6 +16,7 @@ namespace Mallet.src.AssetEditor
 	{
 		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier, false) //TODO: maybe refactor not use constructor
 		{
+			Name = filePath.GetFile().GetBaseName();  //todo: maybe could be better
 			AssetFilePath = filePath;
 			InitializeAsset();
 		}
@@ -59,7 +60,7 @@ namespace Mallet.src.AssetEditor
 			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
 			File.WriteAllText(AssetFilePath, stringDoc);
 		}
-		public void InitializeAsset()
+		public void InitializeAsset() //TODO: When added into the main editor, needs to add every child to the tile nodegroup
 		{
 			GD.Print(AssetFilePath);
 			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFilePath);
@@ -93,7 +94,7 @@ namespace Mallet.src.AssetEditor
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(
-				new DummyPropertyExtension()
+				new AssetPropertyExtension(this)
 			);
 		}
 	}
