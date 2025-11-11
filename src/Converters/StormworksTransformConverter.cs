@@ -8,9 +8,12 @@ namespace Mallet.src.Converters
     public static class StormworksTransformConverter
     {
         /// <summary>
-        /// Returns a Transform3D for the given <paramref name="transform"/> element.
-        /// If the provided transform is null, the return is transform.Identity
+        /// Returns a <see cref="Transform3D"/> for the given <paramref name="transform"/> element.
+        /// If the provided transform is null, the return is <see cref="Transform3D.Identity"/>
         /// </summary>
+		/// <remarks>
+		/// XElement should be in the format given by the <see cref="IntermediateTileXMLConverter"/>
+		/// </remarks>
         /// <param name="transform"></param>
         
         //TODO: DEFAULT VALUES SHOULD BE COMPRESSED: SEE 01,22

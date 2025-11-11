@@ -86,11 +86,12 @@ namespace Mallet.src.Classes.ObjectModels
                 StormworksTile NewTile = new(tileFilename,false);
                 GD.Print(tileFilename);
                 string path = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{tileFilename}.xml");
-                NewTile.LoadFromXML(path);
-                NewTile.PositionByFilename();
-                NewTile.InstanceOcean();
                 AddChild(NewTile);
-            }
+				NewTile.LoadFromXML(path);
+				NewTile.BuildColliders();
+				NewTile.PositionByFilename();
+				NewTile.InstanceOcean();
+			}
             // Position them so they are center to the camera
             PositionContents();
 			InitializedTiles = true;

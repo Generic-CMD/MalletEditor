@@ -32,8 +32,10 @@ namespace Mallet.src.Classes.ObjectModels
         public event EventHandler LocalTransformChanged;
 		#endregion
 		//StormworksPhys should be instanced using the static methods to guarantee it's validity.
-		private StormworksPhys()
+		private StormworksPhys(string romPath, Mesh mesh)
 		{
+			RomPath = romPath;
+			Mesh = mesh;
 			Visible = false;
 		}
         public override void _Ready()
@@ -108,7 +110,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var pathAttribute = xml.Attribute("file_name");
 			//TODO: MESH EXCEPTIONS
-			string path = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
+			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
 
 			var parentIdElement = xml.Attribute("parent_id");
 			string parentId = parentIdElement?.Value ?? null;
@@ -119,15 +121,13 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(path));
+			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(romPath));
 
-			var stormworksMesh = new StormworksPhys()
+			var stormworksMesh = new StormworksPhys(romPath,mesh)
 			{
 				Id = id,
 				SeasonalFlag = seasonalFlag,
 				ParentId = parentId,
-				Mesh = mesh,
-				RomPath = path,
 				Transform = transform
 			};
 			return stormworksMesh;
@@ -139,9 +139,9 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <returns><see cref="StormworksPhys"/></returns>
 		public static StormworksPhys LoadFromMesh(string romPath)
 		{
-			var mesh = new StormworksPhys();
-			mesh.LoadMesh(romPath);
-			return mesh;
+			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(romPath));
+			var stormworksMesh = new StormworksPhys(romPath,mesh);
+			return stormworksMesh;
 		}
 		public XElement SerializeToXML()
 		{

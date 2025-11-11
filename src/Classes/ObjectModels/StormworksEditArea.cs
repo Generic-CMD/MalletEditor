@@ -64,13 +64,27 @@ namespace Mallet.src.Classes.ObjectModels
         {
             Mesh = new EditAreaRepresentative(Size);
         }
-        public Vector3 PlaceEditArea(XElement transform, XElement size)
+        private Vector3 PlaceEditArea(XElement size)
         {
-            Transform = StormworksTransformConverter.FromTransformElement(transform);
-            return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0"), float.Parse(size.Attribute("z")?.Value ?? "0"));
+            return new Vector3();
         }
 		public static StormworksEditArea LoadFromXML(XElement element)
 		{
+			var transformElement = element.Element("transform");
+			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
+			GD.Print(element);
+			var sizeElement = element.Element("size");
+			if (sizeElement is null)
+			{
+				throw new NotImplementedException("Default value for edit area size");
+			}
+			var size = new Vector3(
+				float.Parse(sizeElement.Attribute("x")?.Value ?? "0"),
+				float.Parse(sizeElement.Attribute("y")?.Value ?? "0"),
+				float.Parse(sizeElement.Attribute("z")?.Value ?? "0")
+			);
+
+			var mesh = new EditAreaRepresentative(size);
 			var editArea = new StormworksEditArea()
 			{
 				//TODO: is this a default?
@@ -80,11 +94,10 @@ namespace Mallet.src.Classes.ObjectModels
 				GridSize = int.Parse(element.Attribute("grid_size")?.Value ?? "0"),
 				IsStatic = bool.Parse(element.Attribute("is_static")?.Value ?? "false"),
 				DefaultVehicle = element.Attribute("default_vehicle")?.Value ?? null,
-				IsInvisibleVehicle = bool.Parse(element.Attribute("is_invisible_vehicle")?.Value ?? "false")
+				IsInvisibleVehicle = bool.Parse(element.Attribute("is_invisible_vehicle")?.Value ?? "false"),
+				Mesh = mesh,
+				Transform = transform
 			};
-			var transform = element.Element("transform");
-			var size = element.Element("size");
-			editArea.CreateInteractableRepresenative(editArea.PlaceEditArea(transform, size));
 			return editArea;
 		}
         public XElement SerializeToXML()

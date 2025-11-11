@@ -1,10 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
@@ -12,19 +5,23 @@ using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Static;
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 
 namespace Mallet.src.AssetEditor
 {
 	public partial class MalletAsset : StormworksLoadable, ISelectable
 	{
-		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier,false) //TODO: maybe refactor not use constructor
+		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier, false) //TODO: maybe refactor not use constructor
 		{
 			AssetFilePath = filePath;
 			InitializeAsset();
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
 		public bool IsSelectable { get; set; }
-		public string AssetFilePath{get; set;}
+		public string AssetFilePath { get; set; }
 
 		public event EventHandler LocalTransformChanged;
 		public override void _Ready()

@@ -110,9 +110,8 @@ public partial class AddObjectMenu : PopupMenu
                 break;
 
             case (int)AddType.OmniLight:
-				throw new NotImplementedException("fix light addobject");
                 StormworksOmniLight NewLight = new();
-                ParentNode.AddChild(NewLight);
+				ParentNode.AddStormworksObject(NewLight);
                 NewLight.GlobalPosition = CameraTarget.GlobalPosition;
                 break;
 

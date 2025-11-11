@@ -21,7 +21,10 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void BuildColliders()
 		{
-
+			foreach (ISelectable selectable in GetTree().GetNodesInGroup(SerializationIdentifier))
+			{
+				selectable.BuildCollider();
+			}
 		}
         public bool HasTrees()
 		{

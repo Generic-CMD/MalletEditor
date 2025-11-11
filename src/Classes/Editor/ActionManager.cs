@@ -3,8 +3,6 @@ using Mallet.src.Abstract;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.Editor
 {
@@ -22,12 +20,13 @@ namespace Mallet.src.Classes.Editor
 		//in the edge case that we have undone the last action in the stack and are now referring to a 
 		//"dummy" (not real) action. In this case just take Actions[0] as the action to interact with for redo operations.
 		public int CurrentIndex { get; private set; } = 0;
-		private int TopIndex { 
+		private int TopIndex
+		{
 			get
 			{
 				if (Actions.Count == 0) return 0;
 				return Actions.Count - 1;
-			} 
+			}
 		}
 		public override void _Input(InputEvent @event)
 		{
@@ -48,7 +47,7 @@ namespace Mallet.src.Classes.Editor
 		public void Add(IEditorAction action)
 		{
 			if (TopIndex > CurrentIndex) //We are adding a new action, so we need to fully clear the above actions.
-            {
+			{
 				//Clear up until (NOT INCLUDING) the current action.
 				for (int i = TopIndex; i > CurrentIndex; i--)
 				{
@@ -56,13 +55,13 @@ namespace Mallet.src.Classes.Editor
 					ClearAction(actionToClear);
 				}
 			}
-            Actions.Add(action);
-            if (Actions.Count > 20) //TODO: make stored actions a config variable.
-            {
-                IEditorAction actionToClear = Actions.First();
-                ClearAction(actionToClear);
-            }
-            CurrentIndex = TopIndex;
+			Actions.Add(action);
+			if (Actions.Count > 20) //TODO: make stored actions a config variable.
+			{
+				IEditorAction actionToClear = Actions.First();
+				ClearAction(actionToClear);
+			}
+			CurrentIndex = TopIndex;
 		}
 		public void UndoTo(int index)
 		{
@@ -75,30 +74,30 @@ namespace Mallet.src.Classes.Editor
 				throw new InvalidOperationException("Cannot undo if there is no action to undo.");
 			}
 			IEditorAction action = Actions[CurrentIndex];
-            action.Undo();
-            CurrentIndex -= 1;
+			action.Undo();
+			CurrentIndex -= 1;
 		}
 		public void RedoTo(int index)
 		{
-			
+
 		}
 		public void Redo()
 		{
 			if (Actions.Count == 0 || CurrentIndex == TopIndex)
 			{
 				throw new InvalidOperationException("Cannot redo if there is no action to redo.");
-            }
+			}
 			//Current index is the "dummy" action pointer.
 			if (CurrentIndex == -1)
 			{
 				CurrentIndex = 0;
-            }
+			}
 			else
 			{
-                CurrentIndex += 1;
-            }
-            IEditorAction action = Actions[CurrentIndex];
-            action.Redo();
-        }
+				CurrentIndex += 1;
+			}
+			IEditorAction action = Actions[CurrentIndex];
+			action.Redo();
+		}
 	}
 }

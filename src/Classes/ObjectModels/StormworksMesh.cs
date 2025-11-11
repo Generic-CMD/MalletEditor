@@ -53,8 +53,10 @@ namespace Mallet.src.Classes.ObjectModels
 		/// Private constructor for StormworksMesh.
 		/// Use static methods to instance publicly.
 		/// </summary>
-		private StormworksMesh() 
+		private StormworksMesh(string romPath, Mesh mesh) 
 		{
+			Mesh = mesh;
+			RomPath = romPath;
 			SetNotifyLocalTransform(true);
 			AddToGroup(ElementType);
 		}
@@ -121,13 +123,11 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
 
-			var stormworksMesh = new StormworksMesh()
+			var stormworksMesh = new StormworksMesh(romPath,mesh)
 			{
 				Id = id,
 				ParentId = parentId,
 				SeasonalFlag = seasonalFlag,
-				RomPath = romPath,
-				Mesh = mesh,
 				Transform = transform
 			};
 			return stormworksMesh;
@@ -140,9 +140,9 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <exception cref="LoadMeshException"></exception>
 		public static StormworksMesh CreateFromMesh(string romPath)
 		{
-			var mesh = new StormworksMesh();
-			mesh.LoadMesh(romPath);
-			return mesh;
+			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
+			var stormworksMesh = new StormworksMesh(romPath, mesh);
+			return stormworksMesh;
 		}
 		/// <summary>
 		/// Gets the parented StormworksPhys or Null if there isn't one.

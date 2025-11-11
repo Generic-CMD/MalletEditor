@@ -38,7 +38,7 @@ namespace Mallet.src.Classes.ObjectModels
 			internal InteractableRepresentative(Vector3 DefinedSize)
 			{
 				Size = DefinedSize;
-                Material = GD.Load<StandardMaterial3D>(@"res://EditorMaterials/InteractableMaterial.tres");
+                Material = GD.Load<StandardMaterial3D>(@"res://src/EditorMaterials/InteractableMaterial.tres");
 			}
 		}
 
