@@ -80,7 +80,7 @@ namespace Mallet.src.AssetEditor
 			{
 				Size = mergedBounds.Size
 			};
-			var area = new Area3D();
+			var area = new StaticBody3D();
 			var collisionObject = new CollisionShape3D()
 			{
 				Shape = collisionMesh

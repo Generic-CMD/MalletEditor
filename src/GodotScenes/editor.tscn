@@ -453,6 +453,7 @@ size_flags_vertical = 3
 [node name="RemainingViewport" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
 [node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
