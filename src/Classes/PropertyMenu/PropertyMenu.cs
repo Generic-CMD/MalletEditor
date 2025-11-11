@@ -201,7 +201,6 @@ namespace Mallet.src.Classes.PropertyMenu
 			}
 			else if (ExtensionRoots.Contains(menuRoot))
 			{
-				GD.Print("uh oh");
 				var extension = GetExtensionFromRootIndex(menuRoot.GetIndex());
 				extension.HandleItemEdited(editedItem);
 			}
@@ -209,10 +208,8 @@ namespace Mallet.src.Classes.PropertyMenu
 		private void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
 		{
 			TreeItem menuRoot = GetMenuRoot(clickedButton);
-			GD.Print("uh oh3");
 			if (ExtensionRoots.Contains(menuRoot))
 			{
-				GD.Print("uh oh2");
 				var extension = GetExtensionFromRootIndex(menuRoot.GetIndex());
 				extension.HandleButtonClicked(clickedButton,column,id,mouseButtonIndex);
 			}
