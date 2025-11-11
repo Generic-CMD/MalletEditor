@@ -1,4 +1,4 @@
-[gd_scene load_steps=97 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=105 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -49,9 +49,12 @@
 [ext_resource type="Script" uid="uid://cukxx7ennno3f" path="res://src/AssetEditor/EnsureAssetSelected.cs" id="45_gsutb"]
 [ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="45_vfand"]
 [ext_resource type="Texture2D" uid="uid://ccnaaf2qnot06" path="res://icons/arrowl_icon.svg" id="46_qobh7"]
+[ext_resource type="Texture2D" uid="uid://f563lp6clab8" path="res://icons/arrowd_icon.svg" id="47_3djy0"]
 [ext_resource type="Script" uid="uid://btf3iwn1snh6s" path="res://src/EditorScripts/AssetManager.cs" id="47_cs8wn"]
 [ext_resource type="Texture2D" uid="uid://dpor86plfvp1q" path="res://icons/file_icon.svg" id="48_jpycn"]
+[ext_resource type="Texture2D" uid="uid://chhampvw0h8qm" path="res://icons/arrowu_icon.svg" id="48_xvaqr"]
 [ext_resource type="Texture2D" uid="uid://cm3k55dstnnc6" path="res://icons/import_icon.svg" id="49_761g1"]
+[ext_resource type="Script" uid="uid://o2r283wjwgx7" path="res://src/EditorScripts/BottomPanelHide.cs" id="49_xvaqr"]
 [ext_resource type="Theme" uid="uid://hwywdj50ocjs" path="res://MalletPropertyMenuTheme.tres" id="50_5pnhi"]
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="51_w0fic"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="52_aqobj"]
@@ -113,11 +116,33 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50c5t"]
 bg_color = Color(0.25098, 0.25098, 0.25098, 1)
-corner_radius_bottom_left = 30
+corner_radius_top_right = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3djy0"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xvaqr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtkw1"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3djy0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvaqr"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b14re"]
 bg_color = Color(0.25098, 0.25098, 0.25098, 1)
@@ -450,13 +475,17 @@ script = ExtResource("35_sdxfw")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RemainingViewport" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
+[node name="Left Half" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="EditorScreen" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half"]
+layout_mode = 2
+size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen"]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -465,7 +494,7 @@ mouse_filter = 0
 alignment = 1
 script = ExtResource("36_nenav")
 
-[node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -477,7 +506,7 @@ icon = ExtResource("33_q6dyo")
 icon_alignment = 1
 expand_icon = true
 
-[node name="rotate" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="rotate" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -488,7 +517,7 @@ icon = ExtResource("39_jvilf")
 icon_alignment = 1
 expand_icon = true
 
-[node name="scale" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="scale" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -499,7 +528,7 @@ icon = ExtResource("40_7kcos")
 icon_alignment = 1
 expand_icon = true
 
-[node name="pen" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="pen" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -509,7 +538,7 @@ icon = ExtResource("41_pfwdd")
 icon_alignment = 1
 expand_icon = true
 
-[node name="tree" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="tree" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -519,7 +548,7 @@ icon = ExtResource("42_a7vw1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="array" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/Toolbar"]
+[node name="array" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -529,19 +558,19 @@ icon = ExtResource("43_ehpx1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport"]
+[node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen"]
 visible = false
 layout_mode = 2
 script = ExtResource("45_gsutb")
 
-[node name="panelcontainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/NoAssetSelected"]
+[node name="panelcontainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/NoAssetSelected"]
 custom_minimum_size = Vector2(0, 175)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_ror7c")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/RemainingViewport/NoAssetSelected/panelcontainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/NoAssetSelected/panelcontainer"]
 custom_minimum_size = Vector2(500, 200)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -551,6 +580,71 @@ text = "You do not have an asset selected! Either create a new asset by pressing
 Until you select an asset, no editor features will be functional!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ProjectWindow" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ButtonContainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow"]
+custom_minimum_size = Vector2(55, 22)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_50c5t")
+
+[node name="TextureButton" type="TextureButton" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/ButtonContainer" node_paths=PackedStringArray("Panel")]
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("47_3djy0")
+texture_pressed = ExtResource("48_xvaqr")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("49_xvaqr")
+Panel = NodePath("../../Panel")
+
+[node name="Panel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow"]
+custom_minimum_size = Vector2(100, 400)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_3djy0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel"]
+layout_mode = 2
+
+[node name="spacer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xvaqr")
+
+[node name="PanelContainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xtkw1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Project Mod Directory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Import" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "Import (Into Directory)"
+
+[node name="Import2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "Add Selected to Project"
+
+[node name="Right Half" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3djy0")
 
 [node name="RightScreenPanel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout" node_paths=PackedStringArray("button", "contentPanel")]
 layout_mode = 2
@@ -568,7 +662,7 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(20, 55)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_50c5t")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvaqr")
 
 [node name="TextureButton" type="TextureButton" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ButtonContainer"]
 layout_mode = 2
