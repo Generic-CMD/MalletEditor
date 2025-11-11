@@ -136,7 +136,8 @@ namespace Mallet.src.Classes.ObjectModels
 				LightRange = range,
 				LightFOV = fov,
 				Id = id,
-				ParentId = parentId
+				ParentId = parentId,
+				Transform = transform
 			};
 			return light;
 		}
