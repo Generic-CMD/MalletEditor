@@ -32,7 +32,7 @@ namespace Mallet.src.AssetEditor
 				UnpackAsset(); //HACK: tries to unpack in asset editor but will throw error if "unpacked". technically, an asset is still packed in the asset editor..
 			}
 		}
-		public void UnpackAsset() //TODO: potentially make this undoable? 
+		public void UnpackAsset() //TODO: potentially make this undoable? ALSO MAKE IT DESELECT ASSET!
 		{
 			var parentTile = GetParent();
 			if (parentTile is not StormworksTile)
@@ -44,11 +44,15 @@ namespace Mallet.src.AssetEditor
 			var children = GetChildren();
 			foreach (var child in children)
 			{
-				if (child is ISelectable selectableChild)
+				var nodeChild = child as Node3D;
+				if (nodeChild is ISelectable selectableChild)
 				{
+					var initialTransform = nodeChild.GlobalTransform;
 					selectableChild.BuildCollider();
 					RemoveChild(child);
+					RemoveChild(child);
 					parentTile.AddChild(child);
+					nodeChild.GlobalTransform = initialTransform;
 				}
 			}
 		}
