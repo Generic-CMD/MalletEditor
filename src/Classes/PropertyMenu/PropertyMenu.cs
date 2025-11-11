@@ -37,7 +37,6 @@ namespace Mallet.src.Classes.PropertyMenu
 		/// When accessing MenuExtensions using the indexes from ExtensionRoot TreeItems, accessors should subtract the index by 1 to account for the <see cref="GenericRoot"/>
 		/// </remarks>
 		private readonly List<TreeItem> ExtensionRoots = [];
-
 		public PropertyMenu()
 		{
 			Columns = 2;
@@ -79,6 +78,7 @@ namespace Mallet.src.Classes.PropertyMenu
 
 			}
 			ItemEdited += HandleItemListEdit;
+			ButtonClicked += HandleButtonClicked;
 		}
 		public override void _ExitTree()
 		{
@@ -140,6 +140,21 @@ namespace Mallet.src.Classes.PropertyMenu
 				rotationComponentElement.SetText(1, $"{euler[i] * 180f / float.Pi}");
 			}
 		}
+		private TreeItem GetMenuRoot(TreeItem item)
+		{
+			TreeItem parent = item.GetParent();
+			while (parent != null)
+			{
+				if (ExtensionRoots.Contains(parent)) return parent;
+				if (parent == GenericRoot) return parent;
+				parent = parent.GetParent();
+			}
+			return null;
+		}
+		private IPropertyMenuExtension GetExtensionFromRootIndex(int index)
+		{
+			return MenuExtensions[index - 1];
+		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
 			int componentIndex = editedItem.GetIndex();
@@ -177,29 +192,29 @@ namespace Mallet.src.Classes.PropertyMenu
 				return;
 			}
 			TreeItem editedItem = GetEdited();
-			TreeItem previousParent = editedItem;
+			TreeItem menuRoot = GetMenuRoot(editedItem);
+			GD.Print(menuRoot);
 			//HACK: this is a bit yucky but it works
-			while (true)
+			if (menuRoot == GenericRoot)
 			{
-				TreeItem parent = previousParent.GetParent();
-				if (parent is null)
-				{
-					//Reached tree root, node doesn't exist?
-					return;
-				}
-				if (ExtensionRoots.Contains(parent))
-				{
-					int index = parent.GetIndex();
-					IPropertyMenuExtension extension = MenuExtensions[index-1];
-					extension.HandleItemEdited(editedItem);
-					break;
-				}
-				else if (parent == GenericRoot)
-				{
-					HandleTransformsEdited(editedItem);
-					break;
-				}
-				previousParent = parent;
+				HandleTransformsEdited(editedItem);
+			}
+			else if (ExtensionRoots.Contains(menuRoot))
+			{
+				GD.Print("uh oh");
+				var extension = GetExtensionFromRootIndex(menuRoot.GetIndex());
+				extension.HandleItemEdited(editedItem);
+			}
+		}
+		private void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
+		{
+			TreeItem menuRoot = GetMenuRoot(clickedButton);
+			GD.Print("uh oh3");
+			if (ExtensionRoots.Contains(menuRoot))
+			{
+				GD.Print("uh oh2");
+				var extension = GetExtensionFromRootIndex(menuRoot.GetIndex());
+				extension.HandleButtonClicked(clickedButton,column,id,mouseButtonIndex);
 			}
 		}
 		private void HandleLocalTransformUpdate(object sender, EventArgs _e)

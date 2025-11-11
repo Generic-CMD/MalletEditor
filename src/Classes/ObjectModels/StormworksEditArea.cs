@@ -76,14 +76,13 @@ namespace Mallet.src.Classes.ObjectModels
 			var sizeElement = element.Element("size");
 			if (sizeElement is null)
 			{
-				throw new NotImplementedException("Default value for edit area size");
+				throw new NotImplementedException("Editarea has no size element");
 			}
 			var size = new Vector3(
 				float.Parse(sizeElement.Attribute("x")?.Value ?? "0"),
 				float.Parse(sizeElement.Attribute("y")?.Value ?? "0"),
 				float.Parse(sizeElement.Attribute("z")?.Value ?? "0")
 			);
-
 			var mesh = new EditAreaRepresentative(size);
 			var editArea = new StormworksEditArea()
 			{

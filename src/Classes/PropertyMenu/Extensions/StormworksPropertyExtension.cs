@@ -13,7 +13,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		private readonly IStormworksLike Target = target;
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
-			
+			extensionRoot.SetText(0, "Stormworks Object");
 		}
 		public void HandleItemEdited(TreeItem editedItem) 
 		{

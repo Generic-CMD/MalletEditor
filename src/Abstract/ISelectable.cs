@@ -20,7 +20,7 @@ namespace Mallet.src.Abstract
 		/// </summary>
 		/// <returns>The CollisionShape3D of the object</returns>
         public CollisionShape3D BuildCollider();
-        public bool IsSelectable { get; set; }
+		//public bool IsScalable { get; set; }
 		//Should invoke the LocalTransformChanged event when notified about transform change.
 		public void _Notification(int what);
 		//public bool IsLocked { get; set; }
