@@ -9,7 +9,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 	public class OmniLightPropertyExtension : IPropertyMenuExtension
 	{
 		private readonly StormworksOmniLight AttachedLight;
-		private TreeItem SetColorButtonContainer;
 		private enum TreeItems
 		{
 			SetColorButton,
@@ -26,12 +25,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			extensionRoot.SetText(0,"Omni Light");
 			extensionRoot.SetEditable(0, false);
 
-			SetColorButtonContainer = extensionRoot.CreateChild();
-			SetColorButtonContainer.SetText(0, "Set Color");
-			SetColorButtonContainer.SetEditable(0, false);
-			//TODO: Texture fix
-			SetColorButtonContainer.AddButton(0,(Texture2D)GD.Load("res://icons/color_icon.svg"));
-
 			var radiusItem = extensionRoot.CreateChild();
 			radiusItem.SetText(0, "Radius");
 			radiusItem.SetEditable(0, false);
@@ -44,9 +37,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			idItem.SetText(1, AttachedLight.Name);
             idItem.SetEditable(1, true);
 		}
-		private Action<Color> SetColorCallback => (Color newColor) => {
-			AttachedLight.SetColor(newColor);
-		};
 		public void HandleItemEdited(TreeItem editedItem)
 		{
             int index = editedItem.GetIndex();
@@ -72,12 +62,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					break;
 			}
         }
-		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
-		{
-			if (clickedButton == SetColorButtonContainer)
-			{
-
-			}
-		}
+		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) {}
 	}
 }

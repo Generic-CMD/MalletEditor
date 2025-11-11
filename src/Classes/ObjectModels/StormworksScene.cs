@@ -88,6 +88,7 @@ namespace Mallet.src.Classes.ObjectModels
                 string path = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{tileFilename}.xml");
                 AddChild(NewTile);
 				NewTile.LoadFromXML(path);
+				NewTile.LoadTrees();
 				NewTile.BuildColliders();
 				NewTile.PositionByFilename();
 				NewTile.InstanceOcean();

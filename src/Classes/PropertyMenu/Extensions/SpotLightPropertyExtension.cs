@@ -14,7 +14,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
     public class SpotLightPropertyExtension : IPropertyMenuExtension
     {
         private readonly StormworksSpotLight AttachedLight;
-        private TreeItem SetColorButtonContainer;
         private enum TreeItems
         {
             ColorButton,
@@ -29,11 +28,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         public void GetPropertyExtension(TreeItem extensionRoot)
         {
             extensionRoot.SetText(0, "Spot Light");
-            SetColorButtonContainer = extensionRoot.CreateChild();
-            SetColorButtonContainer.SetText(0, "Set Color");
-            SetColorButtonContainer.SetEditable(0, false);
-            //TODO: Texture fix
-            SetColorButtonContainer.AddButton(0, (Texture2D)GD.Load("res://icons/color_icon.svg"));
 
             TreeItem TreeRange = extensionRoot.CreateChild();
             TreeRange.SetText(0, "Range");
@@ -50,20 +44,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             LightIdentifier.SetText(1, AttachedLight.Name);
             LightIdentifier.SetEditable(1, true);
         }
-        private Action<Color> SetColorCallback => (Color newColor) => {
-			AttachedLight.SetColor(newColor);
-        };
-        public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
-        {
-			GD.Print("uh oh");
-            if (clickedButton == SetColorButtonContainer)
-            {
-                var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate();
-                colorPicker.Callback = SetColorCallback;
-                colorPicker.StartingColor = AttachedLight.LightColor;
-                AttachedLight.GetTree().Root.AddChild(colorPicker);
-            }
-        }
+        public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) {}
         public void HandleItemEdited(TreeItem editedItem) 
         {
             int index = editedItem.GetIndex();
