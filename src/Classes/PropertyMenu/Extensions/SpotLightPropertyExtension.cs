@@ -55,7 +55,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         };
         public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
         {
-			GD.Print("uh oh");
             if (clickedButton == SetColorButtonContainer)
             {
                 var colorPicker = (ColorPickerWindow)ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate();
