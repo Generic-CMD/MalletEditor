@@ -34,6 +34,13 @@ namespace Mallet.src.Abstract
 			SerializationIdentifier = serializationIdentifier;
 			IgnorePhysics = ignorePhysics;
 		}
+		private void SetSerializationData<T>(T obj) where T:
+			Node3D,
+			IStormworksLike
+		{
+			obj.AddToGroup(SerializationIdentifier);
+			obj.LoadableContainer = this;
+		}
 		/// <summary>
 		/// Parents the IStormworksLike object to this StormworksLoadable. Sets the appropriate Serializationidentifier and LoadableContainer on the object.
 		/// This should be used instead of Node3D.AddChild() when parenting IStormworksLike Nodes.
@@ -44,8 +51,7 @@ namespace Mallet.src.Abstract
 			Node3D, 
 			IStormworksLike
 		{
-			obj.AddToGroup(SerializationIdentifier);
-			obj.LoadableContainer = this;
+			SetSerializationData(obj);
 			AddChild(obj);
 		}
         private T InstansiateObjectFromXML<T>(XElement xml) where T : 
@@ -79,6 +85,7 @@ namespace Mallet.src.Abstract
                     string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
                     if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
 					var phys = StormworksPhys.LoadFromXML(physicsElement);
+					SetSerializationData(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
 					mesh.AddChild(phys);

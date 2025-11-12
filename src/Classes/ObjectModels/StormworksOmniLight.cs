@@ -163,6 +163,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(
+				new LightPropertyExtension(this),
 				new OmniLightPropertyExtension(this)
 			);
 		}

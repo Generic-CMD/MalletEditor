@@ -393,7 +393,7 @@ script = ExtResource("18_nydbk")
 
 [node name="Add" type="PopupMenu" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer/MenuBar" node_paths=PackedStringArray("CameraTarget", "StormworksScene")]
 auto_translate_mode = 1
-size = Vector2i(176, 378)
+size = Vector2i(176, 405)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
 item_count = 15

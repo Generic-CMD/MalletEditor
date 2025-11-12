@@ -101,12 +101,17 @@ namespace Mallet.src.Classes.ObjectModels
 		}
         public XElement SerializeToXML()
         {
-            return new XElement("edit_area",
-                GridSize != 0 ? new XAttribute("grid_size", GridSize) : null,
-                IsStatic != false ? new XAttribute("is_static", IsStatic) : null,
-                DefaultVehicle != null ? new XAttribute("default_vehicle", DefaultVehicle) : null,
-                IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null
-            );
+			return new XElement("edit_area",
+				GridSize != 0 ? new XAttribute("grid_size", GridSize) : null,
+				IsStatic != false ? new XAttribute("is_static", IsStatic) : null,
+				DefaultVehicle != null ? new XAttribute("default_vehicle", DefaultVehicle) : null,
+				IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null,
+				new XElement("size",
+					new XAttribute("x",Scale.X),
+					new XAttribute("y",Scale.Y),
+					new XAttribute("z",Scale.Z)
+				)
+			);
         }
         public PropertyExtensionGroup GetMenuExtension()
         {
