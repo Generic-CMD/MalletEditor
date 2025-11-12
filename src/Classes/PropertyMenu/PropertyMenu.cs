@@ -43,13 +43,14 @@ namespace Mallet.src.Classes.PropertyMenu
 			Name = "PropertyMenu";
 			Visible = false;
 			HideRoot = true;
+			ColumnTitlesVisible = true;
 		}
 		public override void _Ready()
 		{
 			HiddenRoot = CreateItem();
 
 			GenericRoot = HiddenRoot.CreateChild();
-			GenericRoot.SetText(0,"Transforms");
+			GenericRoot.SetText(0, "Transforms");
 
 			var positionElement = GenericRoot.CreateChild();
 			var rotationElement = GenericRoot.CreateChild();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using Gizmo3DPlugin;
 using Godot;
@@ -52,7 +53,6 @@ public partial class EditorCamera : Camera3D
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
 
-
 	public override void _UnhandledInput(InputEvent @event)
 	{
 
@@ -101,18 +101,15 @@ public partial class EditorCamera : Camera3D
 			foreach (var obj in SelectedObjects.ToList())
 			{
 				
-
 				DeletedList.Add(obj);
 
-
-
-				if (obj is ISelectable Selectableobj)
+				if (obj is ISelectable)
 				{
 					GizmoInstance.Deselect(obj);
 					SelectedObjects.Remove(obj);
 				}   
 			}
-			DeleteAction deleteA = new DeleteAction(DeletedList);
+			DeleteAction deleteA = new(DeletedList);
 			deleteA.Redo();
 
 			actionManager.Add(deleteA);
@@ -226,26 +223,27 @@ public partial class EditorCamera : Camera3D
 	{
 		UpdateCamera(delta);
 	}
-
-	private void UpdateCamera(double delta)
+	public override void _Input(InputEvent @event)
 	{
-		var fDelta = (float)delta;
-		if (Input.IsActionPressed("camera_pan") && IsProcessingUnhandledInput())
+		if (@event is InputEventMouseMotion mouseEvent && Input.IsActionPressed("camera_pan"))
 		{
-			var mouseDelta = Input.GetLastMouseVelocity();
+			var mouseDelta = mouseEvent.ScreenRelative;
 			var CameraSpeedX = 0.01f * EditorPreferences.CameraXSens;
 			var CameraSpeedY = 0.009f * EditorPreferences.CameraYSens;
-			var rot_x = -mouseDelta.X;
-			var rot_y = -mouseDelta.Y;
-
+			var rot_x = mouseDelta.X;
+			var rot_y = mouseDelta.Y;
 
 			float cameraMainRotX = cameraMain.Rotation.X;
 			float cameraOrbitRotY = cameraOrbit.Rotation.Y;
 
-			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x, -fDelta * CameraSpeedX));
-			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, -fDelta * CameraSpeedY));
-
+			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x,  CameraSpeedX));
+			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, CameraSpeedY));
 		}
+	}
+
+	private void UpdateCamera(double delta)
+	{
+		var fDelta = (float)delta;
 
 		if (Input.IsActionPressed("mouse_right") && Time.GetTicksMsec() > HoldDownCameraMoveStartTime + HoldDownCameraMoveDelay)
 		{
