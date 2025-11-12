@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=107 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -56,6 +56,8 @@
 [ext_resource type="Texture2D" uid="uid://cm3k55dstnnc6" path="res://icons/import_icon.svg" id="49_761g1"]
 [ext_resource type="Script" uid="uid://o2r283wjwgx7" path="res://src/EditorScripts/BottomPanelHide.cs" id="49_xvaqr"]
 [ext_resource type="Theme" uid="uid://hwywdj50ocjs" path="res://MalletPropertyMenuTheme.tres" id="50_5pnhi"]
+[ext_resource type="Script" uid="uid://ckkamssji6je6" path="res://src/EditorScripts/ProjectExplorer.cs" id="50_xtkw1"]
+[ext_resource type="Texture2D" uid="uid://b608cpjump55c" path="res://icons/circleback_icon.svg" id="51_gnk7o"]
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="51_w0fic"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="52_aqobj"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="53_f3goy"]
@@ -608,8 +610,12 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_3djy0")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel" node_paths=PackedStringArray("FileBoxContainer", "DirectoryLabel", "BackButton")]
 layout_mode = 2
+script = ExtResource("50_xtkw1")
+FileBoxContainer = NodePath("ScrollContainer/HFlowContainer")
+DirectoryLabel = NodePath("PanelContainer/HBoxContainer/RichTextLabel")
+BackButton = NodePath("PanelContainer/HBoxContainer/TextureButton")
 
 [node name="spacer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer"]
 custom_minimum_size = Vector2(0, 5)
@@ -623,6 +629,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_xtkw1")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer"]
 layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture_normal = ExtResource("51_gnk7o")
+ignore_texture_size = true
+stretch_mode = 4
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
 layout_mode = 2
@@ -639,6 +652,16 @@ text = "Import (Into Directory)"
 [node name="Import2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
 layout_mode = 2
 text = "Add Selected to Project"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HFlowContainer" type="HFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Right Half" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout"]
 layout_mode = 2

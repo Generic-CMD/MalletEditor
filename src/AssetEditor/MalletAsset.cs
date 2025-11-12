@@ -22,6 +22,7 @@ namespace Mallet.src.AssetEditor
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
 		public bool IsSelectable { get; set; }
+
 		public string AssetFilePath { get; set; }
 
 		public event EventHandler LocalTransformChanged;
