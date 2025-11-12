@@ -13,6 +13,29 @@ public partial class EditorCamera : Camera3D
 {
 	[Export]
 	private PropertyMenu PropertyMenu;
+
+	/// <summary>
+	/// How long to hold down the camera move to raycast action before it becomes continuous.
+	/// (In milliseconds)
+	/// </summary>
+	[Export]
+	private UInt64 HoldDownCameraMoveDelay = 200;
+
+	/// <summary>
+	/// How fast the camera target position will move towards the raycast point.
+	/// As a fraction of the total distance (between current target point and raycast point) per second.
+	/// </summary>
+	/// So a value of 1 would cause the camera target point to move at such a speed it would reach the target after one second.
+	/// Note though that this won't actually happen as, when the camera moves, the target moves also so it won't ever be reached.
+	/// <remarks>
+	/// 
+	[Export] float HoldDownCameraMoveSpeed = 2f;
+
+	/// <summary>
+	/// The time when the move camera action was first activated.
+	/// </summary>
+	private UInt64 HoldDownCameraMoveStartTime;
+
 	private MeshInstance3D targetSphere;
 	private List<Node3D> SelectedObjects;
 	private ActionManager actionManager;
@@ -23,11 +46,13 @@ public partial class EditorCamera : Camera3D
 	private float Zoom;
 	Node3D ToolNode;
 	TreeBrush TreeTool;
-	Node3D cameraorbit;
-	Node3D cameramain;
+	Node3D cameraOrbit;
+	Node3D cameraMain;
 	
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
+
+
 	public override void _UnhandledInput(InputEvent @event)
 	{
 
@@ -52,14 +77,16 @@ public partial class EditorCamera : Camera3D
 		}
 		if (Input.IsActionJustPressed("center_camera"))
 		{
-			cameramain.Position = GizmoInstance.Position;
+			cameraMain.Position = GizmoInstance.Position;
 		}
 		if (Input.IsActionJustPressed("mouse_right"))
 		{
+			HoldDownCameraMoveStartTime = Time.GetTicksMsec();
+
 			var raycastPrint = MouseRay();
 			if (raycastPrint.Count != 0)
 			{
-				cameramain.Position = (Vector3)raycastPrint["position"];
+				cameraMain.Position = (Vector3)raycastPrint["position"];
 			}
 		}
 
@@ -159,14 +186,14 @@ public partial class EditorCamera : Camera3D
 
 	public override void _Ready()
 	{
-		cameraorbit = GetParent<Node3D>();
-		cameramain = cameraorbit.GetParent<Node3D>();
+		cameraOrbit = GetParent<Node3D>();
+		cameraMain = cameraOrbit.GetParent<Node3D>();
 		GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
 
 		SelectedObjects = new List<Node3D>();
 		
 		Zoom = EditorState.Zoom;
-		targetSphere = (MeshInstance3D)cameramain.GetNode("TargetPointer");
+		targetSphere = (MeshInstance3D)cameraMain.GetNode("TargetPointer");
 
 		PropertyMenu = PropertyMenu ?? throw new MissingNodeReferenceException("PropertyMenu");
 
@@ -211,13 +238,30 @@ public partial class EditorCamera : Camera3D
 			var rot_x = -mouseDelta.X;
 			var rot_y = -mouseDelta.Y;
 
-		
-			float cameramainRotX = cameramain.Rotation.X;
-			float cameraorbitRotY = cameraorbit.Rotation.Y;
 
-			cameramain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameramainRotX,(float)rot_x,-fDelta* CameraSpeedX));
-			cameraorbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraorbitRotY, (float)rot_y,-fDelta* CameraSpeedY));
+			float cameraMainRotX = cameraMain.Rotation.X;
+			float cameraOrbitRotY = cameraOrbit.Rotation.Y;
 
+			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x, -fDelta * CameraSpeedX));
+			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, -fDelta * CameraSpeedY));
+
+		}
+
+		if (Input.IsActionPressed("mouse_right") && Time.GetTicksMsec() > HoldDownCameraMoveStartTime + HoldDownCameraMoveDelay)
+		{
+			// When the move action is held down, move the camera continuously.
+
+			var raycastPrint = MouseRay();
+			if (raycastPrint.Count != 0)
+			{
+				var target = (Vector3)raycastPrint["position"];
+				var difference = target - cameraMain.Position;
+
+				// Multiply by delta time so the speed is not affected by frame rate.
+				// Clamp the delta so lag spikes don't cause huge movements.
+				var clampedDelta = Mathf.Min((float)delta, 0.25f);
+				cameraMain.Position += difference * clampedDelta * HoldDownCameraMoveSpeed;
+			}
 		}
 	}
 
@@ -232,6 +276,10 @@ public partial class EditorCamera : Camera3D
 		rayQuery.From = from;
 		rayQuery.To = to;
 		var raycastResult = space.IntersectRay(rayQuery);
+
+		// todo: if there was no hit, try again against the water surface
+		// todo: or implement a sea floor for the ray to intersect with.
+
 		return raycastResult;
 	}
 
