@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnk0arsvtv0t3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6ddm"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[node name="Window" type="Window"]
+title = "Mallet Settings"
+initial_position = 2
+size = Vector2i(960, 540)
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(960, 540)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u6ddm")
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer"]
+layout_mode = 2
+current_tab = 0
+
+[node name="Filepath" type="TabBar" parent="PanelContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Camera" type="TabBar" parent="PanelContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Editor" type="TabBar" parent="PanelContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Trees" type="TabBar" parent="PanelContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3

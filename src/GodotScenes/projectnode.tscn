@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://irs3a8qasak5"]
+
+[ext_resource type="Script" uid="uid://cvrmtftx25hx2" path="res://src/StartScripts/ProjectNode.cs" id="1_uqual"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wly0n"]
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uqual"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6m2l"]
+bg_color = Color(0, 0, 0, 0.227)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kthkb"]
+bg_color = Color(0.456173, 0.579402, 0.943232, 0.503)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_625vj"]
+
+[node name="projectnode" type="PanelContainer" node_paths=PackedStringArray("NameLabel", "CreatedLabel", "Button")]
+custom_minimum_size = Vector2(0, 30)
+offset_right = 220.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wly0n")
+script = ExtResource("1_uqual")
+NameLabel = NodePath("HBoxContainer/name")
+CreatedLabel = NodePath("HBoxContainer/creation")
+Button = NodePath("select")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="name" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Project Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="creation" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Date Created"
+horizontal_alignment = 2
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="select" type="Button" parent="."]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uqual")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n6m2l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kthkb")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_625vj")
+toggle_mode = true

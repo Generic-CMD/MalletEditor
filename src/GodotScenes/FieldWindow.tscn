@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://ca83arfuf76r3"]
+
+[ext_resource type="Script" uid="uid://sos3bywmoyo0" path="res://src/Classes/Dialogues/FieldWindow.cs" id="1_dv64k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6jtl"]
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dv64k"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o27w2"]
+bg_color = Color(0.164706, 0.164706, 0.164706, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d6jtl"]
+
+[node name="Window" type="Window" node_paths=PackedStringArray("Label", "UserContent", "UserSubmitButton")]
+title = "Field"
+initial_position = 1
+size = Vector2i(520, 200)
+script = ExtResource("1_dv64k")
+Label = NodePath("PanelContainer/VBoxContainer/Label")
+UserContent = NodePath("PanelContainer/VBoxContainer/HBoxContainer/LineEdit")
+UserSubmitButton = NodePath("PanelContainer/VBoxContainer/HBoxContainer/Button")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_right = 520.0
+offset_bottom = 200.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_d6jtl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(520, 121)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Lorum ipsum sum Lorum ipsum sum Lorum ipsum sum"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+clip_text = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_dv64k")
+placeholder_text = "Type field here"
+alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_o27w2")
+text = "Submit"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxEmpty_d6jtl")

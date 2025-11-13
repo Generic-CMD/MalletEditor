@@ -130,8 +130,6 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0.25098, 0.25098, 0.25098, 1)
 corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xvaqr"]
 
@@ -605,7 +603,7 @@ script = ExtResource("49_xvaqr")
 Panel = NodePath("../../Panel")
 
 [node name="Panel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow"]
-custom_minimum_size = Vector2(100, 400)
+custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_3djy0")

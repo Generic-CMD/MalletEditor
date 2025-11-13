@@ -1,11 +1,42 @@
-[gd_scene load_steps=14 format=3 uid="uid://ce4m0dh34ghey"]
+[gd_scene load_steps=21 format=3 uid="uid://ce4m0dh34ghey"]
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_10hvs"]
+[ext_resource type="Script" uid="uid://4y1dejrpyprt" path="res://src/StartScripts/ProjectPopulator.cs" id="2_bgotp"]
 [ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_uluat"]
 [ext_resource type="Script" uid="uid://fpf6j41xmkdp" path="res://src/StartScripts/StartScreenSettings.cs" id="3_bgotp"]
 [ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_ic6y7"]
 [ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_vlinr"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_yom1p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10hvs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10hvs"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic6y7"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uluat"]
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+border_width_left = 3
+border_color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgotp"]
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uluat"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
 sky_top_color = Color(0.171492, 0.211955, 0.268227, 1)
@@ -34,7 +65,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
 size = Vector2(20000, 20000)
 
-[node name="Root" type="Control"]
+[node name="Root" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "PreferencesPanel", "ProjectPopulator")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,123 +77,157 @@ offset_bottom = -540.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_10hvs")
+SelectProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/projectselect")
+NewProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/newproject")
+OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/repository")
+OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/preferences")
+PreferencesPanel = NodePath("CanvasLayer/Settings")
+ProjectPopulator = NodePath("CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Panel" type="Panel" parent="CanvasLayer"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.0
-offset_top = -239.0
-offset_right = 133.0
-offset_bottom = 200.0
+offset_left = -406.0
+offset_top = -279.0
+offset_right = 406.0
+offset_bottom = 279.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="projectselect" type="Button" parent="CanvasLayer/Panel"]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 267.0
-offset_right = 238.0
-offset_bottom = 298.0
-text = "Open Project
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxEmpty_10hvs")
+
+[node name="left" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Projects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_10hvs")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer"]
+layout_mode = 2
+
+[node name="projcontainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer/ScrollContainer" node_paths=PackedStringArray("Container")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_bgotp")
+Container = NodePath(".")
+
+[node name="title2" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Mallet Updates"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="updatelog" type="PanelContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ic6y7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/HBoxContainer/left/updatelog"]
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque ac varius lectus. Phasellus ac consectetur nisi. Proin placerat, quam a cursus dapibus, purus nisl maximus neque, eu aliquet tortor nisi at est. Pellentesque vestibulum posuere facilisis. Vestibulum nisi tortor, ultricies vel sodales id, sollicitudin a libero. Donec vel maximus mauris. Aliquam erat volutpat. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed id congue eros. Nunc dignissim ut nulla a hendrerit. Fusce placerat diam in sapien vehicula, bibendum blandit neque viverra.
+
+Morbi rhoncus ut ligula vel vehicula. Vestibulum sed lacinia velit. Vivamus condimentum ultricies nunc, vitae bibendum erat pretium vel. Praesent id ex sodales, elementum dui vitae, sagittis lorem. Vestibulum vehicula leo vitae enim molestie, vel faucibus ligula ornare. Vestibulum vel ultricies mi, quis volutpat quam. Fusce eu mi consequat, cursus tellus nec, convallis erat. Sed malesuada, libero at sagittis ornare, ipsum velit porttitor felis, vitae suscipit lacus urna eu ipsum. Maecenas pretium blandit lectus vitae viverra. In hac habitasse platea dictumst. Sed elementum hendrerit justo ut dapibus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nullam gravida tellus eu ex consequat elementum. Integer gravida turpis nec lectus ornare ornare. Donec quis diam dui.
+
+Cras nec imperdiet metus. Vestibulum tempus imperdiet nunc, ut lacinia justo hendrerit non. Vestibulum laoreet enim a nisl consectetur, nec maximus orci pretium. Sed quis ullamcorper dolor. Donec id diam eget nisi varius pulvinar vitae eu neque. Cras sed justo id mauris aliquet gravida et at lectus. Sed eu sem aliquet, venenatis elit ut, egestas justo. Fusce efficitur tellus arcu. Duis et ex erat. Proin gravida enim eget lorem aliquet, id egestas orci volutpat. Vestibulum venenatis ligula nec varius rutrum. Morbi sed condimentum mauris, a accumsan sem. Sed non tortor quis mi mattis cursus ac eu nulla. Donec nec metus in odio facilisis egestas a in leo. Mauris tincidunt est elementum nibh malesuada fringilla. Cras sit amet mattis sem."
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 525)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxFlat_uluat")
+
+[node name="r" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="texture" type="TextureRect" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_uluat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Mallet Editor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
+text = "Open Selected Project
 "
 
-[node name="newproject" type="Button" parent="CanvasLayer/Panel"]
-layout_mode = 1
-offset_left = 23.0
-offset_top = 307.0
-offset_right = 238.0
-offset_bottom = 338.0
+[node name="newproject" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create New Project
 "
 
-[node name="projectname" type="LineEdit" parent="CanvasLayer/Panel"]
-visible = false
-layout_mode = 0
-offset_left = 282.0
-offset_top = 307.0
-offset_right = 585.0
-offset_bottom = 341.0
-scale = Vector2(1.13986, 0.952604)
-placeholder_text = "Please Provide a Project Name!"
-
-[node name="namesubmit" type="Button" parent="CanvasLayer/Panel/projectname"]
-layout_mode = 0
-offset_top = 42.0
-offset_right = 303.0
-offset_bottom = 67.0
-text = "Submit"
-
-[node name="direxists" type="Label" parent="CanvasLayer/Panel/projectname"]
-visible = false
-layout_mode = 0
-offset_left = -2.6319
-offset_top = 83.9804
-offset_right = 303.368
-offset_bottom = 113.98
-theme_override_colors/font_color = Color(0.909804, 0, 0, 1)
-text = "Project already exists!"
-horizontal_alignment = 1
-
-[node name="projectselector" type="FileDialog" parent="CanvasLayer/Panel"]
-title = "Open a Directory"
-initial_position = 1
-ok_button_text = "Select Current Folder"
-file_mode = 2
-access = 1
-show_hidden_files = true
-use_native_dialog = true
-
-[node name="preferences" type="Button" parent="CanvasLayer/Panel"]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 347.0
-offset_right = 238.0
-offset_bottom = 378.0
+[node name="preferences" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Preferences
 "
 
-[node name="repository" type="Button" parent="CanvasLayer/Panel"]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 387.0
-offset_right = 238.0
-offset_bottom = 418.0
+[node name="repository" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository
 "
 
-[node name="texture" type="TextureRect" parent="CanvasLayer/Panel"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -68.5
-offset_top = 16.0
-offset_right = 68.5
-offset_bottom = 153.0
-grow_horizontal = 2
-texture = ExtResource("2_uluat")
-expand_mode = 1
-
-[node name="title" type="Label" parent="CanvasLayer/Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -93.0
-offset_top = -53.0
-offset_right = 93.0
-offset_bottom = -11.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 30
-text = "Mallet Editor"
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxEmpty_uluat")
 
 [node name="Settings" type="Panel" parent="CanvasLayer"]
 visible = false
@@ -303,3 +368,5 @@ mesh = SubResource("PlaneMesh_g38d0")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
 light_energy = 1.035
+
+[node name="AcceptDialog" type="AcceptDialog" parent="."]

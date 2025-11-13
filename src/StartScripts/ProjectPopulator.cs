@@ -1,0 +1,51 @@
+using Godot;
+using System;
+using System.IO;
+
+public partial class ProjectPopulator : VBoxContainer
+{
+	[Export] private Control Container;
+	private string ProjectDirectory = ProjectSettings.GlobalizePath("user://projects//");
+	private string[] AllProjects;
+	private PackedScene ProjectNode = GD.Load<PackedScene>("res://src/GodotScenes/projectnode.tscn");
+	public ProjectNode SelectedProject;
+	public override void _Ready()
+	{
+		AllProjects = Directory.GetDirectories(ProjectDirectory);
+		PopulateProjects();
+	}
+
+	private void PopulateProjects()
+	{
+		var buttonGroup = new ButtonGroup()
+		{
+			AllowUnpress = true
+		};
+		foreach (var project in AllProjects)
+		{
+			if (!File.Exists(project.PathJoin("project.json"))) continue;
+			var projectNode = ProjectNode.Instantiate();
+			var projectProperties = projectNode as ProjectNode;
+			var projectName = Path.GetFileNameWithoutExtension(project);
+			projectProperties.Name = projectName;
+			projectProperties.NameLabel.Text = projectName;
+			projectProperties.CreatedLabel.Text = File.GetCreationTime(project).ToString("dd/MM/yyyy");
+			projectProperties.Button.ButtonGroup = buttonGroup;
+			projectProperties.NewProjectNodeSelected += ProjectButtonToggled;
+			Container.AddChild(projectNode);
+		}
+	}
+
+	private void ProjectButtonToggled(ProjectNode node)
+	{
+		if (node.Button.ButtonPressed == false)
+		{
+			if (SelectedProject == node)
+			{
+				SelectedProject = null;
+			}
+			return;
+		}
+		SelectedProject = node;
+	}
+}

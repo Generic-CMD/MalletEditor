@@ -20,7 +20,7 @@ bg_color = Color(0.48744, 0.567229, 0.958639, 0.7)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v1ji2"]
 
 [node name="ExplorerNode" type="PanelContainer" node_paths=PackedStringArray("iconRect", "label", "button")]
-custom_minimum_size = Vector2(135, 135)
+custom_minimum_size = Vector2(110, 110)
 offset_right = 135.0
 offset_bottom = 135.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qj77r")

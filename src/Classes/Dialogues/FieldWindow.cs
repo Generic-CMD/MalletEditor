@@ -1,0 +1,21 @@
+using Godot;
+using System;
+
+public partial class FieldWindow : Window
+{
+	[Export] public Label Label;
+	[Export] public LineEdit UserContent;
+	[Export] public Button UserSubmitButton;
+
+	public event Action<string> UserInputSubmitted;
+	public override void _Ready()
+	{
+		UserSubmitButton.Pressed += UserSubmit;
+	}
+
+	private void UserSubmit()
+	{
+		if (UserContent.Text == string.Empty) return;
+		UserInputSubmitted.Invoke(UserContent.Text);
+	}
+}
