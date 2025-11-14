@@ -9,7 +9,22 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
-//TODO: Refactor to use static JSON class
+using static Godot.AudioEffectFilter;
+
+
+internal partial class ImportProjectDialog : FileDialog
+{
+	internal ImportProjectDialog()
+	{
+		UseNativeDialog = true;
+		Access = FileDialog.AccessEnum.Filesystem;
+		FileMode = FileDialog.FileModeEnum.OpenDir;
+		Title = "Select Mod to Import";
+		OkButtonText = "Select Mod Directory";
+		CurrentDir = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}\data\mods\");
+		Visible = true;
+	}
+}
 public partial class MalletStartScreen : Control
 {
 	Panel root;
@@ -17,6 +32,7 @@ public partial class MalletStartScreen : Control
 	[Export] Button NewProjectButton;
 	[Export] Button OpenRepositoryButton;
 	[Export] Button OpenPreferencesButton;
+	[Export] Button ImportProjectButton;
 	[Export] Panel PreferencesPanel;
 	[Export] ProjectPopulator ProjectPopulator;
 	private string AppDataDirectory;
@@ -32,6 +48,7 @@ public partial class MalletStartScreen : Control
 		NewProjectButton.Pressed += RequestCreateNewProject;
 		OpenRepositoryButton.Pressed += OpenRepository;
 		OpenPreferencesButton.Pressed += OpenPreferences;
+		ImportProjectButton.Pressed += RequestImportProject;
 
 		if (!Exists(ProjectsDir))
 		{
@@ -54,6 +71,26 @@ public partial class MalletStartScreen : Control
 		TileOrbitObject.SelectRandomTile();
 	}
 
+	private void RequestImportProject()
+	{
+		var dialog = new ImportProjectDialog();
+		AddChild(dialog);
+		dialog.DirSelected += ImportProject;
+	}
+
+	private void ImportProject(string dir)
+	{
+		var modName = Path.GetFileNameWithoutExtension(dir);
+		if (Exists(ProjectsDir.PathJoin(modName)))
+		{
+			var warning = new UserActionWindows.AcceptWindow("There is already a project with this name! Please rename the mod you are attempting to import.");
+			AddChild(warning);
+			return;
+		}
+		CreateNewProject(modName, true);
+
+	}
+
 	private void RequestCreateNewProject()
 	{
 		var window = GD.Load<PackedScene>("res://src/GodotScenes/FieldWindow.tscn").Instantiate() as FieldWindow; //TODO: Include this in useractionwindow]
@@ -61,10 +98,10 @@ public partial class MalletStartScreen : Control
 		window.Title = "Mallet Editor";
 		window.Label.Text = "Please provide a unique name for the new project!";
 
-		window.UserInputSubmitted += CreateNewProject;
+		window.UserInputSubmitted += (string input) => CreateNewProject(input, false);
 	}
 
-	private void CreateNewProject(string UserInput)
+	private void CreateNewProject(string UserInput, bool omitMod)
 	{
 		var projectName = UserInput;
 		var invalidChars = Path.GetInvalidFileNameChars();
@@ -77,7 +114,7 @@ public partial class MalletStartScreen : Control
 		var projectDirectory = ProjectsDir.PathJoin(projectName);
 		var modDirectory = ProjectSettings.GlobalizePath($@"{AppDataDirectory}\data\mods\{projectName}");
 
-		if (Exists(projectDirectory) || Exists(modDirectory))
+		if (Exists(projectDirectory) || (Exists(modDirectory) &! omitMod))
 		{
 			var warningWindow = new UserActionWindows.AcceptWindow("There is already a project with this name!");
 			AddChild(warningWindow);
@@ -90,10 +127,13 @@ public partial class MalletStartScreen : Control
 		MalletProjectJSONManager.CreateEmptyJSON();
 
 		//generate stormworks mod directory structure
-		CreateDirectory($@"{modDirectory}\data\tiles");
-		CreateDirectory($@"{modDirectory}\meshes");
-		var ModXML = IntermediateTileXMLConverter.CreateTemplateModXML(projectName);
-		File.WriteAllText($@"{modDirectory}\mod.xml", ModXML);
+		if (!omitMod)
+		{
+			CreateDirectory($@"{modDirectory}\data\tiles");
+			CreateDirectory($@"{modDirectory}\meshes");
+			var ModXML = IntermediateTileXMLConverter.CreateTemplateModXML(projectName);
+			File.WriteAllText($@"{modDirectory}\mod.xml", ModXML);
+		}
 
 		GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
 	}

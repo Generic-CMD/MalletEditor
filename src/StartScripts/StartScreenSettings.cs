@@ -27,8 +27,6 @@ public partial class StartScreenSettings : Panel
         discardButton.Pressed += discard;
 
         VisibilityChanged += setVisible;
-
-
     }
 
     private void setVisible()
