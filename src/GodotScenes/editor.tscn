@@ -709,11 +709,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_eqr3n")
 
-[node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer" node_paths=PackedStringArray("NewAssetInfoContainer")]
+[node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer" node_paths=PackedStringArray("AssetContainer", "AddAsset", "ImportAsset")]
 custom_minimum_size = Vector2(379, 0)
 layout_mode = 2
 script = ExtResource("47_cs8wn")
-NewAssetInfoContainer = NodePath("NewAssetArgs")
+AssetContainer = NodePath("AssetScroll/AssetContainer")
+AddAsset = NodePath("ButtonContainer/AddAssetButton")
+ImportAsset = NodePath("ButtonContainer/ImportAsset")
 
 [node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer/Constructor"]
 custom_minimum_size = Vector2(0, 30)

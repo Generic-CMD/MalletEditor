@@ -4,6 +4,7 @@ using System.Timers;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
@@ -24,46 +25,23 @@ internal partial class AssetDialog : FileDialog
         Visible = true;
     }
 }
-internal partial class AssetExistsDialog : Godot.AcceptDialog
-{
-    internal AssetExistsDialog()
-    {
-        DialogText = "This name is already in use! Please choose a different name";
-        InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
-        Visible = true;
-    }
-
-}
 
 public partial class AssetManager : VBoxContainer
 {
     private PackedScene AssetObject;
-    private VBoxContainer AssetContainer;
-    private Button AddAsset;
-    private Button ImportAsset;
-    private string ProjectAssetDirectory;
-	[Export]
-    private HBoxContainer NewAssetInfoContainer;
-
-    private LineEdit NewAssetNameLineEdit;
-    private Button SubmitedNewName;
+	[Export] private VBoxContainer AssetContainer;
+	[Export] private Button AddAsset;
+	[Export] private Button ImportAsset;
+	private string ProjectAssetDirectory;
     public override void _Ready()
     {
         AssetObject = GD.Load<PackedScene>("res://src/GodotScenes/AssetObject.tscn");
         ProjectAssetDirectory = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//assets");
-        AssetContainer = GetNode<VBoxContainer>("AssetScroll/AssetContainer");
-
-        AddAsset = GetNode<Button>("ButtonContainer/AddAssetButton");
         AddAsset.Disabled = true;
-        ImportAsset = GetNode<Button>("ButtonContainer/ImportAsset");
 
-        AddAsset.Pressed += AddNewButtonPressed;
+        AddAsset.Pressed += RequestCreateAsset;
         ImportAsset.Pressed += ImportAssetButtonPressed;
         ProjectState.ArtificalSceneChanged += SceneChanged;
-        NewAssetInfoContainer = NewAssetInfoContainer ?? throw new MissingNodeReferenceException("Asset Info Container");
-		NewAssetNameLineEdit = NewAssetInfoContainer.GetNode<LineEdit>("LineEdit");
-        SubmitedNewName = NewAssetInfoContainer.GetNode<Button>("Submit");
-        SubmitedNewName.Pressed += NewNameSubmited;
         PopulateAssetManager();
         //TODO: check if exists and throw error if not..
     }
@@ -83,37 +61,27 @@ public partial class AssetManager : VBoxContainer
 
     private void ImportAssetButtonPressed()
     {
-        var _NewAssetDialog = new AssetDialog();
-        _NewAssetDialog.FileSelected += AssetSelected;
+		
     }
 
     #region Handling for adding new assets
-    private void AddNewButtonPressed()
+    private void RequestCreateAsset()
     {
-        NewAssetInfoContainer.Visible = true;
-        var HideTimer = new Godot.Timer()
-        {
-            WaitTime = 30,
-            OneShot = true,
-            Autostart = true
-        };
-        HideTimer.Timeout += () =>
-        {
-            NewAssetInfoContainer.Visible = false;
-            HideTimer.QueueFree();
-        };
-        AddChild(HideTimer);
+		var fieldWindow = GD.Load<PackedScene>("res://src/GodotScenes/FieldWindow.tscn").Instantiate() as FieldWindow; // TODO: implement in user action window
+		AddChild(fieldWindow);
 
-    }
-    private void NewNameSubmited()
+		fieldWindow.Title = "Mallet Editor";
+		fieldWindow.Label.Text = "Please provide a unique name for the new asset!";
+
+		fieldWindow.UserInputSubmitted += CreateNewAssetContainer;
+
+	}
+    private void CreateNewAssetContainer(string UserInput)
     {
-        NewAssetInfoContainer.Visible = false;
-        var NewName = NewAssetNameLineEdit.Text;
-        NewAssetNameLineEdit.Text = "";
+        var NewName = UserInput;
         if (File.Exists($"{AssetEditorState.AssetStorageDirectory}/{NewName}.malletasset"))
         {
-            var ExistsDialog = new AssetExistsDialog();
-            AddChild(ExistsDialog);
+			var warning = new UserActionWindows.AcceptWindow("There is already an asset with this name!");
             return;
         }
         var NewXDoc = CreateNewAssetXML("MALLETASSET", NewName);

@@ -17,6 +17,12 @@ public partial class ProjectPopulator : VBoxContainer
 
 	private void PopulateProjects()
 	{
+		foreach (var child in Container.GetChildren())
+		{
+			Container.RemoveChild(child);
+			child.QueueFree();
+		}
+
 		var buttonGroup = new ButtonGroup()
 		{
 			AllowUnpress = true
@@ -32,8 +38,14 @@ public partial class ProjectPopulator : VBoxContainer
 			projectProperties.CreatedLabel.Text = File.GetCreationTime(project).ToString("dd/MM/yyyy");
 			projectProperties.Button.ButtonGroup = buttonGroup;
 			projectProperties.NewProjectNodeSelected += ProjectButtonToggled;
+			projectProperties.NodeDeleted += (ProjectNode node) => PopulateProjects();
 			Container.AddChild(projectNode);
 		}
+	}
+
+	private void ProjectDeleted(ProjectNode node)
+	{
+		RemoveChild(node);
 	}
 
 	private void ProjectButtonToggled(ProjectNode node)
