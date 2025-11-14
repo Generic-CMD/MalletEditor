@@ -1,4 +1,4 @@
-[gd_scene load_steps=107 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=110 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -60,6 +60,7 @@
 [ext_resource type="Texture2D" uid="uid://b608cpjump55c" path="res://icons/circleback_icon.svg" id="51_gnk7o"]
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="51_w0fic"]
 [ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="52_aqobj"]
+[ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="53_0dm8w"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="53_f3goy"]
 [ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://src/EditorMaterials/WorldGrid.gdshader" id="54_6tb6t"]
 [ext_resource type="Script" uid="uid://cekbxbdfjwf1a" path="res://src/Classes/Editor/TreeBrush.cs" id="55_45l1p"]
@@ -135,6 +136,15 @@ corner_radius_top_right = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtkw1"]
 bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnk7o"]
+bg_color = Color(0.0618858, 0.273068, 0.3542, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnk7o"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3djy0"]
 
@@ -644,12 +654,29 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Import" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_gnk7o")
 text = "Import (Into Directory)"
+icon = ExtResource("49_761g1")
+expand_icon = true
 
 [node name="Import2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_gnk7o")
 text = "Add Selected to Project"
+icon = ExtResource("53_0dm8w")
+expand_icon = true
+
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 9
+theme_override_styles/separator = SubResource("StyleBoxEmpty_gnk7o")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer"]
 layout_mode = 2
