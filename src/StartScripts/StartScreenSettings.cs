@@ -17,7 +17,6 @@ public partial class StartScreenSettings : Panel
 
     public override void _Ready()
     {
-
         titleScreen = GetParent().GetNode<Panel>("Panel");
         appdataEdit = GetNode<LineEdit>("adata_edit");
         steamdataEdit = GetNode<LineEdit>("stdata_edit");

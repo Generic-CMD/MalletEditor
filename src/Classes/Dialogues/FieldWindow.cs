@@ -11,6 +11,7 @@ public partial class FieldWindow : Window
 	public override void _Ready()
 	{
 		UserSubmitButton.Pressed += UserSubmit;
+		CloseRequested += () => QueueFree();
 	}
 
 	private void UserSubmit()

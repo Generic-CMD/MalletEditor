@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
 using Godot;
@@ -66,6 +67,13 @@ public partial class MalletStartScreen : Control
 	private void CreateNewProject(string UserInput)
 	{
 		var projectName = UserInput;
+		var invalidChars = Path.GetInvalidFileNameChars();
+		if (projectName.Any(c => invalidChars.Contains(c)))
+		{
+			var warningWindow = new UserActionWindows.AcceptWindow("The provided project name contains an invalid character!");
+			AddChild(warningWindow);
+			return;
+		}
 		var projectDirectory = ProjectsDir.PathJoin(projectName);
 		var modDirectory = ProjectSettings.GlobalizePath($@"{AppDataDirectory}\data\mods\{projectName}");
 
