@@ -11,7 +11,6 @@ public partial class Editor : PanelContainer
 
 	public override void _Ready()
 	{
-		GD.Print(GetTree());
 		if (GetTree().CurrentScene.Name != "editor")
 		{
 			CullingDistance.Editable = false;

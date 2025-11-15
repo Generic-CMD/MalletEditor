@@ -4,9 +4,8 @@ using Mallet.src.Classes.ObjectModels;
 public partial class FileHander : PopupMenu
 {
 	[Export]
-	private Godot.Control settingsContainer;
-	[Export]
 	private StormworksScene stormworksScene;
+	[Export] private Node3D SceneRoot;
 	public override void _Ready()
 	{
 		IdPressed += ItemWasPressed;
@@ -33,7 +32,8 @@ public partial class FileHander : PopupMenu
 				GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
 				return;
 			case FileMenuTabs.Settings:
-				settingsContainer.Visible = !settingsContainer.Visible;
+				var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
+				SceneRoot.AddChild(window);	
 				return;
 		}
 	}
