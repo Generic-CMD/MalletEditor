@@ -66,7 +66,7 @@ namespace Mallet.src.Classes.Editor
             File.WriteAllText(ConfigJSONDirectory, EmptyConfigJSON);
         }
 
-		public static void SerializeJSON(string? appdataDir, string? steamDir, float? horizSens, float? vertSens, float? camZoom, bool? horizInvert, bool? vertInvert)
+		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null)
         {
             var oldConfig = DeserializeJSON();
             var UpdatedConfigJSON = new ConfigJSON()
@@ -112,7 +112,7 @@ namespace Mallet.src.Classes.Editor
         /// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
         /// </summary>
         ///
-        public static void SerializeJSON(List<string>? currentTiles, List<string>? tilesHistory, float? cullStart, TreeQualityType? quality, TreeModelType? model)
+        public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, float? cullStart = null, TreeQualityType? quality = null, TreeModelType? model = null)
         {
             var EmptyList = new List<string>();
             var oldJSON = DeserializeJSON();
