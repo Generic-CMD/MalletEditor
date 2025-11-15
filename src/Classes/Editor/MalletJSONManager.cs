@@ -11,18 +11,39 @@ using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.Editor
 {
-    public class ProjectJSON
+
+	public enum TreeQualityType
+	{
+		Low,
+		Medium,
+		High
+	}
+	public enum TreeModelType
+	{
+		Normal,
+		Snow,
+		Custom
+	}
+
+	public class ProjectJSON
     {
-        public List<string> LastSelectedTiles { get; set; }
-        public List<string> TilesSelectedEver { get; set; }
-        public float CameraXSensitivity { get; set; }
-        public float CameraYSensitivity { get; set; }
+        public List<string>? LastSelectedTiles { get; set; }
+        public List<string>? TilesSelectedEver { get; set; }
+		public float? CullStartDistance { get; set; }
+		public TreeQualityType? TreeQuality { get; set; }
+		public TreeModelType? TreeModel { get; set; }
     }
     public class ConfigJSON
     {
-        public string SWAppDataDirectory { get; set; }
-        public string SWSteamDirectory { get; set; }
-    }   
+        public string? SWAppDataDirectory { get; set; }
+        public string? SWSteamDirectory { get; set; }
+		public float? HorizontalSensitivity { get; set; }
+		public float? VerticalSensitivity { get; set; }
+		public float? CameraZoom { get; set; }
+		public bool? HorizontalInvert { get; set; }
+		public bool? VerticalInvert { get; set; }
+
+	}   
 
     public static class MalletConfigJSONManager 
     {
@@ -33,27 +54,34 @@ namespace Mallet.src.Classes.Editor
             var NewConfigJSON = new ConfigJSON()
             {
                 SWAppDataDirectory = "",
-                SWSteamDirectory = ""
+                SWSteamDirectory = "",
+				HorizontalSensitivity = 1,
+				VerticalSensitivity = 1,
+				CameraZoom = 1,
+				HorizontalInvert = false,
+				VerticalInvert = false
             };
             string EmptyConfigJSON = JsonSerializer.Serialize(NewConfigJSON);
             File.Create(ConfigJSONDirectory).Close();
             File.WriteAllText(ConfigJSONDirectory, EmptyConfigJSON);
         }
-		//HACK: THERE IS PROBABLY A BETTER WAY TO DO THIS (PASSING EMPTY)!!
-		/// <summary>
-		/// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) Null
-		/// </summary>
-		public static void SerializeJSON(string StormworksAppDataDirectory, string StormworksSteamDirectory)
+
+		public static void SerializeJSON(string? appdataDir, string? steamDir, float? horizSens, float? vertSens, float? camZoom, bool? horizInvert, bool? vertInvert)
         {
-            var EmptyString = string.Empty;
-            var OldConfigParams = DeserializeJSON();
+            var oldConfig = DeserializeJSON();
             var UpdatedConfigJSON = new ConfigJSON()
             {
-                SWAppDataDirectory = (StormworksAppDataDirectory != EmptyString) ? StormworksAppDataDirectory : OldConfigParams.SWAppDataDirectory,
-                SWSteamDirectory = (StormworksSteamDirectory != EmptyString) ? StormworksSteamDirectory : OldConfigParams.SWSteamDirectory
+				SWAppDataDirectory = appdataDir ?? oldConfig.SWAppDataDirectory,
+				SWSteamDirectory = steamDir ?? oldConfig.SWSteamDirectory,
+				HorizontalSensitivity = horizSens ?? oldConfig.HorizontalSensitivity,
+				VerticalSensitivity =  vertSens ?? oldConfig.VerticalSensitivity,
+				CameraZoom = camZoom ?? oldConfig.CameraZoom,
+				HorizontalInvert = horizInvert ?? oldConfig.HorizontalInvert,
+				VerticalInvert = vertInvert ?? oldConfig.VerticalInvert
+
             };
-            string GeneratedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);
-            File.WriteAllText(ConfigJSONDirectory, GeneratedConfigJSON);
+            string generatedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);
+            File.WriteAllText(ConfigJSONDirectory, generatedConfigJSON);
         }
         public static ConfigJSON DeserializeJSON()
         {
@@ -71,8 +99,9 @@ namespace Mallet.src.Classes.Editor
             {  
                 LastSelectedTiles = new List<string>(),
                 TilesSelectedEver = new List<string>(),
-                CameraXSensitivity = 0f,
-                CameraYSensitivity = 0f
+				CullStartDistance = 1500f, 
+				TreeQuality = TreeQualityType.Medium,
+				TreeModel = TreeModelType.Normal
             };
             string EmptyProjectJSON = JsonSerializer.Serialize(NewProjectJSON);
             File.Create(ProjectJSONDirectory).Close();
@@ -83,18 +112,17 @@ namespace Mallet.src.Classes.Editor
         /// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
         /// </summary>
         ///
-        public static void SerializeJSON(List<string> CurrentlySelectedTiles, List<string> TilesSelectedEver, float? CameraXSensitivity, float? CameraYSensitivity)
+        public static void SerializeJSON(List<string>? currentTiles, List<string>? tilesHistory, float? cullStart, TreeQualityType? quality, TreeModelType? model)
         {
             var EmptyList = new List<string>();
-            var OldProjectParams = DeserializeJSON();
+            var oldJSON = DeserializeJSON();
             var UpdatedProjectJSON = new ProjectJSON()
             {
-                LastSelectedTiles = (CurrentlySelectedTiles != EmptyList) ? CurrentlySelectedTiles : OldProjectParams.LastSelectedTiles,
-                TilesSelectedEver = (TilesSelectedEver != EmptyList) ? TilesSelectedEver : OldProjectParams.TilesSelectedEver,
-                //HACK: Will find a better solution for unchanged floats
-                CameraXSensitivity = (CameraXSensitivity != null) ? (float)CameraXSensitivity : OldProjectParams.CameraXSensitivity,
-                CameraYSensitivity = (CameraXSensitivity != null) ? (float)CameraYSensitivity : OldProjectParams.CameraYSensitivity,
-
+				LastSelectedTiles = currentTiles ?? oldJSON.LastSelectedTiles,
+				TilesSelectedEver = tilesHistory ?? oldJSON.TilesSelectedEver,
+				CullStartDistance = cullStart ?? oldJSON.CullStartDistance,	
+				TreeQuality = quality ?? oldJSON.TreeQuality,
+				TreeModel = model ?? oldJSON.TreeModel
             };
             string GeneratedProjectJSON = JsonSerializer.Serialize(UpdatedProjectJSON);
             File.WriteAllText(ProjectJSONDirectory, GeneratedProjectJSON);

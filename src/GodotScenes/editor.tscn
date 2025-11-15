@@ -663,7 +663,7 @@ text = "Import (Into Directory)"
 icon = ExtResource("49_761g1")
 expand_icon = true
 
-[node name="Import2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
+[node name="Add" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow/Panel/VBoxContainer/PanelContainer/HBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_horizontal = 3

@@ -165,8 +165,7 @@ public partial class MalletStartScreen : Control
 
 	private void OpenPreferences()
 	{
-		root.Visible = false;
-		PreferencesPanel.Visible = true;
+
 	}
 }
 
