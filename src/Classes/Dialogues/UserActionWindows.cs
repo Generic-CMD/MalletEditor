@@ -13,6 +13,8 @@ namespace Mallet.src.Classes.Dialogues
 				DialogText = Message;
 				Size = new Vector2I(520, 100);
 				InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
+				Transient = true;
+				Exclusive = true;
 				Visible = true;
 			}
 		}
@@ -23,6 +25,8 @@ namespace Mallet.src.Classes.Dialogues
 				DialogText = Message;
 				Size = new Vector2I(520, 100);
 				InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
+				Transient = true;
+				Exclusive = true;
 				Visible = true;
 			}
 		}

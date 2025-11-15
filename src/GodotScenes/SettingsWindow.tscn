@@ -1,6 +1,7 @@
-[gd_scene load_steps=15 format=3 uid="uid://cnk0arsvtv0t3"]
+[gd_scene load_steps=16 format=3 uid="uid://cnk0arsvtv0t3"]
 
 [ext_resource type="Script" uid="uid://3r7q38vjyrwn" path="res://src/SettingsWindow/Directories.cs" id="1_at3dm"]
+[ext_resource type="Script" uid="uid://bur152nxruoex" path="res://src/SettingsWindow/WindowHandler.cs" id="1_d6wpi"]
 [ext_resource type="Script" uid="uid://ccnoen4ufxk5s" path="res://src/SettingsWindow/Camera.cs" id="2_h4oip"]
 [ext_resource type="Script" uid="uid://66dwi70qccp5" path="res://src/SettingsWindow/Discard.cs" id="2_lmyxq"]
 [ext_resource type="Script" uid="uid://dejwgwkfqvfmu" path="res://src/SettingsWindow/Editor.cs" id="3_5c5fd"]
@@ -41,6 +42,9 @@ corner_radius_bottom_left = 8
 title = "Mallet Settings"
 initial_position = 2
 size = Vector2i(960, 540)
+transient = true
+exclusive = true
+script = ExtResource("1_d6wpi")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 offset_right = 960.0
@@ -379,10 +383,11 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0n8tl")
 text = "Save Changes
 "
 
-[node name="discard" type="Button" parent="VBoxContainer/PanelContainer2/HBoxContainer"]
+[node name="discard" type="Button" parent="VBoxContainer/PanelContainer2/HBoxContainer" node_paths=PackedStringArray("ParentWindow")]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_0n8tl")
 text = "Discard Changes
 "
 script = ExtResource("2_lmyxq")
+ParentWindow = NodePath("../../../..")

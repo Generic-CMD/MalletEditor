@@ -9,28 +9,20 @@ using static Gizmo3DPlugin.Gizmo3D;
 
 public partial class EditorToolBar : VFlowContainer
 {
-    private Button move;
-    private Button rotate;
-    private Button scale;
-    private Button pen;
-    private Button tree;
-    private Button array;
-    private Gizmo3D gizmo;
-    Node3D ToolNode;
-    TreeBrush TreeTool;
-    Node3D CurrentTool;
+    [Export] private Button move;
+	[Export] private Button rotate;
+	[Export] private Button scale;
+	[Export] private Button pen;
+	[Export] private Button tree;
+	[Export] private Button array;
+	[Export] private Gizmo3D gizmo;
+	[Export] private TreeBrush TreeTool;
+	public Node3D CurrentTool;
 
 
     //private Button CurrentlySelectedButton; 
     public override void _Ready()
     {
-        gizmo = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
-        move = GetNode<Button>("move");
-        rotate = GetNode<Button>("rotate");
-        scale = GetNode<Button>("scale");
-        pen = GetNode<Button>("pen");
-        tree = GetNode<Button>("tree");
-        array = GetNode<Button>("array");
 
         move.Pressed += ToolChanged;
         rotate.Pressed += ToolChanged;
@@ -50,8 +42,6 @@ public partial class EditorToolBar : VFlowContainer
 
         gizmo.Mode = Gizmo3D.ToolMode.Move;
 
-        ToolNode = GetNode<Node3D>("/root/Root/Tools/");
-        TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
     }
 
     private void DisableEditorTools(Node3D node)

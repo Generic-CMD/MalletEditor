@@ -10,10 +10,9 @@ public partial class GizmoDirectionDropdown : OptionButton
         Global,
         Local
     }
-    private Gizmo3D gizmo;
+    [Export] private Gizmo3D gizmo;
     public override void _Ready()
     {
-        gizmo = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
         ItemSelected += NewStateSelected;
     }
     public override void _Input(InputEvent @event)

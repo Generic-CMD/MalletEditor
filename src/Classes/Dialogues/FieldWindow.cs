@@ -10,6 +10,8 @@ public partial class FieldWindow : Window
 	public event Action<string> UserInputSubmitted;
 	public override void _Ready()
 	{
+		Transient = true;
+		Exclusive = true;
 		UserSubmitButton.Pressed += UserSubmit;
 		CloseRequested += () => QueueFree();
 	}

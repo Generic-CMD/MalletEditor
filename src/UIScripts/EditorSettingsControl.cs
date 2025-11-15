@@ -3,7 +3,7 @@ using System;
 using Mallet.src.Singletons;
 public partial class EditorSettingsControl : PanelContainer
 {
-    CanvasLayer EditorTab;
+    [Export] CanvasLayer EditorTab;
     private float XSens;
     private float YSens;
     LineEdit XLabel;

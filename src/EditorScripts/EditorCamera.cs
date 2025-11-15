@@ -37,16 +37,16 @@ public partial class EditorCamera : Camera3D
 	/// </summary>
 	private UInt64 HoldDownCameraMoveStartTime;
 
-	private MeshInstance3D targetSphere;
+	[Export] private MeshInstance3D targetSphere;
 	private List<Node3D> SelectedObjects;
-	private ActionManager actionManager;
+	[Export] private ActionManager actionManager;
 	private TransformAction partialTransform;
 
-	Gizmo3D GizmoInstance;
+	[Export] Gizmo3D GizmoInstance;
 
 	private float Zoom;
-	Node3D ToolNode;
-	TreeBrush TreeTool;
+	[Export] Node3D ToolNode;
+	[Export] TreeBrush TreeTool;
 	Node3D cameraOrbit;
 	Node3D cameraMain;
 	
@@ -185,7 +185,6 @@ public partial class EditorCamera : Camera3D
 	{
 		cameraOrbit = GetParent<Node3D>();
 		cameraMain = cameraOrbit.GetParent<Node3D>();
-		GizmoInstance = GetNode<Gizmo3D>("/root/Root/Gizmo3D");
 
 		SelectedObjects = new List<Node3D>();
 		
@@ -193,11 +192,6 @@ public partial class EditorCamera : Camera3D
 		targetSphere = (MeshInstance3D)cameraMain.GetNode("TargetPointer");
 
 		PropertyMenu = PropertyMenu ?? throw new MissingNodeReferenceException("PropertyMenu");
-
-		ToolNode = GetNode<Node3D>("/root/Root/Tools/");
-		TreeTool = ToolNode.GetNode<TreeBrush>("TreeBrush");
-
-		actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
 
 		GizmoInstance.TransformBegin += HandleTransformBegin;
 		GizmoInstance.TransformEnd += HandleTransformEnd;

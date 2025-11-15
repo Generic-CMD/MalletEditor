@@ -165,7 +165,8 @@ public partial class MalletStartScreen : Control
 
 	private void OpenPreferences()
 	{
-
+		var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
+		AddChild(window);
 	}
 }
 

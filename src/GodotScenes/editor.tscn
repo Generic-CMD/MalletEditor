@@ -1,4 +1,4 @@
-[gd_scene load_steps=110 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=108 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -59,7 +59,6 @@
 [ext_resource type="Script" uid="uid://ckkamssji6je6" path="res://src/EditorScripts/ProjectExplorer.cs" id="50_xtkw1"]
 [ext_resource type="Texture2D" uid="uid://b608cpjump55c" path="res://icons/circleback_icon.svg" id="51_gnk7o"]
 [ext_resource type="Script" uid="uid://bdwgla1bfpvhn" path="res://src/Classes/PropertyMenu/PropertyMenu.cs" id="51_w0fic"]
-[ext_resource type="Script" uid="uid://c13r35dtt8xey" path="res://src/UIScripts/EditorSettingsControl.cs" id="52_aqobj"]
 [ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="53_0dm8w"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="53_f3goy"]
 [ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://src/EditorMaterials/WorldGrid.gdshader" id="54_6tb6t"]
@@ -197,9 +196,6 @@ corner_radius_bottom_left = 5
 [sub_resource type="Theme" id="Theme_6yoe3"]
 LineEdit/colors/caret_color = Color(0.95, 0.95, 0.95, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2p7y"]
-bg_color = Color(0.164706, 0.164706, 0.164706, 1)
-
 [sub_resource type="SphereMesh" id="SphereMesh_4s0cy"]
 radius = 0.75
 height = 1.5
@@ -242,7 +238,7 @@ volumetric_fog_density = 0.0
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
 
-[node name="Root" type="Node3D"]
+[node name="editor" type="Node3D"]
 script = ExtResource("1_t3iq8")
 metadata/_edit_horizontal_guides_ = [-229.0]
 
@@ -309,7 +305,7 @@ item_3/text = "Editor Preferences"
 item_3/icon = ExtResource("9_xtkw1")
 item_3/id = 3
 script = ExtResource("10_gnk7o")
-settingsContainer = NodePath("../../../../../../EditorSettings/SettingsContainer")
+settingsContainer = NodePath("")
 stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 
 [node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar"]
@@ -363,7 +359,7 @@ clip_contents = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
-[node name="Scene" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer" node_paths=PackedStringArray("AssetManagerUI")]
+[node name="Scene" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer" node_paths=PackedStringArray("EditorScene", "AssetScene", "GridFilter", "AssetManagerUI")]
 clip_contents = true
 custom_minimum_size = Vector2(162, 0)
 layout_mode = 2
@@ -379,6 +375,9 @@ popup/item_1/text = " Asset Editor"
 popup/item_1/icon = ExtResource("16_8fjbt")
 popup/item_1/id = 1
 script = ExtResource("17_ahj02")
+EditorScene = NodePath("../../../../../EditorRoot")
+AssetScene = NodePath("../../../../../AssetEditorRoot")
+GridFilter = NodePath("../../../../../EditorCamera/CameraCenter/Camera3D/GridView")
 AssetManagerUI = NodePath("../../../ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer")
 
 [node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/EditorBar/HFlowContainer"]
@@ -464,7 +463,7 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Transform" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/CenterContainer"]
+[node name="Transform" type="OptionButton" parent="MainEditorUI/RootLayout/EditorBar/CenterContainer" node_paths=PackedStringArray("gizmo")]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme = SubResource("Theme_kxsle")
@@ -480,6 +479,7 @@ popup/item_1/text = "Local"
 popup/item_1/icon = ExtResource("34_camm7")
 popup/item_1/id = 1
 script = ExtResource("35_sdxfw")
+gizmo = NodePath("../../../../../Gizmo3D")
 
 [node name="ViewportLayout" type="HBoxContainer" parent="MainEditorUI/RootLayout"]
 layout_mode = 2
@@ -495,7 +495,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen"]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen" node_paths=PackedStringArray("move", "rotate", "scale", "pen", "tree", "array", "gizmo", "TreeTool")]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -503,6 +503,14 @@ size_flags_vertical = 4
 mouse_filter = 0
 alignment = 1
 script = ExtResource("36_nenav")
+move = NodePath("move")
+rotate = NodePath("rotate")
+scale = NodePath("scale")
+pen = NodePath("pen")
+tree = NodePath("tree")
+array = NodePath("array")
+gizmo = NodePath("../../../../../../Gizmo3D")
+TreeTool = NodePath("../../../../../../Tools/TreeBrush")
 
 [node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(50, 50)
@@ -1007,89 +1015,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gpw3a")
 text = "1"
 alignment = 2
 
-[node name="EditorSettings" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="SettingsContainer" type="PanelContainer" parent="EditorSettings"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-
-[node name="settingspanel" type="PanelContainer" parent="EditorSettings/SettingsContainer"]
-custom_minimum_size = Vector2(750, 800)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_b2p7y")
-script = ExtResource("52_aqobj")
-
-[node name="settings" type="VBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel"]
-custom_minimum_size = Vector2(750, 800)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-alignment = 1
-
-[node name="CamSens" type="HBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel/settings"]
-custom_minimum_size = Vector2(30, 40)
-layout_mode = 2
-theme_override_constants/separation = 22
-alignment = 1
-
-[node name="Label" type="Label" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
-layout_mode = 2
-text = "Camera Sensitivity X"
-
-[node name="X" type="LineEdit" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
-layout_mode = 2
-text = "1"
-alignment = 1
-
-[node name="VSeparator" type="VSeparator" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
-layout_mode = 2
-
-[node name="Label2" type="Label" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
-layout_mode = 2
-text = "Camera Sensitivity Y"
-
-[node name="Y" type="LineEdit" parent="EditorSettings/SettingsContainer/settingspanel/settings/CamSens"]
-layout_mode = 2
-text = "1"
-alignment = 1
-
-[node name="menucontrols" type="HBoxContainer" parent="EditorSettings/SettingsContainer/settingspanel"]
-custom_minimum_size = Vector2(750, 50)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="save" type="Button" parent="EditorSettings/SettingsContainer/settingspanel/menucontrols"]
-custom_minimum_size = Vector2(90, 40)
-layout_mode = 2
-size_flags_vertical = 4
-text = "Save & Exit"
-
-[node name="discard" type="Button" parent="EditorSettings/SettingsContainer/settingspanel/menucontrols"]
-custom_minimum_size = Vector2(90, 40)
-layout_mode = 2
-size_flags_vertical = 4
-text = "Discard & Exit"
-
-[node name="header" type="Label" parent="EditorSettings/SettingsContainer/settingspanel"]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-size_flags_vertical = 0
-text = "Editor Preferences"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="EditorCamera" type="Node3D" parent="."]
 
 [node name="TargetPointer" type="MeshInstance3D" parent="EditorCamera"]
@@ -1099,11 +1024,16 @@ surface_material_override/0 = SubResource("StandardMaterial3D_1ys5w")
 
 [node name="CameraCenter" type="Node3D" parent="EditorCamera"]
 
-[node name="Camera3D" type="Camera3D" parent="EditorCamera/CameraCenter" node_paths=PackedStringArray("PropertyMenu")]
+[node name="Camera3D" type="Camera3D" parent="EditorCamera/CameraCenter" node_paths=PackedStringArray("PropertyMenu", "targetSphere", "actionManager", "GizmoInstance", "ToolNode", "TreeTool")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
 far = 35000.0
 script = ExtResource("53_f3goy")
 PropertyMenu = NodePath("../../../MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/PropertyContainer/VBoxContainer/PropertyMenu")
+targetSphere = NodePath("../../TargetPointer")
+actionManager = NodePath("../../../ActionManager")
+GizmoInstance = NodePath("../../../Gizmo3D")
+ToolNode = NodePath("../../../Tools")
+TreeTool = NodePath("../../../Tools/TreeBrush")
 
 [node name="GridView" type="MeshInstance3D" parent="EditorCamera/CameraCenter/Camera3D"]
 transform = Transform3D(5, 0, 0, 0, 5, 1.49012e-07, 0, -1.49012e-07, 5, 0, 0, -0.324615)

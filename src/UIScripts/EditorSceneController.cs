@@ -4,9 +4,9 @@ using Mallet.src.Singletons;
 //TODO: Rename
 public partial class EditorSceneController : OptionButton
 {
-    private Node3D EditorScene;
-    private Node3D AssetScene;
-    private MeshInstance3D GridFilter;
+    [Export] private Node3D EditorScene;
+    [Export] private Node3D AssetScene;
+    [Export] private MeshInstance3D GridFilter;
     private Godot.Environment WorldEnvironment;
     private Camera3D EditorCamera;
 	[Export]
@@ -20,10 +20,7 @@ public partial class EditorSceneController : OptionButton
     public override void _Ready()
     {
         EditorCamera = GetViewport().GetCamera3D();
-        GridFilter = EditorCamera.GetNode<MeshInstance3D>("GridView");
         WorldEnvironment = GetViewport().GetWorld3D().Environment;
-        EditorScene = GetNode<Node3D>("/root/Root/EditorRoot");
-        AssetScene = GetNode<Node3D>("/root/Root/AssetEditorRoot");
 		AssetManagerUI = AssetManagerUI ?? throw new MissingNodeReferenceException("Asset manager ui");
 		ItemSelected += NewStateSelected;
 

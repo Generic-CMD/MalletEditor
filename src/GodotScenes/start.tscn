@@ -64,7 +64,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
 size = Vector2(20000, 20000)
 
-[node name="Root" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "PreferencesPanel", "ProjectPopulator")]
+[node name="start" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "PreferencesPanel", "ProjectPopulator")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
