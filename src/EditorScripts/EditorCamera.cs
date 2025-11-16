@@ -6,6 +6,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Singletons;
 using GodotCollections = Godot.Collections;
@@ -45,10 +46,16 @@ public partial class EditorCamera : Camera3D
 	[Export] Gizmo3D GizmoInstance;
 
 	private float Zoom;
+	private float ZoomSpeed;
+	private float HorizontalSensitivity;
+	private float VerticalSensitivity;
+	private bool HorizontalInvert;
+	private bool VerticalInvert;
+
 	[Export] Node3D ToolNode;
 	[Export] TreeBrush TreeTool;
-	Node3D cameraOrbit;
-	Node3D cameraMain;
+	[Export] Node3D cameraOrbit;
+	[Export] Node3D cameraMain;
 	
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
@@ -56,22 +63,22 @@ public partial class EditorCamera : Camera3D
 	public override void _UnhandledInput(InputEvent @event)
 	{
 
-		float zoomSpeed = 9.0f * (Zoom / 80);
+		float zoomSpeed = ZoomSpeed * (Zoom / 80);
 		if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
 		{
 			switch (mouseEvent.ButtonIndex)
 			{
 				case MouseButton.WheelUp:
-					targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
 					Position += new Vector3(0, 0, -zoomSpeed);
 					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
 					Zoom = Position.Z;
+					targetSphere.Scale = new Vector3(Zoom / 50, Zoom / 50, Zoom / 50);
 					break;
 				case MouseButton.WheelDown:
-					targetSphere.Scale = new Vector3(zoomSpeed / 10, zoomSpeed / 10, zoomSpeed / 10);
 					Position += new Vector3(0, 0, zoomSpeed);
 					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
 					Zoom = Position.Z;
+					targetSphere.Scale = new Vector3(Zoom / 50, Zoom / 50, Zoom / 50);
 					break;
 			}
 		}
@@ -89,14 +96,12 @@ public partial class EditorCamera : Camera3D
 				cameraMain.Position = (Vector3)raycastPrint["position"];
 			}
 		}
-
 		if (Input.IsActionJustPressed("delete"))
 		{
 			if (SelectedObjects.Count == 0)
 			{
 				return;
 			}
-			ActionManager actionManager = GetNode<ActionManager>("/root/Root/ActionManager");
 			var DeletedList = new List<Node3D>();
 			foreach (var obj in SelectedObjects.ToList())
 			{
@@ -118,7 +123,7 @@ public partial class EditorCamera : Camera3D
 
 		bool GroupSelect = Input.IsActionPressed("group_select", true);
 		bool SingleSelect = Input.IsActionJustPressed("mouse_left",true);
-		
+
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
@@ -137,9 +142,21 @@ public partial class EditorCamera : Camera3D
 			}
 
 			var collider = (Node3D)rayCast["collider"];
+			GD.Print(collider.Name);
 			var StormworksObject = collider.GetParent<Node3D>();
+			if (StormworksObject.Visible == false)
+			{
+				if (StormworksObject.GetParent() is ISelectable)
+				{
+					StormworksObject = StormworksObject.GetParent<Node3D>();
+				}
+			}
 
-			if (StormworksObject is ISelectable SelectableObject)
+			if (StormworksObject.GetParent() is not StormworksTile)
+			{
+				return;
+			}
+		 	if (StormworksObject is ISelectable SelectableObject)
 			{
 				//TODO: We are keeping track of the selected objects
 				//over 3 classes, we should probably unify these into one
@@ -161,9 +178,13 @@ public partial class EditorCamera : Camera3D
 				{
 					if (GroupSelect)
 					{
-						//    PropertyMenu.Deselect();
+						PropertyMenu.Deselect();
 						GizmoInstance.Deselect(StormworksObject);
 						SelectedObjects.Remove(StormworksObject);
+					}
+					else
+					{
+						DeselectAllObjects();
 					}
 				}
 			}
@@ -180,15 +201,22 @@ public partial class EditorCamera : Camera3D
 		}
 		SelectedObjects.RemoveAll(x => x != null);
 	}
-
+	private void LoadPreferences()
+	{
+		var json = MalletConfigJSONManager.DeserializeJSON();
+		HorizontalSensitivity = (float)json.HorizontalSensitivity;
+		VerticalSensitivity = (float)json.VerticalSensitivity;
+		HorizontalInvert = (bool)json.HorizontalInvert;
+		VerticalInvert = (bool)json.VerticalInvert;
+		ZoomSpeed = (float)json.CameraZoom;
+	}
 	public override void _Ready()
 	{
-		cameraOrbit = GetParent<Node3D>();
-		cameraMain = cameraOrbit.GetParent<Node3D>();
+		LoadPreferences();
+		EditorPreferences.PreferencesChanged += (object sender) => LoadPreferences();
 
 		SelectedObjects = new List<Node3D>();
-		
-		Zoom = EditorState.Zoom;
+
 		targetSphere = (MeshInstance3D)cameraMain.GetNode("TargetPointer");
 
 		PropertyMenu = PropertyMenu ?? throw new MissingNodeReferenceException("PropertyMenu");
@@ -208,11 +236,6 @@ public partial class EditorCamera : Camera3D
 		partialTransform.CaptureEndingTransforms(SelectedObjects);
 		actionManager.Add(partialTransform);
 	}
-
-	private void OrbitCameraMode()
-	{
-	}
-
 	public override void _Process(double delta)
 	{
 		UpdateCamera(delta);
@@ -221,9 +244,19 @@ public partial class EditorCamera : Camera3D
 	{
 		if (@event is InputEventMouseMotion mouseEvent && Input.IsActionPressed("camera_pan"))
 		{
+			int hInvert = 1;
+			int vInvert = 1;
+			if (HorizontalInvert)
+			{
+				hInvert = -1;
+			}
+			if (VerticalInvert)
+			{
+				vInvert = -1;
+			}
 			var mouseDelta = mouseEvent.ScreenRelative;
-			var CameraSpeedX = 0.01f * EditorPreferences.CameraXSens;
-			var CameraSpeedY = 0.009f * EditorPreferences.CameraYSens;
+			var CameraSpeedX = 0.01f * HorizontalSensitivity/15 * hInvert;
+			var CameraSpeedY = 0.01f * VerticalSensitivity/15 * vInvert;
 			var rot_x = mouseDelta.X;
 			var rot_y = mouseDelta.Y;
 
@@ -274,70 +307,4 @@ public partial class EditorCamera : Camera3D
 
 		return raycastResult;
 	}
-
-
-
-
-	//private void FlyCameraMode()
-	//{
-	//    var direction = Vector3.Zero;
-	//    var targetVelocity = Vector3.Zero;
-	//    const int SPEED = 5;
-	//    const float CameraSpeed = 5.0f;
-	//    const float rayLength = 1000;
-	//    var lookCast = Vector3.Zero;
-	//    var mousePos = GetViewport().GetMousePosition();
-	//    if (Input.IsActionPressed("camera_right")) //Move Right
-	//    {
-	//        direction.X += 1.0f;
-	//        //	GD.Print("Camera Right");
-	//    }
-	//    if (Input.IsActionPressed("camera_left")) //Move Left
-	//    {
-	//        direction.X -= 1.0f;
-	//        //	GD.Print("Camera Left");
-	//    }
-	//    if (Input.IsActionPressed("camera_forward")) //Move Forward
-	//    {
-	//        direction.Z -= 1.0f;
-	//        //	GD.Print("Camera Forward");
-	//    }
-	//    if (Input.IsActionPressed("camera_back")) //Move Back
-	//    {
-	//        direction.Z += 1.0f;
-	//        //	GD.Print("Camera Back");
-	//    }
-	//    if (Input.IsActionPressed("camera_pan")) //Pan Camera
-	//    {
-	//        mousePos = GetViewport().GetMousePosition();
-	//        var from = ProjectRayOrigin(mousePos);
-	//        var to = from + ProjectRayNormal(mousePos) * rayLength;
-
-	//        lookCast = to;
-
-	//        var T = GlobalTransform.LookingAt(to, Vector3.Up);
-	//        var targetEuler = T.Basis.GetEuler();
-	//        var tempRotation = Vector3.Zero;
-	//        tempRotation.Y = (float)Mathf.LerpAngle(Rotation.Y, targetEuler.Y, delta * CameraSpeed);
-	//        tempRotation.X = (float)Mathf.LerpAngle(Rotation.X, targetEuler.X, delta * CameraSpeed);
-	//        tempRotation.Z = (float)Mathf.LerpAngle(Rotation.Z, targetEuler.Z, delta * CameraSpeed);
-
-	//        Rotation = tempRotation;
-	//    }
-
-
-	//    if (direction != Vector3.Zero)
-	//    {
-	//        direction = direction.Normalized();
-	//    }
-
-	//    direction = Basis * direction;
-
-	//    targetVelocity.X = direction.X * SPEED;
-	//    targetVelocity.Y = direction.Y * SPEED;
-	//    targetVelocity.Z = direction.Z * SPEED;
-
-	//    Position += targetVelocity;
-
-	//}
 }

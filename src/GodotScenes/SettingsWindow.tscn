@@ -38,7 +38,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Window" type="Window"]
+[node name="Window" type="Window" node_paths=PackedStringArray("Save")]
 title = "Mallet Settings"
 initial_position = 2
 size = Vector2i(960, 540)
@@ -46,6 +46,7 @@ transient = true
 exclusive = true
 unresizable = true
 script = ExtResource("1_d6wpi")
+Save = NodePath("VBoxContainer/PanelContainer2/HBoxContainer/save")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 offset_right = 960.0
@@ -61,10 +62,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_u6ddm")
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer/PanelContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2d67o")
-current_tab = 2
+current_tab = 0
 
 [node name="Directory" type="TabBar" parent="VBoxContainer/PanelContainer/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -257,6 +257,7 @@ theme_override_constants/separation = 50
 theme_override_styles/separator = SubResource("StyleBoxEmpty_at3dm")
 
 [node name="Editor" type="TabBar" parent="VBoxContainer/PanelContainer/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 

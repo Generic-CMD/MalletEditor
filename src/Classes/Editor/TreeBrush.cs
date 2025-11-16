@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using Mallet.src.Abstract;
 
+
 namespace Mallet.src.Classes.Editor
 {
 
@@ -18,82 +19,36 @@ namespace Mallet.src.Classes.Editor
         private Random Random;
         public TreeToolState ModeSelected;
 
-        private Control TreeUI; 
         public float BrushRadius { get; set; } = 1f;
         public float TreeDensity { get; set; } = 12f;
         public float TreeMinimumSize { get; set; } = 0.8f;
         public float TreeMaximumSize { get; set; } = 1.3f;
         public float BrushStrength { get; set; } = 1f;
         public MeshInstance3D BrushObject {  get; set; }
+		private Window ConfigWindow { get; set; }
         public MultiMeshInstance3D TargetTrees { get; set; }
         private int attempts = 0;
 
         public void FetchToolMenu()
         {
-            var root = GetNode("/root/Root/ToolContainer/TreeConfig/");
-            GD.Print(root);
-            TreeUI = (Control)root;
-            var settings = root.GetNode("settings");
+			var window = GD.Load<PackedScene>("res://src/GodotScenes/ToolWindows/Tree.tscn").Instantiate();
+			AddChild(window);
+			TreeConfig config = window as TreeConfig;
 
-            Button add = settings.GetNode<Button>("buttons/add");
-            add.Toggled += AddToggle;
+			config.BrushSize.TextSubmitted += (string text) => BrushRadius = text.ToFloat();
+			config.Strength.TextSubmitted += (string text) => BrushStrength = text.ToFloat();
+			config.Density.TextSubmitted += (string text) => TreeDensity = text.ToFloat();
+			config.MinHeight.TextSubmitted += (string text) => TreeMinimumSize = text.ToFloat();
+			config.MaxHeight.TextSubmitted += (string text) => TreeMaximumSize = text.ToFloat();
 
-            Button erase = settings.GetNode<Button>("buttons/erase");
-            erase.Toggled += EraseToggle;
-       
-            LineEdit strength = settings.GetNode<LineEdit>("strength/Edit");
-            strength.TextSubmitted += StrengthChanged;
-
-            LineEdit density = settings.GetNode<LineEdit>("density/Edit");
-            density.TextSubmitted += DensityChanged;
-
-            LineEdit min = settings.GetNode<LineEdit>("min/Edit");
-            min.TextSubmitted += MinChanged;
-
-            LineEdit max = settings.GetNode<LineEdit>("max/Edit");
-            max.TextSubmitted += MaxChanged;
-
-            LineEdit size = settings.GetNode<LineEdit>("size/Edit");
-            size.TextSubmitted += SizeChanged;
-        }
+			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
+			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
+		}
         public override void _Ready()
         {
             Random = new Random();
-            FetchToolMenu();
         }
 
-
-        #region ToolMenuActions
-        private void StrengthChanged(string newText)
-        {
-            BrushStrength = float.Parse(newText);
-        }
-        private void MinChanged(string newText)
-        {
-            TreeMinimumSize = float.Parse(newText);
-        }
-        private void MaxChanged(string newText)
-        {
-            TreeMaximumSize = float.Parse(newText);
-        }
-        private void DensityChanged(string newText)
-        {
-            TreeDensity = float.Parse(newText);
-        }
-        private void EraseToggle(bool toggledOn)
-        {
-            if (toggledOn)
-            {
-                ModeSelected = TreeToolState.Erase;
-            }
-        }
-        private void AddToggle(bool toggledOn)
-        {
-            if (toggledOn)
-            {
-                ModeSelected = TreeToolState.Add;
-            }
-        }
         private void SizeChanged(string newText)
         {
             BrushRadius = float.Parse(newText);
@@ -101,7 +56,6 @@ namespace Mallet.src.Classes.Editor
             BrushMesh.BottomRadius = BrushRadius;   
             BrushMesh.TopRadius = BrushRadius;
         }
-        #endregion
         public void MoveBrushArea()
         {
             var camera = GetViewport().GetCamera3D() as EditorCamera;
@@ -148,16 +102,18 @@ namespace Mallet.src.Classes.Editor
             AddChild(MeshInstance);
             return MeshInstance;
         }
-        public override void _Process(double delta)
+		public override void _Input(InputEvent @event)
         {
-            if (ToolIsActive)
-            {
-                MoveBrushArea();
-            }
+			if (@event is InputEventMouseMotion)
+			{
+				if (ToolIsActive)
+				{
+					MoveBrushArea();
+				}
+			}
         }
         public void CloseToolMenu()
         {
-            TreeUI.Visible = false;
             DestroyBrushArea();
             ToolIsActive = false;
         }
@@ -168,7 +124,6 @@ namespace Mallet.src.Classes.Editor
         }
         public void ToolActive()
         {
-            TreeUI.Visible = true;
             ToolIsActive = true;
             if (TargetTrees == null)
             {

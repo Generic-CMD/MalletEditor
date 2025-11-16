@@ -10,7 +10,12 @@ namespace Mallet.src.Singletons
     {
         public static string StormworksSteamDirectory { get; set; }
         public static string StormworksAppDataDirectory { get; set; }
-        public static float CameraXSens { get; set; } = 1;
-        public static float CameraYSens { get; set; } = 1;
+
+		public static event Action<object> PreferencesChanged;
+
+		public static void NotifyPreferencesChanged(object sender)
+		{
+			PreferencesChanged.Invoke(sender);
+		}
     }
 }

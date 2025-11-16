@@ -55,9 +55,9 @@ namespace Mallet.src.Classes.Editor
             {
                 SWAppDataDirectory = "",
                 SWSteamDirectory = "",
-				HorizontalSensitivity = 1,
-				VerticalSensitivity = 1,
-				CameraZoom = 1,
+				HorizontalSensitivity = 15,
+				VerticalSensitivity = 15,
+				CameraZoom = 10,
 				HorizontalInvert = false,
 				VerticalInvert = false
             };
