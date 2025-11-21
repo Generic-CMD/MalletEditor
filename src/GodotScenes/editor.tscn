@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=103 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -137,11 +137,11 @@ corner_radius_top_right = 15
 bg_color = Color(0.25098, 0.25098, 0.25098, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnk7o"]
-bg_color = Color(0.0618858, 0.273068, 0.3542, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnk7o"]
 
@@ -162,6 +162,13 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dm8w"]
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yoe3"]
 bg_color = Color(0.164706, 0.164706, 0.164706, 1)
@@ -744,6 +751,7 @@ alignment = 1
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_0dm8w")
 text = "New Asset"
 icon = ExtResource("48_jpycn")
 
@@ -751,6 +759,7 @@ icon = ExtResource("48_jpycn")
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_0dm8w")
 text = "Import Asset from Project"
 icon = ExtResource("49_761g1")
 

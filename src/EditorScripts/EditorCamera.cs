@@ -64,9 +64,10 @@ public partial class EditorCamera : Camera3D
 	{
 
 		float zoomSpeed = ZoomSpeed * (Zoom / 80);
-		if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
+		#region camera movement and panning
+		if (@event is InputEventMouseButton mousePress && mousePress.Pressed)
 		{
-			switch (mouseEvent.ButtonIndex)
+			switch (mousePress.ButtonIndex)
 			{
 				case MouseButton.WheelUp:
 					Position += new Vector3(0, 0, -zoomSpeed);
@@ -77,11 +78,30 @@ public partial class EditorCamera : Camera3D
 				case MouseButton.WheelDown:
 					Position += new Vector3(0, 0, zoomSpeed);
 					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
-					Zoom = Position.Z;
-					targetSphere.Scale = new Vector3(Zoom / 50, Zoom / 50, Zoom / 50);
 					break;
 			}
 		}
+
+		if (@event is InputEventMouseMotion mouseEvent && Input.IsActionPressed("camera_pan"))
+		{
+			int hInvert = 1;
+			int vInvert = 1;
+			if (HorizontalInvert) hInvert = -1;
+			if (VerticalInvert) vInvert = -1;
+			var mouseDelta = mouseEvent.ScreenRelative;
+			var CameraSpeedX = 0.01f * HorizontalSensitivity / 15 * hInvert;
+			var CameraSpeedY = 0.01f * VerticalSensitivity / 15 * vInvert;
+			var rot_x = mouseDelta.X;
+			var rot_y = mouseDelta.Y;
+
+			float cameraMainRotX = cameraMain.Rotation.X;
+			float cameraOrbitRotY = cameraOrbit.Rotation.Y;
+
+			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x, CameraSpeedX));
+			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, CameraSpeedY));
+		}
+		
+
 		if (Input.IsActionJustPressed("center_camera"))
 		{
 			cameraMain.Position = GizmoInstance.Position;
@@ -96,6 +116,10 @@ public partial class EditorCamera : Camera3D
 				cameraMain.Position = (Vector3)raycastPrint["position"];
 			}
 		}
+
+
+		#endregion
+		#region Selecting & Deleting objects
 		if (Input.IsActionJustPressed("delete"))
 		{
 			if (SelectedObjects.Count == 0)
@@ -190,6 +214,8 @@ public partial class EditorCamera : Camera3D
 			}
 
 		}
+
+		#endregion
 	}
 
 	private void DeselectAllObjects()
@@ -240,39 +266,12 @@ public partial class EditorCamera : Camera3D
 	{
 		UpdateCamera(delta);
 	}
-	public override void _Input(InputEvent @event)
-	{
-		if (@event is InputEventMouseMotion mouseEvent && Input.IsActionPressed("camera_pan"))
-		{
-			int hInvert = 1;
-			int vInvert = 1;
-			if (HorizontalInvert)
-			{
-				hInvert = -1;
-			}
-			if (VerticalInvert)
-			{
-				vInvert = -1;
-			}
-			var mouseDelta = mouseEvent.ScreenRelative;
-			var CameraSpeedX = 0.01f * HorizontalSensitivity/15 * hInvert;
-			var CameraSpeedY = 0.01f * VerticalSensitivity/15 * vInvert;
-			var rot_x = mouseDelta.X;
-			var rot_y = mouseDelta.Y;
-
-			float cameraMainRotX = cameraMain.Rotation.X;
-			float cameraOrbitRotY = cameraOrbit.Rotation.Y;
-
-			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x,  CameraSpeedX));
-			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, CameraSpeedY));
-		}
-	}
 
 	private void UpdateCamera(double delta)
 	{
 		var fDelta = (float)delta;
 
-		if (Input.IsActionPressed("mouse_right") && Time.GetTicksMsec() > HoldDownCameraMoveStartTime + HoldDownCameraMoveDelay)
+		if (Input.IsActionPressed("mouse_right") && Time.GetTicksMsec() > HoldDownCameraMoveStartTime + HoldDownCameraMoveDelay) 
 		{
 			// When the move action is held down, move the camera continuously.
 

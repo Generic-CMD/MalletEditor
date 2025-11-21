@@ -262,6 +262,7 @@ layout_mode = 2
 metadata/_tab_index = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/PanelContainer/TabContainer/Editor" node_paths=PackedStringArray("CullingDistance", "TreeQuality", "TreeModel", "Save")]
+layout_mode = 0
 offset_right = 960.0
 offset_bottom = 510.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_u6ddm")

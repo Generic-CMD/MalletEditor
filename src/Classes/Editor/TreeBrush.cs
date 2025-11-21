@@ -1,6 +1,6 @@
-    using Godot;
 using System;
 using System.Collections.Generic;
+    using Godot;
 using Mallet.src.Abstract;
 
 
@@ -9,30 +9,40 @@ namespace Mallet.src.Classes.Editor
 
     [GlobalClass]
     public partial class TreeBrush : Node3D, IEditorTool
-    {
+    {		
         public enum TreeToolState
         {
             Add,
             Erase,
             None
         }
-        private Random Random;
         public TreeToolState ModeSelected;
-
         public float BrushRadius { get; set; } = 1f;
         public float TreeDensity { get; set; } = 12f;
         public float TreeMinimumSize { get; set; } = 0.8f;
         public float TreeMaximumSize { get; set; } = 1.3f;
         public float BrushStrength { get; set; } = 1f;
-        public MeshInstance3D BrushObject {  get; set; }
+
+		public bool Active { get; set; }
+
+		public Window ToolWindow { get; private set; }
+		public MeshInstance3D BrushObject {get; set; }
 		private Window ConfigWindow { get; set; }
         public MultiMeshInstance3D TargetTrees { get; set; }
         private int attempts = 0;
 
-        public void FetchToolMenu()
+		public override void _Ready()
+		{
+			BrushObject = CreateBrushArea();
+		}   
+
+        public void FetchToolWindow()
         {
 			var window = GD.Load<PackedScene>("res://src/GodotScenes/ToolWindows/Tree.tscn").Instantiate();
-			AddChild(window);
+			ToolWindow = window as Window;
+			var root = GetTree().Root;
+			root.AddChild(window);
+
 			TreeConfig config = window as TreeConfig;
 
 			config.BrushSize.TextSubmitted += (string text) => BrushRadius = text.ToFloat();
@@ -44,44 +54,47 @@ namespace Mallet.src.Classes.Editor
 			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
 			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
 		}
-        public override void _Ready()
-        {
-            Random = new Random();
-        }
 
-        private void SizeChanged(string newText)
-        {
-            BrushRadius = float.Parse(newText);
-            CylinderMesh BrushMesh = BrushObject.Mesh as CylinderMesh;
-            BrushMesh.BottomRadius = BrushRadius;   
-            BrushMesh.TopRadius = BrushRadius;
-        }
+		public void CloseToolWindow()
+		{
+			var root = GetTree().Root;
+			root.RemoveChild(ToolWindow);
+			ToolWindow.QueueFree();
+		}
+		public override void _UnhandledInput(InputEvent @event)
+		{
+			var brush = BrushObject.Mesh as CylinderMesh;
+			brush.BottomRadius = BrushRadius;
+			brush.TopRadius = BrushRadius;
+			if (@event is not InputEventMouseMotion)
+			{
+				return;
+			}
+			else
+			{
+				MoveBrushArea();
+			} 
+			
+
+			if (@event.IsActionPressed("mouse_left"))
+			{
+				if (Active)
+				{
+					ToolActive();
+				}
+			}
+		}
         public void MoveBrushArea()
         {
             var camera = GetViewport().GetCamera3D() as EditorCamera;
             var raycast = camera.MouseRay();
-            if (raycast.Count == 0)
-            {
-                return;
-            }
+            if (raycast.Count == 0) return;
             BrushObject.Position = (Vector3)raycast["position"];
             Node3D Collider = (Node3D)raycast["collider"];
-            var IntermediateTreeObject = Collider.GetParent().GetParent()?.GetNode<MultiMeshInstance3D>("TileTrees") ?? null;
+			var IntermediateTreeObject = Collider.GetParent().GetParent().GetNodeOrNull<MultiMeshInstance3D>("TileTrees"); //HACK: once the static to extract the closest tile to the cursor is done (generic) there will be a much cleaner way to find the multimesh.
             if (IntermediateTreeObject != null)
             {
                 TargetTrees = IntermediateTreeObject;
-            }
-        }
-        public bool ToolIsActive = false;
-        public override void _UnhandledInput(InputEvent @event)
-        {
-            if (Input.IsActionPressed("mouse_left"))
-            {
-                if (ToolIsActive)
-                {
-                    ToolActive();
-                }
-
             }
         }
         public MeshInstance3D CreateBrushArea()
@@ -102,49 +115,41 @@ namespace Mallet.src.Classes.Editor
             AddChild(MeshInstance);
             return MeshInstance;
         }
-		public override void _Input(InputEvent @event)
+
+		public void SelectTool()
+		{
+			Active = true;
+			BrushObject.Visible = true;
+			FetchToolWindow();
+		}
+
+		public void DeselectTool()
+		{
+			Active = false;
+			BrushObject.Visible = false;
+			CloseToolWindow();
+		}
+        public void UseTool()
         {
-			if (@event is InputEventMouseMotion)
-			{
-				if (ToolIsActive)
-				{
-					MoveBrushArea();
-				}
-			}
-        }
-        public void CloseToolMenu()
-        {
-            DestroyBrushArea();
-            ToolIsActive = false;
-        }
-        public void DestroyBrushArea()
-        {
-            BrushObject.QueueFree();
-            BrushObject = null; 
-        }
-        public void ToolActive()
-        {
-            ToolIsActive = true;
             if (TargetTrees == null)
             {
-                return;
+                return; //TODO: maybe a window
             }
+
             switch (ModeSelected)
             {
                 case TreeToolState.Erase:
                     EraseTrees();
                     return;
                 case TreeToolState.Add:
-                    for (int i = 0; i <= BrushStrength; i++)
-                    {
-                        AddTrees();
-                    }
+                    AddTrees();
                     return;
             }
         }
         public void AddTrees()
         {
-            MultiMesh TargetMesh = TargetTrees.Multimesh;
+			var Random = new Random();
+			MultiMesh TargetMesh = TargetTrees.Multimesh;
             Vector3 BrushFlattenedTransform = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
             List<Vector3> CollidingTransforms = new List<Vector3>();
             Dictionary<int, Transform3D> OldTrees = new Dictionary<int, Transform3D>();
@@ -173,7 +178,7 @@ namespace Mallet.src.Classes.Editor
             }
     
             RedoPointGeneration:
-                Vector3 RandomPoint = RandomPointInRadius3D(BrushRadius);
+                Vector3 RandomPoint = RandomPointInRadius(BrushRadius);
                 Vector3 FlattenedRandomPoint = new Vector3(RandomPoint.X,0, RandomPoint.Z);
 
                 foreach (Vector3 FlattenedInstance in CollidingTransforms)
@@ -211,7 +216,7 @@ namespace Mallet.src.Classes.Editor
         public void EraseTrees()
         {
 
-            var ZERO_TRANSFORM = Transform3D.Identity.Scaled(Vector3.Zero);
+            var zero = Transform3D.Identity.Scaled(Vector3.Zero);
 
             MultiMesh TargetMesh = TargetTrees.Multimesh;
             for (int instance = 0; instance < TargetMesh.InstanceCount; instance++)
@@ -226,12 +231,12 @@ namespace Mallet.src.Classes.Editor
                 if (InstanceFlattenedTransform.DistanceTo(BrushFlattenedTransform) <= BrushRadius)
                 {
                     GD.Print("Brush Has Point");
-                    TargetMesh.SetInstanceTransform(instance, ZERO_TRANSFORM);
+                    TargetMesh.SetInstanceTransform(instance, zero);
                 }
             }
             TargetTrees.Multimesh = TargetMesh;
         }
-        private Vector3 RandomPointInRadius3D(float radius)
+        private Vector3 RandomPointInRadius(float radius)
         {
             float angle = (float)(GD.Randf() * Mathf.Tau);
             float distance = radius * Mathf.Sqrt(GD.Randf());
@@ -241,23 +246,22 @@ namespace Mallet.src.Classes.Editor
         {
             RayCast3D RayNode = new RayCast3D();
             AddChild(RayNode);
-            GD.Print("Added Raynode as Child");
-          
+
             RayNode.GlobalPosition = origin;
             RayNode.TargetPosition = new Vector3(0,-origin.Y-1000,0);
-            GD.Print($"Test Position Print {RayNode.GetCollisionPoint()}");
+
             RayNode.ForceRaycastUpdate();
             var point = RayNode.GetCollisionPoint();
+
             RemoveChild(RayNode);
             RayNode.QueueFree();
-            GD.Print($"Collision at point {point}");
+
             return point;
         }
         private int EstimatedMaxTrees()
         {
             var area = (float)(Math.PI * Math.Pow(BrushRadius,2));
             return (int)(area / Math.Pow(TreeDensity,2));
-            
         }
     }
 }

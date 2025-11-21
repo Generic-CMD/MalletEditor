@@ -64,7 +64,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
 size = Vector2(20000, 20000)
 
-[node name="start" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "PreferencesPanel", "ProjectPopulator")]
+[node name="start" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,7 +81,6 @@ NewProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxCont
 OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/repository")
 OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/preferences")
 ImportProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/importproject")
-PreferencesPanel = NodePath("")
 ProjectPopulator = NodePath("CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
