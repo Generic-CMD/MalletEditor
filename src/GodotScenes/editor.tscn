@@ -604,6 +604,7 @@ script = ExtResource("49_xvaqr")
 Panel = NodePath("../../Panel")
 
 [node name="Panel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/Left Half/ProjectWindow"]
+visible = false
 custom_minimum_size = Vector2(100, 300)
 layout_mode = 2
 size_flags_vertical = 3

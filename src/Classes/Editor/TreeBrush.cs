@@ -78,10 +78,8 @@ namespace Mallet.src.Classes.Editor
 
 			if (@event.IsActionPressed("mouse_left"))
 			{
-				if (Active)
-				{
-					ToolActive();
-				}
+				if (!Active) return;
+				UseTool();
 			}
 		}
         public void MoveBrushArea()
@@ -98,19 +96,20 @@ namespace Mallet.src.Classes.Editor
             }
         }
         public MeshInstance3D CreateBrushArea()
-        {
-            MeshInstance3D MeshInstance = new();
-            MeshInstance.MaterialOverride = GD.Load<Material>("res://StormworksMaterials/Wireframe.tres");
-            MeshInstance.Mesh = new CylinderMesh()
-            {
-                BottomRadius = BrushRadius,
-                TopRadius = BrushRadius,
-                Height = 100,
-                CapTop = false,
-                CapBottom = false,  
-                RadialSegments = 12,
-                Rings = 2
-            };
+		{
+			MeshInstance3D MeshInstance = new();
+			MeshInstance.Visible = false;
+
+			MeshInstance.MaterialOverride = GD.Load<Material>("res://StormworksMaterials/Wireframe.tres");
+			MeshInstance.Mesh = new CylinderMesh()
+			{
+				BottomRadius = BrushRadius,
+				TopRadius = BrushRadius,
+				Height = 100,
+				CapTop = false,
+				CapBottom = false,
+				RadialSegments = 12,
+			};
             BrushObject = MeshInstance;
             AddChild(MeshInstance);
             return MeshInstance;

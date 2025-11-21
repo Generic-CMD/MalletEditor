@@ -17,28 +17,29 @@ public partial class EditorToolBar : VFlowContainer
 	[Export] private Button array;
 	[Export] private Gizmo3D gizmo;
 	[Export] private TreeBrush TreeTool;
+
 	public Node3D CurrentTool;
 
 
     //private Button CurrentlySelectedButton; 
     public override void _Ready()
     {
+		move.Pressed += ToolChanged;
+		rotate.Pressed += ToolChanged;
+		scale.Pressed += ToolChanged;
+		pen.Pressed += ToolChanged;
+		tree.Pressed += ToolChanged;
+		array.Pressed += ToolChanged;
 
-        move.Pressed += ToolChanged;
-        rotate.Pressed += ToolChanged;
-        scale.Pressed += ToolChanged;
-        pen.Pressed += ToolChanged;
-        tree.Pressed += ToolChanged;
-        array.Pressed += ToolChanged;
 
-        move.Pressed += MoveSelected;
+		move.Pressed += MoveSelected;
         rotate.Pressed += RotateSelected;
         scale.Pressed += ScaleSelected;
         pen.Pressed += PenSelected;
         tree.Pressed += TreeSelected;
         array.Pressed += ArraySelected;
 
-        ProjectState.ArtificalSceneChanged +=  DisableEditorTools;
+		ProjectState.ArtificalSceneChanged +=  DisableEditorTools;
 
         gizmo.Mode = Gizmo3D.ToolMode.Move;
 
@@ -64,8 +65,9 @@ public partial class EditorToolBar : VFlowContainer
         {
             return;
         }
+
         var OldTool = CurrentTool as IEditorTool;
-        OldTool?.CloseToolMenu();
+        OldTool?.DeselectTool();
     }
     private void MoveSelected()
     {
@@ -99,8 +101,7 @@ public partial class EditorToolBar : VFlowContainer
 
         CurrentTool = TreeTool;
         EditorState.ActiveTool = Mallet.src.Enum.ToolType.Tree;
-        TreeTool.ToolActive();
-        TreeTool.CreateBrushArea();
+        TreeTool.SelectTool();
     }
 
     private void ArraySelected()
