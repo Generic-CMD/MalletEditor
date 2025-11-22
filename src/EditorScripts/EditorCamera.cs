@@ -60,24 +60,26 @@ public partial class EditorCamera : Camera3D
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
 
-	public override void _UnhandledInput(InputEvent @event)
+	public override void _Input(InputEvent @event)
 	{
-
-		float zoomSpeed = ZoomSpeed * (Zoom / 80);
+		GD.Print(ZoomSpeed);
 		#region camera movement and panning
-		if (@event is InputEventMouseButton mousePress && mousePress.Pressed)
+		if (@event is InputEventMouseButton mousePress)
 		{
+			var actualSpeed = ZoomSpeed * Zoom / 80;
 			switch (mousePress.ButtonIndex)
 			{
 				case MouseButton.WheelUp:
-					Position += new Vector3(0, 0, -zoomSpeed);
+					Position += new Vector3(0, 0, -actualSpeed);
 					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
 					Zoom = Position.Z;
 					targetSphere.Scale = new Vector3(Zoom / 50, Zoom / 50, Zoom / 50);
 					break;
 				case MouseButton.WheelDown:
-					Position += new Vector3(0, 0, zoomSpeed);
+					Position += new Vector3(0, 0, actualSpeed);
 					Position = new Vector3(0, 0, Mathf.Clamp(Position.Z, 1, 10000));
+					Zoom = Position.Z;
+					targetSphere.Scale = new Vector3(Zoom / 50, Zoom / 50, Zoom / 50);
 					break;
 			}
 		}

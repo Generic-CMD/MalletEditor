@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class TreeConfig : Window
+public partial class TreeConfig : PanelContainer
 {
 	[Export] public Button AddTrees;
 	[Export] public Button EraseTrees;

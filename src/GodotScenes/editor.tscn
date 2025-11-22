@@ -851,8 +851,9 @@ surface_material_override/0 = SubResource("ShaderMaterial_8k32p")
 
 [node name="Tools" type="Node3D" parent="."]
 
-[node name="TreeBrush" type="Node3D" parent="Tools"]
+[node name="TreeBrush" type="Node3D" parent="Tools" node_paths=PackedStringArray("RightScreen")]
 script = ExtResource("55_45l1p")
+RightScreen = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/Right Half")
 metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
 
 [node name="EditorRoot" type="Node3D" parent="."]

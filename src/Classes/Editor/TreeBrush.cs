@@ -22,10 +22,11 @@ namespace Mallet.src.Classes.Editor
         public float TreeMinimumSize { get; set; } = 0.8f;
         public float TreeMaximumSize { get; set; } = 1.3f;
         public float BrushStrength { get; set; } = 1f;
+		[Export] private PanelContainer RightScreen;
 
 		public bool Active { get; set; }
 
-		public Window ToolWindow { get; private set; }
+		public PanelContainer ToolWindow { get; private set; }
 		public MeshInstance3D BrushObject {get; set; }
 		private Window ConfigWindow { get; set; }
         public MultiMeshInstance3D TargetTrees { get; set; }
@@ -39,9 +40,8 @@ namespace Mallet.src.Classes.Editor
         public void FetchToolWindow()
         {
 			var window = GD.Load<PackedScene>("res://src/GodotScenes/ToolWindows/Tree.tscn").Instantiate();
-			ToolWindow = window as Window;
-			var root = GetTree().Root;
-			root.AddChild(window);
+			ToolWindow = window as PanelContainer;
+			RightScreen.AddChild(ToolWindow);
 
 			TreeConfig config = window as TreeConfig;
 
@@ -53,6 +53,7 @@ namespace Mallet.src.Classes.Editor
 
 			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
 			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
+
 		}
 
 		public void CloseToolWindow()
@@ -61,22 +62,20 @@ namespace Mallet.src.Classes.Editor
 			root.RemoveChild(ToolWindow);
 			ToolWindow.QueueFree();
 		}
-		public override void _UnhandledInput(InputEvent @event)
+		public override void _Process(double delta)
 		{
 			var brush = BrushObject.Mesh as CylinderMesh;
 			brush.BottomRadius = BrushRadius;
 			brush.TopRadius = BrushRadius;
-			if (@event is not InputEventMouseMotion)
-			{
-				return;
-			}
-			else
-			{
+		}
+		public override void _UnhandledInput(InputEvent @event)
+		{
+			if (@event is InputEventMouseMotion)
+			{ 
 				MoveBrushArea();
 			} 
-			
 
-			if (@event.IsActionPressed("mouse_left"))
+			if (@event.IsAction("mouse_left"))
 			{
 				if (!Active) return;
 				UseTool();
