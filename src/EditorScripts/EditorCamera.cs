@@ -62,7 +62,6 @@ public partial class EditorCamera : Camera3D
 
 	public override void _Input(InputEvent @event)
 	{
-		GD.Print(ZoomSpeed);
 		#region camera movement and panning
 		if (@event is InputEventMouseButton mousePress)
 		{

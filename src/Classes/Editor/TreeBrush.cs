@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
-    using Godot;
+using System.DirectoryServices;
+using System.Net.WebSockets;
+using Godot;
 using Mallet.src.Abstract;
 
 
@@ -144,74 +146,56 @@ namespace Mallet.src.Classes.Editor
                     return;
             }
         }
-        public void AddTrees()
-        {
-			var Random = new Random();
-			MultiMesh TargetMesh = TargetTrees.Multimesh;
-            Vector3 BrushFlattenedTransform = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
-            List<Vector3> CollidingTransforms = new List<Vector3>();
-            Dictionary<int, Transform3D> OldTrees = new Dictionary<int, Transform3D>();
-            Basis EmptyBasis = Basis.Identity;
+		public void AddTrees()
+		{
+			var brushCenter = new Vector2(BrushObject.GlobalPosition.X,BrushObject.GlobalPosition.Z);
+			var area = (float)(Math.PI * Math.Pow(BrushRadius, 2));
+			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0,0), new Vector2(BrushRadius, BrushRadius),min: area/TreeDensity);
 
+			var random = new Random();
 
-            //this is impprtant, since I do not want trees spawning in eachother
-            for (int instance = 0; instance < TargetMesh.InstanceCount; instance++)
-            {
-                Vector3 ThisInstanceTransform = TargetTrees.ToGlobal(TargetMesh.GetInstanceTransform(instance).Origin);
-                Vector3 InstanceFlattenedTransform = new Vector3(ThisInstanceTransform.X, 0, ThisInstanceTransform.Z);
+			var currentMultiMesh = TargetTrees.Multimesh;
+			var instanceCount = currentMultiMesh.InstanceCount;
+			
+			var newInstances = new List<Transform3D>();
+			// i need to store the old instances because for some reason, godot clears the entire multimesh whenever instances change
+			for (int i = 0; i < instanceCount; i++)
+			{
+				newInstances.Add(currentMultiMesh.GetInstanceTransform(i));	
+			}
 
-                OldTrees[instance] = TargetMesh.GetInstanceTransform(instance);
+			//create new trees
+			foreach (var point in points)
+			{
+				var doubleRandom = random.NextDouble();
+				var brushCastPoint = new Vector3(brushCenter.X+point.X, 10000, brushCenter.Y+point.Y);
 
-                if (InstanceFlattenedTransform.DistanceTo(BrushFlattenedTransform) <= BrushRadius)
-                {
-                    CollidingTransforms.Add(InstanceFlattenedTransform);
-                }
+				Vector3 localCast = TargetTrees.ToLocal(ShootDownwardRay(brushCastPoint));
+				if (localCast == Vector3.Zero)
+				{
+					points.Remove(point);
+					continue;
+				}
+				//gotta do some wack shit here because apparently c# doersnt let you generate a random float between two values..?
+				float randomSize = (float)(TreeMinimumSize + (doubleRandom * (TreeMaximumSize - TreeMinimumSize)));
 
-            }
-            
-            TargetMesh.InstanceCount += 1;
-            foreach (KeyValuePair<int,Transform3D> kvp in OldTrees)
-            {
-                TargetMesh.SetInstanceTransform(kvp.Key, kvp.Value);
-            }
-    
-            RedoPointGeneration:
-                Vector3 RandomPoint = RandomPointInRadius(BrushRadius);
-                Vector3 FlattenedRandomPoint = new Vector3(RandomPoint.X,0, RandomPoint.Z);
+				var scaledBasis = Basis.Identity.Scaled(new Vector3(randomSize, randomSize, randomSize));
+				var transform = new Transform3D(scaledBasis,localCast);
 
-                foreach (Vector3 FlattenedInstance in CollidingTransforms)
-                {
-                    var deviation = Random.Next(-15, 15) / 5;
-                    var randomDensity = TreeDensity + deviation;
-                    if (FlattenedRandomPoint.DistanceTo(FlattenedInstance) < randomDensity)
-                    {
-                        attempts += 1;
-                        GD.Print(attempts);
-                        if (attempts >= EstimatedMaxTrees())
-                        {
-                            GD.Print("More Attempts!");
-                            attempts = 0;
-                            return;
-                        }
-                        else
-                        {
-                            goto RedoPointGeneration;
-                        }
-                    }
-                }
+				newInstances.Add(transform);
+			}
 
-                Vector3 CastedPoint = ShootDownwardRay(new Vector3(RandomPoint.X,10000,RandomPoint.Z));
-                Vector3 LocalizedPoint = TargetTrees.ToLocal(CastedPoint);
-                LocalizedPoint = new Vector3(LocalizedPoint.X, LocalizedPoint.Y-0.2f, LocalizedPoint.Z);
+			//repopulate old trees
+			currentMultiMesh.InstanceCount = newInstances.Count;
 
-                if (CastedPoint != Vector3.Zero)
-                {
-                    var randomSize = Random.NextSingle() * (TreeMaximumSize - TreeMinimumSize) + TreeMinimumSize;
-                    TargetMesh.SetInstanceTransform(TargetMesh.InstanceCount-1, new Transform3D(EmptyBasis, LocalizedPoint).ScaledLocal(Vector3.One * randomSize));
-                }
-            TargetTrees.Multimesh = TargetMesh;
-        }
-        public void EraseTrees()
+			for (int i = 0; i < newInstances.Count; i++)
+			{
+				GD.Print($"New instance transform {newInstances[i]}");
+				currentMultiMesh.SetInstanceTransform(i, newInstances[i]);
+			}
+		}
+
+		public void EraseTrees()
         {
 
             var zero = Transform3D.Identity.Scaled(Vector3.Zero);
@@ -219,8 +203,6 @@ namespace Mallet.src.Classes.Editor
             MultiMesh TargetMesh = TargetTrees.Multimesh;
             for (int instance = 0; instance < TargetMesh.InstanceCount; instance++)
             {
-
-                
                 Vector3 ThisInstanceTransform = TargetTrees.ToGlobal(TargetMesh.GetInstanceTransform(instance).Origin);
 
                 Vector3 InstanceFlattenedTransform = new Vector3(ThisInstanceTransform.X, 0, ThisInstanceTransform.Z);
@@ -232,7 +214,6 @@ namespace Mallet.src.Classes.Editor
                     TargetMesh.SetInstanceTransform(instance, zero);
                 }
             }
-            TargetTrees.Multimesh = TargetMesh;
         }
         private Vector3 RandomPointInRadius(float radius)
         {
