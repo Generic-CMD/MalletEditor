@@ -9,7 +9,6 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
-using static Godot.AudioEffectFilter;
 
 
 internal partial class ImportProjectDialog : FileDialog

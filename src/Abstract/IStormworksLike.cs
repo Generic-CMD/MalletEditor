@@ -47,5 +47,14 @@ namespace Mallet.src.Abstract
 		/// This should only be set by the instanciator (I.E: <c>StormworksLoadable</c>)
 		/// </remarks>
 		public StormworksLoadable LoadableContainer { get; set; }
+		/// <summary>
+		/// If this object belongs to an asset
+		/// </summary>
+		public bool IsInAsset {  get; set; }
+		///<summary>
+		/// Asset this object belongs to
+		/// </summary>
+		public string AssetName {  get; set; }
+
 	}
 }
