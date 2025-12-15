@@ -50,11 +50,11 @@ namespace Mallet.src.Abstract
 		/// <summary>
 		/// If this object belongs to an asset
 		/// </summary>
-		public bool IsInAsset {  get; set; }
-		///<summary>
-		/// Asset this object belongs to
-		/// </summary>
-		public string AssetName {  get; set; }
+		//public bool IsInAsset {  get; set; }
+		/////<summary>
+		///// Asset this object belongs to
+		///// </summary>
+		//public string AssetName {  get; set; }
 
 	}
 }

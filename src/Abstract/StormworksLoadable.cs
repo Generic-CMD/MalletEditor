@@ -150,8 +150,8 @@ namespace Mallet.src.Abstract
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
                 rootForObject.Add(stormworksObjectXML);
 
-				//tag if in asset
-				if (stormworksObject)
+				////tag if in asset
+				//if (stormworksObject)
             };
             return tileXml;
         }
