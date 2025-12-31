@@ -4,16 +4,21 @@
 [ext_resource type="Script" uid="uid://g8gf8lbppxvu" path="res://src/GodotScenes/ToolWindows/TreeConfig.cs" id="1_ykp0h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sutvw"]
-bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
 corner_radius_bottom_right = 5
-corner_radius_bottom_left = 8
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n73yn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5ncp"]
-bg_color = Color(0.0627451, 0.27451, 0.352941, 1)
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -22,7 +27,7 @@ corner_radius_bottom_left = 5
 [sub_resource type="ButtonGroup" id="ButtonGroup_ykp0h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykp0h"]
-bg_color = Color(0.0627451, 0.27451, 0.352941, 1)
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5

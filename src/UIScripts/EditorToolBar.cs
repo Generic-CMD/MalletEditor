@@ -16,7 +16,9 @@ public partial class EditorToolBar : VFlowContainer
 	[Export] private Button tree;
 	[Export] private Button array;
 	[Export] private Gizmo3D gizmo;
+
 	[Export] private TreeBrush TreeTool;
+	[Export] private ArrayTool ArrayT;
 	[Export] private Button track;
 
 	public Node3D CurrentTool;
@@ -107,6 +109,10 @@ public partial class EditorToolBar : VFlowContainer
 
     private void ArraySelected()
     {
-        EditorState.ActiveTool = Mallet.src.Enum.ToolType.Array;
-    }
+		if (EditorState.ActiveTool == Mallet.src.Enum.ToolType.Array) return;
+		CurrentTool = ArrayT;
+		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Array;
+		ArrayT.SelectTool();	
+
+	}
 }

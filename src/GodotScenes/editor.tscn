@@ -1,4 +1,4 @@
-[gd_scene load_steps=110 format=3 uid="uid://bl8jdpfpwxaur"]
+[gd_scene load_steps=111 format=3 uid="uid://bl8jdpfpwxaur"]
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
@@ -68,6 +68,7 @@
 [ext_resource type="Script" uid="uid://c1c7mgy1ebhcf" path="res://src/AssetEditor/AssetEditorRoot.cs" id="58_nhrnf"]
 [ext_resource type="Script" uid="uid://brv3elhn7fqst" path="res://src/AssetEditor/AssetEditorScene.cs" id="59_67cks"]
 [ext_resource type="Texture2D" uid="uid://csywxm3kltue0" path="res://icons/discord_icon.svg" id="61_0dm8w"]
+[ext_resource type="Script" uid="uid://cnojqdqoabwjs" path="res://src/Classes/Editor/ArrayTool.cs" id="65_rhqhk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.129412, 0.145098, 0.160784, 1)
@@ -147,7 +148,6 @@ bg_color = Color(0.203922, 0.227451, 0.25098, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
-border_width_bottom = 5
 border_color = Color(0.129412, 0.145098, 0.160784, 1)
 corner_radius_top_right = 15
 
@@ -358,7 +358,6 @@ item_2/id = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/HeaderBar"]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 text = "Selected Project:"
 horizontal_alignment = 2
@@ -515,6 +514,7 @@ gizmo = NodePath("../../../../../../../../Gizmo3D")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_0dm8w")
 
 [node name="NoAssetSelected" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport"]
@@ -551,10 +551,10 @@ size_flags_horizontal = 3
 [node name="EditorScreen" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half"]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen" node_paths=PackedStringArray("move", "rotate", "scale", "pen", "tree", "array", "gizmo", "TreeTool")]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen" node_paths=PackedStringArray("move", "rotate", "scale", "pen", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
 custom_minimum_size = Vector2(60, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -570,6 +570,8 @@ tree = NodePath("tree")
 array = NodePath("array")
 gizmo = NodePath("../../../../../../../../../Gizmo3D")
 TreeTool = NodePath("../../../../../../../../../Tools/TreeBrush")
+ArrayT = NodePath("../../../../../../../../../Tools/ArrayTool")
+track = NodePath("tracks")
 
 [node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen/Toolbar"]
 custom_minimum_size = Vector2(0, 50)
@@ -743,7 +745,7 @@ size_flags_vertical = 3
 [node name="Right Half" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_3djy0")
 
 [node name="RightScreenPanel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout" node_paths=PackedStringArray("button", "contentPanel")]
@@ -782,6 +784,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_b14re")
 [node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer"]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+mouse_filter = 0
 theme_override_constants/separation = 11
 
 [node name="AssetManagerContainer" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer"]
@@ -898,6 +901,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/FooterBar"]
 layout_mode = 2
+mouse_filter = 0
 alignment = 2
 
 [node name="Button" type="Button" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer"]
@@ -961,6 +965,11 @@ surface_material_override/0 = SubResource("ShaderMaterial_8k32p")
 script = ExtResource("55_45l1p")
 RightScreen = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Right Half")
 metadata/_custom_type_script = "uid://cekbxbdfjwf1a"
+
+[node name="ArrayTool" type="Node3D" parent="Tools" node_paths=PackedStringArray("RightScreen")]
+script = ExtResource("65_rhqhk")
+RightScreen = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Right Half")
+metadata/_custom_type_script = "uid://cnojqdqoabwjs"
 
 [node name="EditorRoot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339569, 7.62939e-06, -0.31234)

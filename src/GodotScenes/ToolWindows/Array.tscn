@@ -1,0 +1,205 @@
+[gd_scene load_steps=11 format=3 uid="uid://byls7fl3w3n6s"]
+
+[ext_resource type="Script" uid="uid://d2uyygyigjmop" path="res://src/GodotScenes/ToolWindows/ArrayConfig.cs" id="1_dy25e"]
+[ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="2_dy25e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sutvw"]
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w5ncp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n73yn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy25e"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd0rk"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2bmh"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykp0h"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5ncp"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="PanelContainer" type="PanelContainer" node_paths=PackedStringArray("Count", "OffsetX", "OffsetY", "OffsetZ", "Selected", "ArrayButton")]
+custom_minimum_size = Vector2(300, 300)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -300.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_sutvw")
+script = ExtResource("1_dy25e")
+Count = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer3/count")
+OffsetX = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer4/x")
+OffsetY = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer5/y")
+OffsetZ = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer6/z")
+Selected = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer4/selobj")
+ArrayButton = NodePath("HBoxContainer8/VBoxContainer/Button2")
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="."]
+layout_mode = 2
+alignment = 2
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer8"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer8"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer8/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_n73yn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer8/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_dy25e")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Array"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer8/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxFlat_n73yn")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer"]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Selected Object: "
+horizontal_alignment = 2
+
+[node name="selobj" type="Label" parent="HBoxContainer8/VBoxContainer/HBoxContainer4"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = " "
+clip_text = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Count"
+
+[node name="count" type="LineEdit" parent="HBoxContainer8/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(175, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_dy25e")
+text = "1"
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer8/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Offset X"
+
+[node name="x" type="LineEdit" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer4"]
+custom_minimum_size = Vector2(175, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_kd0rk")
+text = "1.0"
+alignment = 1
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer5"]
+layout_mode = 2
+text = "Y"
+
+[node name="y" type="LineEdit" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer5"]
+custom_minimum_size = Vector2(175, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_t2bmh")
+text = "0"
+alignment = 1
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="HBoxContainer8/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer6"]
+layout_mode = 2
+text = "Z"
+
+[node name="z" type="LineEdit" parent="HBoxContainer8/VBoxContainer/VBoxContainer/HBoxContainer6"]
+custom_minimum_size = Vector2(175, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ykp0h")
+text = "0"
+alignment = 1
+
+[node name="Button2" type="Button" parent="HBoxContainer8/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_w5ncp")
+text = "Array Object"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer8"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")

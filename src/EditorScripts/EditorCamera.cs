@@ -60,7 +60,7 @@ public partial class EditorCamera : Camera3D
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
 
-	public override void _Input(InputEvent @event)
+	public override void _UnhandledInput(InputEvent @event)
 	{
 		#region camera movement and panning
 		if (@event is InputEventMouseButton mousePress)
@@ -216,6 +216,7 @@ public partial class EditorCamera : Camera3D
 
 		}
 
+		EditorState.SelectedObjects = SelectedObjects;
 		#endregion
 	}
 
