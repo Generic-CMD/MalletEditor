@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.DirectoryServices;
+using System.Linq;
 using System.Net.WebSockets;
 using Godot;
 using Mallet.src.Abstract;
@@ -23,7 +24,7 @@ namespace Mallet.src.Classes.Editor
         public float TreeDensity { get; set; } = 12f;
         public float TreeMinimumSize { get; set; } = 0.8f;
         public float TreeMaximumSize { get; set; } = 1.3f;
-        public float BrushStrength { get; set; } = 1f;
+        public float MaxDepth { get; set; } = 1f;
 		[Export] private PanelContainer RightScreen;
 
 		public bool Active { get; set; }
@@ -48,7 +49,7 @@ namespace Mallet.src.Classes.Editor
 			TreeConfig config = window as TreeConfig;
 
 			config.BrushSize.TextSubmitted += (string text) => BrushRadius = text.ToFloat();
-			config.Strength.TextSubmitted += (string text) => BrushStrength = text.ToFloat();
+			config.Strength.TextSubmitted += (string text) => MaxDepth = text.ToFloat();
 			config.Density.TextSubmitted += (string text) => TreeDensity = text.ToFloat();
 			config.MinHeight.TextSubmitted += (string text) => TreeMinimumSize = text.ToFloat();
 			config.MaxHeight.TextSubmitted += (string text) => TreeMaximumSize = text.ToFloat();
@@ -60,28 +61,30 @@ namespace Mallet.src.Classes.Editor
 
 		public void CloseToolWindow()
 		{
-			var root = GetTree().Root;
-			root.RemoveChild(ToolWindow);
+			RightScreen.RemoveChild(ToolWindow);
 			ToolWindow.QueueFree();
 		}
+		private float timeLast = 0f;
 		public override void _Process(double delta)
 		{
+			timeLast += (float)delta;
 			var brush = BrushObject.Mesh as CylinderMesh;
 			brush.BottomRadius = BrushRadius;
-			brush.TopRadius = BrushRadius;
+			brush.TopRadius = BrushRadius; // TODO: only run this when brushsize text is submitted
+
+			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.007)
+			{
+				if (!Active) return;
+				UseTool();
+				timeLast = 0f;
+			}
 		}
-		public override void _UnhandledInput(InputEvent @event)
+		public override void _Input(InputEvent @event)
 		{
 			if (@event is InputEventMouseMotion)
 			{ 
 				MoveBrushArea();
 			} 
-
-			if (@event.IsAction("mouse_left"))
-			{
-				if (!Active) return;
-				UseTool();
-			}
 		}
         public void MoveBrushArea()
         {
@@ -150,7 +153,7 @@ namespace Mallet.src.Classes.Editor
 		{
 			var brushCenter = new Vector2(BrushObject.GlobalPosition.X,BrushObject.GlobalPosition.Z);
 			var area = (float)(Math.PI * Math.Pow(BrushRadius, 2));
-			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0,0), new Vector2(BrushRadius, BrushRadius),min: area/TreeDensity);
+			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0, 0), new Vector2(BrushRadius*2, BrushRadius*2),min: area/TreeDensity);
 
 			var random = new Random();
 
@@ -164,22 +167,42 @@ namespace Mallet.src.Classes.Editor
 				newInstances.Add(currentMultiMesh.GetInstanceTransform(i));	
 			}
 
-			//create new trees
 			foreach (var point in points)
 			{
+				var centered = point - new Vector2(BrushRadius, BrushRadius);
+				//density
+				if (newInstances.Any(instance =>
+				{
+					var globalP = new Vector2(brushCenter.X + centered.X, brushCenter.Y + centered.Y);
+					var globalOld = TargetTrees.ToGlobal(instance.Origin);
+					return globalP.DistanceTo(new Vector2(globalOld.X, globalOld.Z)) < TreeDensity || globalP.DistanceTo(brushCenter) >= BrushRadius;
+				}))
+				{
+					GD.Print("Trees close");
+					continue;
+				}
+				GD.Print("Trees not close");
+				var brushCastPoint = new Vector3(brushCenter.X+ centered.X, 10000, brushCenter.Y+ centered.Y);
+
 				var doubleRandom = random.NextDouble();
-				var brushCastPoint = new Vector3(brushCenter.X+point.X, 10000, brushCenter.Y+point.Y);
+				float randomDepth = (float)(0.1 + (doubleRandom * (MaxDepth - 0.1)));
 
 				Vector3 localCast = TargetTrees.ToLocal(ShootDownwardRay(brushCastPoint));
+				localCast += new Vector3(0, -randomDepth, 0);
 				if (localCast == Vector3.Zero)
 				{
 					points.Remove(point);
 					continue;
 				}
-				//gotta do some wack shit here because apparently c# doersnt let you generate a random float between two values..?
+				//gotta do some wack shit here because c# doesnt let you generate a random float between two values..?
+
+
+				doubleRandom = random.NextDouble();
 				float randomSize = (float)(TreeMinimumSize + (doubleRandom * (TreeMaximumSize - TreeMinimumSize)));
 
+
 				var scaledBasis = Basis.Identity.Scaled(new Vector3(randomSize, randomSize, randomSize));
+
 				var transform = new Transform3D(scaledBasis,localCast);
 
 				newInstances.Add(transform);
@@ -190,14 +213,14 @@ namespace Mallet.src.Classes.Editor
 
 			for (int i = 0; i < newInstances.Count; i++)
 			{
-				GD.Print($"New instance transform {newInstances[i]}");
+				//GD.Print($"New instance transform {newInstances[i]}");
 				currentMultiMesh.SetInstanceTransform(i, newInstances[i]);
 			}
 		}
 
 		public void EraseTrees()
         {
-
+			 
             var zero = Transform3D.Identity.Scaled(Vector3.Zero);
 
             MultiMesh TargetMesh = TargetTrees.Multimesh;
@@ -236,11 +259,6 @@ namespace Mallet.src.Classes.Editor
             RayNode.QueueFree();
 
             return point;
-        }
-        private int EstimatedMaxTrees()
-        {
-            var area = (float)(Math.PI * Math.Pow(BrushRadius,2));
-            return (int)(area / Math.Pow(TreeDensity,2));
         }
     }
 }

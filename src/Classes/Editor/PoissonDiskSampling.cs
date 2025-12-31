@@ -28,6 +28,7 @@ namespace Mallet.src.Classes.Editor
 
 		public static List<Vector2> PoissonDiscSamplingAlgorithm(Vector2 offset, Vector2 size, float min = 30.0f, int attempts = 30, float max = 2.0f)
 		{
+			ClearOld();
 			ChunkSize = size;
 			PointOffset = offset;
 			MinDistance = min;
@@ -129,6 +130,13 @@ namespace Mallet.src.Classes.Editor
 				}
 			}
 			return true;
+		}
+		private static void ClearOld()
+		{
+			Points.Clear();
+			ActiveList.Clear();
+			UsedPoints.Clear();
+			Grid?.Clear();
 		}
 	}
 }
