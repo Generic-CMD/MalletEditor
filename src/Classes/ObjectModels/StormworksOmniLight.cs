@@ -34,6 +34,8 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksLoadable LoadableContainer { get; set; }
+		public bool IsInAsset { get; set; }
+		public string AssetName { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool IsSelectable { get; set; } = true;

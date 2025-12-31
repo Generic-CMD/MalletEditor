@@ -23,7 +23,9 @@ namespace Mallet.src.Classes.ObjectModels
 		public string Label { get; set; }
 		public InteractableType InteractType { get; set; }
         public StormworksLoadable LoadableContainer { get; set; }
-        public string TargetObjectId { get; set; }
+		public bool IsInAsset { get; set; }
+		public string AssetName { get; set; }
+		public string TargetObjectId { get; set; }
 		public string ElementType { get; } = "interactables";
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { get; set; }

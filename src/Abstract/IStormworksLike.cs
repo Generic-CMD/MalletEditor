@@ -52,7 +52,7 @@ namespace Mallet.src.Abstract
 		/// </summary>
 		public bool IsInAsset { get; set; }
 		///<summary>
-		/// Asset this object belongs to
+		/// Asset this object belongs tos
 		/// </summary>
 		public string AssetName { get; set; }
 
