@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://disuff5o4sxyj" path="res://src/EditorScripts/ExplorerNode.cs" id="1_uhdxn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qj77r"]
-bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5

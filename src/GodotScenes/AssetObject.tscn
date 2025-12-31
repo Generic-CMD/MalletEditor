@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://diofh13bsr0b2" path="res://src/AssetEditor/SubViewportRep.cs" id="7_616g6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjxgp"]
-bg_color = Color(0.0807833, 0.0807834, 0.0807833, 1)
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -61,8 +61,7 @@ volumetric_fog_density = 0.0
 [sub_resource type="Compositor" id="Compositor_m8ubw"]
 
 [node name="ObjectAssetContainer" type="PanelContainer" node_paths=PackedStringArray("AssetHolderViewport")]
-custom_minimum_size = Vector2(375, 0)
-offset_right = 375.0
+offset_right = 291.0
 offset_bottom = 25.0
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_wjxgp")
@@ -80,11 +79,6 @@ theme_override_constants/separation = 11
 custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bvr3m")
-
-[node name="AssetType" type="Label" parent="VBoxContainer/HorizontalOrganizer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Asset Type"
 
 [node name="Panel" type="Panel" parent="VBoxContainer/HorizontalOrganizer"]
 visible = false
