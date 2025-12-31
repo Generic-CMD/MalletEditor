@@ -34,7 +34,7 @@ public partial class AssetObjectController : PanelContainer
 {
     private Node AssetObjectRoot;
     private LineEdit AssetNameObject;
-    private Label AssetTypeLabel;
+
     private Button AddAssetToProject;
 
     private Button Preview;
@@ -54,7 +54,6 @@ public partial class AssetObjectController : PanelContainer
 		var root = GetNode("VBoxContainer");
         AssetObjectRoot = root.GetNode("HorizontalOrganizer");
         AssetNameObject = AssetObjectRoot.GetNode<LineEdit>("AssetName");
-        AssetTypeLabel = AssetObjectRoot.GetNode<Label>("AssetType");
         AddAssetToProject = AssetObjectRoot.GetNode<Button>("AddToProject");
 		AddAssetToProject.Pressed += AddAssetPressed;
         Preview = AssetObjectRoot.GetNode<Button>("Preview");
@@ -153,7 +152,6 @@ public partial class AssetObjectController : PanelContainer
 
     public void InititiateAssetObject(string AssetType, string AssetName)
     {
-        AssetTypeLabel.Text = AssetType;
         AssetNameObject.Text = AssetName;
         Name = AssetName;
         AssetSaveFilePath = ProjectSettings.GlobalizePath($"{AssetEditorState.AssetStorageDirectory}{AssetName}.malletasset");
