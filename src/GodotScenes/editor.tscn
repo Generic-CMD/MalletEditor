@@ -635,6 +635,16 @@ icon = ExtResource("43_ehpx1")
 icon_alignment = 1
 expand_icon = true
 
+[node name="tracks" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen/Toolbar"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("37_mv7v1")
+toggle_mode = true
+button_group = ExtResource("38_xr4ja")
+icon = ExtResource("31_ntaat")
+icon_alignment = 1
+expand_icon = true
+
 [node name="ProjectWindow" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half"]
 layout_mode = 2
 theme_override_constants/separation = -1

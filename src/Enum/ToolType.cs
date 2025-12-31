@@ -13,5 +13,6 @@ namespace Mallet.src.Enum
         Pen,
         Tree,
         Array,
+		Track,
     }
 }

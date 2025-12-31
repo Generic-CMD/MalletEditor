@@ -17,6 +17,7 @@ public partial class EditorToolBar : VFlowContainer
 	[Export] private Button array;
 	[Export] private Gizmo3D gizmo;
 	[Export] private TreeBrush TreeTool;
+	[Export] private Button track;
 
 	public Node3D CurrentTool;
 
