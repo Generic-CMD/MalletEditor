@@ -820,6 +820,7 @@ size_flags_horizontal = 3
 [node name="AssetContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer/Constructor/ButtonContainer/AssetScroll"]
 layout_mode = 2
 size_flags_vertical = 4
+alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer/Constructor/ButtonContainer"]
 layout_mode = 2

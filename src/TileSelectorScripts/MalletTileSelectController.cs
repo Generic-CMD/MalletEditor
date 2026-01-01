@@ -161,11 +161,11 @@ var _ = LoadTileGrid();
             {
                 //Annoying special handing I have to do, because arid island starts at 2 instead of 0 for some reason..?
                 ContinentXSize = Continent == "arid_island" ? DetermineGridXColumnCount(FileName) - 3 : Continent == "mega_island" ? DetermineGridXColumnCount(FileName) : DetermineGridXColumnCount(FileName) + 1;
-                ContinentXSize *= 57; // im multiplying by 57 here since the width of an individual instanced "tile instance" scene is 57 when including spacing
+                ContinentXSize *= 69; // im multiplying by 57 here since the width of an individual instanced "tile instance" scene is 57 when including spacing
             }
             else
             {
-                ContinentXSize = 850;
+                ContinentXSize = 1500;
             }
 
             TGrid.CustomMinimumSize = new Vector2(ContinentXSize, 0);
@@ -214,7 +214,7 @@ var _ = LoadTileGrid();
             ImageToBeCached.SaveWebp(ConditionalCachedWebPFilePath);
 
         }
-        AppliedImageTexture.SetSizeOverride(new Vector2I(67, 67));
+        AppliedImageTexture.SetSizeOverride(new Vector2I(60, 60));
         CallDeferred("AddTextureToTile", QueuedBins.Key, AppliedImageTexture);
 
     }
@@ -267,8 +267,8 @@ var _ = LoadTileGrid();
 
                 var EmptyTile = new Panel()
                     {
-                        Size = new Vector2(49, 49),
-                        CustomMinimumSize = new Vector2(49, 49),
+                        Size = new Vector2(60, 60),
+                        CustomMinimumSize = new Vector2(60, 60),
                         Name = $"{Continent}_{x}_{y}_empty"
                     };
                 Grid.AddChild(EmptyTile);
@@ -331,7 +331,7 @@ var _ = LoadTileGrid();
         {
             string Name = child.Name;
             if (Name.Contains("empty")) continue;
-            var PanelChild = (Panel)child;
+            var PanelChild = (PanelContainer)child;
             Rect2 childRect = PanelChild.GetGlobalRect();
             if (selectionRect.Intersects(childRect))
             {

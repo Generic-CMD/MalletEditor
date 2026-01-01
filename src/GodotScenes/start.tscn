@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://ce4m0dh34ghey"]
+[gd_scene load_steps=22 format=3 uid="uid://ce4m0dh34ghey"]
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_10hvs"]
 [ext_resource type="Script" uid="uid://4y1dejrpyprt" path="res://src/StartScripts/ProjectPopulator.cs" id="2_bgotp"]
@@ -7,17 +7,36 @@
 [ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_vlinr"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_yom1p"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlinr"]
+bg_color = Color(0.129, 0.145, 0.161, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bgotp"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_10hvs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10hvs"]
-bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic6y7"]
-bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -29,7 +48,12 @@ border_width_left = 3
 border_color = Color(0.25098, 0.25098, 0.25098, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bgotp"]
-bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -76,12 +100,12 @@ offset_bottom = -540.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_10hvs")
-SelectProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/projectselect")
-NewProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/newproject")
-OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/repository")
-OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/preferences")
-ImportProjectButton = NodePath("CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer/importproject")
-ProjectPopulator = NodePath("CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
+SelectProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/projectselect")
+NewProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/newproject")
+OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/repository")
+OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/preferences")
+ImportProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/importproject")
+ProjectPopulator = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -99,75 +123,85 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlinr")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
 layout_mode = 2
 
-[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bgotp")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxEmpty_10hvs")
 
-[node name="left" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+[node name="left" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="title" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 22
 text = "Projects"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_10hvs")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer"]
 layout_mode = 2
 
-[node name="projcontainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left/PanelContainer/ScrollContainer" node_paths=PackedStringArray("Container")]
+[node name="projcontainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer" node_paths=PackedStringArray("Container")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("2_bgotp")
 Container = NodePath(".")
 
-[node name="title2" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+[node name="title2" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 22
 text = "Mallet Updates"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="updatelog" type="PanelContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/left"]
+[node name="updatelog" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_ic6y7")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/HBoxContainer/left/updatelog"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/updatelog"]
 layout_mode = 2
-text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque ac varius lectus. Phasellus ac consectetur nisi. Proin placerat, quam a cursus dapibus, purus nisl maximus neque, eu aliquet tortor nisi at est. Pellentesque vestibulum posuere facilisis. Vestibulum nisi tortor, ultricies vel sodales id, sollicitudin a libero. Donec vel maximus mauris. Aliquam erat volutpat. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed id congue eros. Nunc dignissim ut nulla a hendrerit. Fusce placerat diam in sapien vehicula, bibendum blandit neque viverra.
+theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
+text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
 
-Morbi rhoncus ut ligula vel vehicula. Vestibulum sed lacinia velit. Vivamus condimentum ultricies nunc, vitae bibendum erat pretium vel. Praesent id ex sodales, elementum dui vitae, sagittis lorem. Vestibulum vehicula leo vitae enim molestie, vel faucibus ligula ornare. Vestibulum vel ultricies mi, quis volutpat quam. Fusce eu mi consequat, cursus tellus nec, convallis erat. Sed malesuada, libero at sagittis ornare, ipsum velit porttitor felis, vitae suscipit lacus urna eu ipsum. Maecenas pretium blandit lectus vitae viverra. In hac habitasse platea dictumst. Sed elementum hendrerit justo ut dapibus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nullam gravida tellus eu ex consequat elementum. Integer gravida turpis nec lectus ornare ornare. Donec quis diam dui.
+Thank you for using our tool!"
 
-Cras nec imperdiet metus. Vestibulum tempus imperdiet nunc, ut lacinia justo hendrerit non. Vestibulum laoreet enim a nisl consectetur, nec maximus orci pretium. Sed quis ullamcorper dolor. Donec id diam eget nisi varius pulvinar vitae eu neque. Cras sed justo id mauris aliquet gravida et at lectus. Sed eu sem aliquet, venenatis elit ut, egestas justo. Fusce efficitur tellus arcu. Duis et ex erat. Proin gravida enim eget lorem aliquet, id egestas orci volutpat. Vestibulum venenatis ligula nec varius rutrum. Morbi sed condimentum mauris, a accumsan sem. Sed non tortor quis mi mattis cursus ac eu nulla. Donec nec metus in odio facilisis egestas a in leo. Mauris tincidunt est elementum nibh malesuada fringilla. Cras sit amet mattis sem."
-
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(0, 525)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxFlat_uluat")
 
-[node name="r" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+[node name="r" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
-[node name="texture" type="TextureRect" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+[node name="texture" type="TextureRect" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -176,65 +210,71 @@ texture = ExtResource("2_uluat")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="title" type="Label" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 40
 text = "Mallet Editor"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/HBoxContainer/r"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+[node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Open Selected Project
 "
 
-[node name="newproject" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+[node name="newproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create New Project
 "
 
-[node name="importproject" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+[node name="importproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create Project from Stormworks Mod"
 
-[node name="preferences" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+[node name="preferences" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Preferences
 "
 
-[node name="repository" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer/r/VBoxContainer"]
+[node name="repository" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository
 "
 
-[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxEmpty_uluat")
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bgotp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
 anchors_preset = 2

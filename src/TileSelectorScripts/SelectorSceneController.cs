@@ -3,7 +3,7 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
 using System;
 
-public partial class SelectorSceneController : VBoxContainer
+public partial class SelectorSceneController : HBoxContainer
 {
     Button BackButton;
     Button ContinueButton;

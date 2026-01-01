@@ -1,162 +1,57 @@
-[gd_scene load_steps=6 format=3 uid="uid://bli0db5p64yop"]
+[gd_scene load_steps=4 format=3 uid="uid://bli0db5p64yop"]
 
 [ext_resource type="Script" uid="uid://vxxi53a8dix7" path="res://src/TileSelectorScripts/MalletSelectorTileObject.cs" id="1_hsdnf"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gmuj"]
-bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsdnf"]
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.808, 0.831, 0.855, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="ImageTexture" id="ImageTexture_3gmuj"]
 
-[sub_resource type="FontFile" id="FontFile_vja77"]
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/8/0/ascent = 0.0
-cache/0/8/0/descent = 0.0
-cache/0/8/0/underline_position = 0.0
-cache/0/8/0/underline_thickness = 0.0
-cache/0/8/0/scale = 1.0
-cache/0/9/0/ascent = 0.0
-cache/0/9/0/descent = 0.0
-cache/0/9/0/underline_position = 0.0
-cache/0/9/0/underline_thickness = 0.0
-cache/0/9/0/scale = 1.0
-cache/0/15/0/ascent = 0.0
-cache/0/15/0/descent = 0.0
-cache/0/15/0/underline_position = 0.0
-cache/0/15/0/underline_thickness = 0.0
-cache/0/15/0/scale = 1.0
-cache/0/14/0/ascent = 0.0
-cache/0/14/0/descent = 0.0
-cache/0/14/0/underline_position = 0.0
-cache/0/14/0/underline_thickness = 0.0
-cache/0/14/0/scale = 1.0
-cache/0/13/0/ascent = 0.0
-cache/0/13/0/descent = 0.0
-cache/0/13/0/underline_position = 0.0
-cache/0/13/0/underline_thickness = 0.0
-cache/0/13/0/scale = 1.0
-cache/0/12/0/ascent = 0.0
-cache/0/12/0/descent = 0.0
-cache/0/12/0/underline_position = 0.0
-cache/0/12/0/underline_thickness = 0.0
-cache/0/12/0/scale = 1.0
-cache/0/11/0/ascent = 0.0
-cache/0/11/0/descent = 0.0
-cache/0/11/0/underline_position = 0.0
-cache/0/11/0/underline_thickness = 0.0
-cache/0/11/0/scale = 1.0
-cache/0/10/0/ascent = 0.0
-cache/0/10/0/descent = 0.0
-cache/0/10/0/underline_position = 0.0
-cache/0/10/0/underline_thickness = 0.0
-cache/0/10/0/scale = 1.0
-cache/0/17/0/ascent = 0.0
-cache/0/17/0/descent = 0.0
-cache/0/17/0/underline_position = 0.0
-cache/0/17/0/underline_thickness = 0.0
-cache/0/17/0/scale = 1.0
-cache/0/18/0/ascent = 0.0
-cache/0/18/0/descent = 0.0
-cache/0/18/0/underline_position = 0.0
-cache/0/18/0/underline_thickness = 0.0
-cache/0/18/0/scale = 1.0
-cache/0/19/0/ascent = 0.0
-cache/0/19/0/descent = 0.0
-cache/0/19/0/underline_position = 0.0
-cache/0/19/0/underline_thickness = 0.0
-cache/0/19/0/scale = 1.0
-cache/0/20/0/ascent = 0.0
-cache/0/20/0/descent = 0.0
-cache/0/20/0/underline_position = 0.0
-cache/0/20/0/underline_thickness = 0.0
-cache/0/20/0/scale = 1.0
-cache/0/21/0/ascent = 0.0
-cache/0/21/0/descent = 0.0
-cache/0/21/0/underline_position = 0.0
-cache/0/21/0/underline_thickness = 0.0
-cache/0/21/0/scale = 1.0
-cache/0/22/0/ascent = 0.0
-cache/0/22/0/descent = 0.0
-cache/0/22/0/underline_position = 0.0
-cache/0/22/0/underline_thickness = 0.0
-cache/0/22/0/scale = 1.0
-cache/0/23/0/ascent = 0.0
-cache/0/23/0/descent = 0.0
-cache/0/23/0/underline_position = 0.0
-cache/0/23/0/underline_thickness = 0.0
-cache/0/23/0/scale = 1.0
-cache/0/24/0/ascent = 0.0
-cache/0/24/0/descent = 0.0
-cache/0/24/0/underline_position = 0.0
-cache/0/24/0/underline_thickness = 0.0
-cache/0/24/0/scale = 1.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_3gmuj"]
-font_size = 19
-font_color = Color(0.922837, 0.94199, 1, 1)
-shadow_size = 0
-
-[node name="Panel" type="Panel"]
-custom_minimum_size = Vector2(49, 49)
-anchors_preset = -1
-anchor_right = 0.026
-anchor_bottom = 0.045
-offset_right = -0.920002
-offset_bottom = 0.399998
-theme_override_styles/panel = SubResource("StyleBoxFlat_3gmuj")
+[node name="PanelContainer" type="PanelContainer"]
+custom_minimum_size = Vector2(60, 60)
+offset_right = 60.0
+offset_bottom = 60.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hsdnf")
 script = ExtResource("1_hsdnf")
 
 [node name="tilesvg" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 18.0
-offset_bottom = 18.0
-scale = Vector2(0.733092, 0.733092)
+layout_mode = 2
 texture = SubResource("ImageTexture_3gmuj")
 expand_mode = 2
 stretch_mode = 3
 
 [node name="checkbutton" type="CheckButton" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.041
-anchor_top = 0.204
-anchor_right = 0.939
-anchor_bottom = 0.694
-offset_left = -0.00900006
-offset_top = 0.00399971
-offset_right = -0.0110016
-offset_bottom = -0.00600052
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 action_mode = 0
 alignment = 1
 icon_alignment = 1
 
-[node name="tilename" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.0
-offset_top = 36.0
-offset_right = 37.378
-offset_bottom = 13.675
-scale = Vector2(0.542992, 0.456813)
-theme_override_fonts/font = SubResource("FontFile_vja77")
-theme_override_font_sizes/font_size = 9
-text = "TIle Name"
-label_settings = SubResource("LabelSettings_3gmuj")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="selectedrect" type="ColorRect" parent="."]
 visible = false
-layout_mode = 0
-offset_right = 49.0
-offset_bottom = 49.0
+layout_mode = 2
 mouse_filter = 2
 color = Color(0, 1, 0, 0.160784)
+
+[node name="tilename" type="Label" parent="."]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_font_sizes/font_size = 10
+text = "TileName"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true

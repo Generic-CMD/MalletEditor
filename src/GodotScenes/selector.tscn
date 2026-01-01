@@ -1,9 +1,29 @@
-[gd_scene load_steps=4 format=3 uid="uid://5fq55sjo0vt2"]
+[gd_scene load_steps=8 format=3 uid="uid://5fq55sjo0vt2"]
 
 [ext_resource type="Script" uid="uid://bf7fl7mlh7v2b" path="res://src/TileSelectorScripts/MalletTileSelectController.cs" id="1_qrn0y"]
 [ext_resource type="Script" uid="uid://cdjq13b6s87en" path="res://src/TileSelectorScripts/SelectorSceneController.cs" id="2_tsvgr"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pl5vu"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tsvgr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qrn0y"]
+bg_color = Color(0.129412, 0.145098, 0.160784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsvgr"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wc7j"]
+bg_color = Color(0.203922, 0.227451, 0.25098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.286275, 0.313726, 0.341176, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qrn0y"]
 
 [node name="Root" type="Control"]
 layout_mode = 3
@@ -24,11 +44,12 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 offset_right = 1920.0
 offset_bottom = 1111.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_pl5vu")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tsvgr")
 
 [node name="TabContainer" type="TabContainer" parent="PanelContainer"]
 layout_mode = 2
-tab_alignment = 1
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_qrn0y")
+theme_override_styles/panel = SubResource("StyleBoxFlat_tsvgr")
 current_tab = 0
 
 [node name="Sawyer" type="CenterContainer" parent="PanelContainer/TabContainer"]
@@ -66,21 +87,27 @@ custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
-custom_minimum_size = Vector2(150, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme_override_constants/separation = 50
+size_flags_vertical = 0
+mouse_filter = 2
+alignment = 2
 script = ExtResource("2_tsvgr")
 
-[node name="backbutton" type="Button" parent="PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 75)
+[node name="backbutton" type="Button" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 31)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5wc7j")
 text = "Back To Start Menu
 "
 
-[node name="continuebutton" type="Button" parent="PanelContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 75)
+[node name="continuebutton" type="Button" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 31)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5wc7j")
 text = "Continue to Editor"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+theme_override_styles/separator = SubResource("StyleBoxEmpty_qrn0y")
