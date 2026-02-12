@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://ce4m0dh34ghey"]
+[gd_scene format=3 uid="uid://ce4m0dh34ghey"]
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_10hvs"]
 [ext_resource type="Script" uid="uid://4y1dejrpyprt" path="res://src/StartScripts/ProjectPopulator.cs" id="2_bgotp"]
@@ -88,7 +88,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
 size = Vector2(20000, 20000)
 
-[node name="start" type="Control" node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator")]
+[node name="start" type="Control" unique_id=37905767 node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,9 +107,9 @@ OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxC
 ImportProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/importproject")
 ProjectPopulator = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=969072859]
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1448398936]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -125,28 +125,28 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_vlinr")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=982062214]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=697946915]
 layout_mode = 2
 theme_override_constants/separation = 18
 theme_override_styles/separator = SubResource("StyleBoxEmpty_bgotp")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=128691884]
 layout_mode = 2
 
-[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="VSeparator3" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=930961771]
 layout_mode = 2
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxEmpty_10hvs")
 
-[node name="left" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="left" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=67068059]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1532902679]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 22
@@ -154,22 +154,22 @@ text = "Projects"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1721648253]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_10hvs")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer" unique_id=1115980136]
 layout_mode = 2
 
-[node name="projcontainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer" node_paths=PackedStringArray("Container")]
+[node name="projcontainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer" unique_id=1610670943 node_paths=PackedStringArray("Container")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("2_bgotp")
 Container = NodePath(".")
 
-[node name="title2" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
+[node name="title2" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1213655751]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 22
@@ -177,31 +177,31 @@ text = "Mallet Updates"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="updatelog" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left"]
+[node name="updatelog" type="PanelContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1830815727]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_ic6y7")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/updatelog"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/updatelog" unique_id=1776764321]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
 
 Thank you for using our tool!"
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=571940644]
 custom_minimum_size = Vector2(0, 525)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxFlat_uluat")
 
-[node name="r" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="r" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1467714368]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
-[node name="texture" type="TextureRect" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
+[node name="texture" type="TextureRect" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r" unique_id=89263545]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -210,7 +210,7 @@ texture = ExtResource("2_uluat")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
+[node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r" unique_id=170498368]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 40
@@ -218,11 +218,11 @@ text = "Mallet Editor"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r" unique_id=1269014371]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
+[node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=361255883]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
@@ -231,7 +231,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Open Selected Project
 "
 
-[node name="newproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
+[node name="newproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=1732127312]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
@@ -240,7 +240,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create New Project
 "
 
-[node name="importproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
+[node name="importproject" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=842686925]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
@@ -248,7 +248,7 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create Project from Stormworks Mod"
 
-[node name="preferences" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
+[node name="preferences" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=357725315]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
@@ -257,7 +257,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Preferences
 "
 
-[node name="repository" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer"]
+[node name="repository" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=810433605]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
@@ -266,17 +266,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository
 "
 
-[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer"]
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2004959437]
 layout_mode = 2
 theme_override_constants/separation = 15
 theme_override_styles/separator = SubResource("StyleBoxEmpty_uluat")
 
-[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=600642420]
 layout_mode = 2
 theme_override_constants/separation = 18
 theme_override_styles/separator = SubResource("StyleBoxEmpty_bgotp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1441165187]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -286,33 +286,33 @@ grow_vertical = 0
 bbcode_enabled = true
 text = "[color=#FF0000]FOR INTERNAL USE ONLY - NOT FOR PUBLIC RELEASE[/color]"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1901016070]
 environment = SubResource("Environment_1n0d2")
 camera_attributes = SubResource("CameraAttributesPractical_y5hus")
 
-[node name="StartSceneCamera" type="Node3D" parent="."]
+[node name="StartSceneCamera" type="Node3D" parent="." unique_id=146166541]
 
-[node name="target" type="MeshInstance3D" parent="StartSceneCamera"]
+[node name="target" type="MeshInstance3D" parent="StartSceneCamera" unique_id=513711459]
 visible = false
 mesh = SubResource("SphereMesh_1n0d2")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_y5hus")
 
-[node name="cameraorbit" type="Node3D" parent="StartSceneCamera"]
+[node name="cameraorbit" type="Node3D" parent="StartSceneCamera" unique_id=2075909837]
 
-[node name="Camera3D" type="Camera3D" parent="StartSceneCamera/cameraorbit"]
+[node name="Camera3D" type="Camera3D" parent="StartSceneCamera/cameraorbit" unique_id=202791983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1500)
 script = ExtResource("4_ic6y7")
 
-[node name="RNGTile" type="Node3D" parent="."]
+[node name="RNGTile" type="Node3D" parent="." unique_id=454795587]
 script = ExtResource("5_vlinr")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RNGTile"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RNGTile" unique_id=1465984465]
 material_override = ExtResource("6_yom1p")
 mesh = SubResource("PlaneMesh_g38d0")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=496365850]
 transform = Transform3D(1, 0, 0, 0, 0.577216, 0.816591, 0, -0.816591, 0.577216, 0, 425.405, 361.383)
 light_energy = 1.035
 
-[node name="AcceptDialog" type="AcceptDialog" parent="."]
+[node name="AcceptDialog" type="AcceptDialog" parent="." unique_id=107062092]

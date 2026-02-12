@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://irs3a8qasak5"]
+[gd_scene format=3 uid="uid://irs3a8qasak5"]
 
 [ext_resource type="Script" uid="uid://cvrmtftx25hx2" path="res://src/StartScripts/ProjectNode.cs" id="1_uqual"]
 [ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="2_n6m2l"]
@@ -10,16 +10,13 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xipeu"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n6m2l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xipeu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kthkb"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uqual"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6m2l"]
-bg_color = Color(0, 0, 0, 0.227)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_625vj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kthkb"]
 bg_color = Color(0.456173, 0.579402, 0.943232, 0.503)
@@ -28,9 +25,12 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_625vj"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6m2l"]
+bg_color = Color(0, 0, 0, 0.227)
 
-[node name="projectnode" type="PanelContainer" node_paths=PackedStringArray("NameLabel", "CreatedLabel", "Button", "Delete")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uqual"]
+
+[node name="projectnode" type="PanelContainer" unique_id=1072458150 node_paths=PackedStringArray("NameLabel", "CreatedLabel", "Button", "Delete")]
 custom_minimum_size = Vector2(0, 30)
 offset_right = 277.0
 offset_bottom = 36.0
@@ -41,31 +41,31 @@ CreatedLabel = NodePath("HBoxContainer2/PanelContainer/HBoxContainer/creation")
 Button = NodePath("HBoxContainer2/PanelContainer/select")
 Delete = NodePath("HBoxContainer2/delete")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1774059376]
 layout_mode = 2
 
-[node name="delete" type="Button" parent="HBoxContainer2"]
+[node name="delete" type="Button" parent="HBoxContainer2" unique_id=1112656751]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/focus = SubResource("StyleBoxEmpty_xipeu")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_n6m2l")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xipeu")
 icon = ExtResource("2_n6m2l")
 icon_alignment = 1
 expand_icon = true
 
-[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2"]
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer2" unique_id=1651829192]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kthkb")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/PanelContainer" unique_id=183600506]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="name" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer"]
+[node name="name" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=97683985]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 15
@@ -74,7 +74,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 text_overrun_behavior = 1
 
-[node name="creation" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer"]
+[node name="creation" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=451483479]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 15
@@ -83,11 +83,11 @@ horizontal_alignment = 2
 vertical_alignment = 1
 text_overrun_behavior = 1
 
-[node name="select" type="Button" parent="HBoxContainer2/PanelContainer"]
+[node name="select" type="Button" parent="HBoxContainer2/PanelContainer" unique_id=1391875996]
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_uqual")
-theme_override_styles/hover = SubResource("StyleBoxFlat_n6m2l")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kthkb")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_625vj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kthkb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_n6m2l")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uqual")
 toggle_mode = true
 alignment = 0
