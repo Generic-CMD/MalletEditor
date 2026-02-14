@@ -17,7 +17,12 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Mallet Editor"
 run/main_scene="uid://ce4m0dh34ghey"
 config/features=PackedStringArray("4.6", "C#", "Forward Plus")
+boot_splash/bg_color=Color(0.12941177, 0.14509805, 0.16078432, 0.9490196)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://drli8t2hd04qk"
 config/icon="uid://bubxm8rxig4xe"
+boot_splash/minimum_display_time=3000
 
 [audio]
 

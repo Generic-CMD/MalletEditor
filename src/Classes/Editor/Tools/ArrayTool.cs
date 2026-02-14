@@ -22,29 +22,24 @@ namespace Mallet.src.Classes.Editor
 		public float OffsetY { get; private set; } = 0f;
 		public float OffsetZ { get; private set; } = 0f;
 
-		public PanelContainer ToolWindow { get; set; }
-		[Export] private PanelContainer RightScreen;
+		[Export] public PanelContainer ToolWindow { get; set; }
 
 
 		public void FetchToolWindow()
 		{
-			var window = GD.Load<PackedScene>("res://src/GodotScenes/ToolWindows/Array.tscn").Instantiate();
-			ToolWindow = window as PanelContainer;
-			RightScreen.AddChild(ToolWindow);
-
-			ArrayConfig config = window as ArrayConfig;
+			ArrayConfig config = ToolWindow as ArrayConfig;
 
 			config.Count.TextSubmitted += (string text) => Count = text.ToInt();
 			config.OffsetX.TextSubmitted += (string text) => OffsetX = text.ToFloat();
 			config.OffsetY.TextSubmitted += (string text) => OffsetY = text.ToFloat();
 			config.OffsetZ.TextSubmitted += (string text) => OffsetZ = text.ToFloat();
 			config.ArrayButton.Pressed += UseTool;
+			ToolWindow.Visible = true;
 		}
 
 		public void CloseToolWindow()
 		{
-			RightScreen.RemoveChild(ToolWindow);
-			ToolWindow.QueueFree();
+			ToolWindow.Visible = false;
 		}
 
 		public void SelectTool()

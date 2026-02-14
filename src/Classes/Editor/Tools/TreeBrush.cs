@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.DirectoryServices;
 using System.Linq;
-using System.Net.WebSockets;
 using Godot;
 using Mallet.src.Abstract;
 
@@ -20,16 +18,15 @@ namespace Mallet.src.Classes.Editor
             None
         }
         public TreeToolState ModeSelected;
-        public float BrushRadius { get; set; } = 1f;
+        public float BrushRadius { get; set; } = 1f;	
         public float TreeDensity { get; set; } = 12f;
         public float TreeMinimumSize { get; set; } = 0.8f;
         public float TreeMaximumSize { get; set; } = 1.3f;
         public float MaxDepth { get; set; } = 1f;
-		[Export] private PanelContainer RightScreen;
+		[Export] public PanelContainer ToolWindow { get; set; }
 
 		public bool Active { get; set; }
 
-		public PanelContainer ToolWindow { get; private set; }
 		public MeshInstance3D BrushObject {get; set; }
 		private Window ConfigWindow { get; set; }
         public MultiMeshInstance3D TargetTrees { get; set; }
@@ -42,11 +39,7 @@ namespace Mallet.src.Classes.Editor
 
         public void FetchToolWindow()
         {
-			var window = GD.Load<PackedScene>("res://src/GodotScenes/ToolWindows/Tree.tscn").Instantiate();
-			ToolWindow = window as PanelContainer;
-			RightScreen.AddChild(ToolWindow);
-
-			TreeConfig config = window as TreeConfig;
+			TreeConfig config = ToolWindow as TreeConfig;
 
 			config.BrushSize.TextSubmitted += (string text) => BrushRadius = text.ToFloat();
 			config.Strength.TextSubmitted += (string text) => MaxDepth = text.ToFloat();
@@ -56,14 +49,14 @@ namespace Mallet.src.Classes.Editor
 
 			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
 			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
-
+			ToolWindow.Visible = true;
 		}
 
 		public void CloseToolWindow()
 		{
-			RightScreen.RemoveChild(ToolWindow);
-			ToolWindow.QueueFree();
+			ToolWindow.Visible = false;
 		}
+
 		private float timeLast = 0f;
 		public override void _Process(double delta)
 		{
@@ -72,7 +65,7 @@ namespace Mallet.src.Classes.Editor
 			brush.BottomRadius = BrushRadius;
 			brush.TopRadius = BrushRadius; // TODO: only run this when brushsize text is submitted
 
-			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.007)
+			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.003)
 			{
 				if (!Active) return;
 				UseTool();

@@ -190,7 +190,7 @@ text = "Welcome to Mallet! This is a early version, and you will likely face man
 Thank you for using our tool!"
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=571940644]
-custom_minimum_size = Vector2(0, 525)
+custom_minimum_size = Vector2(0, 625)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 15
@@ -220,6 +220,7 @@ vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r" unique_id=1269014371]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="projectselect" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=361255883]
@@ -264,6 +265,15 @@ theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository
+"
+
+[node name="settings" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=1284086539]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
+text = "Settings
 "
 
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2004959437]

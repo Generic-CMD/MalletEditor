@@ -16,6 +16,6 @@ namespace Mallet.src.Abstract
 		public void CloseToolWindow();
 		public void UseTool(); //TODO: better name
 		public bool Active { get; set; }
-		public PanelContainer ToolWindow {get;}
+		public PanelContainer ToolWindow { get; set; }
     }
 }
