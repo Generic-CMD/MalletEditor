@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://crjwh0dihyfhv" path="res://src/StartScripts/MalletStartScreen.cs" id="1_10hvs"]
 [ext_resource type="Script" uid="uid://4y1dejrpyprt" path="res://src/StartScripts/ProjectPopulator.cs" id="2_bgotp"]
+[ext_resource type="Script" uid="uid://ckjbf81gqcbfa" path="res://src/StartScripts/LaunchActions.cs" id="2_ic6y7"]
 [ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="2_uluat"]
+[ext_resource type="Texture2D" uid="uid://csywxm3kltue0" path="res://icons/discord_icon.svg" id="4_bgotp"]
 [ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_ic6y7"]
+[ext_resource type="Script" uid="uid://12ojog8xjgcw" path="res://src/UIScripts/DiscordRedirect.cs" id="5_ic6y7"]
 [ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_vlinr"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_yom1p"]
 
@@ -61,6 +64,18 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uluat"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yom1p"]
+bg_color = Color(0.129, 0.145, 0.161, 0.95)
+corner_radius_top_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_77ts2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71136"]
+border_width_left = 2
+border_color = Color(0.807843, 0.831373, 0.854902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0tsu"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qn1rc"]
 sky_top_color = Color(0.171492, 0.211955, 0.268227, 1)
 
@@ -106,6 +121,10 @@ OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxCo
 OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/preferences")
 ImportProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/importproject")
 ProjectPopulator = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
+
+[node name="LaunchActions" type="Node" parent="." unique_id=346339102]
+script = ExtResource("2_ic6y7")
+metadata/_custom_type_script = "uid://ckjbf81gqcbfa"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=969072859]
 
@@ -190,7 +209,7 @@ text = "Welcome to Mallet! This is a early version, and you will likely face man
 Thank you for using our tool!"
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=571940644]
-custom_minimum_size = Vector2(0, 625)
+custom_minimum_size = Vector2(0, 570)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 15
@@ -267,15 +286,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository
 "
 
-[node name="settings" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer" unique_id=1284086539]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
-text = "Settings
-"
-
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2004959437]
 layout_mode = 2
 theme_override_constants/separation = 15
@@ -295,6 +305,49 @@ offset_right = 416.0
 grow_vertical = 0
 bbcode_enabled = true
 text = "[color=#FF0000]FOR INTERNAL USE ONLY - NOT FOR PUBLIC RELEASE[/color]"
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer" unique_id=48637099]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yom1p")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer2" unique_id=1306936238]
+layout_mode = 2
+mouse_filter = 0
+alignment = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=1904639983]
+custom_minimum_size = Vector2(20, 27)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_77ts2")
+icon = ExtResource("4_bgotp")
+expand_icon = true
+script = ExtResource("5_ic6y7")
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=415373558]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_71136")
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=504465796]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_font_sizes/font_size = 12
+text = "0.0.1"
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=120343930]
+custom_minimum_size = Vector2(6, 25)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_i0tsu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1901016070]
 environment = SubResource("Environment_1n0d2")

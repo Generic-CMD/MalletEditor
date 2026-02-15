@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://byls7fl3w3n6s"]
+[gd_scene format=3 uid="uid://dvs2vklly0pa0"]
 
 [ext_resource type="Script" uid="uid://d2uyygyigjmop" path="res://src/GodotScenes/ToolWindows/ArrayConfig.cs" id="1_dy25e"]
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="2_dy25e"]

@@ -34,6 +34,8 @@ public partial class MalletStartScreen : Control
 	[Export] Button ImportProjectButton;
 	[Export] Panel PreferencesPanel;
 	[Export] ProjectPopulator ProjectPopulator;
+	[Export] Button SettingButton;
+	[Export] private Node3D SceneRoot;
 	private string AppDataDirectory;
 	public string GlobalProjectPath;
 
@@ -46,7 +48,7 @@ public partial class MalletStartScreen : Control
 		SelectProjectButton.Pressed += ProjectSelected;
 		NewProjectButton.Pressed += RequestCreateNewProject;
 		OpenRepositoryButton.Pressed += OpenRepository;
-		OpenPreferencesButton.Pressed += OpenPreferences;
+		OpenPreferencesButton.Pressed += OpenPreferences;//TOdo: same exact thing is called in editor settings, static is in play for later
 		ImportProjectButton.Pressed += RequestImportProject;
 
 		if (!Exists(ProjectsDir))

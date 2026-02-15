@@ -43,6 +43,8 @@ namespace Mallet.src.Classes.Editor
 		public bool? HorizontalInvert { get; set; }
 		public bool? VerticalInvert { get; set; }
 
+		public int? WindowMode { get; set; }
+
 	}   
 
     public static class MalletConfigJSONManager 
@@ -59,14 +61,15 @@ namespace Mallet.src.Classes.Editor
 				VerticalSensitivity = 15,
 				CameraZoom = 10,
 				HorizontalInvert = false,
-				VerticalInvert = false
+				VerticalInvert = false,
+				WindowMode = 0
             };
             string EmptyConfigJSON = JsonSerializer.Serialize(NewConfigJSON);
             File.Create(ConfigJSONDirectory).Close();
             File.WriteAllText(ConfigJSONDirectory, EmptyConfigJSON);
         }
 
-		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null)
+		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null, int? windowMode = null)
         {
             var oldConfig = DeserializeJSON();
             var UpdatedConfigJSON = new ConfigJSON()
@@ -77,7 +80,8 @@ namespace Mallet.src.Classes.Editor
 				VerticalSensitivity =  vertSens ?? oldConfig.VerticalSensitivity,
 				CameraZoom = camZoom ?? oldConfig.CameraZoom,
 				HorizontalInvert = horizInvert ?? oldConfig.HorizontalInvert,
-				VerticalInvert = vertInvert ?? oldConfig.VerticalInvert
+				VerticalInvert = vertInvert ?? oldConfig.VerticalInvert,
+				WindowMode = windowMode ?? oldConfig.WindowMode
 
             };
             string generatedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);

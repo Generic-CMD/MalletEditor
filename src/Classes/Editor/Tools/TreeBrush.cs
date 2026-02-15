@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using static System.Net.Mime.MediaTypeNames;
 
 
 namespace Mallet.src.Classes.Editor
@@ -41,7 +43,7 @@ namespace Mallet.src.Classes.Editor
         {
 			TreeConfig config = ToolWindow as TreeConfig;
 
-			config.BrushSize.TextSubmitted += (string text) => BrushRadius = text.ToFloat();
+			config.BrushSize.TextSubmitted += ChangeRadius;
 			config.Strength.TextSubmitted += (string text) => MaxDepth = text.ToFloat();
 			config.Density.TextSubmitted += (string text) => TreeDensity = text.ToFloat();
 			config.MinHeight.TextSubmitted += (string text) => TreeMinimumSize = text.ToFloat();
@@ -51,7 +53,14 @@ namespace Mallet.src.Classes.Editor
 			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
 			ToolWindow.Visible = true;
 		}
+		private void ChangeRadius(string text)
+		{
+			var brush = BrushObject.Mesh as CylinderMesh;
+			BrushRadius = text.ToFloat();
+			brush.BottomRadius = BrushRadius;
+			brush.TopRadius = BrushRadius;
 
+		}
 		public void CloseToolWindow()
 		{
 			ToolWindow.Visible = false;
@@ -61,16 +70,6 @@ namespace Mallet.src.Classes.Editor
 		public override void _Process(double delta)
 		{
 			timeLast += (float)delta;
-			var brush = BrushObject.Mesh as CylinderMesh;
-			brush.BottomRadius = BrushRadius;
-			brush.TopRadius = BrushRadius; // TODO: only run this when brushsize text is submitted
-
-			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.003)
-			{
-				if (!Active) return;
-				UseTool();
-				timeLast = 0f;
-			}
 		}
 		public override void _UnhandledInput(InputEvent @event)
 		{
@@ -78,6 +77,12 @@ namespace Mallet.src.Classes.Editor
 			{ 
 				MoveBrushArea();
 			} 
+			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.003)
+			{
+				if (!Active) return;
+				UseTool();
+				timeLast = 0f;
+			}
 		}
         public void MoveBrushArea()
         {
