@@ -24,13 +24,12 @@ namespace Mallet.src.Classes.Tile
 		/// Creates a new tile
 		/// </summary>
 		/// <param name="serializationIdentifier"></param>
-		/// <param name="ignorePhysics"></param>
 		internal StormworksTileBase(string serializationIdentifier) 
 		{
 			SerializationIdentifier = serializationIdentifier;
 		}
 		/// <summary>
-		/// Parents the IStormworksLike object to this tile. Sets the appropriate Serializationidentifier and LoadableContainer on the object.
+		/// Parents the IStormworksLike object to this tile. Sets the appropriate SerializationIdentifier and LoadableContainer on the object.
 		/// This should be used instead of Node3D.AddChild() when parenting IStormworksLike Nodes.
 		/// </summary>
 		/// <typeparam name="T"></typeparam>

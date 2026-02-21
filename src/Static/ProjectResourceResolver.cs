@@ -8,12 +8,12 @@ namespace Mallet.src.Static
 	public static class ProjectResourceResolver
 	{
 		/// <summary>
-		/// Resolves the rom-relative path to a global path that exists either in the stormworks directory or mod directory<br/>
+		/// Resolves the global path from a rom path that exists either in the stormworks directory or mod directory<br/>
 		/// Note: <b>This will ALWAYS prefer the mod folder over the stormworks directory to avoid conflict.</b><br/>
 		/// </summary>
 		/// <remarks>
 		/// The path should have no leading "/" and should be assumed to be pre-rooted in rom.<br/>
-		/// An example argument would look like:<code>meshes/thing.mesh</code>
+		/// An example argument would look like:<code>"meshes/thing.mesh"</code>
 		/// </remarks>
 		/// <returns>
 		/// The global path of the rom-relative path, or <b>Null</b> if it doesn't exist.
@@ -22,7 +22,7 @@ namespace Mallet.src.Static
 		{
 			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
 			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName,filepath);
-			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{filepath}";
+			string gamePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom",filepath);
 			if (File.Exists(modPath))
 			{
 				return modPath;
@@ -40,7 +40,7 @@ namespace Mallet.src.Static
 		/// Checks if the global <paramref name="path"/> is inside the rom directory.
 		/// </summary>
 		/// <param name="path"></param>
-		/// <returns>True if the path is inside a rom directory.</returns>
+		/// <returns><b>True</b> if the path is inside a rom directory.</returns>
 		public static bool FileIsRomResource(string filepath)
 		{
 			string qualifiedPath = Path.TrimEndingDirectorySeparator(filepath);

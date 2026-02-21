@@ -4,7 +4,7 @@ using Godot;
 
 namespace Mallet.src.Singletons
 {
-    public class ProjectState
+    public static class ProjectState
     {
         public static List<String> TilesSelectedLastSession { get; set; } = new();
 
