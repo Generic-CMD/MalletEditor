@@ -62,7 +62,6 @@ namespace Mallet.src.Classes.ObjectModels
 			Mesh = mesh;
 			RomPath = romPath;
 			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
 		}
 		public XElement SerializeToXML()
 		{

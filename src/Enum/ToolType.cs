@@ -10,6 +10,7 @@ namespace Mallet.src.Enum
     {
         None,
         Transform,
+		Raycast,
         Pen,
         Tree,
         Array,

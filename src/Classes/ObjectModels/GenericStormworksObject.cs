@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using Godot;
+using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -24,9 +26,32 @@ namespace Mallet.src.Classes.ObjectModels
 			var mesh = new BoxMesh()
 			{
 				Size = size,
-				Material = GD.Load<StandardMaterial3D>(material)
+				Material = GD.Load<Material>(material)
 			};
 			return mesh;
+		}
+		public static PlaneMesh CreatePlaneRepresenttive(Vector2 size, string material)
+		{
+			var mesh = new PlaneMesh()
+			{
+				Size = size,
+				Material = GD.Load<Material>(material)
+			};
+			return mesh;
+		}
+		public static SphereMesh CreateLogicRepresentitive(float radius, string material)
+		{
+			var mesh = new SphereMesh()
+			{
+				Radius = radius,
+				Height = radius*2,
+				Material = GD.Load<Material>(material),
+			};
+			return mesh;
+		}
+		public void PositionObject(XElement transform)
+		{
+			Transform = StormworksTransformConverter.FromTransformElement(transform);
 		}
 	}
 }

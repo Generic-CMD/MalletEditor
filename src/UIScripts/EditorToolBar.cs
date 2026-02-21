@@ -12,6 +12,7 @@ public partial class EditorToolBar : VFlowContainer
     [Export] private Button move;
 	[Export] private Button rotate;
 	[Export] private Button scale;
+	[Export] private Button raycast;
 	[Export] private Button pen;
 	[Export] private Button tree;
 	[Export] private Button array;
@@ -33,11 +34,13 @@ public partial class EditorToolBar : VFlowContainer
 		pen.Pressed += ToolChanged;
 		tree.Pressed += ToolChanged;
 		array.Pressed += ToolChanged;
+		raycast.Pressed += ToolChanged;
 
 
 		move.Pressed += MoveSelected;
         rotate.Pressed += RotateSelected;
         scale.Pressed += ScaleSelected;
+		raycast.Pressed += RaycastSelected;
         pen.Pressed += PenSelected;
         tree.Pressed += TreeSelected;
         array.Pressed += ArraySelected;
@@ -48,7 +51,7 @@ public partial class EditorToolBar : VFlowContainer
 
     }
 
-    private void DisableEditorTools(Node3D node)
+	private void DisableEditorTools(Node3D node)
     {
         if (node is EditorRoot)
         {
@@ -89,8 +92,13 @@ public partial class EditorToolBar : VFlowContainer
         gizmo.Mode = Gizmo3D.ToolMode.Scale;
         EditorState.ActiveTool = Mallet.src.Enum.ToolType.Transform;
     }
+	private void RaycastSelected()
+	{
+		gizmo.Mode = (ToolMode)Gizmo3D.TransformMode.None; // im not entirely sure why this works, but intellisence insisted on a cast, and it works so..
+		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Raycast;
+	}
 
-    private void PenSelected()
+	private void PenSelected()
     {
         EditorState.ActiveTool = Mallet.src.Enum.ToolType.Pen;
     }

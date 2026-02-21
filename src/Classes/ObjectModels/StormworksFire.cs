@@ -44,6 +44,10 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 
 		//Stormworks Fire properties
+		private StormworksFire()
+		{
+			AddToGroup(ElementType);
+		}
 		public float Magnitude { get; set; }
 		public float Size { get; set; }
 		public XElement SerializeToXML()

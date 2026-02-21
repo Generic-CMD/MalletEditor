@@ -21,7 +21,7 @@ public partial class MalletTileSelectController : Control
 
     public PackedScene TileObject;
     private string Continent = "mega_island";
-    public TabContainer TabContainer;
+    [Export] public TabContainer TabContainer;
     private int MaxYPosition;
     private int MaxXPosition;
     ColorRect MouseDragArea;
@@ -30,10 +30,9 @@ public partial class MalletTileSelectController : Control
     public override void _Ready()
     {
         TileObject = GD.Load<PackedScene>("res://src/GodotScenes/tiletemplate.tscn");
-        TabContainer = GetNode<TabContainer>("PanelContainer/TabContainer");
         TabContainer.TabChanged += SelectorTabChanged;
         EditorState.TargetContinent = "mega_island";
-var _ = LoadTileGrid();
+		var _ = LoadTileGrid();
     }
 
     private void SelectorTabChanged(long tab)

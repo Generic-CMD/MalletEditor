@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bm3kobael2dt"]
+
+[ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="1_kbpb4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
+transparency = 1
+albedo_color = Color(2.21, 1, 1, 0.315)
+albedo_texture = ExtResource("1_kbpb4")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_fn1c7")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.553, 0.553, 0.088)

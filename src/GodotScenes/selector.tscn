@@ -25,7 +25,7 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qrn0y"]
 
-[node name="Root" type="Control" unique_id=1025908921]
+[node name="Root" type="Control" unique_id=1025908921 node_paths=PackedStringArray("TabContainer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,79 +35,83 @@ offset_bottom = -1080.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(-1205, 1539)
-size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_horizontal = 6
+size_flags_vertical = 6
 script = ExtResource("1_qrn0y")
+TabContainer = NodePath("CanvasLayer/PanelContainer/TabContainer")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488703702]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1201380965]
+custom_minimum_size = Vector2(1920, 1080)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tsvgr")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1201380965]
-layout_mode = 1
-offset_right = 1920.0
-offset_bottom = 1111.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_tsvgr")
-
-[node name="TabContainer" type="TabContainer" parent="PanelContainer" unique_id=860742285]
+[node name="TabContainer" type="TabContainer" parent="CanvasLayer/PanelContainer" unique_id=860742285]
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_tsvgr")
 theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_qrn0y")
 current_tab = 0
 
-[node name="Sawyer" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=170205601]
-custom_minimum_size = Vector2(1920, 1080)
+[node name="Sawyer" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=170205601]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Arid" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=1426654013]
+[node name="Arid" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=1426654013]
 visible = false
-custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Donkk" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=648413719]
+[node name="Donkk" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=648413719]
 visible = false
-custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Arctic" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=1784431883]
+[node name="Arctic" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=1784431883]
 visible = false
-custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="Volcanic" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=1842473579]
+[node name="Volcanic" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=1842473579]
 visible = false
-custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 4
 
-[node name="Misc" type="CenterContainer" parent="PanelContainer/TabContainer" unique_id=283416146]
+[node name="Misc" type="CenterContainer" parent="CanvasLayer/PanelContainer/TabContainer" unique_id=283416146]
 visible = false
-custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=13869944]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=13869944]
 layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 0
 mouse_filter = 2
 alignment = 2
 script = ExtResource("2_tsvgr")
 
-[node name="backbutton" type="Button" parent="PanelContainer/HBoxContainer" unique_id=1136619121]
+[node name="backbutton" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer" unique_id=1136619121]
 custom_minimum_size = Vector2(200, 31)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_5wc7j")
 text = "Back To Start Menu
 "
 
-[node name="continuebutton" type="Button" parent="PanelContainer/HBoxContainer" unique_id=631291282]
+[node name="continuebutton" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer" unique_id=631291282]
 custom_minimum_size = Vector2(200, 31)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_5wc7j")
 text = "Continue to Editor"
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer" unique_id=751226314]
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/HBoxContainer" unique_id=751226314]
 layout_mode = 2
 theme_override_constants/separation = 14
 theme_override_styles/separator = SubResource("StyleBoxEmpty_qrn0y")

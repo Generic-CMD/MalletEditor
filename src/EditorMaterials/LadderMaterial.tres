@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://jot47orrydku"]
+
+[ext_resource type="Texture2D" uid="uid://dhdkpu53hbh75" path="res://icons/ladder_icon.svg" id="1_70qvh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
+transparency = 1
+albedo_color = Color(2.21, 1, 1, 0.315)
+albedo_texture = ExtResource("1_70qvh")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_fn1c7")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.553, 0.553, 0.088)

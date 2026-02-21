@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3r7q38vjyrwn" path="res://src/SettingsWindow/Directories.cs" id="1_at3dm"]
 [ext_resource type="Script" uid="uid://bur152nxruoex" path="res://src/SettingsWindow/WindowHandler.cs" id="1_d6wpi"]
-[ext_resource type="Script" uid="uid://b5ody6ut0pbpe" path="res://src/SettingsWindow/Windows.cs" id="2_2d67o"]
+[ext_resource type="Script" uid="uid://d3h173lx2o3ke" path="res://src/SettingsWindow/WindowSet.cs" id="2_2d67o"]
 [ext_resource type="Script" uid="uid://ccnoen4ufxk5s" path="res://src/SettingsWindow/Camera.cs" id="2_h4oip"]
 [ext_resource type="Script" uid="uid://66dwi70qccp5" path="res://src/SettingsWindow/Discard.cs" id="2_lmyxq"]
 [ext_resource type="Script" uid="uid://dejwgwkfqvfmu" path="res://src/SettingsWindow/Editor.cs" id="3_5c5fd"]

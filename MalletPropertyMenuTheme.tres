@@ -579,358 +579,80 @@ cache/0/48/0/glyphs/528/size = Vector2(69, 41)
 cache/0/48/0/glyphs/528/uv_rect = Rect2(279, 400, 69, 41)
 cache/0/48/0/glyphs/528/texture_idx = 1
 
-[sub_resource type="Image" id="Image_nosbi"]
-data = {
-"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwsLAAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsFGxsbFYsbGxCbGxsQCxsbEAsbGxCbGxsViwsLBQsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQCxsbFYsrKyc7GxsV6xsbEJsbGxCbGxsV+ysrJzsLCwV7CwsACwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAsbGxCbGxsV6ysrJzsbGxaLGxsWiysrJzsbGxXrCwsAmwsLAAsLCwALCwsACwsLAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxXrKysnOysrJzsbGxXrGxsQmxsbEAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALGxsQmwsLBXsLCwV7GxsQmxsbEAsbGxALGxsQCwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCwsLAAsLCwALCwsACwsLAAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAAAAAALGxsQCxsbEAsbGxALGxsQCwsLAAsLCwALCwsACwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAAAAAAAAAAAAAAAAAsbGxALGxsQCwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAAAAAAAAAAAAAAAAAAAAAAAAAAACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_0fjxb"]
-image = SubResource("Image_nosbi")
-
-[sub_resource type="Image" id="Image_25ojj"]
-data = {
-"data": PackedByteArray("AAAAALCwsACwsLAAsLCwALCwsACwsLAAsbGxALGxsQCxsbEAsbGxALGxsQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwsLAAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxAAAAAAAAAAAAAAAAAAAAAAAAAAAAsLCwALCwsACwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAAAAAAAAAAAAAAAAAAAAAALCwsACwsLAAsLCwALCwsACwsLAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALCwsAAAAAAAAAAAAAAAAACwsLAAsLCwALCwsACwsLAAsLCwUbGxsVixsbEJsbGxALGxsQCxsbEAsbGxALCwsACwsLAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALGxsViysrJzsbGxXrGxsQmxsbEAsbGxALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxXrKysnOxsbFesbGxCbCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQmxsbFosrKyc7CwsFewsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxaLKysnOwsLBXsLCwALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxX7KysnOxsbFesLCwCbCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAACxsbEAsbGxALGxsQCxsbEAsbGxWLKysnOxsbFesbGxCbGxsQCwsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAsLCwALCwsACwsLAAsLCwALCwsFCwsLBXsbGxCbGxsQCxsbEAsbGxALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACxsbEAsbGxALGxsQCxsbEAsLCwALCwsAAAAAAAAAAAAAAAAACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALGxsQCxsbEAsbGxALGxsQAAAAAAAAAAAAAAAAAAAAAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsbGxALGxsQAAAAAAAAAAAAAAAAAAAAAAAAAAALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_8xsn2"]
-image = SubResource("Image_25ojj")
-
-[sub_resource type="Image" id="Image_0fjxb"]
-data = {
-"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEAsLCwALCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCwsLAAsLCwALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsLCwALCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxWLCwsFCwsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxX7KysnOwsLBXsLCwALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxX7KysnOxsbFesLCwCbCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAACxsbEAsbGxALGxsQCxsbEAsbGxWLKysnOxsbFosbGxCbGxsQCwsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALGxsViysrJzsbGxaLGxsQmxsbEAsbGxALCwsACwsLAAsLCwAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEJsbGxXrKysnOxsbFesbGxCbCwsACwsLAAsLCwALCwsAAAAAAAAAAAAAAAAACxsbEAsbGxALGxsQCxsbEAsbGxALGxsQmxsbFesrKyc7CwsFewsLAAsLCwALCwsACwsLAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxCbCwsFezs7NQs7OzALOzswCzs7MAs7OzAAAAAAAAAAAAAAAAALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAs7OzALOzswCzs7MAs7OzALOzswAAAAAAAAAAAAAAAAAAAAAAsbGxALGxsQCxsbEAsbGxALCwsACwsLAAsLCwALOzswCzs7MAs7OzALOzswCzs7MAAAAAAAAAAAAAAAAAAAAAAAAAAACxsbEAsbGxALCwsACwsLAAsLCwALCwsACzs7MAs7OzALOzswCzs7MAs7OzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALCwsACwsLAAsLCwALCwsACwsLAAs7OzALOzswCzs7MAs7OzALOzswAAAAAAAAAAAA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_1usxx"]
-image = SubResource("Image_0fjxb")
-
-[sub_resource type="Image" id="Image_wwarj"]
-data = {
-"data": PackedByteArray("////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8j////mf///77///+/////v////7////+/////v////7////+/////v////77///+Y////If///wD///8A////mf///7////+/////v////7////+/////v////7////+/////v////7////+/////v////5f///8A////AP///77///+/////v////7////+/////v////7////+/////v////7/s7OzD////v////7////++////AP///wD///+/////v////7////+/////v////7////+/////v////7+wsLDRIyMj+7GxsdH///+/////v////wD///8A////v////7////+/////v////7////+/////v////7+vr6/RHh4e/RoaGv9TU1Pr////v////7////8A////AP///7////+/////v////7////+/////v////7+vr6/RHh4e/RoaGv9NTU3t9vb2wP///7////+/////AP///wD///+/////v/v7+7/e3t7G////v////7+tra3RHh4e/RoaGv9OTk7t9vb2wP///7////+/////v////wD///8A////v/v7+79YWFjpLCws+dPT08itra3SHh4e/RoaGv9OTk7t9vb2wP///7////+/////v////7////8A////AP///7/n5+fENTU19hoaGv8pKSn5Hh4e/RoaGv9PT0/s9vb2wP///7////+/////v////7////+/////AP///wD///+/////v+Dg4MU1NTX2Ghoa/xoaGv9PT0/s9vb2wP///7////+/////v////7////+/////v////wD///8A////v////7////+/4ODgxTU1NfZQUFDs9vb2wP///7////+/////v////7////+/////v////7////8A////AP///77///+/////v////7/k5OTE9vb2wP///7////+/////v////7////+/////v////7////+9////AP///wD///+Y////v////7////+/////v////7////+/////v////7////+/////v////7////+/////lf///wD///8A////If///5f///++////v////7////+/////v////7////+/////v////7////+9////lf///yD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_uynm6"]
-image = SubResource("Image_wwarj")
-
-[sub_resource type="Image" id="Image_8xsn2"]
-data = {
-"data": PackedByteArray("////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8R////S////13///9e////Xv///17///9e////Xv///17///9e////Xv///13///9K////EP///wD///8A////S////17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///0r///8A////AP///13///9e////Xv///17///9e////Xv///17///9e////Xv///17r6+tj////Xv///17///9d////AP///wD///9e////Xv///17///9e////Xv///17///9e////Xv///163t7d0XFxcqbe3t3T///9e////Xv///wD///8A////Xv///17///9e////Xv///17///9e////Xv///161tbV1WVlZrFdXV692dnaV////Xv///17///8A////AP///17///9e////Xv///17///9e////Xv///161tbV1WVlZrFdXV690dHSY9fX1YP///17///9e////AP///wD///9e////Xvr6+l/d3d1n////Xv///161tbV1WVlZrFdXV690dHSX9fX1YP///17///9e////Xv///wD///8A////Xvr6+l95eXmTX19fptTU1Gq0tLR2WVlZrFdXV690dHSX9fX1YP///17///9e////Xv///17///8A////AP///17m5uZkZWVloldXV69fX1+nWVlZrFdXV690dHSX9fX1YP///17///9e////Xv///17///9e////AP///wD///9e////XuHh4WZlZWWiV1dXr1dXV690dHSX9fX1YP///17///9e////Xv///17///9e////Xv///wD///8A////Xv///17///9e4eHhZmVlZaJ1dXWW9fX1YP///17///9e////Xv///17///9e////Xv///17///8A////AP///13///9e////Xv///17k5ORl9fX1YP///17///9e////Xv///17///9e////Xv///17///9d////AP///wD///9K////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Sf///wD///8A////EP///0r///9d////Xv///17///9e////Xv///17///9e////Xv///17///9d////Sf///w////8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_446be"]
-image = SubResource("Image_8xsn2")
-
-[sub_resource type="Image" id="Image_561so"]
-data = {
-"data": PackedByteArray("////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8j////mf///77///+/////v////7////+/////v////7////+/////v////77///+Y////If///wD///8A////mf///7////+/////v////7////+/////v////7////+/////v////7////+/////v////5f///8A////AP///77///+/////v////7////+/////v////7////+/////v////7////+/////v////7////++////AP///wD///+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////wD///8A////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////8A////AP///7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////AP///wD///+/////vxoaGv8aGhr/Ghoa/xoaGv8aGhr/Ghoa/xoaGv8aGhr/Ghoa/xoaGv////+/////v////wD///8A////v////78aGhr/Ghoa/xoaGv8aGhr/Ghoa/xoaGv8aGhr/Ghoa/xoaGv8aGhr/////v////7////8A////AP///7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////AP///wD///+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////wD///8A////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////8A////AP///77///+/////v////7////+/////v////7////+/////v////7////+/////v////7////+9////AP///wD///+Y////v////7////+/////v////7////+/////v////7////+/////v////7////+/////lf///wD///8A////If///5f///++////v////7////+/////v////7////+/////v////7////+9////lf///yD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_knv8p"]
-image = SubResource("Image_561so")
-
-[sub_resource type="Image" id="Image_1usxx"]
-data = {
-"data": PackedByteArray("////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8R////S////13///9e////Xv///17///9e////Xv///17///9e////Xv///13///9K////EP///wD///8A////S////17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///0r///8A////AP///13///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9d////AP///wD///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///wD///8A////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///8A////AP///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////AP///wD///9e////XldXV69XV1evV1dXr1dXV69XV1evV1dXr1dXV69XV1evV1dXr1dXV6////9e////Xv///wD///8A////Xv///15XV1evV1dXr1dXV69XV1evV1dXr1dXV69XV1evV1dXr1dXV69XV1ev////Xv///17///8A////AP///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////AP///wD///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///wD///8A////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///8A////AP///13///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9d////AP///wD///9K////Xv///17///9e////Xv///17///9e////Xv///17///9e////Xv///17///9e////Sf///wD///8A////EP///0r///9d////Xv///17///9e////Xv///17///9e////Xv///17///9d////Sf///w////8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_1m0tq"]
-image = SubResource("Image_1usxx")
-
-[sub_resource type="Image" id="Image_drn3v"]
-data = {
-"data": PackedByteArray("sbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALKysgCysrIAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALGxsQCxsbEAsbGxALKysgCysrIAsbGxALGxsQCxsbEAsbGxALGxsQCysrIAsrKyALGxsQCxsbEAsbGxALKysgCysrIAsbGxALGxsZmxsbGmsbGxErKysgCysrIAsrKyALKysgCxsbESsbGxprKyspeysrIAsbGxALGxsaaysrLZsrKysrKyshKysrIAsrKyALKyshKysrKzsrKy2bKysqWysrIAsbGxALGxsRKysrKysrKy2bKysrKysrISsrKyErKysrOysrLZsrKysrKyshGysrIAsbGxALKysgCysrISsrKysrKystmysrLFsrKyxbKystmysrKysrKyEbKysgCysrIAsrKyALKysgCysrIAsrKyErKysrKysrLZsrKy2bKysrKysrIRsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKyshKysrKlsrKypbKyshGysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIAsrKyALKysgCysrIA"),
-"format": "RGBA8",
-"height": 12,
-"mipmaps": false,
-"width": 12
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_jahsx"]
-image = SubResource("Image_drn3v")
-
-[sub_resource type="Image" id="Image_uynm6"]
-data = {
-"data": PackedByteArray("FhYWABYWFgAYGBgAGBgYABoaGgAaGhoAGhoaABoaGgAaGhoAGhoaABoaGgAaGhoAGBgYABkZGQAXFxcAFxcXABYWFgAWFhYXGBgYZxgYGH8aGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBgYGH8ZGRlmFxcXFhcXFwAYGBgAGBgYZxoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBkZGWUZGRkAGBgYABgYGH8aGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAYGBh/GBgYABoaGgAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGgAaGhoAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhoAGhoaABoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoaABoaGgAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGgAaGhoAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhoAGhoaABoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoaABoaGgAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGgAaGhoAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhoAGBgYABgYGH8aGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAYGBh/GBgYABkZGQAZGRlmGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGRkZZBkZGQAXFxcAFxcXFhkZGWUYGBh/GhoagBoaGoAaGhqAGhoagBoaGoAaGhqAGhoagBoaGoAYGBh/GRkZZBgYGBUYGBgAFxcXABcXFwAZGRkAGBgYABoaGgAaGhoAGhoaABoaGgAaGhoAGhoaABoaGgAaGhoAGBgYABkZGQAYGBgAGBgYAA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_gur1d"]
-image = SubResource("Image_uynm6")
-
-[sub_resource type="Image" id="Image_avb52"]
-data = {
-"data": PackedByteArray("GRkZABkZGQAZGRkAGBgYABwcHAAcHBwAHBwcABwcHAAcHBwAHBwcABwcHAAcHBwAGBgYABkZGQAZGRkAGRkZABkZGQAZGRkLGRkZMxgYGD8cHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBgYGD8ZGRkzGRkZCxkZGQAZGRkAGRkZMxwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBkZGTIZGRkAGBgYABgYGD8cHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAYGBg/GBgYABwcHAAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHAAcHBwAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBwAHBwcABwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcABwcHAAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHAAcHBwAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBwAHBwcABwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcABwcHAAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHAAcHBwAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBwAGBgYABgYGD8cHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAYGBg/GBgYABkZGQAZGRkzHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAGRkZMhkZGQAZGRkAGRkZCxkZGTIYGBg/HBwcQBwcHEAcHBxAHBwcQBwcHEAcHBxAHBwcQBwcHEAYGBg/GRkZMhkZGQoZGRkAGRkZABkZGQAZGRkAGBgYABwcHAAcHBwAHBwcABwcHAAcHBwAHBwcABwcHAAcHBwAGBgYABkZGQAZGRkAGRkZAA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_swojv"]
-image = SubResource("Image_avb52")
-
-[sub_resource type="Image" id="Image_446be"]
-data = {
-"data": PackedByteArray("////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///9M////S////wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///9j////v////7////9j////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wT///96////v////7////+/////v////3n///8E////AP///wD///8A////AP///wD///8A////AP///wv///+N////v////7X///80////Nf///7X///+/////jf///wv///8A////AP///wD///8A////AP///wD///9H////v////6v///8j////AP///wD///8k////q////7////9H////AP///wD///8A////AP///wD///8A////AP///1b///8W////AP///wD///8A////AP///xb///9W////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///1b///8W////AP///wD///8A////AP///xb///9W////AP///wD///8A////AP///wD///8A////AP///0f///+/////q////yT///8A////AP///yT///+r////v////0f///8A////AP///wD///8A////AP///wD///8L////jf///7////+1////Nf///zb///+2////v////43///8L////AP///wD///8A////AP///wD///8A////AP///wT///95////v////7////+/////v////3n///8E////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///2L///+/////v////2L///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////S////0v///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AA=="),
-"format": "RGBA8",
-"height": 16,
-"mipmaps": false,
-"width": 16
-}
-
-[sub_resource type="ImageTexture" id="ImageTexture_prejb"]
-image = SubResource("Image_446be")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u6ee"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.07)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_awwlw"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npj3s"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pnvus"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0j2dd"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfm0r"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyv62"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcj4a"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 5.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2mbc"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_es2td"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwx0s"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iuftn"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.969137, 0.969137, 0.969137, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyyw3"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
 [resource]
-Tree/colors/children_hl_line_color = Color(0.27, 0.27, 0.27, 1)
-Tree/colors/custom_button_font_highlight = Color(0.95, 0.95, 0.95, 1)
-Tree/colors/font_color = Color(1, 1, 1, 1)
-Tree/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-Tree/colors/font_hovered_color = Color(0.95, 0.95, 0.95, 1)
-Tree/colors/font_hovered_dimmed_color = Color(0.875, 0.875, 0.875, 1)
+Tree/colors/children_hl_line_color = Color(0, 0, 0, 1)
+Tree/colors/custom_button_font_highlight = Color(0, 0, 0, 1)
+Tree/colors/drop_position_color = Color(0, 0, 0, 1)
+Tree/colors/font_color = Color(0, 0, 0, 1)
+Tree/colors/font_disabled_color = Color(0, 0, 0, 1)
+Tree/colors/font_hovered_color = Color(0, 0, 0, 1)
+Tree/colors/font_hovered_dimmed_color = Color(0, 0, 0, 1)
+Tree/colors/font_hovered_selected_color = Color(0, 0, 0, 1)
 Tree/colors/font_outline_color = Color(0, 0, 0, 1)
-Tree/colors/font_selected_color = Color(1, 1, 1, 1)
-Tree/colors/parent_hl_line_color = Color(0.270588, 0.270588, 0.270588, 0)
-Tree/colors/relationship_line_color = Color(0.270588, 0.270588, 0.270588, 0)
+Tree/colors/font_selected_color = Color(0, 0, 0, 1)
+Tree/colors/guide_color = Color(0, 0, 0, 1)
+Tree/colors/parent_hl_line_color = Color(0, 0, 0, 1)
+Tree/colors/relationship_line_color = Color(0, 0, 0, 1)
+Tree/colors/scroll_hint_color = Color(0, 0, 0, 1)
+Tree/colors/title_button_color = Color(0, 0, 0, 1)
+Tree/constants/button_margin = 0
+Tree/constants/check_h_separation = 0
 Tree/constants/children_hl_line_width = 0
+Tree/constants/dragging_unfold_wait_msec = 0
 Tree/constants/draw_guides = 0
 Tree/constants/draw_relationship_lines = 0
-Tree/constants/h_separation = 4
+Tree/constants/guide_width = 0
+Tree/constants/h_separation = 0
+Tree/constants/icon_h_separation = 0
 Tree/constants/icon_max_width = 0
 Tree/constants/inner_item_margin_bottom = 0
 Tree/constants/inner_item_margin_left = 0
 Tree/constants/inner_item_margin_right = 0
 Tree/constants/inner_item_margin_top = 0
+Tree/constants/item_margin = 0
 Tree/constants/outline_size = 0
 Tree/constants/parent_hl_line_margin = 0
 Tree/constants/parent_hl_line_width = 0
 Tree/constants/relationship_line_width = 0
-Tree/constants/scroll_border = 4
-Tree/constants/scroll_speed = 12
-Tree/constants/scrollbar_margin_bottom = -1
-Tree/constants/scrollbar_margin_right = -1
-Tree/constants/scrollbar_margin_top = -1
-Tree/constants/scrollbar_v_separation = 4
+Tree/constants/scroll_border = 0
+Tree/constants/scroll_speed = 0
+Tree/constants/scrollbar_h_separation = 0
+Tree/constants/scrollbar_margin_bottom = 0
+Tree/constants/scrollbar_margin_left = 0
+Tree/constants/scrollbar_margin_right = 0
+Tree/constants/scrollbar_margin_top = 0
+Tree/constants/scrollbar_v_separation = 0
+Tree/constants/v_separation = 0
 Tree/font_sizes/font_size = 16
 Tree/font_sizes/title_button_font_size = 16
 Tree/fonts/font = SubResource("FontFile_nosbi")
 Tree/fonts/title_button_font = SubResource("FontFile_nosbi")
-Tree/icons/arrow = SubResource("ImageTexture_0fjxb")
-Tree/icons/arrow_collapsed = SubResource("ImageTexture_8xsn2")
-Tree/icons/arrow_collapsed_mirrored = SubResource("ImageTexture_1usxx")
-Tree/icons/checked = SubResource("ImageTexture_uynm6")
-Tree/icons/checked_disabled = SubResource("ImageTexture_446be")
-Tree/icons/indeterminate = SubResource("ImageTexture_knv8p")
-Tree/icons/indeterminate_disabled = SubResource("ImageTexture_1m0tq")
-Tree/icons/select_arrow = SubResource("ImageTexture_jahsx")
-Tree/icons/unchecked = SubResource("ImageTexture_gur1d")
-Tree/icons/unchecked_disabled = SubResource("ImageTexture_swojv")
-Tree/icons/updown = SubResource("ImageTexture_prejb")
-Tree/styles/button_hover = SubResource("StyleBoxFlat_7u6ee")
-Tree/styles/button_pressed = SubResource("StyleBoxFlat_awwlw")
-Tree/styles/cursor = SubResource("StyleBoxFlat_npj3s")
-Tree/styles/cursor_unfocused = SubResource("StyleBoxFlat_npj3s")
-Tree/styles/custom_button = SubResource("StyleBoxFlat_pnvus")
-Tree/styles/custom_button_hover = SubResource("StyleBoxFlat_0j2dd")
-Tree/styles/custom_button_pressed = SubResource("StyleBoxFlat_awwlw")
-Tree/styles/focus = SubResource("StyleBoxFlat_npj3s")
-Tree/styles/hovered = SubResource("StyleBoxFlat_tfm0r")
-Tree/styles/hovered_dimmed = SubResource("StyleBoxFlat_uyv62")
-Tree/styles/panel = SubResource("StyleBoxFlat_mcj4a")
-Tree/styles/selected = SubResource("StyleBoxFlat_o2mbc")
-Tree/styles/selected_focus = SubResource("StyleBoxFlat_es2td")
-Tree/styles/title_button_hover = SubResource("StyleBoxFlat_kwx0s")
-Tree/styles/title_button_normal = SubResource("StyleBoxFlat_iuftn")
-Tree/styles/title_button_pressed = SubResource("StyleBoxFlat_iyyw3")
+Tree/icons/arrow = null
+Tree/icons/arrow_collapsed = null
+Tree/icons/arrow_collapsed_mirrored = null
+Tree/icons/checked = null
+Tree/icons/checked_disabled = null
+Tree/icons/indeterminate = null
+Tree/icons/indeterminate_disabled = null
+Tree/icons/select_arrow = null
+Tree/icons/unchecked = null
+Tree/icons/unchecked_disabled = null
+Tree/icons/updown = null
+Tree/styles/button_hover = null
+Tree/styles/button_pressed = null
+Tree/styles/cursor = null
+Tree/styles/cursor_unfocused = null
+Tree/styles/custom_button = null
+Tree/styles/custom_button_hover = null
+Tree/styles/custom_button_pressed = null
+Tree/styles/focus = null
+Tree/styles/hovered = null
+Tree/styles/hovered_dimmed = null
+Tree/styles/hovered_selected = null
+Tree/styles/hovered_selected_focus = null
+Tree/styles/panel = null
+Tree/styles/selected = null
+Tree/styles/selected_focus = null
+Tree/styles/title_button_hover = null
+Tree/styles/title_button_normal = null
+Tree/styles/title_button_pressed = null
