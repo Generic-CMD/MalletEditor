@@ -56,10 +56,10 @@ namespace Mallet.src.Classes.ObjectModels
 			string path = ProjectResourceResolver.ResolveRomPath(@$"data\tiles\{filename}.xml");
 			GD.Print($"resolved path for tile: {path}");
 			var newTile = StormworksTile.LoadFromXML(path);
+			AddChild(newTile);
 			newTile.BuildColliders();
 			newTile.PositionByFilename();
 			newTile.InstanceOcean();
-			AddChild(newTile);
 		}
 		public void LoadTiles()
 		{

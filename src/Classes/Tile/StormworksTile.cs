@@ -35,6 +35,7 @@ namespace Mallet.src.Classes.Tile
 		{
 			var document = IntermediateTileXMLConverter.FromStormworksRepresentation(xmlPath);
 			var tileName = xmlPath.GetBaseName();
+
 			var tile = new StormworksTile(tileName);
 			tile.LoadFromXML(document);
 			tile.LoadTrees();

@@ -364,7 +364,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_y5hus")
 [node name="cameraorbit" type="Node3D" parent="StartSceneCamera" unique_id=2075909837]
 
 [node name="Camera3D" type="Camera3D" parent="StartSceneCamera/cameraorbit" unique_id=202791983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1500)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 529.68567)
 script = ExtResource("4_ic6y7")
 
 [node name="RNGTile" type="Node3D" parent="." unique_id=454795587]
