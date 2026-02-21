@@ -21,8 +21,10 @@ namespace Mallet.src.Static
 		public static string ResolveRomPath(string filepath)
 		{
 			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
-			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName,filepath);
+			string modPath =  Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName,filepath);
+			GD.Print(modPath);
 			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{filepath}";
+			GD.Print(gamePath);
 			if (File.Exists(modPath))
 			{
 				return modPath;
@@ -36,19 +38,29 @@ namespace Mallet.src.Static
 				return null;
 			}
 		}
+
+		public enum RomLocation
+		{
+			Mod,
+			Game,
+			None
+		}
+
 		/// <summary>
 		/// Checks if the global <paramref name="path"/> is inside the rom directory.
 		/// </summary>
 		/// <param name="path"></param>
 		/// <returns>True if the path is inside a rom directory.</returns>
-		public static bool FileIsRomResource(string filepath)
+		/// 
+		/// 
+		public static RomLocation FileIsRomResource(string filepath)
 		{
 			string qualifiedPath = Path.TrimEndingDirectorySeparator(filepath);
 			string modbasePath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName);
-			if (qualifiedPath.StartsWith(modbasePath, StringComparison.OrdinalIgnoreCase)) return true;
+			if (qualifiedPath.StartsWith(modbasePath, StringComparison.OrdinalIgnoreCase)) return RomLocation.Mod;
 			string gamebasePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom");
-			if (qualifiedPath.StartsWith(gamebasePath, StringComparison.OrdinalIgnoreCase)) return true;
-			return false;
+			if (qualifiedPath.StartsWith(gamebasePath, StringComparison.OrdinalIgnoreCase)) return RomLocation.Game;
+			return RomLocation.None;
 		}
 		public static Aabb CalculateSpatialBounds(Node3D parent, bool omitTopLevel = false, Transform3D boundsOrientation = default)
 		{

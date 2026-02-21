@@ -7,6 +7,7 @@ using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Enum;
 using Mallet.src.Abstract;
 using Godot;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.Tile
 {
@@ -52,6 +53,7 @@ namespace Mallet.src.Classes.Tile
 			obj.AddToGroup(obj.ElementType);
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; };
+			EditorState.AssetInstanceCounter = Mathf.Max(EditorState.AssetInstanceCounter, obj.AssetId); //TODO: WAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
 			AddStormworksObject(obj);
             return obj;
         }
@@ -234,7 +236,9 @@ namespace Mallet.src.Classes.Tile
 				}
                 rootForObject.Add(stormworksObjectXML);
             };
-            return tileXml;
+            
+			
+			return tileXml;
         }
 		public static XDocument CreateEmptyTileDefinition()
 		{

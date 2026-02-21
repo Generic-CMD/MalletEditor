@@ -58,8 +58,8 @@ namespace Mallet.src.Classes.Tile
 				throw new InvalidOperationException($"Attempted to load trees while they were already loaded for tile {TileName}");
 			}
 			string treeInstanceFileName = TileName + "_instances" + ".xml";
-			string treeInstanceFilePath = ProjectResourceResolver.ResolveRomPath($"rom/data/tiles/{treeInstanceFileName}");
-			string treeMeshPath = ProjectResourceResolver.ResolveRomPath("rom/meshes/trees/fir_tree_lod_2.mesh");
+			string treeInstanceFilePath = ProjectResourceResolver.ResolveRomPath($"data/tiles/{treeInstanceFileName}");
+			string treeMeshPath = ProjectResourceResolver.ResolveRomPath("meshes/trees/fir_tree_lod_2.mesh");
 			ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
 			StormworksTileTrees TileTrees = new(treeMesh);
 			if (File.Exists(treeInstanceFilePath))

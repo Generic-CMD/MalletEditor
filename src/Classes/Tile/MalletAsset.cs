@@ -1,8 +1,10 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
+using Mallet.src.Singletons;
 using Mallet.src.Static;
 using System;
 using System.IO;
@@ -17,7 +19,6 @@ namespace Mallet.src.Classes.Tile
 		{
 			Name = filePath.GetFile().GetBaseName();  //todo: maybe could be better
 			AssetFilePath = filePath;
-			InitializeAsset();
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
 		public bool Scalable { get; set; } = false;
@@ -51,7 +52,6 @@ namespace Mallet.src.Classes.Tile
 					var initialTransform = nodeChild.GlobalTransform;
 					selectableChild.BuildCollider();
 					RemoveChild(child);
-					RemoveChild(child);
 					parentTile.AddChild(child);
 					nodeChild.GlobalTransform = initialTransform;
 				}
@@ -64,11 +64,28 @@ namespace Mallet.src.Classes.Tile
 			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
 			File.WriteAllText(AssetFilePath, stringDoc);
 		}
-		public void InitializeAsset() //TODO: When added into the main editor, needs to add every child to the tile nodegroup
+		public static MalletAsset InitializeAsset(string filePath) 
 		{
-			GD.Print(AssetFilePath);
-			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFilePath);
-			LoadFromXML(xDocument);
+			var newAsset = new MalletAsset(filePath,EditorState.AssetInstanceCounter.ToString());
+			if (!File.Exists(filePath))
+			{
+				new UserActionWindows.AcceptWindow($"Asset at path {filePath} failed to load. Saving beyond this point WILL result in the loss of any placed instance of this asset.");
+				throw new FileNotFoundException(filePath);
+			}
+			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(filePath); //TODO: error handling
+			newAsset.LoadFromXML(xDocument);
+			newAsset.BuildCollider();
+			return newAsset;
+		}
+
+		public void GroupChildren(StormworksTileBase tile)
+		{
+			foreach (IStormworksLike child in GetTree().GetNodesInGroup(SerializationIdentifier))
+			{ 
+				var node = child as Node3D;
+				child.AssetId = EditorState.AssetInstanceCounter;
+				node.AddToGroup(tile.SerializationIdentifier);
+			}
 		}
 		public CollisionShape3D BuildCollider()
 		{

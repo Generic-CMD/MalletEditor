@@ -1,6 +1,6 @@
+using System.Xml.Linq;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
-using System.Xml.Linq;
 
 namespace Mallet.src.Abstract
 {
@@ -49,11 +49,11 @@ namespace Mallet.src.Abstract
 		/// <summary>
 		/// If this object belongs to an asset
 		/// </summary>
-		public bool IsInAsset { get; set; }
+		
 		///<summary>
 		/// Asset this object belongs tos
 		/// </summary>
-		public string AssetName { get; set; }
+		public int AssetId { get; set; }
 
 	}
 }

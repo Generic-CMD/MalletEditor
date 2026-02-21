@@ -181,36 +181,34 @@ public partial class MalletTileSelectController : Control
     private void LoadMapBin(KeyValuePair<Node, string> QueuedBins)
     {
         ImageTexture AppliedImageTexture;
-        var BinFileName = Path.GetFileNameWithoutExtension(QueuedBins.Value);
-        var ConditionalWebPFile = $"{BinFileName}.webp";
-        var BinCacheDirectory = ProjectSettings.GlobalizePath("user://MapBinCache");
-        string CachedBinsDirectory;
-        if (Path.Exists(BinCacheDirectory))
+
+		var fileName = Path.GetFileName(QueuedBins.Value);
+
+        var cache = ProjectSettings.GlobalizePath("user://mapbincache");
+
+        if (!Path.Exists(cache)) {Directory.CreateDirectory(cache);}
+
+		var filePath = ProjectResourceResolver.ResolveRomPath($"data/tiles/{fileName}");
+		var romLocation = ProjectResourceResolver.FileIsRomResource(filePath);
+
+		var cachedPath = Path.Join(cache,Path.ChangeExtension(fileName, ".webp"));
+		
+	
+        if (romLocation is ProjectResourceResolver.RomLocation.Mod)
         {
-            CachedBinsDirectory = BinCacheDirectory;
+            AppliedImageTexture = StormworksMapBinConverter.FromFile(filePath);
         }
-        else
-        {
-            throw new FileNotFoundException(nameof(CachedBinsDirectory));
-        }
-        var PotentialModBinPath = ProjectResourceResolver.FilePathExistsInMod(QueuedBins.Value);
-        var ConditionalCachedWebPFilePath = $"{CachedBinsDirectory}/{ConditionalWebPFile}";
-        if (!(QueuedBins.Value == PotentialModBinPath))
-        {
-            AppliedImageTexture = StormworksMapBinConverter.FromFile(PotentialModBinPath);
-            GD.Print("Modded Map Bin Found. Sourcing " + PotentialModBinPath);
-        }
-        else if (File.Exists(ConditionalCachedWebPFilePath))
+        else if (File.Exists(cachedPath))
         {
             var CachedImage = new Image();
-            CachedImage.Load(ConditionalCachedWebPFilePath);
+            CachedImage.Load(cachedPath);
             AppliedImageTexture = ImageTexture.CreateFromImage(CachedImage);
         }
         else
         {
             AppliedImageTexture = StormworksMapBinConverter.FromFile(QueuedBins.Value);
             var ImageToBeCached = AppliedImageTexture.GetImage();
-            ImageToBeCached.SaveWebp(ConditionalCachedWebPFilePath);
+            ImageToBeCached.SaveWebp(cachedPath);
 
         }
         AppliedImageTexture.SetSizeOverride(new Vector2I(60, 60));
