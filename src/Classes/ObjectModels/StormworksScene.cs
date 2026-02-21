@@ -26,7 +26,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 	public partial class StormworksScene : Node3D
 	{
-		[Export]
+		[Export] private EditorServiceProvider EditorServiceProvider;
 		public Node3D CameraTarget;
 
 		private bool InitializedTiles = false;
@@ -38,39 +38,23 @@ namespace Mallet.src.Classes.ObjectModels
 
 		private void AddNewAssetToTargetTile(AssetObjectController controller)
 		{
-			Node3D ParentNode = null;
-			var Camera2DPosition = new Vector2(CameraTarget.GlobalPosition.X, CameraTarget.GlobalPosition.Z);
-			foreach (StormworksTile Tile in GetChildren()) //HACK: exact code exists in addobjectmenu.. potentially create a class?
-			{
-				var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
-				var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
-				var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
-
-				if (XDifference <= 500 && YDifference <= 500)
-				{
-					ParentNode = Tile;
-					break;
-				}
-			}
-
+			var ParentNode = EditorServiceProvider.GetActiveTile();
 			if (ParentNode == null)
 			{
 				var warning = new DeriveFailed();
 				AddChild(warning);
 				return;
 			}
-
-			var assetObject = new MalletAsset(controller.AssetSaveFilePath, controller.Name)
-			{
-				IsPacked = true
-			};
-			assetObject.BuildCollider();
-			ParentNode.AddChild(assetObject);
-			assetObject.GlobalPosition = CameraTarget.GlobalPosition;
+			EditorState.AssetInstanceCounter++;
+			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath);
+			newAsset.GroupChildren(ParentNode);
+			ParentNode.AddChild(newAsset);
+			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
 		}
 		private void LoadTile(string filename)
 		{
-			string path = ProjectResourceResolver.ResolveRomPath($"data/tiles/{filename}");
+			string path = ProjectResourceResolver.ResolveRomPath(@$"data\tiles\{filename}.xml");
+			GD.Print($"resolved path for tile: {path}");
 			var newTile = StormworksTile.LoadFromXML(path);
 			newTile.BuildColliders();
 			newTile.PositionByFilename();

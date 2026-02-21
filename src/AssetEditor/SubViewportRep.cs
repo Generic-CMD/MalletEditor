@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Static;
 using System;
 
@@ -11,7 +12,7 @@ public partial class SubViewportRep : Node3D //HACK: Potentially consolidate wit
 	private Node3D ZoomElement;
 	public void RenderAsset(string assetPointerPath)
 	{
-		representitiveAsset = new MalletAsset(assetPointerPath, "temporaryAsset");
+		var representitiveAsset = MalletAsset.InitializeAsset(assetPointerPath);
 		var bounds = ProjectResourceResolver.CalculateSpatialBounds(representitiveAsset);
 		var goalZoom = bounds.Size.X * 4; //HACK: find a better way to zoom
 		ZoomElement.Position = new Vector3(0,0,goalZoom);

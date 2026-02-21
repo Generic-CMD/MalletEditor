@@ -579,7 +579,7 @@ size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "pen", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/Left Half/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "raycast", "pen", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
 custom_minimum_size = Vector2(60, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -588,7 +588,6 @@ alignment = 1
 script = ExtResource("36_nenav")
 move = NodePath("move")
 rotate = NodePath("rotate")
-scale = NodePath("scale")
 raycast = NodePath("raycast")
 pen = NodePath("pen")
 tree = NodePath("tree")
@@ -1052,10 +1051,9 @@ metadata/_custom_type_script = "uid://b6r4sqn4u3fhe"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339569, 7.62939e-06, -0.31234)
 script = ExtResource("56_wuxpb")
 
-[node name="StormworksScene" type="Node3D" parent="EditorRoot" unique_id=123787295 node_paths=PackedStringArray("CameraTarget")]
+[node name="StormworksScene" type="Node3D" parent="EditorRoot" unique_id=123787295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("57_owuil")
-CameraTarget = NodePath("../../EditorCamera/TargetPointer")
 metadata/_custom_type_script = "uid://442jofa28phn"
 
 [node name="AssetEditorRoot" type="Node3D" parent="." unique_id=4949110]

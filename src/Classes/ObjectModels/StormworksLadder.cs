@@ -28,8 +28,8 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = false;
 		public StormworksTileBase TileContainer { get; set; }
-		public bool IsInAsset { get; set; }
-		public string AssetName { get; set; }
+		
+		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
