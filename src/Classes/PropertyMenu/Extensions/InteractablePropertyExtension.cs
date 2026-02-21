@@ -73,10 +73,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             TreeItem TreeInteract = extensionRoot.CreateChild();
             TreeInteract.SetText(0, "Interact Type");
             TreeInteract.SetCellMode(1, TreeItem.TreeCellMode.Custom);
-            TreeInteract.SetRange(1, (int)InteractableType.Wardrobe);
-            TreeInteract.SetText(1, "Mechanical,Sleep,Workbench,Purchase,Wardrobe");
+			TreeInteract.SetText(1, "Mechanical,Sleep,Workbench,Purchase,Wardrobe");
             TreeInteract.SetEditable(1, true);
-        }
+			TreeInteract.SetRange(1, (int)AttachedInteractable.InteractType);
+		}
         public void HandleItemEdited(TreeItem editedItem)
         {
             var editedText = editedItem.GetText(1);

@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://vmdikfbbvfh5"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vmdikfbbvfh5"]
 
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="1_p8yjt"]
 

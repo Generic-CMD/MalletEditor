@@ -11,6 +11,5 @@
   <ItemGroup>
     <Folder Include="src\Classes\ObjectModels\Lights\" />
     <Folder Include="src\GodotScenes\" />
-    <Folder Include="src\SettingsWindow\" />
   </ItemGroup>
 </Project>

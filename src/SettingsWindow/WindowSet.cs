@@ -4,7 +4,7 @@ using Godot;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Static;
 
-public partial class Windows : PanelContainer
+public partial class WindowSet : PanelContainer
 {
 	private Window MainWindow;
 	private int NewWindowMode;

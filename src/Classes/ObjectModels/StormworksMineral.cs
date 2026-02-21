@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+using Godot;
+using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu;
+using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Enum;
+using Mallet.src.Static;
+
+namespace Mallet.src.Classes.ObjectModels
+{
+	public enum OreTypes
+	{
+		Coal,
+		Iron,
+		Aluminum,
+		Gold,
+		GoldRichDirt,
+		Uranium
+	}
+
+	public partial class StormworksMineral : 
+		GenericStormworksObject, 
+		IStormworksLike,
+		IStormworksLoadable<StormworksMineral>, 
+		ISelectable
+	{
+		#region IStormworksLike Properties Implementation
+		public string ElementType { get; } = "mineral_rocks";
+		public string ParentId { get; set; }
+		public string Id { get; set; }
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
+		public bool DefaultTransformSerialization { get; } = true;
+		public StormworksLoadable LoadableContainer { get; set; }
+		public bool IsInAsset { get; set; }
+		public string AssetName { get; set; }
+		#endregion
+
+		#region ISelectable Properties Implementation
+		public bool IsSelectable { get; set; } = true;
+
+		public event EventHandler LocalTransformChanged;
+		public override void _Notification(int what)
+		{
+			if (what == NotificationLocalTransformChanged)
+			{
+				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
+			}
+		}
+		#endregion
+		private StormworksMineral()
+		{
+			AddToGroup(ElementType);
+		}
+		//Stormworks  properties
+		public int OreType { get; set; }
+		public XElement SerializeToXML()
+		{
+			var element = new XElement("rock");
+			element.Add(
+				OreType != 0 ? new XAttribute("ore_type", OreType) : null
+			);
+			return element;
+		}
+		public static StormworksMineral LoadFromXML(XElement xml)
+		{
+			var newMineral = new StormworksMineral()
+			{
+				Id = xml.Attribute("id").Value,
+				ParentId = xml.Attribute("parent_id")?.Value ?? null,
+				OreType = (int?)xml.Attribute("ore_type") ?? 0
+			};
+			newMineral.Mesh = CreateObjectRepresentitive(new Vector3(5, 5, 5), "res://src/EditorMaterials/MineralMaterial.tres");
+			newMineral.PositionObject(xml.Element("transform"));
+			return newMineral;
+		}
+		public PropertyExtensionGroup GetMenuExtension()
+		{
+			return new PropertyExtensionGroup(
+				new MineralPropertyExtension(this)
+			);
+		}
+	}
+}

@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://cbb8ixrgqodq7"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cbb8ixrgqodq7"]
 
-[ext_resource type="Texture2D" uid="uid://b7oxmxikdiks" path="res://icons/screen_icon.svg" id="1_eho48"]
+[ext_resource type="Texture2D" uid="uid://c2thcbb5n8uq6" path="res://icons/perch_icon.svg" id="1_eho48"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
 transparency = 1

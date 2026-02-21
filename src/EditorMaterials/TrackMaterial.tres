@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dndw4rndqnebs"]
+
+[ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="1_q22c1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
+transparency = 1
+albedo_color = Color(2.21, 1, 1, 0.315)
+albedo_texture = ExtResource("1_q22c1")
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_fn1c7")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.553, 0.553, 0.088)

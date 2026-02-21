@@ -40,15 +40,19 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksPerch() { }
+		private StormworksPerch()
+		{
+			AddToGroup(ElementType);
+		}
 		public static StormworksPerch LoadFromXML(XElement xml)
 		{
 			var perch = new StormworksPerch()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml?.Attribute("parent_id").Value ?? null
+				Id = xml.Attribute("id")?.Value,
+				ParentId = xml?.Attribute("parent_id")?.Value 
 			};
 			perch.Mesh = CreateObjectRepresentitive(new Vector3(1, 1, 1), "res://src/EditorMaterials/PerchMaterial.tres");
+			perch.PositionObject(xml.Element("transform"));
 			return perch;
 		}
 		public PropertyExtensionGroup GetMenuExtension()
@@ -60,10 +64,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public XElement SerializeToXML()
 		{
 			var element = new XElement("perch");
-			element.Add(
-				new XAttribute("id",Id),
-				new XAttribute("parent_id",ParentId)
-			);
 			return element;
 		}
 	}

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://clc1qde3uyy6w"]
+
+[ext_resource type="Texture2D" uid="uid://bnyfhdld4yaao" path="res://icons/volcanic_icon.svg" id="1_gmnof"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
+transparency = 1
+albedo_color = Color(2.21, 1, 1, 0.315)
+albedo_texture = ExtResource("1_gmnof")
+uv1_triplanar = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_fn1c7")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.553, 0.553, 0.088)

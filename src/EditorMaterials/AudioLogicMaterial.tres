@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dkkbi4o2yr54e"]
+
+[ext_resource type="Texture2D" uid="uid://bcg882vdm6qa1" path="res://icons/audio_logic_icon.svg" id="1_nodbg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fn1c7"]
+transparency = 1
+albedo_color = Color(2.21, 1, 1, 0.315)
+albedo_texture = ExtResource("1_nodbg")
+uv1_scale = Vector3(5, 5, 5)
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_fn1c7")
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0, 0.553, 0.553, 0.088)
