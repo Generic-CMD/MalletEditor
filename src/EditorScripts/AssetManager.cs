@@ -5,7 +5,7 @@ using System.Xml.Linq;
 using Godot;
 using Mallet.src.AssetEditor;
 using Mallet.src.Classes.Dialogues;
-using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;

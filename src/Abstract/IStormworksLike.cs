@@ -1,5 +1,4 @@
-using Godot;
-using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using System.Xml.Linq;
 
@@ -41,12 +40,12 @@ namespace Mallet.src.Abstract
 		/// <returns>XElement of the object</returns>
 		public XElement SerializeToXML();
 		/// <summary>
-		/// The StormworksLoadable that contains this object.
+		/// The tile that contains this object.
 		/// </summary>
 		/// <remarks>
 		/// This should only be set by the instanciator (I.E: <c>StormworksLoadable</c>)
 		/// </remarks>
-		public StormworksLoadable LoadableContainer { get; set; }
+		public StormworksTileBase TileContainer { get; set; }
 		/// <summary>
 		/// If this object belongs to an asset
 		/// </summary>

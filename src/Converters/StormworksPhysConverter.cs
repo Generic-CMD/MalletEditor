@@ -25,7 +25,7 @@ namespace Mallet.src.Converters
                 char[] fileTypeMarker = binaryReader.ReadChars(4);
                 if (!fileTypeMarker.SequenceEqual(PhysMarker.ToCharArray()))
                 {
-                    throw new IncorrectFormatException();
+                    throw new IncorrectFormatException(PhysMarker);
                 }
 
                 //Header 0
@@ -47,7 +47,7 @@ namespace Mallet.src.Converters
                         int index = (int)binaryReader.ReadUInt32();
                         if (index > vertexCount)
                         {
-                            throw new CorruptFormatException();
+                            throw new CorruptFormatException("Index is greater than vertex count.");
                         }
                         indices.Add(index);
                     }

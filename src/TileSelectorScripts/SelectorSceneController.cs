@@ -8,8 +8,6 @@ public partial class SelectorSceneController : HBoxContainer
     Button BackButton;
     Button ContinueButton;
 
-
-
     public override void _Ready()
     {
         BackButton = (Button)GetNode("backbutton");

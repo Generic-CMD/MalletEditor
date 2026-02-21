@@ -7,6 +7,7 @@ using Mallet.src.Extensions;
 using Mallet.src.Exceptions;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
+using Mallet.src.Abstract;
 
 namespace Mallet.src.Converters
 {
@@ -21,6 +22,12 @@ namespace Mallet.src.Converters
 			public readonly UInt32 IndexBufferLength { get; } = indexBufferLength;
 		}
 		private static readonly string MeshMarker = "mesh";
+		/// <summary>
+		/// Returns a mesh given the path to a stormworks .mesh file.
+		/// </summary>
+		/// <exception cref="CorruptFormatException"></exception>
+		/// <exception cref="IncorrectFormatException"></exception>
+		/// <inheritdoc cref="File.OpenRead(string)" path="/exception"/>
 		public static ArrayMesh FromFile(string filename)
 		{
 			ArgumentNullException.ThrowIfNullOrWhiteSpace(filename);
@@ -43,7 +50,7 @@ namespace Mallet.src.Converters
 
 				if (!fileMarker.SequenceEqual(MeshMarker.ToCharArray()))
 				{
-					throw new IncorrectFormatException();
+					throw new IncorrectFormatException(MeshMarker);
 				}
 				//Seek past Header0 and Header1
 				reader.BaseStream.Seek(4, SeekOrigin.Current);
@@ -67,7 +74,7 @@ namespace Mallet.src.Converters
 					
 					if (index > vertexCount)
 					{
-						throw new CorruptFormatException();
+						throw new CorruptFormatException("Index count is invalid.");
 					}
 					indices.Add((int)index);
 				}
@@ -82,7 +89,7 @@ namespace Mallet.src.Converters
 
 					if ((float)indexBufferLength / 3 % 1 != 0)
 					{
-						throw new CorruptFormatException();
+						throw new CorruptFormatException("Index buffer length is invalid.");
 					}
 
 					//Header 2
@@ -92,7 +99,7 @@ namespace Mallet.src.Converters
 					ShaderType? shader = (ShaderType)shaderId;
 					if (!shader.HasValue)
 					{
-						throw new CorruptFormatException();
+						throw new CorruptFormatException("Invalid shader Id specified.");
 					}
 
 					//Misc headers
@@ -101,11 +108,11 @@ namespace Mallet.src.Converters
 					UInt16 nameLengthBytes = reader.ReadUInt16();
 					if (nameLengthBytes > 1000)
 					{
-						throw new CorruptFormatException();
+						throw new CorruptFormatException("Surface name length is suspiciously long (> 1000 chars)");
 					}
 
 					char[] nameBytes = reader.ReadChars(nameLengthBytes);
-					string name = new string(nameBytes);
+					string name = new(nameBytes);
 
 					//Header 8
 					reader.BaseStream.Seek(4 * 3, SeekOrigin.Current);
@@ -140,9 +147,6 @@ namespace Mallet.src.Converters
 				subMeshData[(int)Mesh.ArrayType.Color] = subMeshColors.ToArray();
 				int surfaceId = arrayMesh.GetSurfaceCount();
 				arrayMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, subMeshData);
-				//yes I know this is bad.
-				//However Shader is garunteed good (hopefully) since we check if it has value.
-				//We can use ResourcePreloader on editor scene load to make sure this isnt as bad as it is here.
 				Material material = (Material)GD.Load($"res://StormworksMaterials/{subMesh.Shader.ToString()}.tres");
 				arrayMesh.SurfaceSetMaterial(surfaceId, material);
 				arrayMesh.SurfaceSetName(surfaceId, subMesh.Name);

@@ -2,8 +2,10 @@ using System;
 
 namespace Mallet.src.Exceptions.Converter
 {
-    public class CorruptFormatException : Exception
+    public class CorruptFormatException : ConverterException
     {
-        public CorruptFormatException() : base() { }
+        public CorruptFormatException(string message) 
+		 : base(message) 
+		{ }
     }
 }

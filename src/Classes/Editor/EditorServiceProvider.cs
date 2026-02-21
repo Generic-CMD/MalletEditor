@@ -1,10 +1,6 @@
 using Godot;
-using Mallet.src.Abstract;
+using Mallet.src.Classes.Tile;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.Editor
 {
@@ -12,11 +8,7 @@ namespace Mallet.src.Classes.Editor
 	[GlobalClass]
 	public partial class EditorServiceProvider : Node
 	{
-		public StormworksLoadable GetActiveLoadable()
-		{
-			throw new NotImplementedException();
-		}
-		public ActionManager GetActionManager()
+		public StormworksTileBase GetActiveTile()
 		{
 			throw new NotImplementedException();
 		}

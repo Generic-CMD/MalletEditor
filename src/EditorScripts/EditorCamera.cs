@@ -6,8 +6,8 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
-using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.PropertyMenu;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
 using GodotCollections = Godot.Collections;
 

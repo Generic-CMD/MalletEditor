@@ -17,7 +17,7 @@ namespace Mallet.src.Converters
     //works with Xdocument because it easier to use than XMLdoc..
     public class IntermediateTileXMLConverter
     {
-        public static XDocument FromStormworksRepresentation(String filepath)
+        public static XDocument FromStormworksRepresentation(string filepath)
         {
             string rawXml = File.ReadAllText(filepath);
             //HACK: This should be a regex.
@@ -55,7 +55,6 @@ namespace Mallet.src.Converters
             rawXml = rawXml.Replace("m20=", "20=");
             rawXml = rawXml.Replace("m21=", "21=");
             rawXml = rawXml.Replace("m22=", "22=");
-            rawXml = rawXml.Replace("transform 00 = \"1\" 11 = \"1\" 22 = \"1\"", "transform");
 
             return rawXml;
         }

@@ -6,6 +6,7 @@ using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.PropertyMenu;
+using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -29,15 +30,16 @@ namespace Mallet.src.Classes.ObjectModels
         public bool IsStatic { set; get; }
         public string ParentId { set; get; }
         public string ElementType { get; } = "edit_areas";
-        public StormworksLoadable LoadableContainer { get; set; }
+        public StormworksTileBase TileContainer { get; set; }
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { set; get; }
-
 		public bool IsInAsset { get; set; }
 		public string AssetName { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
-		public bool IsSelectable { get; set; }
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = true;
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{

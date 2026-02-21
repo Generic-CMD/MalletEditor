@@ -1,22 +1,18 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
-using Mallet.src.Static;
+using System;
+using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksFire : 
-		GenericStormworksObject, 
+	public partial class StormworksFire :
+		GenericStormworksObject,
 		IStormworksLike,
-		IStormworksLoadable<StormworksFire>, 
+		IStormworksLoadable<StormworksFire>,
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
@@ -25,13 +21,14 @@ namespace Mallet.src.Classes.ObjectModels
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
-		public StormworksLoadable LoadableContainer { get; set; }
+		public StormworksTileBase TileContainer { get; set; }
 		public bool IsInAsset { get; set; }
 		public string AssetName { get; set; }
 		#endregion
-
 		#region ISelectable Properties Implementation
-		public bool IsSelectable { get; set; } = true;
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = false;
 
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
@@ -42,7 +39,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-
 		//Stormworks Fire properties
 		public float Magnitude { get; set; }
 		public float Size { get; set; }

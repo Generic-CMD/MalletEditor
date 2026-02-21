@@ -8,6 +8,7 @@ using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Tile;
 
 public partial class AddObjectMenu : PopupMenu
 {
@@ -58,7 +59,7 @@ public partial class AddObjectMenu : PopupMenu
 	Node3D CameraTarget;
 	[Export]
     StormworksScene StormworksScene;
-    StormworksLoadable ParentNode;
+    StormworksTileBase ParentNode;
     FileDialog FileBrowser;
     Node3D SubjectTile;
     long SelectedOption;
@@ -156,19 +157,7 @@ public partial class AddObjectMenu : PopupMenu
 
     private void CreatedDialogPathSelected(string path)
     {
-		//TODO: If file exists outside of the project directory it needs to be copied (give notice to user)
-		string checkInMod = ProjectResourceResolver.FilePathExistsInMod(path); //HACK: All of this isnt great.. (only allows this to go in meshes base folder)
-		string file = path.GetFile();
-		var FilePathInMod = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/meshes/{file}";
-		var pathToRom = $"{EditorPreferences.StormworksSteamDirectory}/rom";
-		var StormworksVanillaMeshesDirectory = $"{pathToRom}/meshes/";
-		string correctRomPath = $"meshes/{file}";
-		if (checkInMod == path && !Directory.GetFiles(StormworksVanillaMeshesDirectory, "*.*",SearchOption.AllDirectories).Contains(file))
-        {
-            File.Copy(path, FilePathInMod);
-			var moveDialog = new InformMove();
-			AddChild(moveDialog);
-        }
+		throw new NotImplementedException();
 		switch (SelectedOption)
         {
 

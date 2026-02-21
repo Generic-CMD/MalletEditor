@@ -1,6 +1,5 @@
 using Godot;
 using Mallet.src.Abstract;
-using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
@@ -10,19 +9,20 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace Mallet.src.AssetEditor
+namespace Mallet.src.Classes.Tile
 {
-	public partial class MalletAsset : StormworksLoadable, ISelectable
+	public partial class MalletAsset : StormworksTileBase, ISelectable
 	{
-		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier, false) //TODO: maybe refactor not use constructor
+		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier) //TODO: maybe refactor not use constructor
 		{
 			Name = filePath.GetFile().GetBaseName();  //todo: maybe could be better
 			AssetFilePath = filePath;
 			InitializeAsset();
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
-		public bool IsSelectable { get; set; }
-
+		public bool Scalable { get; set; } = false;
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
 		public string AssetFilePath { get; set; }
 
 		public event EventHandler LocalTransformChanged;
@@ -57,7 +57,6 @@ namespace Mallet.src.AssetEditor
 				}
 			}
 		}
-
 		public void SerializeAsset()
 		{
 			var xDocument = SerializeToXML();

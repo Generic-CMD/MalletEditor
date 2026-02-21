@@ -72,7 +72,7 @@ namespace Mallet.src.Converters
                     UInt16 indexCount = reader.ReadUInt16();
                     if ((float)indexCount / 3 % 1 != 0)
                     {
-                        throw new CorruptFormatException();
+                        throw new CorruptFormatException("Index count is not divisible by 3");
                     }
                     int triangleCount = indexCount / 3;
                     var triangles = new List<MapBinTriangle>();
@@ -136,7 +136,7 @@ namespace Mallet.src.Converters
                 useElement.SetAttribute("href", $"#{vertexLayerType}");
                 svgDocument.DocumentElement.AppendChild(useElement);
             }
-            Image image = new Image();
+            Image image = new();
             image.LoadSvgFromString(svgDocument.OuterXml);
             return ImageTexture.CreateFromImage(image);
         }

@@ -1,13 +1,11 @@
 using System;
-using System.IO;
-using System.Runtime.Intrinsics.Arm;
-using System.Security.Permissions;
-using System.Windows.Forms;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Resources;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
@@ -31,13 +29,14 @@ namespace Mallet.src.Classes.ObjectModels
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
-		public StormworksLoadable LoadableContainer { get; set; }
-		
+		public StormworksTileBase TileContainer { get; set; }
 		public bool IsInAsset { get; set; }
 		public string AssetName { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
-		public bool IsSelectable { get; set; } = true;
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = false;
 
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
@@ -82,23 +81,9 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <exception cref="LoadMeshException"></exception>
 		public void LoadMesh(string romPath)
 		{
-			try
-			{
-				var globalPath = GetGlobalPath(romPath);
-				Mesh = StormworksMeshConverter.FromFile(globalPath);
-				RomPath = romPath;
-			}
-			catch (Exception LoadException)
-			{
-				if (LoadException is CorruptFormatException)
-				{
-					throw new LoadMeshException("The provided mesh file is corrupt.");
-				}
-				else if (LoadException is IncorrectFormatException)
-				{
-					throw new LoadMeshException("The provided file is not a mesh.");
-				}
-			}
+			var globalPath = GetGlobalPath(romPath);
+			Mesh = StormworksResourceServer.GetMesh(globalPath);
+			RomPath = romPath;
 		}
 		/// <summary>
 		/// Creates the mesh from a <paramref name="meshXML"/> element
@@ -114,7 +99,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var id = meshIdAttribute?.Value ?? null;
 
 			var pathAttribute = meshXML.Attribute("file_name");
-			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
+			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh has no valid path attribute!");
 
 			var parentIdElement = meshXML.Attribute("parent_id");
 			string parentId = parentIdElement?.Value ?? null;

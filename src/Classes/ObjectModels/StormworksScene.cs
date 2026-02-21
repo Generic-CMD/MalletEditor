@@ -8,6 +8,7 @@ using Mallet.src.Static;
 using Mallet.src.Classes.Editor;
 using System.Linq;
 using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -67,7 +68,15 @@ namespace Mallet.src.Classes.ObjectModels
 			ParentNode.AddChild(assetObject);
 			assetObject.GlobalPosition = CameraTarget.GlobalPosition;
 		}
-
+		private void LoadTile(string filename)
+		{
+			string path = ProjectResourceResolver.ResolveRomPath($"data/tiles/{filename}");
+			var newTile = StormworksTile.LoadFromXML(path);
+			newTile.BuildColliders();
+			newTile.PositionByFilename();
+			newTile.InstanceOcean();
+			AddChild(newTile);
+		}
 		public void LoadTiles()
 		{
 			if (InitializedTiles)
@@ -79,19 +88,9 @@ namespace Mallet.src.Classes.ObjectModels
             EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
 
             // Load Tiles
-     
             foreach (string tileFilename in EditorState.LoadedTiles)
             {
-                //Todo: error handling
-                StormworksTile NewTile = new(tileFilename,false);
-                GD.Print(tileFilename);
-                string path = ProjectResourceResolver.FilePathExistsInMod($"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles/{tileFilename}.xml");
-                AddChild(NewTile);
-				NewTile.LoadFromXML(path);
-				NewTile.LoadTrees();
-				NewTile.BuildColliders();
-				NewTile.PositionByFilename();
-				NewTile.InstanceOcean();
+				LoadTile(tileFilename);
 			}
             // Position them so they are center to the camera
             PositionContents();
@@ -130,8 +129,8 @@ namespace Mallet.src.Classes.ObjectModels
                     if (tile.HasTrees())
                     {
                         XDocument tileTrees = tile.Trees.SerializeToXML();
-                        string intermediateTrees = IntermediateTileXMLConverter.ToStormworksRepresentation(tileTrees);
-                        File.WriteAllText(Path.Join(initialPath, tile.Name + "_instances.xml"), intermediateTrees);
+                        //string intermediateTrees = IntermediateTileXMLConverter.ToStormworksRepresentation(tileTrees);
+                        File.WriteAllText(Path.Join(initialPath, tile.Name + "_instances.xml"), tileTrees.ToString());
                     }
                 }
 			}

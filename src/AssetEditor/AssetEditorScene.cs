@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Godot;
-using Mallet.src.Abstract;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
 
 namespace Mallet.src.AssetEditor
@@ -29,7 +24,6 @@ namespace Mallet.src.AssetEditor
 			if (controller == null) return;
 			var assetHolder = new MalletAsset(controller.AssetSaveFilePath, controller.Name)
 			{
-				IsSelectable = true,
 				Name = controller.Name,
 				IsPacked = true
 			};

@@ -1,6 +1,6 @@
 using System;
 using Godot;
-using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Singletons
 {

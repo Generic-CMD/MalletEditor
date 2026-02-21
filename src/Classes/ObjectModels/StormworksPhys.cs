@@ -4,6 +4,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
@@ -18,22 +19,31 @@ namespace Mallet.src.Classes.ObjectModels
 		IStormworksLoadable<StormworksPhys>,
 		ISelectable
 	{
-		#region IStormworksLike Property Implementation
-		public string Id { get; set; }
+		#region IStormworksLike Properties Implementation
+		public string ElementType { get; } = "lights_omni";
 		public string ParentId { get; set; }
-		public string ElementType { get; } = "physics_meshes";
+		public string Id { get; set; }
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
-		public string RomPath { get; set; }
-		public StormworksLoadable LoadableContainer { get; set; }
+		public StormworksTileBase TileContainer { get; set; }
 		public bool IsInAsset { get; set; }
 		public string AssetName { get; set; }
 		#endregion
-		#region ISelectable Property Implementation
-		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-		public bool IsSelectable { get; set; } = false;
-        public event EventHandler LocalTransformChanged;
+		#region ISelectable Properties Implementation
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = false;
+
+		public event EventHandler LocalTransformChanged;
+		public override void _Notification(int what)
+		{
+			if (what == NotificationLocalTransformChanged)
+			{
+				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
+			}
+		}
 		#endregion
-		//StormworksPhys should be instanced using the static methods to guarantee it's validity.
+		public string RomPath { get; set; }
 		private StormworksPhys(string romPath, Mesh mesh)
 		{
 			RomPath = romPath;

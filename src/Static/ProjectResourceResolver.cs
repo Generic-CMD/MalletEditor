@@ -2,26 +2,26 @@ using Godot;
 using Mallet.src.Singletons;
 using System;
 using System.IO;
-using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace Mallet.src.Static
 {
 	public static class ProjectResourceResolver
 	{
 		/// <summary>
-		/// Resolves the rom-relative (i.e: /rom/meshes/ex.mesh) path to a global path that exists either in the stormworks directory or mod directory
-		/// Note: This will ALWAYS prefer the mod folder over the stormworks directory to avoid conflict.
+		/// Resolves the rom-relative path to a global path that exists either in the stormworks directory or mod directory<br/>
+		/// Note: <b>This will ALWAYS prefer the mod folder over the stormworks directory to avoid conflict.</b><br/>
 		/// </summary>
-		/// <param name="filepath">The rom-relative path</param>
+		/// <remarks>
+		/// The path should have no leading "/" and should be assumed to be pre-rooted in rom.<br/>
+		/// An example argument would look like:<code>meshes/thing.mesh</code>
+		/// </remarks>
 		/// <returns>
-		/// The global path of the rom-relative path, or Null if it doesn't exist.
+		/// The global path of the rom-relative path, or <b>Null</b> if it doesn't exist.
 		/// </returns>
-		/// 
 		public static string ResolveRomPath(string filepath)
 		{
 			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
-			string modPath = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/{filepath}";
+			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName,filepath);
 			string gamePath = $"{EditorPreferences.StormworksSteamDirectory}/rom/{filepath}";
 			if (File.Exists(modPath))
 			{
@@ -37,24 +37,18 @@ namespace Mallet.src.Static
 			}
 		}
 		/// <summary>
-		/// Checks if the global <paramref name="path"/> is inside a rom directory.
+		/// Checks if the global <paramref name="path"/> is inside the rom directory.
 		/// </summary>
 		/// <param name="path"></param>
 		/// <returns>True if the path is inside a rom directory.</returns>
-		public static string FilePathExistsInMod(string filepath)
+		public static bool FileIsGameResource(string filepath)
 		{
-			var filename = filepath.GetFile();
-
-			string ModBasePath = $@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}/";
-			var file = Directory.GetFiles(ModBasePath, filename, SearchOption.AllDirectories).FirstOrDefault();
-			if (file == null)
-			{
-				return filepath;
-			}
-			else
-			{
-				return file;
-			}
+			string qualifiedPath = Path.TrimEndingDirectorySeparator(filepath);
+			string modbasePath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName);
+			if (qualifiedPath.StartsWith(modbasePath, StringComparison.OrdinalIgnoreCase)) return true;
+			string gamebasePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom");
+			if (qualifiedPath.StartsWith(gamebasePath, StringComparison.OrdinalIgnoreCase)) return true;
+			return false;
 		}
 		public static Aabb CalculateSpatialBounds(Node3D parent, bool omitTopLevel = false, Transform3D boundsOrientation = default)
 		{

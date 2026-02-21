@@ -43,7 +43,6 @@ namespace Mallet.src.Classes.PropertyMenu
 			Name = "PropertyMenu";
 			Visible = false;
 			HideRoot = true;
-			ColumnTitlesVisible = true;
 		}
 		public override void _Ready()
 		{

@@ -4,45 +4,33 @@ using System.Xml.Linq;
 using Mallet.src.Converters;
 using Mallet.src.Extensions;
 using Mallet.src.Classes.ObjectModels;
-using Godot;
-using System.Security.Cryptography.X509Certificates;
 using Mallet.src.Enum;
+using Mallet.src.Abstract;
+using Godot;
 
-namespace Mallet.src.Abstract
+namespace Mallet.src.Classes.Tile
 {
 	/// <summary>
 	/// An Abstract class used to represent a tile-like object which is loaded from XML.
 	/// Primarily used for MalletAsset and StormworksTile.
 	/// </summary>
-    public abstract partial class StormworksLoadable : Node3D
-    {
+	public abstract partial class StormworksTileBase : Node3D
+	{
 		/// <summary>
-		/// Used to identify objects that are to be serialized with this loadable.
+		/// Used to identify objects that are to be serialized with this tile.
 		/// </summary>
-        public string SerializationIdentifier { get; protected set; }
+		public string SerializationIdentifier { get; protected set; }
 		/// <summary>
-		/// Ignore loading physics (Used for demo tiles)
-		/// </summary>
-        public bool IgnorePhysics { get; protected set; }
-		/// <summary>
-		/// Creates a new StormworksLoadable
+		/// Creates a new tile
 		/// </summary>
 		/// <param name="serializationIdentifier"></param>
 		/// <param name="ignorePhysics"></param>
-		public StormworksLoadable(string serializationIdentifier, bool ignorePhysics) 
+		internal StormworksTileBase(string serializationIdentifier) 
 		{
 			SerializationIdentifier = serializationIdentifier;
-			IgnorePhysics = ignorePhysics;
-		}
-		private void SetSerializationData<T>(T obj) where T:
-			Node3D,
-			IStormworksLike
-		{
-			obj.AddToGroup(SerializationIdentifier);
-			obj.LoadableContainer = this;
 		}
 		/// <summary>
-		/// Parents the IStormworksLike object to this StormworksLoadable. Sets the appropriate Serializationidentifier and LoadableContainer on the object.
+		/// Parents the IStormworksLike object to this tile. Sets the appropriate Serializationidentifier and LoadableContainer on the object.
 		/// This should be used instead of Node3D.AddChild() when parenting IStormworksLike Nodes.
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
@@ -63,29 +51,31 @@ namespace Mallet.src.Abstract
 			AddStormworksObject(obj);
             return obj;
         }
-        public void LoadFromXML(string xmlPath)
+		private void SetSerializationData<T>(T obj) where T :
+			Node3D,
+			IStormworksLike
+		{
+			obj.AddToGroup(SerializationIdentifier);
+			obj.TileContainer = this;
+		}
+		/// <summary>
+		/// Loads the tile from an XDocument.
+		/// </summary>
+		/// <exception cref=""></exception>
+		/// <param name="tileXML"></param>
+        internal void LoadFromXML(XDocument tileXML)
         {
-            XDocument xml = IntermediateTileXMLConverter.FromStormworksRepresentation(xmlPath);
-            LoadFromXML(xml);
-        }
-        public void LoadFromXML(XDocument tileXML)
-        {
-
-            //TODO: This can probably be done better but for now it works.
             var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
             var allPhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh").ToList();
             foreach (XElement meshElement in allMeshElements)
             {
-                var mesh = InstansiateObjectFromXML<StormworksMesh>(meshElement);
-                if (IgnorePhysics) continue;
+				var mesh = InstansiateObjectFromXML<StormworksMesh>(meshElement);
                 foreach (XElement physicsElement in allPhysicsElements)
                 {
-                    //Attach phys if it matches
                     string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
                     string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
                     if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
 					var phys = StormworksPhys.LoadFromXML(physicsElement);
-					SetSerializationData(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
 					mesh.AddChild(phys);
@@ -94,52 +84,54 @@ namespace Mallet.src.Abstract
                     break;
                 }
             }
-            if (!IgnorePhysics)
+            foreach (XElement element in allPhysicsElements)
             {
-                foreach (XElement element in allPhysicsElements)
-                {
-                    InstansiateObjectFromXML<StormworksPhys>(element);
-                }
+                InstansiateObjectFromXML<StormworksPhys>(element);
             }
-            var allSpotElements = tileXML.Descendants("lights_spot").Elements("light");
-            foreach (XElement element in allSpotElements)
-            {
-                InstansiateObjectFromXML<StormworksSpotLight>(element);
-            }
-            var allOmniElements = tileXML.Descendants("lights_omni").Elements("light");
-            foreach (XElement element in allOmniElements)
-            {
-                InstansiateObjectFromXML<StormworksOmniLight>(element);
-            }
-            var allEditAreas = tileXML.Descendants("edit_areas").Elements("edit_area");
-            foreach (XElement element in allEditAreas)
-            {
-                InstansiateObjectFromXML<StormworksEditArea>(element);
-            }
-            var interactables = tileXML.Descendants("interactables").Elements("interactable");
-            foreach (XElement element in interactables)
-            {
-                InstansiateObjectFromXML<StormworksInteractable>(element);
-            }
-
+			// Generic Elements that don't require special treatment
+			var allSpotElements = tileXML.Descendants("lights_spot").Elements("light");
+			foreach (XElement element in allSpotElements)
+			{
+				InstansiateObjectFromXML<StormworksSpotLight>(element);
+			}
+			var allOmniElements = tileXML.Descendants("lights_omni").Elements("light");
+			foreach (XElement element in allOmniElements)
+			{
+				InstansiateObjectFromXML<StormworksOmniLight>(element);
+			}
+			var allEditAreas = tileXML.Descendants("edit_areas").Elements("edit_area");
+			foreach (XElement element in allEditAreas)
+			{
+				InstansiateObjectFromXML<StormworksEditArea>(element);
+			}
+			var interactables = tileXML.Descendants("interactables").Elements("interactable");
+			foreach (XElement element in interactables)
+			{
+				InstansiateObjectFromXML<StormworksInteractable>(element);
+			}
 			var fires = tileXML.Descendants("fires").Elements("fire");
 			foreach (XElement element in fires)
 			{
 				InstansiateObjectFromXML<StormworksFire>(element);
 			}
-        }
-        public XDocument SerializeToXML()
+		}
+		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
+		{
+			Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
+			if (localizedTransform == Transform3D.Identity) return;
+			XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+			objectRoot.Add(transformElement);
+		}
+        public virtual XDocument SerializeToXML()
         {
-            XDocument tileXml = StormworksTile.CreateEmptyTileDefinition();
+			XDocument tileXml = CreateEmptyTileDefinition();
             XElement definition = tileXml.Element("definition");
             foreach (IStormworksLike stormworksObject in GetTree().GetNodesInGroup(SerializationIdentifier))
             {
                 XElement stormworksObjectXML = stormworksObject.SerializeToXML();
                 if (stormworksObject.DefaultTransformSerialization)
                 {
-                    Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
-                    XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
-                    stormworksObjectXML.Add(transformElement);
+					SerializeObjectTransform(stormworksObjectXML, stormworksObject);
                 }
 				//Serialize default attributes
 				stormworksObjectXML.Add(
@@ -148,14 +140,56 @@ namespace Mallet.src.Abstract
 					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null
 				);
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
+				if (rootForObject is null)
+				{
+					//Erm... this should never happen but if something isn't defined correctly...
+				}
                 rootForObject.Add(stormworksObjectXML);
-
-				////tag if in asset
-				//if (stormworksObject)
             };
             return tileXml;
         }
-        private static bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
+		public static XDocument CreateEmptyTileDefinition()
+		{
+			return new(
+				new XDeclaration("1.0", "utf-8", "yes"),
+				new XElement("definition",
+					new XAttribute("is_island", true),
+					new XAttribute("tile_type", 2),
+					new XElement("meshes"),
+
+					new XElement("physics_objects"),
+					new XElement("physics_meshes"),
+					new XElement("physics_dynamics"),
+
+					new XElement("lights_omni"),
+					new XElement("lights_spot"),
+					new XElement("lights_tube"),
+
+					new XElement("screens"),
+					new XElement("edit_areas"),
+					new XElement("interactables"),
+
+					new XElement("door_logic_nodes"),
+					new XElement("light_logic_nodes"),
+					new XElement("rotation_logic_nodes"),
+					new XElement("hanger_door_logic_nodes"),
+					new XElement("audio_logic_nodes"),
+
+					new XElement("tile_markers"),
+					new XElement("mission_zones"),
+					new XElement("dynamic_markers"),
+
+					new XElement("ladders"),
+					new XElement("perches"),
+					new XElement("fires"),
+
+					new XElement("train_tracks"),
+					new XElement("volcano_markers"),
+					new XElement("mineral_rocks")
+				)
+			);
+		}
+		private static bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
         {
             Transform3D MeshTransform = StormworksTransformConverter.FromTransformElement(MeshInstance.Element("transform"));
             Transform3D PhysTransform = StormworksTransformConverter.FromTransformElement(PhysInstance.Element("transform"));

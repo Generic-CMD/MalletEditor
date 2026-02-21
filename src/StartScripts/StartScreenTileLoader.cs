@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using Godot;
-using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 public partial class StartScreenTileLoader : Node3D
@@ -22,9 +22,7 @@ public partial class StartScreenTileLoader : Node3D
         {
             goto SKIPMOON;
         }
-        StormworksTile stormworksTile = new(RandomSelection.GetBaseName(),true);
-        GD.Print("RANDOM: " + RandomSelection);
-        stormworksTile.LoadFromXML(RandomSelection);
+		var stormworksTile = StormworksTile.LoadFromXML(RandomSelection);
         AddChild(stormworksTile);
     }
 }

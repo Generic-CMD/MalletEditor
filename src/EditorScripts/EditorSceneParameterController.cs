@@ -1,8 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Security.AccessControl;
-using System.Text.Json;
 using Godot;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
@@ -10,8 +6,6 @@ using Mallet.src.Singletons;
 
 public partial class EditorSceneParameterController : Node3D
 {
-	
-	
 	public override void _Ready()
 	{
 

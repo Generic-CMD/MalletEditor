@@ -1,13 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
-using Mallet.src.AssetEditor;
-using Mallet.src.Classes.ObjectModels;
-using System;
-using System.Collections.Generic;
-using System.Drawing.Printing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
