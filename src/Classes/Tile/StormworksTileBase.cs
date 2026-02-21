@@ -98,35 +98,30 @@ namespace Mallet.src.Classes.Tile
 			{
 				InstansiateObjectFromXML<StormworksSpotLight>(element);
 			}
+
 			var allOmniElements = tileXML.Descendants("lights_omni").Elements("light");
 			foreach (XElement element in allOmniElements)
 			{
 				InstansiateObjectFromXML<StormworksOmniLight>(element);
 			}
+
 			var allEditAreas = tileXML.Descendants("edit_areas").Elements("edit_area");
 			foreach (XElement element in allEditAreas)
 			{
 				InstansiateObjectFromXML<StormworksEditArea>(element);
 			}
+
 			var interactables = tileXML.Descendants("interactables").Elements("interactable");
 			foreach (XElement element in interactables)
 			{
 				InstansiateObjectFromXML<StormworksInteractable>(element);
 			}
+
 			var fires = tileXML.Descendants("fires").Elements("fire");
 			foreach (XElement element in fires)
 			{
 				InstansiateObjectFromXML<StormworksFire>(element);
 			}
-		}
-		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
-		{
-			Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
-			if (localizedTransform == Transform3D.Identity) return;
-			XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
-			objectRoot.Add(transformElement);
-		}
-        public virtual XDocument SerializeToXML()
 
 			var ladders = tileXML.Descendants("ladders").Elements("ladder");
 			foreach (XElement element in ladders)
@@ -145,26 +140,31 @@ namespace Mallet.src.Classes.Tile
 			{
 				InstansiateObjectFromXML<StormworksMineral>(element);
 			}
+
 			var dynamicmarkers = tileXML.Descendants("dynamic_markers").Elements("dynamic_marker");
 			foreach (XElement element in dynamicmarkers)
 			{
 				InstansiateObjectFromXML<StormworksDynamicMarker>(element);
 			}
+
 			var perches = tileXML.Descendants("perches").Elements("perch");
 			foreach (XElement element in perches)
 			{
 				InstansiateObjectFromXML<StormworksPerch>(element);
 			}
+
 			var rotationlogic = tileXML.Descendants("rotation_logic_nodes").Elements("logic");
 			foreach (XElement element in rotationlogic)
 			{
 				InstansiateObjectFromXML<StormworksRotationLogic>(element);
 			}
+
 			var lightlogic = tileXML.Descendants("light_logic_nodes").Elements("logic");
 			foreach (XElement element in lightlogic)
 			{
 				InstansiateObjectFromXML<StormworksLightLogic>(element);
 			}
+
 			var doorlogic = tileXML.Descendants("door_logic_nodes").Elements("logic");
 			foreach (XElement element in doorlogic)
 			{
@@ -200,7 +200,13 @@ namespace Mallet.src.Classes.Tile
 			{
 				InstansiateObjectFromXML<StormworksVolcanoMarker>(element);
 			}
-
+		}
+		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
+		{
+			Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
+			if (localizedTransform == Transform3D.Identity) return;
+			XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+			objectRoot.Add(transformElement);
 		}
 		public XDocument SerializeToXML()
         {
@@ -222,6 +228,8 @@ namespace Mallet.src.Classes.Tile
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
 				if (rootForObject is null)
 				{
+					GD.PushError("root for object was nil!");
+					continue;
 					//Erm... this should never happen but if something isn't defined correctly...
 				}
                 rootForObject.Add(stormworksObjectXML);

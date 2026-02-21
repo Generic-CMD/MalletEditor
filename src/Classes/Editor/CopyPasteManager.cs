@@ -1,18 +1,18 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
-using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
 
 namespace Mallet.src.Classes.Editor
 {
 	public class ClipboardEntry
 	{
-		public ClipboardEntry(dynamic type, XElement data)
+		public ClipboardEntry(Type type, XElement data)
 		{
 			Type = type;
 			Data = data;
@@ -43,7 +43,7 @@ namespace Mallet.src.Classes.Editor
 					return;
 				}
 
-				var selectedObject = EditorState.SelectedObjects[0] as ISelectable; 
+				var selectedObject = EditorState.SelectedObjects[0] as ISelectable;
 				if (selectedObject is IStormworksLike stormworksObject)
 				{
 					Clipboard.Add(new ClipboardEntry(stormworksObject.GetType(), stormworksObject.SerializeToXML()));
@@ -64,9 +64,9 @@ namespace Mallet.src.Classes.Editor
 					AddChild(window);
 					return;
 				}
-				var cEntry = Clipboard[Clipboard.Count-1];
-
-				var method = typeof(StormworksLoadable)
+				var cEntry = Clipboard[Clipboard.Count - 1];
+				//TODO: Exception handling for runtime reflection
+				var method = typeof(StormworksTileBase)
 					.GetMethod("InstansiateObjectFromXML")
 					.MakeGenericMethod(cEntry.Type);
 

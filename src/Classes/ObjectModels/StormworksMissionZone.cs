@@ -5,6 +5,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
 
@@ -16,28 +17,31 @@ namespace Mallet.src.Classes.ObjectModels
         IStormworksLoadable<StormworksMissionZone>,
         ISelectable
     {
-        #region IStormworksLike Properties Implementation
-        public string ElementType { get; } = "mission_zones";
-        public string ParentId { get; set; }
-        public string Id { get; set; }
-        public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-        public bool DefaultTransformSerialization { get; } = true;
-        public StormworksLoadable LoadableContainer { get; set; }
-        public bool IsInAsset { get; set; }
-        public string AssetName { get; set; }
-        #endregion
+		#region IStormworksLike Properties Implementation
+		public string ElementType { get; } = "meshes";
+		public string ParentId { get; set; }
+		public string Id { get; set; }
+		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
+		public bool DefaultTransformSerialization { get; } = true;
+		public StormworksTileBase TileContainer { get; set; }
+		public bool IsInAsset { get; set; }
+		public string AssetName { get; set; }
+		#endregion
+		#region ISelectable Properties Implementation
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = false;
 
-        #region ISelectable Properties Implementation
-        public bool IsSelectable { get; set; } = true;
-        public event EventHandler LocalTransformChanged;
-        public override void _Notification(int what)
-        {
-            if (what == NotificationLocalTransformChanged)
-                LocalTransformChanged?.Invoke(this, EventArgs.Empty);
-        }
-        #endregion
-
-        private StormworksMissionZone()
+		public event EventHandler LocalTransformChanged;
+		public override void _Notification(int what)
+		{
+			if (what == NotificationLocalTransformChanged)
+			{
+				LocalTransformChanged?.Invoke(this, EventArgs.Empty);
+			}
+		}
+		#endregion
+		private StormworksMissionZone()
         {
             AddToGroup(ElementType);
         }

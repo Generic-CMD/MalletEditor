@@ -8,6 +8,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Static;
@@ -21,18 +22,19 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "ladders";
+		public string ElementType { get; } = "meshes";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-		public bool DefaultTransformSerialization { get; } = false; // ladder silly display convention
-		public StormworksLoadable LoadableContainer { get; set; }
+		public bool DefaultTransformSerialization { get; } = false;
+		public StormworksTileBase TileContainer { get; set; }
 		public bool IsInAsset { get; set; }
 		public string AssetName { get; set; }
 		#endregion
-
 		#region ISelectable Properties Implementation
-		public bool IsSelectable { get; set; } = true;
+		public bool Selectable { get; set; } = true;
+		public bool Locked { get; set; } = false;
+		public bool Scalable { get; set; } = false;
 
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)

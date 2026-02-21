@@ -41,7 +41,7 @@ namespace Mallet.src.Static
 		/// </summary>
 		/// <param name="path"></param>
 		/// <returns>True if the path is inside a rom directory.</returns>
-		public static bool FileIsGameResource(string filepath)
+		public static bool FileIsRomResource(string filepath)
 		{
 			string qualifiedPath = Path.TrimEndingDirectorySeparator(filepath);
 			string modbasePath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName);
