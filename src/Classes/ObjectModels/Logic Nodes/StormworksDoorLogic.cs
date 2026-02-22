@@ -21,7 +21,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "meshes";
+		public string ElementType { get; } = "door_logic_nodes";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -43,10 +43,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		public StormworksDoorLogic()
-		{
-			AddToGroup(ElementType);
-		}
 		public string TargetA { get; set; }
 		public string TargetB { get; set; }
 		public string TargetMovable { get; set; }

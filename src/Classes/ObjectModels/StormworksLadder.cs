@@ -21,7 +21,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "meshes";
+		public string ElementType { get; } = "ladders";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -42,10 +42,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		public StormworksLadder()
-		{
-			AddToGroup(ElementType);
-		}
 		public float Height { get; set; }
 		private void BuildRepresentation()
 		{

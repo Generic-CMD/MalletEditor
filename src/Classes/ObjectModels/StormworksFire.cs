@@ -38,10 +38,6 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public float Magnitude { get; set; }
 		public float Size { get; set; }
-		public StormworksFire()
-		{
-			AddToGroup(ElementType);
-		}
 		private void BuildRepresentation()
 		{
 			Mesh = CreateObjectRepresentitive(new Vector3(Size, Magnitude, Size), "res://src/EditorMaterials/FireMaterial.tres");

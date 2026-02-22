@@ -16,7 +16,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "meshes";
+		public string ElementType { get; } = "audio_logic_nodes";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -46,11 +46,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public float AudioGain { get; set; }
 		public bool AudioUnderwaterAffected { get; set; }
 		public int PlayDuration { get; set; }
-
-		public StormworksAudioLogic()
-		{
-			AddToGroup(ElementType);
-		}
 		private void BuildRepresentation()
 		{
 			Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/AudioLogicMaterial.tres");

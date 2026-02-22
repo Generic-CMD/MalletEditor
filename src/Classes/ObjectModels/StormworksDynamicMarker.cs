@@ -76,7 +76,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "meshes";
+		public string ElementType { get; } = "dynamic_markers";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -128,11 +128,6 @@ namespace Mallet.src.Classes.ObjectModels
 			"prop_science_cylinder", "prop_science_flask", "prop_tub_01", "prop_tub_02",
 			"prop_filestack", "prop_toxic_barrel"
 		};
-
-		public StormworksDynamicMarker()
-		{
-			AddToGroup(ElementType);
-		}
 		public ItemTypes ItemType { get; set; }
 		private void BuildRepresentation()
 		{

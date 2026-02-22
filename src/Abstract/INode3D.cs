@@ -14,6 +14,7 @@ namespace Mallet.src.Abstract
         public Vector3 Position { get; set; }
 		public Vector3 GlobalPosition {  get; set; }
 		void AddToGroup(StringName group, bool persistent = false);
+		void SetNotifyLocalTransform(bool what);
 		Node GetParent();
 
 	}

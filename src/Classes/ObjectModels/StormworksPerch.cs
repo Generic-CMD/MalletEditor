@@ -36,10 +36,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		public StormworksPerch()
-		{
-			AddToGroup(ElementType);
-		}
 		private void BuildRepresentation()
 		{
 			Mesh = CreateObjectRepresentitive(new Vector3(1, 1, 1), "res://src/EditorMaterials/PerchMaterial.tres");

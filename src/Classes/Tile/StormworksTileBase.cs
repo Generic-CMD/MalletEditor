@@ -59,13 +59,10 @@ namespace Mallet.src.Classes.Tile
         {
 			var obj = T.LoadFromXML(xml);
 			AssignDefaultValues(xml,obj); //this isnt pretty but will do
-
-			obj.AddToGroup(obj.ElementType);
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; };
 			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId); 
 			AddStormworksObject(obj);
-
             return obj;
         }
 		private void AddToAssetGroup(IStormworksLike obj)
@@ -77,6 +74,8 @@ namespace Mallet.src.Classes.Tile
 		private void SetSerializationData(IStormworksLike obj) 
 		{
 			obj.AddToGroup(SerializationIdentifier);
+			obj.AddToGroup(obj.ElementType);
+			obj.SetNotifyLocalTransform(true);
 			obj.TileContainer = this;
 		}
 		/// <summary>

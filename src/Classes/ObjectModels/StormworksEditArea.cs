@@ -50,11 +50,6 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public string DefaultVehicle { set; get; }
 		public bool IsInvisibleVehicle { set; get; }
-		public StormworksEditArea()
-		{
-			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
-		}
 		public CollisionShape3D BuildCollider()
 		{
 			StaticBody3D MeshStat = new();

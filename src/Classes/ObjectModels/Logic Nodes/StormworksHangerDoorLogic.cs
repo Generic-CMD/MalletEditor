@@ -16,13 +16,12 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "meshes";
+		public string ElementType { get; } = "hangar_door_logic_nodes";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -38,10 +37,6 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		public StormworksHangarDoorLogic()
-		{
-			AddToGroup(ElementType);
-		}
 		public string[] TargetIds { get; set; } = new string[8];
 		public int TriggerOnDelay { get; set; }
 		public int CooldownTime { get; set; }
