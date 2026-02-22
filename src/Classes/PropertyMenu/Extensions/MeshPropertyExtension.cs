@@ -13,9 +13,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 	{
 		private enum ExtensionRootChildren
 		{
-			MeshId = 0,
-			Filepath = 1,
-			HasPhys = 2
+			Filepath,
+			HasPhys
 		}
 		private readonly StormworksMesh AttachedMesh;
 		public MeshPropertyExtension(StormworksMesh attachedMesh)
@@ -26,10 +25,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			extensionRoot.SetText(0, "Mesh");
 
-			TreeItem MeshIdentifier = extensionRoot.CreateChild();
-			MeshIdentifier.SetText(0, "ID");
-			MeshIdentifier.SetText(1, AttachedMesh.Id);
-			MeshIdentifier.SetEditable(1, true);
 
 			TreeItem MeshPather = extensionRoot.CreateChild();
 			MeshPather.SetText(0, "Mesh Filepath");
@@ -50,25 +45,18 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			int index = editedItem.GetIndex();
 			switch ((ExtensionRootChildren)index)
 			{
-				case ExtensionRootChildren.MeshId:
-					//TODO: id validation
-                    AttachedMesh.Id = editedItem.GetText(1);
-                    break;
 				case ExtensionRootChildren.Filepath:
-					throw new NotImplementedException();
-                    break;
+					throw new NotImplementedException("Mesh set filepath");
 				case ExtensionRootChildren.HasPhys:
                     if (editedItem.IsChecked(1))
                     {
-                        //TODO: Attach phys???
-
+						//TODO: Attach phys???
+						throw new NotImplementedException("Mesh set phys");
                     }
                     else
-                    {	
-                        //Detach phys
-                        StormworksPhys attachedPhys = AttachedMesh.GetAttachedPhys();
+                    {
+						throw new NotImplementedException("Mesh detach phys");
                     }
-                    break;
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }

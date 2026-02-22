@@ -18,17 +18,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
 			extensionRoot.SetText(0, "Train");
-
-			TreeItem idItem = extensionRoot.CreateChild();
-			idItem.SetText(0, "ID");
-			idItem.SetText(1, AttachedTrain.Id);
-			idItem.SetEditable(1, true);
-
-			TreeItem parentItem = extensionRoot.CreateChild();
-			parentItem.SetText(0, "Parent ID");
-			parentItem.SetText(1, AttachedTrain.ParentId);
-			parentItem.SetEditable(1, true);
-
 			TreeItem linksRoot = extensionRoot.CreateChild();
 			linksRoot.SetText(0, "Links");
 
@@ -51,30 +40,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			var parent = editedItem.GetParent();
-			if (parent == null) return;
+			if (parent == null) return; //HACK: ????
 
 			var parentText = parent.GetText(0);
 			int index = editedItem.GetIndex();
-
-			if (parentText == "Train")
+			if (index < AttachedTrain.Links.Count)
 			{
-				switch (index)
-				{
-					case 0:
-						AttachedTrain.Id = editedItem.GetText(1);
-						editedItem.SetText(1, AttachedTrain.Id);
-						break;
-					case 1:
-						AttachedTrain.ParentId = editedItem.GetText(1);
-						break;
-				}
-			}
-			else if (parentText == "Links")
-			{
-				if (index < AttachedTrain.Links.Count)
-				{
-					AttachedTrain.Links[index] = editedItem.GetText(1);
-				}
+				AttachedTrain.Links[index] = editedItem.GetText(1);
 			}
 		}
 

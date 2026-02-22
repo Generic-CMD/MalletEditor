@@ -12,9 +12,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		private enum TreeItems
 		{
 			SetColorButton,
-            RadiusField,
-            IdField,
-			ParentIdField
+            RadiusField
 		}
 		public OmniLightPropertyExtension (StormworksOmniLight attachedLight)
 		{
@@ -30,12 +28,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			radiusItem.SetEditable(0, false);
 			radiusItem.SetText(1, AttachedLight.Radius.ToString());
 			radiusItem.SetEditable(1, true);
-
-			var idItem = extensionRoot.CreateChild();
-			idItem.SetText(0, "Id");
-			idItem.SetEditable(0, false);
-			idItem.SetText(1, AttachedLight.Name);
-            idItem.SetEditable(1, true);
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
@@ -53,12 +45,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						break;
 					}
 					AttachedLight.SetRadius(outRadius);
-					break;
-				case TreeItems.IdField:
-					AttachedLight.Name = editedText;
-					break;
-				case TreeItems.ParentIdField:
-					AttachedLight.ParentId = editedText;
 					break;
 			}
         }

@@ -18,45 +18,32 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			extensionRoot.SetText(0, "Volcano Marker");
 
-			TreeItem identifier = extensionRoot.CreateChild();
-			identifier.SetText(0, "ID");
-			identifier.SetText(1, AttachedElement.Id);
-			identifier.SetEditable(1, true);
-
-			TreeItem parent = extensionRoot.CreateChild();
-			parent.SetText(0, "Parent ID");
-			parent.SetText(1, AttachedElement.ParentId ?? "");
-			parent.SetEditable(1, true);
-
-			TreeItem properties = extensionRoot.CreateChild();
-			properties.SetText(0, "Properties");
-
-			TreeItem radius = properties.CreateChild();
+			TreeItem radius = extensionRoot.CreateChild();
 			radius.SetText(0, "Radius");
 			radius.SetText(1, AttachedElement.Radius.ToString());
 			radius.SetEditable(1, true);
 
-			TreeItem height = properties.CreateChild();
+			TreeItem height = extensionRoot.CreateChild();
 			height.SetText(0, "Height");
 			height.SetText(1, AttachedElement.Height.ToString());
 			height.SetEditable(1, true);
 
-			TreeItem heightmapFilename = properties.CreateChild();
+			TreeItem heightmapFilename = extensionRoot.CreateChild();
 			heightmapFilename.SetText(0, "Heightmap Filename");
 			heightmapFilename.SetText(1, AttachedElement.HeightmapFilename ?? "");
 			heightmapFilename.SetEditable(1, true);
 
-			TreeItem eruptionRadius = properties.CreateChild();
+			TreeItem eruptionRadius = extensionRoot.CreateChild();
 			eruptionRadius.SetText(0, "Eruption Radius");
 			eruptionRadius.SetText(1, AttachedElement.EruptionRadius.ToString());
 			eruptionRadius.SetEditable(1, true);
 
-			TreeItem particleEffect = properties.CreateChild();
+			TreeItem particleEffect = extensionRoot.CreateChild();
 			particleEffect.SetText(0, "Particle Effect");
 			particleEffect.SetText(1, AttachedElement.ParticleEffect ?? "");
 			particleEffect.SetEditable(1, true);
 
-			TreeItem particleRadius = properties.CreateChild();
+			TreeItem particleRadius = extensionRoot.CreateChild();
 			particleRadius.SetText(0, "Particle Radius");
 			particleRadius.SetText(1, AttachedElement.ParticleRadius.ToString());
 			particleRadius.SetEditable(1, true);
@@ -102,8 +89,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
 		private enum ExtensionRootChildren
 		{
-			ID,
-			ParentID,
 			Properties,
 			HeightmapSize,
 			ParticleOffset
@@ -125,21 +110,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			var parentText = editedItem.GetParent().GetText(0);
 			int index = editedItem.GetIndex();
-
 			if (parentText == "Volcano Marker")
-			{
-				switch ((ExtensionRootChildren)index)
-				{
-					case ExtensionRootChildren.ID:
-						AttachedElement.Name = editedItem.GetText(1);
-						editedItem.SetText(1, AttachedElement.Name);
-						break;
-					case ExtensionRootChildren.ParentID:
-						AttachedElement.ParentId = editedItem.GetText(1);
-						break;
-				}
-			}
-			else if (parentText == "Properties")
 			{
 				switch ((PropertyChildren)index)
 				{

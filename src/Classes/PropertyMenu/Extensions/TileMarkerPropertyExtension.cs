@@ -30,21 +30,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         {
             extensionRoot.SetText(0, "Tile Marker");
 
-            TreeItem identifier = extensionRoot.CreateChild();
-            identifier.SetText(0, "ID");
-            identifier.SetText(1, AttachedElement.Id);
-            identifier.SetEditable(1, true);
-
-            TreeItem parent = extensionRoot.CreateChild();
-            parent.SetText(0, "Parent ID");
-            parent.SetText(1, AttachedElement.ParentId);
-            parent.SetEditable(1, true);
-
-            TreeItem properties = extensionRoot.CreateChild();
-            properties.SetText(0, "Properties");
-
             // MarkerType: values 1-18, index offset of 1
-            TreeItem markerType = properties.CreateChild();
+            TreeItem markerType = extensionRoot.CreateChild();
             markerType.SetText(0, "Marker Type");
             markerType.SetCellMode(1, TreeItem.TreeCellMode.Range);
             markerType.SetText(1, MarkerTypeOptions);
@@ -52,12 +39,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             markerType.SetRange(1, (int)AttachedElement.MarkerType - 1);
             markerType.SetEditable(1, true);
 
-            TreeItem stringData = properties.CreateChild();
+            TreeItem stringData = extensionRoot.CreateChild();
             stringData.SetText(0, "String Data");
             stringData.SetText(1, AttachedElement.StringData ?? "");
             stringData.SetEditable(1, true);
 
-            TreeItem icon = properties.CreateChild();
+            TreeItem icon = extensionRoot.CreateChild();
             icon.SetText(0, "Icon");
             icon.SetCellMode(1, TreeItem.TreeCellMode.Range);
             icon.SetText(1, IconTypeOptions);
@@ -65,14 +52,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             icon.SetRange(1, (int)AttachedElement.Icon);
             icon.SetEditable(1, true);
 
-            TreeItem fluidIsSell = properties.CreateChild();
+            TreeItem fluidIsSell = extensionRoot.CreateChild();
             fluidIsSell.SetText(0, "Fluid Is Sell");
             fluidIsSell.SetCellMode(1, TreeItem.TreeCellMode.Check);
             fluidIsSell.SetChecked(1, AttachedElement.FluidIsSell);
             fluidIsSell.SetEditable(1, true);
 
             // FuelType: map Diesel=0, JetFuel=2, CrudeOil=5 to indices 0,1,2
-            TreeItem fluidType = properties.CreateChild();
+            TreeItem fluidType = extensionRoot.CreateChild();
             fluidType.SetText(0, "Fluid Type");
             fluidType.SetCellMode(1, TreeItem.TreeCellMode.Range);
             fluidType.SetText(1, FuelTypeOptions);
@@ -80,14 +67,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             fluidType.SetRange(1, FuelTypeToIndex(AttachedElement.FluidType));
             fluidType.SetEditable(1, true);
 
-            TreeItem isInOcean = properties.CreateChild();
+            TreeItem isInOcean = extensionRoot.CreateChild();
             isInOcean.SetText(0, "Is In Ocean");
             isInOcean.SetCellMode(1, TreeItem.TreeCellMode.Check);
             isInOcean.SetChecked(1, AttachedElement.IsInOcean);
             isInOcean.SetEditable(1, true);
         }
-
-        private enum ExtensionRootChildren { ID, ParentID }
         private enum PropertyChildren
         {
             MarkerType,
@@ -117,46 +102,28 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
         public void HandleItemEdited(TreeItem editedItem)
         {
-            var parentText = editedItem.GetParent().GetText(0);
             int index = editedItem.GetIndex();
-
-            if (parentText == "Tile Marker")
+            switch ((PropertyChildren)index)
             {
-                switch ((ExtensionRootChildren)index)
-                {
-                    case ExtensionRootChildren.ID:
-                        AttachedElement.Name = editedItem.GetText(1);
-                        editedItem.SetText(1, AttachedElement.Name);
-                        break;
-                    case ExtensionRootChildren.ParentID:
-                        AttachedElement.ParentId = editedItem.GetText(1);
-                        break;
-                }
-            }
-            else if (parentText == "Properties")
-            {
-                switch ((PropertyChildren)index)
-                {
-                    case PropertyChildren.MarkerType:
-                        // range index 0-17 maps to MarkerType 1-18
-                        AttachedElement.MarkerType = (MarkerType)((int)editedItem.GetRange(1) + 1);
-                        break;
-                    case PropertyChildren.StringData:
-                        AttachedElement.StringData = editedItem.GetText(1);
-                        break;
-                    case PropertyChildren.Icon:
-                        AttachedElement.Icon = (MarkerIconType)(int)editedItem.GetRange(1);
-                        break;
-                    case PropertyChildren.FluidIsSell:
-                        AttachedElement.FluidIsSell = editedItem.IsChecked(1);
-                        break;
-                    case PropertyChildren.FluidType:
-                        AttachedElement.FluidType = IndexToFuelType((int)editedItem.GetRange(1));
-                        break;
-                    case PropertyChildren.IsInOcean:
-                        AttachedElement.IsInOcean = editedItem.IsChecked(1);
-                        break;
-                }
+                case PropertyChildren.MarkerType:
+                    // range index 0-17 maps to MarkerType 1-18
+                    AttachedElement.MarkerType = (MarkerType)((int)editedItem.GetRange(1) + 1);
+                    break;
+                case PropertyChildren.StringData:
+                    AttachedElement.StringData = editedItem.GetText(1);
+                    break;
+                case PropertyChildren.Icon:
+                    AttachedElement.Icon = (MarkerIconType)(int)editedItem.GetRange(1);
+                    break;
+                case PropertyChildren.FluidIsSell:
+                    AttachedElement.FluidIsSell = editedItem.IsChecked(1);
+                    break;
+                case PropertyChildren.FluidType:
+                    AttachedElement.FluidType = IndexToFuelType((int)editedItem.GetRange(1));
+                    break;
+                case PropertyChildren.IsInOcean:
+                    AttachedElement.IsInOcean = editedItem.IsChecked(1);
+                    break;
             }
         }
 

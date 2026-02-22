@@ -16,8 +16,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         private readonly StormworksInteractable AttachedInteractable;
 		private enum TreeTypes
 		{
-			Id,
-			ParentId,
 			DisplayLabel,
 			TargetObjectId,
 			InteractType
@@ -29,16 +27,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         public void GetPropertyExtension(TreeItem extensionRoot)
         {
             extensionRoot.SetText(0, "Interactable");
-
-            TreeItem TreeIdentifier = extensionRoot.CreateChild();
-            TreeIdentifier.SetText(0, "ID");
-            TreeIdentifier.SetText(1, AttachedInteractable.Name);
-            TreeIdentifier.SetEditable(1, true);
-
-            TreeItem TreePID = extensionRoot.CreateChild();
-            TreePID.SetText(0, "Parent ID");
-            TreePID.SetText(1, AttachedInteractable.ParentId);
-            TreePID.SetEditable(1, true);
 
             #region Scale Specific Tree
             TreeItem TreeScaleParent = extensionRoot.CreateChild();
@@ -85,12 +73,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             {
                 switch ((TreeTypes)TreeIndex)
                 {
-                    case TreeTypes.Id:
-                        AttachedInteractable.Id = editedText;
-                        break;
-                    case TreeTypes.ParentId:
-                        AttachedInteractable.ParentId = editedText;
-                        break;
                     case TreeTypes.DisplayLabel:
                         AttachedInteractable.Label = editedText;
                         break;

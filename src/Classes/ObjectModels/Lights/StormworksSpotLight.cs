@@ -174,6 +174,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(
+				new StormworksPropertyExtension(this),
 				new LightPropertyExtension(this),
 				new SpotLightPropertyExtension(this)
 			);

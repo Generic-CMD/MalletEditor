@@ -59,7 +59,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(
-				new PerchPropertyExtension(this)
+				new StormworksPropertyExtension(this)
 			);
 		}
 		public XElement SerializeToXML()

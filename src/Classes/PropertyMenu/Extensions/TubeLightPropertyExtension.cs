@@ -14,8 +14,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			SetColorButton,
             RadiusField,
 			LengthField,
-            IdField,
-			ParentIdField
 		}
 		public TubeLightPropertyExtension (StormworksTubeLight attachedLight)
 		{
@@ -37,12 +35,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			radiusItem.SetEditable(0, false);
 			radiusItem.SetText(1, AttachedLight.Length.ToString());
 			radiusItem.SetEditable(1, true);
-
-			var idItem = extensionRoot.CreateChild();
-			idItem.SetText(0, "Id");
-			idItem.SetEditable(0, false);
-			idItem.SetText(1, AttachedLight.Name);
-            idItem.SetEditable(1, true);
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
@@ -71,12 +63,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						break;
 					}
 					AttachedLight.SetRadius(outLength);
-					break;
-				case TreeItems.IdField:
-					AttachedLight.Name = editedText;
-					break;
-				case TreeItems.ParentIdField:
-					AttachedLight.ParentId = editedText;
 					break;
 			}
         }

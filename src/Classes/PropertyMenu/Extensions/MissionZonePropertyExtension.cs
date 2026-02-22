@@ -18,25 +18,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
         {
             extensionRoot.SetText(0, "Mission Zone");
 
-            TreeItem identifier = extensionRoot.CreateChild();
-            identifier.SetText(0, "ID");
-            identifier.SetText(1, AttachedElement.Id);
-            identifier.SetEditable(1, true);
-
-            TreeItem parent = extensionRoot.CreateChild();
-            parent.SetText(0, "Parent ID");
-            parent.SetText(1, AttachedElement.ParentId);
-            parent.SetEditable(1, true);
-
-            TreeItem properties = extensionRoot.CreateChild();
-            properties.SetText(0, "Properties");
-
-            TreeItem reverbGain = properties.CreateChild();
+            TreeItem reverbGain = extensionRoot.CreateChild();
             reverbGain.SetText(0, "Audio Reverb Gain");
             reverbGain.SetText(1, AttachedElement.AudioReverbGain.ToString());
             reverbGain.SetEditable(1, true);
 
-            TreeItem reverbAmount = properties.CreateChild();
+            TreeItem reverbAmount = extensionRoot.CreateChild();
             reverbAmount.SetText(0, "Audio Reverb Amount");
             reverbAmount.SetText(1, AttachedElement.AudioReverbAmount.ToString());
             reverbAmount.SetEditable(1, true);
@@ -123,19 +110,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
             int index = editedItem.GetIndex();
 
             if (parentText == "Mission Zone")
-            {
-                switch ((ExtensionRootChildren)index)
-                {
-                    case ExtensionRootChildren.ID:
-                        AttachedElement.Name = editedItem.GetText(1);
-                        editedItem.SetText(1, AttachedElement.Name);
-                        break;
-                    case ExtensionRootChildren.ParentID:
-                        AttachedElement.ParentId = editedItem.GetText(1);
-                        break;
-                }
-            }
-            else if (parentText == "Properties")
             {
                 switch ((PropertyChildren)index)
                 {
