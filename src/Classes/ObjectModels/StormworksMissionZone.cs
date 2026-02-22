@@ -93,8 +93,6 @@ namespace Mallet.src.Classes.ObjectModels
 			var outerOffsetEl = xml.Element("outer_offset");
 			var newElement = new StormworksMissionZone()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				AudioReverbGain = float.Parse(xml.Attribute("audio_reverb_gain")?.Value ?? "0"),
 				AudioReverbAmount = float.Parse(xml.Attribute("audio_reverb_amount")?.Value ?? "0"),
 				Size = ParseVec3(sizeEl),

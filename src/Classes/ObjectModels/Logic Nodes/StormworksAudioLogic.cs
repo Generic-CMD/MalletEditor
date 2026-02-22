@@ -83,8 +83,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newElement = new StormworksAudioLogic()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				StartFilename = xml.Attribute("start_filename")?.Value,
 				LoopFilename = xml.Attribute("loop_filename")?.Value,
 				EndFilename = xml.Attribute("end_filename")?.Value,

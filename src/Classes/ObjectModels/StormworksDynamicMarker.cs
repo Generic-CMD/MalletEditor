@@ -153,12 +153,8 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public static StormworksDynamicMarker LoadFromXML(XElement xml)
 		{
-			var objectID = xml.Attribute("id").Value;
 			var newElement = new StormworksDynamicMarker()
 			{
-				Id = objectID,
-				Name = objectID,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				ItemType = (ItemTypes)(xml.Attribute("item_type")?.Value.ToInt() ?? 0)
 			};
 			newElement.BuildRepresentation();

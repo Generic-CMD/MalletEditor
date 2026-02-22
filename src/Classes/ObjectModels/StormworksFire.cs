@@ -66,8 +66,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newFire = new StormworksFire()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Magnitude = (float?)xml.Attribute("magnitude") ?? 0f,
 				Size = (float?)xml.Attribute("size") ?? 0f,
 			};

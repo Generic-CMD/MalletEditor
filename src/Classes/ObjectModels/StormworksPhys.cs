@@ -118,18 +118,9 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			ArgumentNullException.ThrowIfNull(xml, nameof(xml));
 
-			var idAttribute = xml.Attribute("id");
-			var id = idAttribute?.Value ?? null;
-
 			var pathAttribute = xml.Attribute("file_name");
 			//TODO: MESH EXCEPTIONS
 			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh does not have a path attribute!");
-
-			var parentIdElement = xml.Attribute("parent_id");
-			string parentId = parentIdElement?.Value ?? null;
-
-			var seasonalFlagAttribute = xml.Attribute("seasonal_flags");
-			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
@@ -138,9 +129,6 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var stormworksPhys = new StormworksPhys(romPath,mesh)
 			{
-				Id = id,
-				SeasonalFlag = seasonalFlag,
-				ParentId = parentId,
 				Transform = transform
 			};
 			return stormworksPhys;

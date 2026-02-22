@@ -75,8 +75,6 @@ namespace Mallet.src.Classes.ObjectModels
 				targets[i] = xml.Attribute($"target_id_{i}")?.Value;
 			var newElement = new StormworksHangarDoorLogic()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				TargetIds = targets,
 				TriggerOnDelay = int.Parse(xml.Attribute("trigger_on_delay")?.Value ?? "0"),
 				CooldownTime = int.Parse(xml.Attribute("cooldown_time")?.Value ?? "0"),

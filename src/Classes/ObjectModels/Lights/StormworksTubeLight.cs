@@ -125,15 +125,6 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var transform = StormworksTransformConverter.FromTransformElement(TransformElement);
 
-			XAttribute idAttribute = TransformElement.Attribute("id");
-			var id = idAttribute?.Value ?? null;
-
-			XAttribute parentIdAttribute = LightElement.Attribute("parent_id");
-			var parentId = parentIdAttribute?.Value ?? null;
-
-			XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
-			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
-
 			var radius = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
 			var length = float.Parse(LightElement.Attribute("length")?.Value ?? "0");
 			XElement ColorElement = LightElement.Element("color");
@@ -150,10 +141,7 @@ namespace Mallet.src.Classes.ObjectModels
 				LightColor = color,
 				Transform = transform,
 				Radius = radius,
-				Length = length,
-				ParentId = parentId,
-				Id = id,
-				SeasonalFlag = seasonalFlag
+				Length = length
 			};
 			return light;
 		}

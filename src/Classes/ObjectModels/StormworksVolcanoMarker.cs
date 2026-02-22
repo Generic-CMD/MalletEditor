@@ -99,8 +99,6 @@ namespace Mallet.src.Classes.ObjectModels
 			var particleOffsetEl = xml.Element("particle_offset");
 			var newElement = new StormworksVolcanoMarker()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Radius = float.Parse(xml.Attribute("radius")?.Value ?? "0"),
 				Height = float.Parse(xml.Attribute("height")?.Value ?? "0"),
 				HeightmapFilename = xml.Attribute("heightmap_filename")?.Value,

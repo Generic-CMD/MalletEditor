@@ -34,7 +34,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "lights_omni";
+		public string ElementType { get; } = "lights_spot";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -114,19 +114,11 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement TransformElement = lightElement.Element("transform");
 			//define position of light - refer to StormworksTransformConverter, but basically just creating a basis 
 
-			var idElement = lightElement.Attribute("id");
-			var id = idElement?.Value ?? null;
-
 			float range = float.Parse(lightElement.Attribute("range")?.Value ?? "0");
+
 			float fov = float.Parse(lightElement.Attribute("fov")?.Value ?? "0");
 
 			var transform = StormworksTransformConverter.FromTransformElement(TransformElement);
-
-			XAttribute parent_id = lightElement.Attribute("parent_id");
-			var parentId = parent_id?.Value ?? null;
-
-			XAttribute seasonalFlagAttribute = lightElement.Attribute("seasonal_flags");
-			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
 
 			XElement ColorElement = lightElement.Element("color");
 			// Take color as an overbright -- considering a brightness reduction factor at a later point.
@@ -140,8 +132,6 @@ namespace Mallet.src.Classes.ObjectModels
 				LightColor = color,
 				LightRange = range,
 				LightFOV = fov,
-				Id = id,
-				ParentId = parentId,
 				Transform = transform
 			};
 			return light;

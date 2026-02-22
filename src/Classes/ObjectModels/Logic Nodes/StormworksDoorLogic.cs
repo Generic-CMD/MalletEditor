@@ -85,8 +85,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newElement = new StormworksDoorLogic()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				TargetA = xml.Attribute("target_a")?.Value,
 				TargetB = xml.Attribute("target_b")?.Value,
 				TargetMovable = xml.Attribute("target_movable")?.Value,

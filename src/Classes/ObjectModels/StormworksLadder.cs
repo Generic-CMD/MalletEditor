@@ -74,8 +74,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newLadder = new StormworksLadder()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Height = (float?)xml.Attribute("height") ?? 0f
 			};
 			newLadder.BuildRepresentation();

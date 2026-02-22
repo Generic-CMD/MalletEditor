@@ -84,8 +84,6 @@ namespace Mallet.src.Classes.ObjectModels
 			var deltaElement = xml.Element("delta_rotation");
 			var newElement = new StormworksRotationLogic()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Target = xml.Attribute("target")?.Value,
 				IsOn = bool.Parse(xml.Attribute("is_on")?.Value ?? "false"),
 				IsUseWindSpeed = bool.Parse(xml.Attribute("is_use_wind_speed")?.Value ?? "false"),

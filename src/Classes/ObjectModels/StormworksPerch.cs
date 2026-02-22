@@ -51,11 +51,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public static StormworksPerch LoadFromXML(XElement xml)
 		{
-			var perch = new StormworksPerch()
-			{
-				Id = xml.Attribute("id")?.Value,
-				ParentId = xml?.Attribute("parent_id")?.Value
-			};
+			var perch = new StormworksPerch();
 			perch.BuildRepresentation();
 			perch.PositionObject(xml.Element("transform"));
 			return perch;

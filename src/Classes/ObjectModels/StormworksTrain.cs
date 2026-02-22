@@ -78,8 +78,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newNode = new StormworksTrain()
 			{
-				Id = xml.Attribute("id")?.Value,
-				ParentId = xml.Attribute("parent_id")?.Value,
 				Links = xml.Element("links")?
 							.Elements("link")
 							.Select(e => e.Attribute("id")?.Value)

@@ -81,8 +81,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newElement = new StormworksLightLogic()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Target = xml.Attribute("target")?.Value,
 				IsOn = bool.Parse(xml.Attribute("is_on")?.Value ?? "false"),
 				IsFlashing = bool.Parse(xml.Attribute("is_flashing")?.Value ?? "false"),

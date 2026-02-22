@@ -144,8 +144,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newElement = new StormworksTileMarker()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				MarkerType = (MarkerType)int.Parse(xml.Attribute("marker_type")?.Value ?? "1"),
 				StringData = xml.Attribute("string_data")?.Value,
 				Icon = (MarkerIconType)int.Parse(xml.Attribute("icon")?.Value ?? "0"),

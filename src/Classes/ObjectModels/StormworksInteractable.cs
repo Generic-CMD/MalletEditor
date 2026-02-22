@@ -91,7 +91,6 @@ namespace Mallet.src.Classes.ObjectModels
 			var InteractInt = int.Parse(element.Attribute("interact_type")?.Value ?? "0");
 			var interactable = new StormworksInteractable()
 			{
-				Id = element.Attribute("id")?.Value ?? "interactable",
 				TargetObjectId = element.Attribute("target_object_id")?.Value ?? null,
 				Label = element.Attribute("label")?.Value ?? string.Empty,
 				InteractType = (InteractableType)InteractInt

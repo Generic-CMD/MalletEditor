@@ -81,8 +81,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			var newMineral = new StormworksMineral()
 			{
-				Id = xml.Attribute("id").Value,
-				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				OreType = (int?)xml.Attribute("ore_type") ?? 0
 			};
 			newMineral.BuildRepresentation();

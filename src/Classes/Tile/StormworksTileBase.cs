@@ -44,8 +44,11 @@ namespace Mallet.src.Classes.Tile
 			SetSerializationData(obj);
 			AddChild((Node)obj);
 		}
-		public void AssignDefaultValues(XElement xml, IStormworksLike obj) //TODO: make this work for ID and parentID too
+		private void AssignDefaultValues(XElement xml, IStormworksLike obj) //TODO: make this work for ID and parentID too
 		{
+			obj.Id = xml.Element("id")?.Value;
+			obj.ParentId = xml.Element("parent_id")?.Value;
+			obj.SeasonalFlag = SeasonalTypeParser.FromXMLValueString(xml.Element("seasonal_flags")?.Value);
 			obj.AssetId = int.Parse(xml.Attribute("m_asset_id")?.Value ?? "0");
 			if (obj.AssetId != 0)
 			{

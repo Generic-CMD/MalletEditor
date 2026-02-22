@@ -98,9 +98,6 @@ namespace Mallet.src.Classes.ObjectModels
 			);
 			var editArea = new StormworksEditArea()
 			{
-				Id = element.Attribute("id")?.Value ?? "editarea",
-				ParentId = element.Attribute("parent_id")?.Value ?? null,
-				SeasonalFlag = (SeasonalFlagType)int.Parse(element.Attribute("seasonal_flags")?.Value ?? "0"),
 				GridSize = int.Parse(element.Attribute("grid_size")?.Value ?? "0"),
 				IsStatic = bool.Parse(element.Attribute("is_static")?.Value ?? "false"),
 				DefaultVehicle = element.Attribute("default_vehicle")?.Value ?? null,
