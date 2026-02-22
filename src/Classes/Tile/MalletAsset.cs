@@ -7,6 +7,7 @@ using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 using System;
+using System.Data.Common;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -21,6 +22,7 @@ namespace Mallet.src.Classes.Tile
 			AssetFilePath = filePath;
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
+		public bool IsExposed { get; set; } = false;
 		public bool Scalable { get; set; } = false;
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
@@ -33,33 +35,52 @@ namespace Mallet.src.Classes.Tile
 			{
 				UnpackAsset(); //HACK: tries to unpack in asset editor but will throw error if "unpacked". technically, an asset is still packed in the asset editor..
 			}
-			else
+			if (!IsExposed)
 			{
 				BuildCollider();
+			}
+			else
+			{
+				ExposeAsset();
+			}
+		}
+		/// <summary>
+		/// Does not dissolve the asset but allows asset to be edited like tile, meant for use in asseteditorscene
+		/// </summary>
+		public void ExposeAsset()
+		{
+			var children = GetChildren().OfType<IStormworksLike>();
+			foreach (var child in children)
+			{
+				child.BuildCollider();
 			}
 		}
 		public void UnpackAsset() //TODO: potentially make this undoable? ALSO MAKE IT DESELECT ASSET!
 		{
-			var parentTile = GetParent();
-			if (parentTile is not StormworksTile)
+			var parentTile = (StormworksTileBase)GetParent();
+			if (parentTile is not StormworksTileBase)
 			{
-				throw new Exception("Asset parent is not StormworksTile");
+				throw new Exception("Asset parent is not StormworksTileBase");
 				//TODO: Window for this
 			}
 
-			var children = GetChildren();
+			var children = GetChildren().OfType<IStormworksLike>();
 			foreach (var child in children)
 			{
-				var nodeChild = child as Node3D;
-				if (nodeChild is ISelectable selectableChild)
-				{
-					var initialTransform = nodeChild.GlobalTransform;
-					selectableChild.BuildCollider();
-					RemoveChild(child);
-					parentTile.AddChild(child);
-					nodeChild.GlobalTransform = initialTransform;
-				}
+				var initialTransform = child.GlobalTransform;
+				RemoveChild((Node)child);
+				parentTile.AddStormworksObject(child);
+				child.BuildCollider();
+				child.GlobalTransform = initialTransform;
+				child.AssetId = 0;
 			}
+
+
+			var camera = GetViewport().GetCamera3D() as EditorCamera;
+			camera.DeselectObject(this);
+			parentTile.RemoveChild(this);
+			QueueFree();
+			
 		}
 		public void SerializeAsset()
 		{
@@ -68,9 +89,14 @@ namespace Mallet.src.Classes.Tile
 			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
 			File.WriteAllText(AssetFilePath, stringDoc);
 		}
-		public static MalletAsset InitializeAsset(string filePath, StormworksTileBase tile) 
+		public static MalletAsset InitializeAsset(string filePath, StormworksTileBase tile = null, bool exposed = false) 
 		{
-			var newAsset = new MalletAsset(filePath, $"{tile.Name}_asset_{tile.AssetInstanceCounter}");
+			string id;
+		
+			if (tile == null) { id = "none"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
+
+			var newAsset = new MalletAsset(filePath, id);
+			newAsset.IsExposed = exposed;
 			if (!File.Exists(filePath))
 			{
 				new UserActionWindows.AcceptWindow($"Asset at path {filePath} failed to load. Saving beyond this point WILL result in the loss of any placed instance of this asset.");

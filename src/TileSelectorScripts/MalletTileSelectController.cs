@@ -188,7 +188,7 @@ public partial class MalletTileSelectController : Control
 
         if (!Path.Exists(cache)) {Directory.CreateDirectory(cache);}
 
-		var filePath = ProjectResourceResolver.ResolveRomPath($"data/tiles/{fileName}");
+		var filePath = ProjectResourceResolver.ResolveGlobalPath($"data/tiles/{fileName}");
 		var romLocation = ProjectResourceResolver.FileIsRomResource(filePath);
 
 		var cachedPath = Path.Join(cache,Path.ChangeExtension(fileName, ".webp"));

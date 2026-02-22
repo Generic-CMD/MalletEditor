@@ -7,6 +7,7 @@ using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 
 namespace Mallet.src.Classes.Editor
 {
@@ -48,6 +49,7 @@ namespace Mallet.src.Classes.Editor
 				var pos2d = new Vector2(Cursor.Position.X,Cursor.Position.Z);
 				return GetTileFromPosition(pos2d);
 			}
+			
 		}
 
 		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = null)
@@ -55,8 +57,8 @@ namespace Mallet.src.Classes.Editor
 			IStormworksLike obj;
 			switch (selectedObject)
 			{
-				case AddType.Mesh: obj = StormworksMesh.CreateFromMesh(romPath); break;
-				case AddType.PhysicsMesh: obj = StormworksPhys.LoadFromMesh(romPath); break;
+				case AddType.Mesh: obj = StormworksMesh.CreateFromMesh(ProjectResourceResolver.GetRomPath(romPath)); break;
+				case AddType.PhysicsMesh: obj = StormworksPhys.LoadFromMesh(ProjectResourceResolver.GetRomPath(romPath)); break;
 				case AddType.OmniLight: obj = StormworksOmniLight.CreateDefault(); break;
 				case AddType.SpotLight: obj = StormworksSpotLight.CreateDefault(); break;
 				case AddType.TubeLight: obj = StormworksTubeLight.CreateDefault(); break;

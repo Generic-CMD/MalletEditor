@@ -22,13 +22,8 @@ namespace Mallet.src.AssetEditor
 				prevAsset = null;
 			}
 			if (controller == null) return;
-			var assetHolder = new MalletAsset(controller.AssetSaveFilePath, controller.Name)
-			{
-				Name = controller.Name,
-				IsPacked = true
-			};
-			GD.Print(assetHolder);
-			AddChild(assetHolder);	
+			var assetHolder = MalletAsset.InitializeAsset(controller.AssetSaveFilePath, exposed: true);
+			AddChild(assetHolder);
 			prevAsset = assetHolder;
 			AssetEditorState.CurrentAsset = assetHolder;
 		}
