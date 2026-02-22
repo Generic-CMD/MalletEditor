@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
@@ -6,19 +12,14 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-using System;
-using System.Data.Common;
-using System.IO;
-using System.Linq;
-using System.Xml.Linq;
 
 namespace Mallet.src.Classes.Tile
 {
 	public partial class MalletAsset : StormworksTileBase, ISelectable
 	{
-		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier) //TODO: maybe refactor not use constructor
+		public MalletAsset(string filePath, string serializationIdentifier) : base(serializationIdentifier)
 		{
-			Name = filePath.GetFile().GetBaseName();  //todo: maybe could be better
+			Name = string.IsNullOrEmpty(filePath) ? serializationIdentifier : filePath.GetFile().GetBaseName();
 			AssetFilePath = filePath;
 		}
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
@@ -26,6 +27,7 @@ namespace Mallet.src.Classes.Tile
 		public bool Scalable { get; set; } = false;
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
+		public bool IsGenerated { get; set; } = false;	
 		public string AssetFilePath { get; set; }
 
 		public event EventHandler LocalTransformChanged;
@@ -35,7 +37,7 @@ namespace Mallet.src.Classes.Tile
 			{
 				UnpackAsset(); //HACK: tries to unpack in asset editor but will throw error if "unpacked". technically, an asset is still packed in the asset editor..
 			}
-			if (!IsExposed)
+			if (!IsExposed && !IsGenerated)
 			{
 				BuildCollider();
 			}
@@ -104,6 +106,27 @@ namespace Mallet.src.Classes.Tile
 			}
 			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(filePath); //TODO: error handling
 			newAsset.LoadFromXML(xDocument);
+			return newAsset;
+		}
+		public static MalletAsset FromExistingObjects(List<IStormworksLike> objects, string filePath, StormworksTileBase tile)
+		{
+			string id;
+			if (tile == null) { id = "generated_asset"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
+			var newAsset = new MalletAsset(filePath, id);
+		
+			newAsset.IsGenerated = true;
+			tile.AddChild(newAsset);
+
+			newAsset.GlobalPosition = ProjectResourceResolver.GetAveragePosition(objects);
+
+			foreach (IStormworksLike obj in objects)
+			{
+				var globalTransform = obj.GlobalTransform;
+				obj.GetParent().RemoveChild((Node)obj);
+				newAsset.AddStormworksObject(obj);
+				obj.GlobalTransform = globalTransform;
+			}
+
 			return newAsset;
 		}
 
