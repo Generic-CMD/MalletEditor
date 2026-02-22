@@ -60,6 +60,7 @@ namespace Mallet.src.Classes.ObjectModels
 			newTile.BuildColliders();
 			newTile.PositionByFilename();
 			newTile.InstanceOcean();
+			newTile.ReconstructAssets();
 		}
 		public void LoadTiles()
 		{

@@ -34,13 +34,13 @@ offset_right = -1920.0
 offset_bottom = -1080.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(-1205, 1539)
 size_flags_horizontal = 6
 size_flags_vertical = 6
 script = ExtResource("1_qrn0y")
 TabContainer = NodePath("CanvasLayer/PanelContainer/TabContainer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488703702]
+layer = -1
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1201380965]
 custom_minimum_size = Vector2(1920, 1080)

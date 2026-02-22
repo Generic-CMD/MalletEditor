@@ -75,8 +75,10 @@ public partial class MalletTileSelectController : Control
                 MousePositionOnSelection = GetViewport().GetMousePosition();
                 MouseDragArea = new ColorRect()
                 {
-                    Color = new Color(0.1f, 0.45f, 0.8f, 0.35f)
-                };
+                    Color = new Color(0.1f, 0.45f, 0.8f, 0.35f),
+					MouseFilter = MouseFilterEnum.Ignore,
+					ZIndex = 100
+				};
                 AddChild(MouseDragArea);
             }
             if (Input.IsActionJustReleased("mouse_left"))
@@ -100,7 +102,7 @@ public partial class MalletTileSelectController : Control
             Vector2 activePos = GetViewport().GetMousePosition();
             float x = MathF.Min(activePos.X, MousePositionOnSelection.X);
             float y = MathF.Min(activePos.Y, MousePositionOnSelection.Y);
-            MouseDragArea.Position = new Vector2(x, y);
+            MouseDragArea.GlobalPosition = new Vector2(x, y);
             MouseDragArea.Size = new Vector2(MathF.Abs(activePos.X - MousePositionOnSelection.X), MathF.Abs(activePos.Y - MousePositionOnSelection.Y));
         }
 
@@ -126,7 +128,8 @@ public partial class MalletTileSelectController : Control
         foreach (var file in Directory.GetFiles(PathToTiles))
         {
             var FileName = Path.GetFileNameWithoutExtension(file);
-            if (file.Contains("map_geometry") || file.Contains("instances")) continue;
+			if (string.IsNullOrEmpty(FileName)) continue;
+			if (file.Contains("map_geometry") || file.Contains("instances")) continue;
             // gonna introduce some special handing here for "misc" tiles, because its the easiest way to do it in this system
             if (Continent != "Misc")
             {

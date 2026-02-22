@@ -252,20 +252,18 @@ shader_parameter/minorLineThickness = 1.0
 shader_parameter/minorLineAlpha = 0.3
 shader_parameter/centerOffset = Vector3(0, 0, 0)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wrb8p"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8fjbt"]
 
-[sub_resource type="Sky" id="Sky_b14re"]
-sky_material = SubResource("ProceduralSkyMaterial_wrb8p")
+[sub_resource type="Sky" id="Sky_ahj02"]
+sky_material = SubResource("ProceduralSkyMaterial_8fjbt")
 
-[sub_resource type="Environment" id="Environment_wrb8p"]
+[sub_resource type="Environment" id="Environment_8fjbt"]
 background_mode = 2
-background_color = Color(0.288518, 0.288518, 0.288518, 1)
-sky = SubResource("Sky_b14re")
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
-tonemap_mode = 2
-volumetric_fog_density = 0.0
+background_energy_multiplier = 3.14
+sky = SubResource("Sky_ahj02")
+ssao_enabled = true
+ssil_enabled = true
+adjustment_enabled = true
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
 
@@ -1078,12 +1076,8 @@ script = ExtResource("59_67cks")
 metadata/_custom_type_script = "uid://brv3elhn7fqst"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=171332095]
-environment = SubResource("Environment_wrb8p")
+environment = SubResource("Environment_8fjbt")
 camera_attributes = SubResource("CameraAttributesPractical_q0a35")
-
-[node name="Sun" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=617324404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10000, 0)
-shadow_enabled = true
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=65075316]
 

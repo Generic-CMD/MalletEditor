@@ -1,13 +1,15 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
-using Mallet.src.Converters;
-using Mallet.src.Extensions;
-using Mallet.src.Classes.ObjectModels;
-using Mallet.src.Enum;
-using Mallet.src.Abstract;
 using Godot;
+using Mallet.src.Abstract;
+using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Converters;
+using Mallet.src.Enum;
+using Mallet.src.Extensions;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 
 namespace Mallet.src.Classes.Tile
 {
@@ -21,11 +23,12 @@ namespace Mallet.src.Classes.Tile
 		/// Used to identify objects that are to be serialized with this tile.
 		/// </summary>
 		public string SerializationIdentifier { get; protected set; }
+		Dictionary<int, List<IStormworksLike>> AssetGroups = new Dictionary<int, List<IStormworksLike>>();
 		/// <summary>
 		/// Creates a new tile
 		/// </summary>
 		/// <param name="serializationIdentifier"></param>
-		internal StormworksTileBase(string serializationIdentifier) 
+		internal StormworksTileBase(string serializationIdentifier)  
 		{
 			SerializationIdentifier = serializationIdentifier;
 		}
@@ -41,20 +44,36 @@ namespace Mallet.src.Classes.Tile
 			SetSerializationData(obj);
 			AddChild((Node)obj);
 		}
+		public void AssignDefaultValues(XElement xml, IStormworksLike obj) //TODO: make this work for ID and parentID too
+		{
+			obj.AssetId = int.Parse(xml.Attribute("m_asset_id")?.Value ?? "0");
+			if (obj.AssetId != 0)
+			{
+				AddToAssetGroup(obj);
+			}
+		}
         public T InstansiateObjectFromXML<T>(XElement xml) where T : 
 			Node3D, 
 			IStormworksLike,
 			IStormworksLoadable<T>
         {
 			var obj = T.LoadFromXML(xml);
+			AssignDefaultValues(xml,obj); //this isnt pretty but will do
 
 			obj.AddToGroup(obj.ElementType);
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; };
-			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId); //TODO: WAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId); 
 			AddStormworksObject(obj);
+
             return obj;
         }
+		private void AddToAssetGroup(IStormworksLike obj)
+		{
+			if (!AssetGroups.ContainsKey(obj.AssetId))
+				AssetGroups[obj.AssetId] = new List<IStormworksLike>();
+			AssetGroups[obj.AssetId].Add(obj);
+		}
 		private void SetSerializationData(IStormworksLike obj) 
 		{
 			obj.AddToGroup(SerializationIdentifier);
@@ -203,6 +222,17 @@ namespace Mallet.src.Classes.Tile
 			foreach (XElement element in volcanoMarkers)
 			{
 				InstansiateObjectFromXML<StormworksVolcanoMarker>(element);
+			}
+
+		}
+		public void ReconstructAssets()
+		{ 
+			foreach (var (assetId, group) in AssetGroups)
+			{
+				AssetInstanceCounter++;
+				var asset = MalletAsset.FromExistingObjects(group, string.Empty, this);
+				
+				asset.BuildCollider();
 			}
 		}
 		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)

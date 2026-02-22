@@ -1,7 +1,10 @@
-using Godot;
-using Mallet.src.Singletons;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using Godot;
+using Mallet.src.Abstract;
+using Mallet.src.Singletons;
 
 namespace Mallet.src.Static
 {
@@ -113,6 +116,15 @@ namespace Mallet.src.Static
 			}
 
 			return bounds;
+		}
+		public static Vector3 GetAveragePosition(List<IStormworksLike> nodes)
+		{
+			var sum = Vector3.Zero;
+			foreach (var node in nodes)
+			{
+				sum += node.GlobalPosition;
+			}
+			return sum / nodes.Count;
 		}
 	}
 }
