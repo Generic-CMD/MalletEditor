@@ -77,7 +77,7 @@ public partial class ProjectExplorer : VBoxContainer
 				continue;
 			}
 			GD.Print(file);
-			EditorServiceProvider.SpawnObjectInActiveTile(selectedType,ProjectResourceResolver.ResolveRomPath(file));
+			EditorServiceProvider.SpawnObjectInActiveTile(selectedType,ProjectResourceResolver.ResolveGlobalPath(file));
 		}
 	
 	}

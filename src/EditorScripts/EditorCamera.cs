@@ -203,9 +203,7 @@
 					{
 						if (GroupSelect)
 						{
-							PropertyMenu.Deselect();
-							GizmoInstance.Deselect(StormworksObject);
-							SelectedObjects.Remove(StormworksObject);
+							DeselectObject(StormworksObject);
 						}
 						else
 						{
@@ -219,7 +217,12 @@
 			EditorState.SelectedObjects = SelectedObjects;
 			#endregion
 		}
-
+		public void DeselectObject(Node3D obj)
+		{
+			GizmoInstance.Deselect(obj);
+			SelectedObjects.Remove(obj);
+			PropertyMenu.Deselect();
+		}
 		private void DeselectAllObjects()
 		{
 			foreach (Node3D Object in SelectedObjects)

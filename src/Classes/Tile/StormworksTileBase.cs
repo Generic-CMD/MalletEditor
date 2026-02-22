@@ -227,7 +227,8 @@ namespace Mallet.src.Classes.Tile
 				stormworksObjectXML.Add(
 					stormworksObject.Id != null ? new XAttribute("id", stormworksObject.Id): null,
 					stormworksObject.ParentId != null ? new XAttribute("parent_id", stormworksObject.ParentId): null,
-					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null
+					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null,
+					stormworksObject.AssetId != 0 ? new XAttribute("m_asset_id",stormworksObject.AssetId) : null
 				);
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
 				if (rootForObject is null)

@@ -65,7 +65,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		private static string GetGlobalPath(string path)
 		{
-			return ProjectResourceResolver.ResolveRomPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+			return ProjectResourceResolver.ResolveGlobalPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
 		}
 		/// <summary>
 		/// Loads a physics mesh using the specified <paramref name="romPath"/>
