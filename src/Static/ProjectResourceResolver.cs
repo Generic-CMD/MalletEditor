@@ -18,11 +18,11 @@ namespace Mallet.src.Static
 		/// <returns>
 		/// The global path of the rom-relative path, or <b>Null</b> if it doesn't exist.
 		/// </returns>
-		public static string ResolveGlobalPath(string filepath)
+		public static string ResolveGlobalPath(string rompath)
 		{
-			ArgumentNullException.ThrowIfNull(filepath,nameof(filepath));
-			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName,filepath);
-			string gamePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom",filepath);
+			ArgumentNullException.ThrowIfNull(rompath, nameof(rompath));
+			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName,rompath);
+			string gamePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom", rompath);
 			if (File.Exists(modPath))
 			{
 				return modPath;
@@ -71,6 +71,7 @@ namespace Mallet.src.Static
 		/// <returns>True if the path is inside a rom directory.</returns>
 		public static RomLocation FileIsRomResource(string filepath)
 		{
+			ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
 			string qualifiedPath = Path.GetFullPath(Path.TrimEndingDirectorySeparator(filepath));
 			string modbasePath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName));
 			if (qualifiedPath.StartsWith(modbasePath, StringComparison.OrdinalIgnoreCase)) return RomLocation.Mod;
