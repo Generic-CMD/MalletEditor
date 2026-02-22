@@ -73,7 +73,7 @@ namespace Mallet.src.Static
 		{
 			ArgumentNullException.ThrowIfNull(filepath, nameof(filepath));
 			string qualifiedPath = Path.GetFullPath(Path.TrimEndingDirectorySeparator(filepath));
-			string modbasePath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data/mods",EditorState.ActiveProjectName));
+			string modbasePath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName));
 			if (qualifiedPath.StartsWith(modbasePath, StringComparison.OrdinalIgnoreCase)) return RomLocation.Mod;
 			string gamebasePath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom"));
 			if (qualifiedPath.StartsWith(gamebasePath, StringComparison.OrdinalIgnoreCase)) return RomLocation.Game;

@@ -1,19 +1,49 @@
 [gd_scene format=3 uid="uid://ch47v0kyy7nw6"]
 
 [ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
+[ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="2_ykq38"]
+[ext_resource type="Texture2D" uid="uid://7v5q55gjlm7w" path="res://Animations/Error/mallet_error_frame2_hd.png" id="3_ct8oc"]
+[ext_resource type="Texture2D" uid="uid://cd6tkmop2oj8d" path="res://Animations/Error/mallet_error_frame3_hd.png" id="4_fn2gh"]
+[ext_resource type="Texture2D" uid="uid://dfxf11fv416sj" path="res://Animations/Error/mallet_error_frame4_hd.png" id="5_x2ghk"]
+[ext_resource type="Texture2D" uid="uid://dtd4143c7e374" path="res://Animations/Error/mallet_error_frame5_hd.png" id="6_2b3ej"]
+[ext_resource type="Texture2D" uid="uid://4uy3li4logq0" path="res://Animations/Error/mallet_error_frame6_hd.png" id="7_ujthl"]
+[ext_resource type="Texture2D" uid="uid://bnt7w6j31gina" path="res://Animations/Error/mallet_error_frame7_hd.png" id="8_yfc08"]
+[ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="9_w7g4s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ku26u"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 
-[node name="ExceptionDialogue" type="Window" unique_id=709442541]
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_5gven"]
+frames = 8
+one_shot = true
+frame_0/texture = ExtResource("2_ykq38")
+frame_0/duration = 0.13
+frame_1/texture = ExtResource("3_ct8oc")
+frame_1/duration = 0.13
+frame_2/texture = ExtResource("4_fn2gh")
+frame_2/duration = 0.13
+frame_3/texture = ExtResource("5_x2ghk")
+frame_3/duration = 0.13
+frame_4/texture = ExtResource("6_2b3ej")
+frame_4/duration = 0.13
+frame_5/texture = ExtResource("7_ujthl")
+frame_5/duration = 0.13
+frame_6/texture = ExtResource("8_yfc08")
+frame_6/duration = 0.13
+frame_7/texture = ExtResource("9_w7g4s")
+frame_7/duration = 0.13
+
+[node name="ExceptionDialogue" type="Window" unique_id=709442541 node_paths=PackedStringArray("ErrorTexture")]
 oversampling_override = 1.0
 title = "Mallet - Guru Meditation"
 initial_position = 2
 size = Vector2i(400, 200)
+wrap_controls = true
 exclusive = true
 unresizable = true
 always_on_top = true
 script = ExtResource("1_ku26u")
+ErrorTexture = NodePath("CanvasLayer/Panel/TextureRect")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
 
@@ -25,10 +55,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ku26u")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel" unique_id=1763397110]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1627152337]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 95.0
+offset_bottom = 89.0
+size_flags_horizontal = 0
+texture = SubResource("AnimatedTexture_5gven")
+expand_mode = 1

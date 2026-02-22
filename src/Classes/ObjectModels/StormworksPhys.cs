@@ -4,6 +4,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -77,7 +78,7 @@ namespace Mallet.src.Classes.ObjectModels
 			try
 			{
 				var path = GetGlobalPath(romPath);
-				Mesh = StormworksPhysConverter.FromFile(path);
+				Mesh = StormworksResourceServer.GetMesh(path);
 				RomPath = romPath;
 			}
 			catch (Exception LoadException)
@@ -133,16 +134,16 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
 
-			var stormworksMesh = new StormworksPhys(romPath,mesh)
+			var stormworksPhys = new StormworksPhys(romPath,mesh)
 			{
 				Id = id,
 				SeasonalFlag = seasonalFlag,
 				ParentId = parentId,
 				Transform = transform
 			};
-			return stormworksMesh;
+			return stormworksPhys;
 		}
 		/// <summary>
 		/// Creates a StormworksPhys from the specified <paramref name="romPath"/>
@@ -151,7 +152,7 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <returns><see cref="StormworksPhys"/></returns>
 		public static StormworksPhys LoadFromMesh(string romPath)
 		{
-			var mesh = StormworksPhysConverter.FromFile(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
 			var stormworksMesh = new StormworksPhys(romPath,mesh);
 			return stormworksMesh;
 		}

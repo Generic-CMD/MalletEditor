@@ -9,6 +9,6 @@ namespace Mallet.src.Classes.Dialogues
 {
 	public partial class ExceptionDialouge : Window
 	{
-		
+
 	}
 }

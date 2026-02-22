@@ -128,7 +128,7 @@ namespace Mallet.src.Classes.ObjectModels
 		/// <exception cref="LoadMeshException"></exception>
 		public static StormworksMesh CreateFromMesh(string romPath)
 		{
-			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
 			var stormworksMesh = new StormworksMesh(romPath, mesh);
 			return stormworksMesh;
 		}
