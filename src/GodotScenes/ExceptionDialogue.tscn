@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ch47v0kyy7nw6"]
+
+[ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ku26u"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[node name="ExceptionDialogue" type="Window" unique_id=709442541]
+oversampling_override = 1.0
+title = "Mallet - Guru Meditation"
+initial_position = 2
+size = Vector2i(400, 200)
+exclusive = true
+unresizable = true
+always_on_top = true
+script = ExtResource("1_ku26u")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1688243233]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ku26u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel" unique_id=1763397110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -112,7 +112,7 @@ public partial class AssetManager : VBoxContainer
     {
         //TODO: Check if already existing, error handling?
 
-        XDocument BaseDoc = StormworksTile.CreateEmptyTileDefinition();
+        XDocument BaseDoc = StormworksTileBase.CreateEmptyTileDefinition();
 			BaseDoc.Root.Add(new XElement("MalletAssetName", AssetName));
         BaseDoc.Save($"{AssetEditorState.AssetStorageDirectory}/{AssetName}.malletasset");
         return BaseDoc;
