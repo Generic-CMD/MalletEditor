@@ -9,7 +9,6 @@
     <EmbeddedResource Remove="src\StormworksDataModels\**" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="src\Classes\ObjectModels\Lights\" />
     <Folder Include="src\GodotScenes\" />
   </ItemGroup>
 </Project>

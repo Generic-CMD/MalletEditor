@@ -11,7 +11,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksTrain :
@@ -27,14 +26,12 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -44,14 +41,26 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksTrain()
+		public StormworksTrain()
 		{
 			AddToGroup(ElementType);
 		}
-		//StormworksLadder
 		public List<string> Links { get; set; }
 		public float LinkAmount { get; set; }
-
+		private void BuildRepresentation()
+		{
+			Mesh = CreateObjectRepresentitive(new Vector3(2, 2, 2), "res://src/EditorMaterials/TrackMaterial.tres");
+		}
+		public static StormworksTrain CreateDefault()
+		{
+			var obj = new StormworksTrain()
+			{
+				Transform = Transform3D.Identity,
+				Links = new List<string>(),
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var element = new XElement("track");
@@ -65,7 +74,6 @@ namespace Mallet.src.Classes.ObjectModels
 			element.Add(new XAttribute("id", Id), linkElement);
 			return element;
 		}
-		
 		public static StormworksTrain LoadFromXML(XElement xml)
 		{
 			var newNode = new StormworksTrain()
@@ -79,8 +87,7 @@ namespace Mallet.src.Classes.ObjectModels
 							.ToList()
 						?? new List<string>()
 			};
-
-			newNode.Mesh = CreateObjectRepresentitive(new Vector3(2, 2, 2), "res://src/EditorMaterials/TrackMaterial.tres");
+			newNode.BuildRepresentation();
 			newNode.PositionObject(xml.Element("transform"));
 			return newNode;
 		}

@@ -16,7 +16,6 @@ namespace Mallet.src.Singletons
         public static float Zoom { get; set; }
         public static string TargetContinent;
 		public static List<Node3D> SelectedObjects;
-		public static int AssetInstanceCounter { get; set; }
 
     }
 }

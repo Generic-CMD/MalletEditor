@@ -11,7 +11,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public enum OreTypes
@@ -23,11 +22,10 @@ namespace Mallet.src.Classes.ObjectModels
 		GoldRichDirt,
 		Uranium
 	}
-
-	public partial class StormworksMineral : 
-		GenericStormworksObject, 
+	public partial class StormworksMineral :
+		GenericStormworksObject,
 		IStormworksLike,
-		IStormworksLoadable<StormworksMineral>, 
+		IStormworksLoadable<StormworksMineral>,
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
@@ -37,14 +35,12 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -54,12 +50,25 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksMineral()
+		public StormworksMineral()
 		{
 			AddToGroup(ElementType);
 		}
-		//Stormworks  properties
 		public int OreType { get; set; }
+		private void BuildRepresentation()
+		{
+			Mesh = CreateObjectRepresentitive(new Vector3(5, 5, 5), "res://src/EditorMaterials/MineralMaterial.tres");
+		}
+		public static StormworksMineral CreateDefault()
+		{
+			var obj = new StormworksMineral()
+			{
+				Transform = Transform3D.Identity,
+				OreType = (int)OreTypes.Coal,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var element = new XElement("rock");
@@ -76,7 +85,7 @@ namespace Mallet.src.Classes.ObjectModels
 				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				OreType = (int?)xml.Attribute("ore_type") ?? 0
 			};
-			newMineral.Mesh = CreateObjectRepresentitive(new Vector3(5, 5, 5), "res://src/EditorMaterials/MineralMaterial.tres");
+			newMineral.BuildRepresentation();
 			newMineral.PositionObject(xml.Element("transform"));
 			return newMineral;
 		}

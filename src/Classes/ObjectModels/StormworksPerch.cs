@@ -6,13 +6,12 @@ using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksPerch :
 		GenericStormworksObject,
 		IStormworksLike,
-		IStormworksLoadable<StormworksPerch>, 
+		IStormworksLoadable<StormworksPerch>,
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
@@ -22,15 +21,12 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -40,18 +36,31 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksPerch()
+		public StormworksPerch()
 		{
 			AddToGroup(ElementType);
+		}
+		private void BuildRepresentation()
+		{
+			Mesh = CreateObjectRepresentitive(new Vector3(1, 1, 1), "res://src/EditorMaterials/PerchMaterial.tres");
+		}
+		public static StormworksPerch CreateDefault()
+		{
+			var obj = new StormworksPerch()
+			{
+				Transform = Transform3D.Identity,
+			};
+			obj.BuildRepresentation();
+			return obj;
 		}
 		public static StormworksPerch LoadFromXML(XElement xml)
 		{
 			var perch = new StormworksPerch()
 			{
 				Id = xml.Attribute("id")?.Value,
-				ParentId = xml?.Attribute("parent_id")?.Value 
+				ParentId = xml?.Attribute("parent_id")?.Value
 			};
-			perch.Mesh = CreateObjectRepresentitive(new Vector3(1, 1, 1), "res://src/EditorMaterials/PerchMaterial.tres");
+			perch.BuildRepresentation();
 			perch.PositionObject(xml.Element("transform"));
 			return perch;
 		}
@@ -63,8 +72,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public XElement SerializeToXML()
 		{
-			var element = new XElement("perch");
-			return element;
+			return new XElement("perch");
 		}
 	}
 }

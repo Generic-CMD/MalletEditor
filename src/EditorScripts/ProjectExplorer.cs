@@ -1,5 +1,8 @@
 using Godot;
+using Mallet.src.Classes.Editor;
+using Mallet.src.Enum;
 using Mallet.src.Singletons;
+using Mallet.src.Static;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,14 +11,18 @@ using System.Linq;
 public partial class ProjectExplorer : VBoxContainer
 {
 
+
+
+
 	[Export] private HFlowContainer FileBoxContainer;
 
 	[Export] private RichTextLabel DirectoryLabel;
-
+	private string ModDirectory;
 	private string[] projectFolders;
 	private string[] projectFiles;
-
+	[Export] MalletEditorServiceProvider EditorServiceProvider;
 	[Export] private TextureButton BackButton;
+	[Export] private Button AddButton;
 
 	private List<string> selectedFiles = new List<string>();
 
@@ -30,20 +37,49 @@ public partial class ProjectExplorer : VBoxContainer
 
 	public override void _Ready()
 	{
+		ModDirectory = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName);
 		projectRoot = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}";
 		projectFolders = Directory.GetDirectories(projectRoot);
 		projectFiles = Directory.GetFiles(projectRoot);
+
 		projectMonitor = new FileSystemWatcher(projectRoot);
 		projectMonitor.Changed += MainDirectoryChanged;
 		projectMonitor.Created += MainDirectoryChanged;
 		projectMonitor.Deleted += MainDirectoryChanged;
 		projectMonitor.Renamed += MainDirectoryChanged;
 		projectMonitor.EnableRaisingEvents = true;
+
 		PopulateExplorerNodes(projectRoot);
 		modRelativePath = $"mods/{EditorState.ActiveProjectName}";
 		UpdatePathHeader();
 
 		BackButton.Pressed += SubDirectoryExited;
+
+		AddButton.Pressed += AddObjectFromExplorer;
+	}
+
+	private void AddObjectFromExplorer()
+	{
+		foreach (string file in selectedFiles)
+		{
+			var extension = file.GetExtension();
+			AddType selectedType;
+			if (extension == "mesh")
+			{
+				selectedType = AddType.Mesh;
+			}
+			else if (extension != "phys")
+			{
+				selectedType = AddType.PhysicsMesh;
+			}
+			else
+			{
+				continue;
+			}
+			GD.Print(file);
+			EditorServiceProvider.SpawnObjectInActiveTile(selectedType,ProjectResourceResolver.ResolveRomPath(file));
+		}
+	
 	}
 
 	private void MainDirectoryChanged(object sender, FileSystemEventArgs e)
@@ -65,11 +101,11 @@ public partial class ProjectExplorer : VBoxContainer
 		{
 			if (node.button.ButtonPressed)
 			{
-				selectedFiles.Add(node.Name);
+				selectedFiles.Add(node.filePath);
 			}
 			else
 			{
-				selectedFiles.Remove(node.Name);
+				selectedFiles.Remove(node.filePath);
 			}
 		}
 	}
@@ -105,7 +141,7 @@ public partial class ProjectExplorer : VBoxContainer
 			var node = nodePreload.Instantiate();
 			var explorerNode = node as ExplorerNode;
 			explorerNode.Name = folder.GetFile();
-			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.Folder);
+			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.Folder, folder.GetFile());
 			FileBoxContainer.AddChild(node);
 			explorerNode.ExplorerNodeClicked += SubDirectoryEntered;
 		} 
@@ -116,7 +152,9 @@ public partial class ProjectExplorer : VBoxContainer
 			var node = nodePreload.Instantiate();
 			var explorerNode = node as ExplorerNode;
 			explorerNode.Name = file.GetFile();
-			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.File);
+			explorerNode.filePath = file;
+			GD.Print(file);
+			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.File, file.GetFile());
 			FileBoxContainer.AddChild(node);
 			explorerNode.ExplorerNodeClicked += NodeClicked;
 		}

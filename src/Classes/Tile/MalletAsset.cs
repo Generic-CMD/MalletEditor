@@ -33,6 +33,10 @@ namespace Mallet.src.Classes.Tile
 			{
 				UnpackAsset(); //HACK: tries to unpack in asset editor but will throw error if "unpacked". technically, an asset is still packed in the asset editor..
 			}
+			else
+			{
+				BuildCollider();
+			}
 		}
 		public void UnpackAsset() //TODO: potentially make this undoable? ALSO MAKE IT DESELECT ASSET!
 		{
@@ -64,9 +68,9 @@ namespace Mallet.src.Classes.Tile
 			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
 			File.WriteAllText(AssetFilePath, stringDoc);
 		}
-		public static MalletAsset InitializeAsset(string filePath) 
+		public static MalletAsset InitializeAsset(string filePath, StormworksTileBase tile) 
 		{
-			var newAsset = new MalletAsset(filePath,EditorState.AssetInstanceCounter.ToString());
+			var newAsset = new MalletAsset(filePath, $"{tile.Name}_asset_{tile.AssetInstanceCounter}");
 			if (!File.Exists(filePath))
 			{
 				new UserActionWindows.AcceptWindow($"Asset at path {filePath} failed to load. Saving beyond this point WILL result in the loss of any placed instance of this asset.");
@@ -74,7 +78,6 @@ namespace Mallet.src.Classes.Tile
 			}
 			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(filePath); //TODO: error handling
 			newAsset.LoadFromXML(xDocument);
-			newAsset.BuildCollider();
 			return newAsset;
 		}
 
@@ -82,27 +85,21 @@ namespace Mallet.src.Classes.Tile
 		{
 			foreach (IStormworksLike child in GetTree().GetNodesInGroup(SerializationIdentifier))
 			{ 
-				var node = child as Node3D;
-				child.AssetId = EditorState.AssetInstanceCounter;
-				node.AddToGroup(tile.SerializationIdentifier);
+				child.AssetId = tile.AssetInstanceCounter;
+				child.AddToGroup(tile.SerializationIdentifier);
 			}
 		}
 		public CollisionShape3D BuildCollider()
 		{
-			Aabb mergedBounds = new Aabb();
-			var children = GetChildren();
-			var stormworksChildren = children.OfType<Node3D>().ToList();
-			foreach (var child in stormworksChildren)
-			{
-				Aabb bounds = ProjectResourceResolver.CalculateSpatialBounds(child);
-				mergedBounds = mergedBounds.Merge(bounds);
-			}
-
+			var bounds = ProjectResourceResolver.CalculateSpatialBounds(this);
 			var collisionMesh = new BoxShape3D()
 			{
-				Size = mergedBounds.Size
+				Size = bounds.Size
 			};
-			var area = new StaticBody3D();
+			var area = new StaticBody3D()
+			{
+				Position = bounds.GetCenter()
+			};
 			var collisionObject = new CollisionShape3D()
 			{
 				Shape = collisionMesh

@@ -12,5 +12,8 @@ namespace Mallet.src.Abstract
         public Transform3D Transform { get; set; }
         public Transform3D GlobalTransform { get; set; }
         public Vector3 Position { get; set; }
-    }
+		public Vector3 GlobalPosition {  get; set; }
+		void AddToGroup(StringName group, bool persistent = false);
+
+	}
 }

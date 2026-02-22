@@ -12,7 +12,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksDoorLogic :
@@ -28,14 +27,13 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -45,11 +43,10 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksDoorLogic()
+		public StormworksDoorLogic()
 		{
 			AddToGroup(ElementType);
 		}
-
 		public string TargetA { get; set; }
 		public string TargetB { get; set; }
 		public string TargetMovable { get; set; }
@@ -58,7 +55,21 @@ namespace Mallet.src.Classes.ObjectModels
 		public int AnimDelayBack { get; set; }
 		public bool IsOn { get; set; }
 		public int Behavior { get; set; }
-
+		private void BuildRepresentation()
+		{
+			Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/Door2LogicMaterial.tres");
+		}
+		public static StormworksDoorLogic CreateDefault()
+		{
+			var obj = new StormworksDoorLogic()
+			{
+				Transform = Transform3D.Identity,
+				IsOn = false,
+				Behavior = 0,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var element = new XElement("logic");
@@ -74,7 +85,6 @@ namespace Mallet.src.Classes.ObjectModels
 			);
 			return element;
 		}
-
 		public static StormworksDoorLogic LoadFromXML(XElement xml)
 		{
 			var newElement = new StormworksDoorLogic()
@@ -90,11 +100,10 @@ namespace Mallet.src.Classes.ObjectModels
 				IsOn = bool.Parse(xml.Attribute("is_on")?.Value ?? "false"),
 				Behavior = int.Parse(xml.Attribute("behavior")?.Value ?? "0"),
 			};
-			newElement.Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/Door2LogicMaterial.tres");
+			newElement.BuildRepresentation();
 			newElement.PositionObject(xml.Element("transform"));
 			return newElement;
 		}
-
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(

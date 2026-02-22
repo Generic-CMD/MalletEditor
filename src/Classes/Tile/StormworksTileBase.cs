@@ -29,18 +29,17 @@ namespace Mallet.src.Classes.Tile
 		{
 			SerializationIdentifier = serializationIdentifier;
 		}
+		public int AssetInstanceCounter;
 		/// <summary>
 		/// Parents the IStormworksLike object to this tile. Sets the appropriate SerializationIdentifier and LoadableContainer on the object.
 		/// This should be used instead of Node3D.AddChild() when parenting IStormworksLike Nodes.
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="obj"></param>
-		public void AddStormworksObject<T>(T obj) where T: 
-			Node3D, 
-			IStormworksLike
+		public void AddStormworksObject(IStormworksLike obj)
 		{
 			SetSerializationData(obj);
-			AddChild(obj);
+			AddChild((Node)obj);
 		}
         public T InstansiateObjectFromXML<T>(XElement xml) where T : 
 			Node3D, 
@@ -52,13 +51,11 @@ namespace Mallet.src.Classes.Tile
 			obj.AddToGroup(obj.ElementType);
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; };
-			EditorState.AssetInstanceCounter = Mathf.Max(EditorState.AssetInstanceCounter, obj.AssetId); //TODO: WAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId); //TODO: WAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
 			AddStormworksObject(obj);
             return obj;
         }
-		private void SetSerializationData<T>(T obj) where T :
-			Node3D,
-			IStormworksLike
+		private void SetSerializationData(IStormworksLike obj) 
 		{
 			obj.AddToGroup(SerializationIdentifier);
 			obj.TileContainer = this;
@@ -104,6 +101,12 @@ namespace Mallet.src.Classes.Tile
 			foreach (XElement element in allOmniElements)
 			{
 				InstansiateObjectFromXML<StormworksOmniLight>(element);
+			}
+
+			var allTubeElements = tileXML.Descendants("lights_tube").Elements("light");
+			foreach (XElement element in allTubeElements)
+			{
+				InstansiateObjectFromXML<StormworksTubeLight>(element);
 			}
 
 			var allEditAreas = tileXML.Descendants("edit_areas").Elements("edit_area");

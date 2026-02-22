@@ -6,9 +6,11 @@ public partial class ExplorerNode : PanelContainer
 
 	private Texture2D fileIcon;
 	private Texture2D folderIcon;
+	public string filePath;
 	[Export] private TextureRect iconRect;
 	[Export] private Label label;
 	[Export] public Button button;
+
 
 	public event Action<ExplorerNode> ExplorerNodeClicked;
 	public enum ExplorerType //TODO: maybe expand to mesh, etc
@@ -21,7 +23,7 @@ public partial class ExplorerNode : PanelContainer
 	{
 		button.Pressed += () => ExplorerNodeClicked.Invoke(this);
 	}
-	public void InstantiateNode(ExplorerType type)
+	public void InstantiateNode(ExplorerType type, string fileName)
 	{
 		fileIcon = GD.Load<Texture2D>("res://icons/explorerfile_icon.svg");
 		folderIcon = GD.Load<Texture2D>("res://icons/folder_icon.svg");
@@ -35,7 +37,7 @@ public partial class ExplorerNode : PanelContainer
 			iconRect.Texture = fileIcon;
 			button.ToggleMode = true;
 		}
-		label.Text = Name.ToString().Replace('_','.');
+		label.Text = fileName;
 
 	}
 

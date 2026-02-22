@@ -12,7 +12,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksLightLogic :
@@ -28,14 +27,13 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -45,17 +43,31 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksLightLogic()
+		public StormworksLightLogic()
 		{
 			AddToGroup(ElementType);
 		}
-		//StormworksLightLogic
 		public string Target { get; set; }
 		public bool IsOn { get; set; }
 		public bool IsFlashing { get; set; }
 		public float FlickerDuration { get; set; }
 		public float FlashOnDuration { get; set; }
 		public float FlashOffDuration { get; set; }
+		private void BuildRepresentation()
+		{
+			Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/LightLogicMaterial.tres");
+		}
+		public static StormworksLightLogic CreateDefault()
+		{
+			var obj = new StormworksLightLogic()
+			{
+				Transform = Transform3D.Identity,
+				IsOn = false,
+				IsFlashing = false,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var element = new XElement("logic");
@@ -63,13 +75,12 @@ namespace Mallet.src.Classes.ObjectModels
 				Target != null ? new XAttribute("target", Target) : null,
 				IsOn != false ? new XAttribute("is_on", IsOn) : null,
 				IsFlashing != false ? new XAttribute("is_flashing", IsFlashing) : null,
-				FlickerDuration != 0  ? new XAttribute("flicker_duration", FlickerDuration) : null,
+				FlickerDuration != 0 ? new XAttribute("flicker_duration", FlickerDuration) : null,
 				FlashOnDuration != 0 ? new XAttribute("flash_on_duration", FlashOnDuration) : null,
 				FlashOffDuration != 0 ? new XAttribute("flash_off_duration", FlashOffDuration) : null
 			);
 			return element;
 		}
-		
 		public static StormworksLightLogic LoadFromXML(XElement xml)
 		{
 			var newElement = new StormworksLightLogic()
@@ -83,7 +94,7 @@ namespace Mallet.src.Classes.ObjectModels
 				FlashOnDuration = float.Parse(xml.Attribute("flash_on_duration")?.Value ?? "0"),
 				FlashOffDuration = float.Parse(xml.Attribute("flash_off_duration")?.Value ?? "0"),
 			};
-			newElement.Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/LightLogicMaterial.tres");
+			newElement.BuildRepresentation();
 			newElement.PositionObject(xml.Element("transform"));
 			return newElement;
 		}

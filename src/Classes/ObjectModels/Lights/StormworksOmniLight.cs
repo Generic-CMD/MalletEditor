@@ -65,7 +65,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			return new XElement("light",
 				new XAttribute("radius", Radius),
-				new XAttribute("is_render_halo", false),
 				new XElement("color",
 					new XAttribute("x", LightColor.R),
 					new XAttribute("y", LightColor.G),
@@ -76,6 +75,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public override void _Ready()
 		{
 			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
+			SetRadius(Radius);
 		}
 		public CollisionShape3D BuildCollider()
 		{
@@ -158,6 +158,15 @@ namespace Mallet.src.Classes.ObjectModels
 			LightColor = color;
 			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
 			shader.SetShaderParameter("albedo", LightColor);
+		}
+		public static StormworksOmniLight CreateDefault()
+		{
+			return new StormworksOmniLight()
+			{
+				LightColor = new Color(1, 1, 1),
+				Transform = Transform3D.Identity,
+				Radius = 1.0f,
+			};
 		}
 		public void SetRadius(float radius)
 		{

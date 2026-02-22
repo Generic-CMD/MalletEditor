@@ -69,11 +69,10 @@ namespace Mallet.src.Classes.ObjectModels
 		ToxicBarrel = 56
 	}
 
-
-	public partial class StormworksDynamicMarker : 
-		GenericStormworksObject, //TODO: refactor to show meshes of these objects: would no longer be a generic SW object
+	public partial class StormworksDynamicMarker :
+		GenericStormworksObject,
 		IStormworksLike,
-		IStormworksLoadable<StormworksDynamicMarker>, 
+		IStormworksLoadable<StormworksDynamicMarker>,
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
@@ -83,14 +82,12 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -103,115 +100,54 @@ namespace Mallet.src.Classes.ObjectModels
 
 		public List<ItemTypes> ItemTypeTranslation = new List<ItemTypes>
 		{
-			ItemTypes.Crate,
-			ItemTypes.Ball,
-			ItemTypes.Television,
-			ItemTypes.Chair,
-			ItemTypes.FoodTrolley,
-			ItemTypes.MedTrolley,
-			ItemTypes.OfficeChair,
-			ItemTypes.Book,
-			ItemTypes.Bottle,
-			ItemTypes.FryingPan,
-			ItemTypes.Mug,
-			ItemTypes.Saucepan,
-			ItemTypes.OfficeStool,
-			ItemTypes.Telescope,
-			ItemTypes.Log,
-			ItemTypes.BinTrashcan,
-			ItemTypes.Book2,
-			ItemTypes.BlueBarrel,
-			ItemTypes.BuoyancyRing,
-			ItemTypes.Container,
-			ItemTypes.GasCanister,
-			ItemTypes.Pallet,
-			ItemTypes.StorageBin,
-			ItemTypes.Extinguisher,
-			ItemTypes.ToolTrolley,
-			ItemTypes.Cafetiere,
-			ItemTypes.ToolsDrawer,
-			ItemTypes.GlassCup,
-			ItemTypes.Microwave,
-			ItemTypes.Plate,
-			ItemTypes.ClosedBox,
-			ItemTypes.OpenBox,
-			ItemTypes.DeskLamp,
-			ItemTypes.EraserBoard,
-			ItemTypes.Folder,
-			ItemTypes.Funnel,
-			ItemTypes.Lamp,
-			ItemTypes.Microscope,
-			ItemTypes.Notebook,
-			ItemTypes.MarkerPen,
-			ItemTypes.Pencil,
-			ItemTypes.Scales,
-			ItemTypes.ScienceBeaker,
-			ItemTypes.ScienceGraduatedCylinder,
-			ItemTypes.ScienceFlask,
-			ItemTypes.Tub1,
-			ItemTypes.Tub2,
-			ItemTypes.FileStack,
-			ItemTypes.ToxicBarrel
+			ItemTypes.Crate, ItemTypes.Ball, ItemTypes.Television, ItemTypes.Chair,
+			ItemTypes.FoodTrolley, ItemTypes.MedTrolley, ItemTypes.OfficeChair, ItemTypes.Book,
+			ItemTypes.Bottle, ItemTypes.FryingPan, ItemTypes.Mug, ItemTypes.Saucepan,
+			ItemTypes.OfficeStool, ItemTypes.Telescope, ItemTypes.Log, ItemTypes.BinTrashcan,
+			ItemTypes.Book2, ItemTypes.BlueBarrel, ItemTypes.BuoyancyRing, ItemTypes.Container,
+			ItemTypes.GasCanister, ItemTypes.Pallet, ItemTypes.StorageBin, ItemTypes.Extinguisher,
+			ItemTypes.ToolTrolley, ItemTypes.Cafetiere, ItemTypes.ToolsDrawer, ItemTypes.GlassCup,
+			ItemTypes.Microwave, ItemTypes.Plate, ItemTypes.ClosedBox, ItemTypes.OpenBox,
+			ItemTypes.DeskLamp, ItemTypes.EraserBoard, ItemTypes.Folder, ItemTypes.Funnel,
+			ItemTypes.Lamp, ItemTypes.Microscope, ItemTypes.Notebook, ItemTypes.MarkerPen,
+			ItemTypes.Pencil, ItemTypes.Scales, ItemTypes.ScienceBeaker, ItemTypes.ScienceGraduatedCylinder,
+			ItemTypes.ScienceFlask, ItemTypes.Tub1, ItemTypes.Tub2, ItemTypes.FileStack, ItemTypes.ToxicBarrel
 		};
 
-		public List<string> ItemFileNames = new List<string> //HACK: no need to remake this list for every single dynamic marker.. this will go into whatever resource server implementation we end up with
+		public List<string> ItemFileNames = new List<string>
 		{
-				"crate",
-				"basketball",
-				"tv",
-				"chair_01",
-				"trolley_food",
-				"trolley_medical",
-				"prop_chair_office",
-				"prop_book",
-				"prop_bottle",
-				"prop_fryingpan",
-				"prop_mug",
-				"prop_saucepan",
-				"prop_stool_office",
-				"prop_telescope",
-				"prop_wood",
-				"prop_bin",
-				"prop_book_02",
-				"prop_barrel_blue",
-				"prop_buoyancy_ring",
-				"prop_container",
-				"prop_gas_cannisters",
-				"prop_pallet",
-				"prop_storage_bin",
-				"prop_extinguisher",
-				"prop_trolley_tools",
-				"prop_cafetiere",
-				"prop_drawers_tools",
-				"prop_glass",
-				"prop_microwave",
-				"prop_plate",
-				"prop_box_closed",
-				"prop_box_open",
-				"prop_desk_lamp",
-				"prop_eraser_board",
-				"prop_folder",
-				"prop_funnel",
-				"prop_lamp",
-				"prop_microscope",
-				"prop_notebook",
-				"prop_pen_marker",
-				"prop_pencil",
-				"prop_scales",
-				"prop_science_beaker",
-				"prop_science_cylinder",
-				"prop_science_flask",
-				"prop_tub_01",
-				"prop_tub_02",
-				"prop_filestack",
-				"prop_toxic_barrel"
+			"crate", "basketball", "tv", "chair_01", "trolley_food", "trolley_medical",
+			"prop_chair_office", "prop_book", "prop_bottle", "prop_fryingpan", "prop_mug",
+			"prop_saucepan", "prop_stool_office", "prop_telescope", "prop_wood", "prop_bin",
+			"prop_book_02", "prop_barrel_blue", "prop_buoyancy_ring", "prop_container",
+			"prop_gas_cannisters", "prop_pallet", "prop_storage_bin", "prop_extinguisher",
+			"prop_trolley_tools", "prop_cafetiere", "prop_drawers_tools", "prop_glass",
+			"prop_microwave", "prop_plate", "prop_box_closed", "prop_box_open", "prop_desk_lamp",
+			"prop_eraser_board", "prop_folder", "prop_funnel", "prop_lamp", "prop_microscope",
+			"prop_notebook", "prop_pen_marker", "prop_pencil", "prop_scales", "prop_science_beaker",
+			"prop_science_cylinder", "prop_science_flask", "prop_tub_01", "prop_tub_02",
+			"prop_filestack", "prop_toxic_barrel"
 		};
-		private StormworksDynamicMarker()
+
+		public StormworksDynamicMarker()
 		{
 			AddToGroup(ElementType);
 		}
-		//Stormworks Fire properties
 		public ItemTypes ItemType { get; set; }
+		private void BuildRepresentation()
+		{
+			SetMarkerMesh();
+		}
+		public static StormworksDynamicMarker CreateDefault()
+		{
+			var obj = new StormworksDynamicMarker()
+			{
+				Transform = Transform3D.Identity,
+				ItemType = ItemTypes.Crate,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var newElement = new XElement("dynamic_marker");
@@ -230,13 +166,10 @@ namespace Mallet.src.Classes.ObjectModels
 				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				ItemType = (ItemTypes)(xml.Attribute("item_type")?.Value.ToInt() ?? 0)
 			};
-			//newElement.Mesh = CreateObjectRepresentitive(new Vector3(1, 1, 1), "res://src/EditorMaterials/DynamicMarkerMaterial.tres");
-			newElement.SetMarkerMesh();
-			//TODO: Resource server ^^
+			newElement.BuildRepresentation();
 			newElement.PositionObject(xml.Element("transform"));
 			return newElement;
 		}
-
 		public void SetMarkerMesh()
 		{
 			Mesh = StormworksMeshConverter.FromFile(Path.Join(EditorPreferences.StormworksSteamDirectory, "/rom/meshes/", $"{ItemFileNames[ItemTypeTranslation.IndexOf(ItemType)]}.mesh"));

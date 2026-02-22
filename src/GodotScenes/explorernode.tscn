@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://buc5dwd48qiw7"]
+[gd_scene format=3 uid="uid://buc5dwd48qiw7"]
 
 [ext_resource type="Script" uid="uid://disuff5o4sxyj" path="res://src/EditorScripts/ExplorerNode.cs" id="1_uhdxn"]
+[ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="2_vj7vb"]
+[ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="3_wlj0e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qj77r"]
 bg_color = Color(0.129412, 0.145098, 0.160784, 1)
@@ -9,45 +11,64 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7cc0"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7cc0"]
-bg_color = Color(0, 0, 0, 0.301961)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v1ji2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1ji2"]
 bg_color = Color(0.48744, 0.567229, 0.958639, 0.7)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v1ji2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7cc0"]
+bg_color = Color(0, 0, 0, 0.301961)
 
-[node name="ExplorerNode" type="PanelContainer" node_paths=PackedStringArray("iconRect", "label", "button")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7cc0"]
+
+[node name="ExplorerNode" type="PanelContainer" unique_id=708213240 node_paths=PackedStringArray("iconRect", "label", "button")]
 custom_minimum_size = Vector2(110, 110)
-offset_right = 135.0
-offset_bottom = 135.0
+anchors_preset = -1
+anchor_right = 0.07
+anchor_bottom = 0.125
+offset_right = 0.6000061
 theme_override_styles/panel = SubResource("StyleBoxFlat_qj77r")
 script = ExtResource("1_uhdxn")
 iconRect = NodePath("VBoxContainer/TextureRect")
 label = NodePath("VBoxContainer/Label")
 button = NodePath("Button")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1340183658]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="add" type="Button" parent="HBoxContainer" unique_id=1591185202]
+layout_mode = 2
+icon = ExtResource("2_vj7vb")
+flat = true
+icon_alignment = 1
+
+[node name="delete" type="Button" parent="HBoxContainer" unique_id=195341355]
+layout_mode = 2
+icon = ExtResource("3_wlj0e")
+flat = true
+icon_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1332341230]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=2139517395]
 custom_minimum_size = Vector2(90, 74)
 layout_mode = 2
 size_flags_vertical = 3
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1976157309]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Folder Name"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=90709114]
 layout_mode = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_a7cc0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_a7cc0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_v1ji2")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_v1ji2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v1ji2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a7cc0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a7cc0")

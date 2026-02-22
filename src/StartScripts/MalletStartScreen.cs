@@ -32,10 +32,8 @@ public partial class MalletStartScreen : Control
 	[Export] Button OpenRepositoryButton;
 	[Export] Button OpenPreferencesButton;
 	[Export] Button ImportProjectButton;
-	[Export] Panel PreferencesPanel;
 	[Export] ProjectPopulator ProjectPopulator;
 	[Export] Button SettingButton;
-	[Export] private Node3D SceneRoot;
 	private string AppDataDirectory;
 	public string GlobalProjectPath;
 

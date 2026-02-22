@@ -26,8 +26,8 @@ namespace Mallet.src.Classes.ObjectModels
 
 	public partial class StormworksScene : Node3D
 	{
-		[Export] private EditorServiceProvider EditorServiceProvider;
-		public Node3D CameraTarget;
+		[Export] private MalletEditorServiceProvider EditorServiceProvider;
+		[Export] public Node3D CameraTarget;
 
 		private bool InitializedTiles = false;
 		public override void _Ready()
@@ -38,17 +38,17 @@ namespace Mallet.src.Classes.ObjectModels
 
 		private void AddNewAssetToTargetTile(AssetObjectController controller)
 		{
-			var ParentNode = EditorServiceProvider.GetActiveTile();
-			if (ParentNode == null)
+			var parentTile = EditorServiceProvider.GetActiveTile();
+			if (parentTile == null)
 			{
 				var warning = new DeriveFailed();
 				AddChild(warning);
 				return;
 			}
-			EditorState.AssetInstanceCounter++;
-			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath);
-			newAsset.GroupChildren(ParentNode);
-			ParentNode.AddChild(newAsset);
+			parentTile.AssetInstanceCounter++;
+			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath,parentTile);
+			parentTile.AddChild(newAsset);
+			newAsset.GroupChildren(parentTile);
 			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
 		}
 		private void LoadTile(string filename)

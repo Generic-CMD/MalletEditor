@@ -6,7 +6,6 @@ using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using System;
 using System.Xml.Linq;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksFire :
@@ -22,14 +21,12 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -39,13 +36,27 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		//Stormworks Fire properties
-		private StormworksFire()
+		public float Magnitude { get; set; }
+		public float Size { get; set; }
+		public StormworksFire()
 		{
 			AddToGroup(ElementType);
 		}
-		public float Magnitude { get; set; }
-		public float Size { get; set; }
+		private void BuildRepresentation()
+		{
+			Mesh = CreateObjectRepresentitive(new Vector3(Size, Magnitude, Size), "res://src/EditorMaterials/FireMaterial.tres");
+		}
+		public static StormworksFire CreateDefault()
+		{
+			var obj = new StormworksFire()
+			{
+				Transform = Transform3D.Identity,
+				Magnitude = 1f,
+				Size = 1f,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
 			var fireElement = new XElement("fire");
@@ -64,7 +75,7 @@ namespace Mallet.src.Classes.ObjectModels
 				Magnitude = (float?)xml.Attribute("magnitude") ?? 0f,
 				Size = (float?)xml.Attribute("size") ?? 0f,
 			};
-			newFire.Mesh = CreateObjectRepresentitive(new Vector3(newFire.Size, newFire.Magnitude, newFire.Size), "res://src/EditorMaterials/FireMaterial.tres");
+			newFire.BuildRepresentation();
 			return newFire;
 		}
 		public PropertyExtensionGroup GetMenuExtension()

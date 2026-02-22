@@ -103,7 +103,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g38d0"]
 size = Vector2(20000, 20000)
 
-[node name="start" type="Control" unique_id=37905767 node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator")]
+[node name="start" type="Control" unique_id=37905767 node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator", "SettingButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -121,6 +121,7 @@ OpenRepositoryButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxCo
 OpenPreferencesButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/preferences")
 ImportProjectButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/importproject")
 ProjectPopulator = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/PanelContainer/ScrollContainer/projcontainer")
+SettingButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r/VBoxContainer/preferences")
 
 [node name="LaunchActions" type="Node" parent="." unique_id=346339102]
 script = ExtResource("2_ic6y7")

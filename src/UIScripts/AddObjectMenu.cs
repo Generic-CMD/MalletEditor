@@ -9,6 +9,7 @@ using Mallet.src.Singletons;
 using Mallet.src.Static;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Tile;
+using Mallet.src.Classes.Editor;
 
 public partial class AddObjectMenu : PopupMenu
 {
@@ -25,6 +26,21 @@ public partial class AddObjectMenu : PopupMenu
             Visible = true;
         }
     }
+	private partial class MoveDialog : FileDialog
+	{
+		public MoveDialog(string rootDirectory, string fileName)
+		{
+			UseNativeDialog = true;
+			Access = FileDialog.AccessEnum.Filesystem;
+			RootSubfolder = rootDirectory;
+			FileMode = FileDialog.FileModeEnum.SaveFile;
+			CurrentFile = fileName;
+			Title = "Move File To Mod Rom Directory";
+			OkButtonText = "Select New Directory";
+			Visible = true;
+		}
+	}
+
 	private partial class InformMove : AcceptDialog
 	{
 		public InformMove()
@@ -37,32 +53,15 @@ public partial class AddObjectMenu : PopupMenu
 
 	}
 
-	private enum AddType	
-	{
-		Mesh,
-		PhysicsMesh,
-		OmniLight,
-		SpotLight,
-		TubeLight,
-		Screen,
-		EditArea,
-		Interactable,
-		LogicNode,
-		TileMarker, 
-		Ladder,
-		Perch,
-		Fire,
-		TrainTracks,
-		Mineral
-	}
 	[Export]
 	Node3D CameraTarget;
 	[Export]
     StormworksScene StormworksScene;
+	[Export] MalletEditorServiceProvider EditorServiceProvider;
     StormworksTileBase ParentNode;
     FileDialog FileBrowser;
     Node3D SubjectTile;
-    long SelectedOption;
+	AddType SelectedOption;
     public override void _Ready()
     {
 		StormworksScene = StormworksScene ?? throw new MissingNodeReferenceException("StormworksScene");
@@ -72,109 +71,39 @@ public partial class AddObjectMenu : PopupMenu
     }
     private void OptionSelected(long id)
     {
-        var Camera2DPosition = new Vector2(CameraTarget.GlobalPosition.X, CameraTarget.GlobalPosition.Z);
-        SelectedOption = id;
-        if (ProjectState.CurrentArtificalScene is EditorRoot)
-        {
-            foreach (StormworksTile Tile in StormworksScene.GetChildren())
-            {
-                var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
-                var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
-                var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
-
-                if (XDifference <= 500 && YDifference <= 500)
-                {
-                    ParentNode = Tile;
-                    break;
-                }
-            }
-        }
-        else if (ProjectState.CurrentArtificalScene is AssetEditorRoot)
-        {
-			ParentNode = AssetEditorState.CurrentAsset;
-        }
-        if (ParentNode is null)
-        {
-            GD.Print("No parent tile was found, cancelling operation");
-            return;
-        }
-        switch (id)
-        {
-            case (int)AddType.Mesh:
-                FileBrowser = new AddDialog(["*.mesh"]);
-                FileBrowser.FileSelected += CreatedDialogPathSelected;
-                break;
-
-            case (int)AddType.PhysicsMesh:
-                FileBrowser = new AddDialog(["*.phys"]);
-                FileBrowser.FileSelected += CreatedDialogPathSelected;
-                break;
-
-            case (int)AddType.OmniLight:
-                StormworksOmniLight NewLight = new();
-				ParentNode.AddStormworksObject(NewLight);
-                NewLight.GlobalPosition = CameraTarget.GlobalPosition;
-                break;
-
-            case (int)AddType.SpotLight:
-				throw new NotImplementedException("fix light addobject");
-				StormworksSpotLight NewSpotLight = new();
-                ParentNode.AddChild(NewSpotLight);
-                NewSpotLight.GlobalPosition = CameraTarget.GlobalPosition;
-                break;
-
-            case (int)AddType.TubeLight:
-                break;
-
-            case (int)AddType.EditArea:
-                break;
-
-            case (int)AddType.Interactable:
-                break;
-
-            case (int)AddType.LogicNode:
-                break;
-
-            case (int)AddType.TileMarker:
-                break;
-
-            case (int)AddType.Ladder:
-                break;
-
-            case (int)AddType.Perch:
-                break;
-
-            case (int)AddType.Fire:
-                break;
-
-            case (int)AddType.TrainTracks:
-                break;
-
-            case (int)AddType.Mineral:
-                break;
-        }
+		var selectedType = (AddType)id;
+		SelectedOption = selectedType;
+		if (selectedType == AddType.Mesh || selectedType == AddType.PhysicsMesh)
+		{
+			FileBrowser = new AddDialog(["*.mesh"]);
+			FileBrowser.FileSelected += CreatedDialogPathSelected;
+		}
+		else
+		{
+			EditorServiceProvider.SpawnObjectInActiveTile(selectedType);
+		}
     }
 
-    private void CreatedDialogPathSelected(string path)
+    private void CreatedDialogPathSelected(string firstFilepath)
     {
-		throw new NotImplementedException();
-		switch (SelectedOption)
-        {
-
-            case (int)AddType.Mesh:
-				var newMesh = StormworksMesh.CreateFromMesh(path);
-                newMesh.BuildCollider();
-				newMesh.GlobalPosition = CameraTarget.GlobalPosition;
-				ParentNode.AddStormworksObject(newMesh);
-                break;
-            case (int)AddType.PhysicsMesh:
-				var newPhys = StormworksPhys.LoadFromMesh(path);
-				newPhys.BuildCollider();
-                newPhys.GlobalPosition = CameraTarget.GlobalPosition;
-				ParentNode.AddStormworksObject(newPhys);
-                break;
-        }
-        FileBrowser.QueueFree();
+		GD.Print(firstFilepath);
+		if (ProjectResourceResolver.FileIsRomResource(firstFilepath) == ProjectResourceResolver.RomLocation.None)
+		{
+			var fileName = firstFilepath.GetFile();
+			var moveBrowser = new MoveDialog(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName), fileName);
+			moveBrowser.FileSelected += (string newFilepath) =>
+			{
+				GD.Print("lambda");
+				GD.Print(newFilepath);
+				File.Copy(firstFilepath, newFilepath);
+				EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, newFilepath);
+			};
+		}
+		else
+		{
+			EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, firstFilepath);
+		}
+		FileBrowser.QueueFree();
     }
 
 }

@@ -12,7 +12,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Static;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksRotationLogic :
@@ -34,7 +33,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -44,22 +42,35 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		private StormworksRotationLogic()
+		public StormworksRotationLogic()
 		{
 			AddToGroup(ElementType);
 		}
-		//StormworksRotationLogic
 		public string Target { get; set; }
 		public bool IsOn { get; set; }
 		public bool IsUseWindSpeed { get; set; }
-
 		public Vector3 RotationDelta { get; set; }
+		private void BuildRepresentation()
+		{
+			Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/RotationLogicMaterial.tres");
+		}
+		public static StormworksRotationLogic CreateDefault()
+		{
+			var obj = new StormworksRotationLogic()
+			{
+				Transform = Transform3D.Identity,
+				IsOn = false,
+				IsUseWindSpeed = false,
+				RotationDelta = Vector3.Zero,
+			};
+			obj.BuildRepresentation();
+			return obj;
+		}
 		public XElement SerializeToXML()
 		{
-
 			var deltaElement = new XElement("delta_rotation");
 			deltaElement.Add(
-				RotationDelta.X != 0 ? new XAttribute("x",RotationDelta.X) : null,
+				RotationDelta.X != 0 ? new XAttribute("x", RotationDelta.X) : null,
 				RotationDelta.Y != 0 ? new XAttribute("y", RotationDelta.Y) : null,
 				RotationDelta.Z != 0 ? new XAttribute("z", RotationDelta.Z) : null
 			);
@@ -72,7 +83,6 @@ namespace Mallet.src.Classes.ObjectModels
 			);
 			return element;
 		}
-		
 		public static StormworksRotationLogic LoadFromXML(XElement xml)
 		{
 			var deltaElement = xml.Element("delta_rotation");
@@ -82,10 +92,10 @@ namespace Mallet.src.Classes.ObjectModels
 				ParentId = xml.Attribute("parent_id")?.Value ?? null,
 				Target = xml.Attribute("target")?.Value,
 				IsOn = bool.Parse(xml.Attribute("is_on")?.Value ?? "false"),
-				IsUseWindSpeed = bool.Parse((xml.Attribute("is_use_wind_speed")?.Value ?? "false")),
+				IsUseWindSpeed = bool.Parse(xml.Attribute("is_use_wind_speed")?.Value ?? "false"),
 				RotationDelta = new Vector3(float.Parse(deltaElement.Attribute("x")?.Value ?? "0"), float.Parse(deltaElement.Attribute("y")?.Value ?? "0"), float.Parse(deltaElement.Attribute("z")?.Value ?? "0"))
 			};
-			newElement.Mesh = CreateLogicRepresentitive(0.5f, "res://src/EditorMaterials/RotationLogicMaterial.tres");
+			newElement.BuildRepresentation();
 			newElement.PositionObject(xml.Element("transform"));
 			return newElement;
 		}

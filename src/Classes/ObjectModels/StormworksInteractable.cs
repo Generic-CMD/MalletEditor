@@ -7,7 +7,6 @@ using Mallet.src.Converters;
 using Mallet.src.Enum;
 using System;
 using System.Xml.Linq;
-
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksInteractable :
@@ -25,7 +24,6 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksTileBase TileContainer { get; set; }
 		public bool DefaultTransformSerialization { get; } = true;
 		public SeasonalFlagType SeasonalFlag { set; get; }
-		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -57,9 +55,22 @@ namespace Mallet.src.Classes.ObjectModels
 				Material = GD.Load<StandardMaterial3D>(@"res://src/EditorMaterials/InteractableMaterial.tres");
 			}
 		}
-		private void CreateInteractableRepresenative(Vector3 size)
+		private void BuildRepresentation(Vector3 size)
 		{
 			Mesh = new InteractableRepresentative(size);
+		}
+		public static StormworksInteractable CreateDefault()
+		{
+			var defaultSize = new Vector3(1, 1, 1);
+			var obj = new StormworksInteractable()
+			{
+				Transform = Transform3D.Identity,
+				Id = "interactable",
+				Label = string.Empty,
+				InteractType = InteractableType.Mechanical,
+			};
+			obj.BuildRepresentation(defaultSize);
+			return obj;
 		}
 		public CollisionShape3D BuildCollider()
 		{
@@ -85,11 +96,9 @@ namespace Mallet.src.Classes.ObjectModels
 				Label = element.Attribute("label")?.Value ?? string.Empty,
 				InteractType = (InteractableType)InteractInt
 			};
-
 			var transform = element.Element("transform");
 			var size = element.Element("size");
-
-			interactable.CreateInteractableRepresenative(interactable.PlaceInteractable(transform, size));
+			interactable.BuildRepresentation(interactable.PlaceInteractable(transform, size));
 			return interactable;
 		}
 		public XElement SerializeToXML()

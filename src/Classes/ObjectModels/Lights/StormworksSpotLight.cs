@@ -146,6 +146,16 @@ namespace Mallet.src.Classes.ObjectModels
 			};
 			return light;
 		}
+		public static StormworksSpotLight CreateDefault()
+		{
+			return new StormworksSpotLight()
+			{
+				LightColor = new Color(1, 1, 1),
+				Transform = Transform3D.Identity,
+				LightRange = 0.2f,
+				LightFOV = 2.0f,
+			};
+		}
 		private void CreateLightRepresentation()
 		{
 			if (LightRepresentation != null)
