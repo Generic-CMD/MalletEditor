@@ -25,23 +25,29 @@
 [ext_resource type="Texture2D" uid="uid://b7oxmxikdiks" path="res://icons/screen_icon.svg" id="24_qk1u3"]
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="24_yn301"]
 [ext_resource type="Texture2D" uid="uid://w5iajnvwkrxu" path="res://icons/interactable_icon.svg" id="25_3drae"]
-[ext_resource type="Texture2D" uid="uid://bawb6gd4gakue" path="res://icons/logic_icon.svg" id="26_p2wg2"]
 [ext_resource type="Texture2D" uid="uid://bo7llwqr754or" path="res://icons/marker_icon.svg" id="27_m7dx3"]
 [ext_resource type="Texture2D" uid="uid://dhdkpu53hbh75" path="res://icons/ladder_icon.svg" id="28_us6fx"]
 [ext_resource type="Texture2D" uid="uid://c2thcbb5n8uq6" path="res://icons/perch_icon.svg" id="29_5mm8q"]
+[ext_resource type="Texture2D" uid="uid://cvn67fxckvc8e" path="res://icons/lightlogic_icon.svg" id="29_fx6vq"]
 [ext_resource type="Texture2D" uid="uid://btuh4jm40kpaq" path="res://icons/fire_icon.svg" id="30_al4mp"]
+[ext_resource type="Texture2D" uid="uid://dvy1mxow3wdt4" path="res://icons/door_logic_icon.svg" id="30_vc3dm"]
 [ext_resource type="Texture2D" uid="uid://ce825fydsogya" path="res://icons/train_icon.svg" id="31_ntaat"]
+[ext_resource type="Texture2D" uid="uid://bfwwjm3gl7jor" path="res://icons/hanger_door_icon.svg" id="31_yn301"]
+[ext_resource type="Texture2D" uid="uid://bcg882vdm6qa1" path="res://icons/audio_logic_icon.svg" id="32_3drae"]
 [ext_resource type="Texture2D" uid="uid://d21tv22rt3bwh" path="res://icons/mineral_icon.svg" id="32_5nnt3"]
 [ext_resource type="Texture2D" uid="uid://lsmdvm5qmhn5" path="res://icons/global_move.svg" id="33_q6dyo"]
 [ext_resource type="Script" uid="uid://dgtgkstfofqsr" path="res://src/UIScripts/AddObjectMenu.cs" id="33_ror7c"]
 [ext_resource type="Texture2D" uid="uid://djyrph2p4fqky" path="res://icons/local_arrows.svg" id="34_camm7"]
+[ext_resource type="Texture2D" uid="uid://46avupbohvio" path="res://icons/mission_zone_icon.svg" id="34_p2wg2"]
 [ext_resource type="Script" uid="uid://j7177yvq8fml" path="res://src/UIScripts/GizmoDirectionDropdown.cs" id="35_sdxfw"]
+[ext_resource type="Texture2D" uid="uid://dl7swq7hbmfwp" path="res://icons/dynamic_marker_icon.svg" id="36_m7dx3"]
 [ext_resource type="Script" uid="uid://drar65jj75pra" path="res://src/UIScripts/EditorToolBar.cs" id="36_nenav"]
 [ext_resource type="StyleBox" uid="uid://bj1p8ub7ax5n1" path="res://BUTTONCORNER.tres" id="37_mv7v1"]
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="38_xr4ja"]
 [ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="39_jvilf"]
 [ext_resource type="Texture2D" uid="uid://br7wccsgfmq27" path="res://icons/scale_icon.svg" id="40_7kcos"]
 [ext_resource type="Texture2D" uid="uid://sekqdyngujl3" path="res://icons/draw.svg" id="41_pfwdd"]
+[ext_resource type="Texture2D" uid="uid://bnyfhdld4yaao" path="res://icons/volcanic_icon.svg" id="41_us6fx"]
 [ext_resource type="Texture2D" uid="uid://c2w8n8wgjwqp6" path="res://icons/tree.svg" id="42_a7vw1"]
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="43_ehpx1"]
 [ext_resource type="Texture2D" uid="uid://b5u12p17sqqv1" path="res://icons/raycast_tool_icon.svg" id="44_4bspc"]
@@ -461,7 +467,7 @@ auto_translate_mode = 1
 size = Vector2i(176, 405)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
-item_count = 15
+item_count = 22
 item_0/text = "Mesh"
 item_0/icon = ExtResource("19_e5d7d")
 item_0/id = 0
@@ -486,27 +492,48 @@ item_6/id = 6
 item_7/text = "Interactable"
 item_7/icon = ExtResource("25_3drae")
 item_7/id = 7
-item_8/text = "Logic Node"
-item_8/icon = ExtResource("26_p2wg2")
+item_8/text = "Rotation Logic Node"
+item_8/icon = ExtResource("39_jvilf")
 item_8/id = 8
-item_9/text = "Tile Marker"
-item_9/icon = ExtResource("27_m7dx3")
+item_9/text = "Light Logic Node"
+item_9/icon = ExtResource("29_fx6vq")
 item_9/id = 9
-item_10/text = "Ladder"
-item_10/icon = ExtResource("28_us6fx")
+item_10/text = "Door Logic Node"
+item_10/icon = ExtResource("30_vc3dm")
 item_10/id = 10
-item_11/text = "Perch"
-item_11/icon = ExtResource("29_5mm8q")
+item_11/text = "Hanger Door Logic Node"
+item_11/icon = ExtResource("31_yn301")
 item_11/id = 11
-item_12/text = "Fire"
-item_12/icon = ExtResource("30_al4mp")
+item_12/text = "Audio Logic Node"
+item_12/icon = ExtResource("32_3drae")
 item_12/id = 12
-item_13/text = "Train Tracks Group"
-item_13/icon = ExtResource("31_ntaat")
+item_13/text = "Tile Marker"
+item_13/icon = ExtResource("27_m7dx3")
 item_13/id = 13
-item_14/text = "Mineral Rocks"
-item_14/icon = ExtResource("32_5nnt3")
+item_14/text = "Mission Zone"
+item_14/icon = ExtResource("34_p2wg2")
 item_14/id = 14
+item_15/text = "Ladder"
+item_15/icon = ExtResource("28_us6fx")
+item_15/id = 15
+item_16/text = "Dynamic Marker"
+item_16/icon = ExtResource("36_m7dx3")
+item_16/id = 16
+item_17/text = "Perch"
+item_17/icon = ExtResource("29_5mm8q")
+item_17/id = 17
+item_18/text = "Fire"
+item_18/icon = ExtResource("30_al4mp")
+item_18/id = 18
+item_19/text = "Train Track Node"
+item_19/icon = ExtResource("31_ntaat")
+item_19/id = 19
+item_20/text = "Mineral Rocks"
+item_20/icon = ExtResource("32_5nnt3")
+item_20/id = 20
+item_21/text = "Volcano Marker"
+item_21/icon = ExtResource("41_us6fx")
+item_21/id = 21
 script = ExtResource("33_ror7c")
 CameraTarget = NodePath("../../../../../../../../EditorCamera/TargetPointer")
 StormworksScene = NodePath("../../../../../../../../EditorRoot/StormworksScene")

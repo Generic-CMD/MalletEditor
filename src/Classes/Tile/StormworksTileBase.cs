@@ -74,7 +74,7 @@ namespace Mallet.src.Classes.Tile
 				AssetGroups[obj.AssetId] = new List<IStormworksLike>();
 			AssetGroups[obj.AssetId].Add(obj);
 		}
-		private void SetSerializationData(IStormworksLike obj)
+		public void SetSerializationData(IStormworksLike obj)
 		{
 			obj.AddToGroup(SerializationIdentifier);
 			obj.AddToGroup(obj.ElementType);

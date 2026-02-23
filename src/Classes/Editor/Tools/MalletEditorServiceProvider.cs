@@ -1,5 +1,6 @@
 
 using System;
+using System.IO;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.AssetEditor;
@@ -51,13 +52,54 @@ namespace Mallet.src.Classes.Editor
 			}
 
 		}
-
-		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = null)
+		private void CreateAssociatedPhys(string rompath, string filepath, IStormworksLike obj, StormworksTileBase tile, string firstPath)
+		{
+			var newPath = Path.Combine(rompath.GetBaseDir(), filepath.GetFile()); 
+			if (!File.Exists(newPath))
+			{
+				File.Copy(firstPath, newPath, false);
+			}
+			var physObj = StormworksPhys.LoadFromMesh(ProjectResourceResolver.GetRomPath(newPath));
+			physObj.Transform = Transform3D.Identity;
+			obj.AddChild(physObj);
+			var mesh = obj as Mesh;
+			tile.SetSerializationData(physObj);
+		}
+		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = "", string firstPath = "")
 		{
 			IStormworksLike obj;
+			var tile = GetActiveTile();
 			switch (selectedObject)
 			{
-				case AddType.Mesh: obj = StormworksMesh.CreateFromMesh(ProjectResourceResolver.GetRomPath(romPath)); break;
+				case AddType.Mesh:
+					obj = StormworksMesh.CreateFromMesh(ProjectResourceResolver.GetRomPath(romPath));
+					var filename = Path.GetFileNameWithoutExtension(romPath);
+
+					var phys1 = $"{filename}.phys"; var phys2 = $"{filename}_phys.phys";
+
+					string baseDir;
+					if (firstPath == string.Empty)
+					{
+						baseDir = romPath.GetBaseDir();
+					}
+					else
+					{
+						baseDir = firstPath.GetBaseDir();
+					}
+					var physPath1 = Path.Combine(baseDir, phys1);
+					var physPath2 = Path.Combine(baseDir, phys2);
+					GD.Print(physPath1, physPath2);
+					if (File.Exists(physPath1))
+					{
+						var oldPath = Path.Combine(baseDir, physPath1);	
+						CreateAssociatedPhys(romPath, physPath1, obj, tile, oldPath);
+					}
+					else if (File.Exists(physPath2))
+					{
+						var oldPath = Path.Combine(baseDir, physPath2);
+						CreateAssociatedPhys(romPath, physPath2, obj, tile, oldPath);
+					}
+					break;
 				case AddType.PhysicsMesh: obj = StormworksPhys.LoadFromMesh(ProjectResourceResolver.GetRomPath(romPath)); break;
 				case AddType.OmniLight: obj = StormworksOmniLight.CreateDefault(); break;
 				case AddType.SpotLight: obj = StormworksSpotLight.CreateDefault(); break;
@@ -81,7 +123,6 @@ namespace Mallet.src.Classes.Editor
 				case AddType.VolcanoMarker: obj = StormworksVolcanoMarker.CreateDefault(); break;
 				default: obj = null; break;
 			}
-			var tile = GetActiveTile();
 			tile.AddStormworksObject(obj);
 			obj.BuildCollider(); //HACK: this may be double building colliders for some objects
 			obj.GlobalPosition = Cursor.GlobalPosition;

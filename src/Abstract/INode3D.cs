@@ -11,6 +11,7 @@ namespace Mallet.src.Abstract
 		void AddToGroup(StringName group, bool persistent = false);
 		void SetNotifyLocalTransform(bool what);
 		Node GetParent();
+		void AddChild(Node node, bool forcedreadablename = false, Node.InternalMode a = Node.InternalMode.Disabled);
 
 	}
 }

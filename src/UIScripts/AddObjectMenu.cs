@@ -1,5 +1,7 @@
+using System;
 using System.IO;
 using Godot;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Tile;
@@ -92,12 +94,16 @@ public partial class AddObjectMenu : PopupMenu
 				GD.Print("lambda");
 				GD.Print(newFilepath);
 				File.Copy(firstFilepath, newFilepath);
-				EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, newFilepath);
+
+				try { EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, newFilepath, firstFilepath); } 
+				catch (Exception ex) { ExceptionDialouge.Instance("Failed to add object!", ex);  }
+					
 			};
 		}
 		else
 		{
-			EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, firstFilepath);
+			try { EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, romPath: firstFilepath);  }
+			catch (Exception ex) { ExceptionDialouge.Instance("Failed to add object!", ex); }
 		}
 		FileBrowser.QueueFree();
 	}
