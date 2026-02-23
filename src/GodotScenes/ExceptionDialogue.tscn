@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ch47v0kyy7nw6"]
+[gd_scene format=3 uid="uid://dhn4i0o5lkrms"]
 
 [ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
 [ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="2_ykq38"]
@@ -9,13 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://4uy3li4logq0" path="res://Animations/Error/mallet_error_frame6_hd.png" id="7_ujthl"]
 [ext_resource type="Texture2D" uid="uid://bnt7w6j31gina" path="res://Animations/Error/mallet_error_frame7_hd.png" id="8_yfc08"]
 [ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="9_w7g4s"]
+[ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="10_ct8oc"]
+[ext_resource type="Script" uid="uid://cqpaaj1n7xifx" path="res://src/Classes/Dialogues/ExceptionDialogDetailsButton.cs" id="11_fn2gh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ku26u"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykq38"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_5gven"]
 frames = 8
-one_shot = true
 frame_0/texture = ExtResource("2_ykq38")
 frame_0/duration = 0.13
 frame_1/texture = ExtResource("3_ct8oc")
@@ -33,7 +34,41 @@ frame_6/duration = 0.13
 frame_7/texture = ExtResource("9_w7g4s")
 frame_7/duration = 0.13
 
-[node name="ExceptionDialogue" type="Window" unique_id=709442541 node_paths=PackedStringArray("ErrorTexture")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fn2gh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x2ghk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2b3ej"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ujthl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fn2gh"]
+bg_color = Color(0.07874931, 0.09020545, 0.10166063, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20784314, 0.23137255, 0.25490198, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2ghk"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20706424, 0.22944656, 0.2563073, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ExceptionDialogue" type="Window" unique_id=709442541]
 oversampling_override = 1.0
 title = "Mallet - Guru Meditation"
 initial_position = 2
@@ -43,25 +78,93 @@ exclusive = true
 unresizable = true
 always_on_top = true
 script = ExtResource("1_ku26u")
-ErrorTexture = NodePath("CanvasLayer/Panel/TextureRect")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
 
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1688243233]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=713185270]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ku26u")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ykq38")
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel" unique_id=1627152337]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=258228112]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1326051628]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1627152337]
 custom_minimum_size = Vector2(80, 80)
-layout_mode = 0
-offset_left = 15.0
-offset_top = 9.0
-offset_right = 95.0
-offset_bottom = 89.0
+layout_mode = 2
 size_flags_horizontal = 0
+size_flags_vertical = 4
 texture = SubResource("AnimatedTexture_5gven")
 expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1204046861]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=417975136]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "An error has occured in process x. "
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1234209075]
+custom_minimum_size = Vector2(0, 23)
+layout_mode = 2
+size_flags_vertical = 6
+text = "The operation was interrupted."
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751 node_paths=PackedStringArray("details")]
+layout_mode = 2
+theme_override_constants/icon_max_width = 14
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fn2gh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_x2ghk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2b3ej")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ujthl")
+toggle_mode = true
+text = "Details"
+icon = ExtResource("10_ct8oc")
+alignment = 0
+expand_icon = true
+script = ExtResource("11_fn2gh")
+details = NodePath("../RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1217997513]
+visible = false
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_fn2gh")
+text = "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=119890760]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=425700448]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2ghk")
+text = "OK"
+
+[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=622718350]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2ghk")
+text = "Copy"
