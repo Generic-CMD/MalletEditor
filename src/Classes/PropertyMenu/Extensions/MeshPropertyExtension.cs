@@ -1,11 +1,7 @@
+using System;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
-using Mallet.src.Exceptions.Mesh;
-using Mallet.src.Singletons;
-using Mallet.src.Static;
-using System;
-using System.IO;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -48,15 +44,15 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				case ExtensionRootChildren.Filepath:
 					throw new NotImplementedException("Mesh set filepath");
 				case ExtensionRootChildren.HasPhys:
-                    if (editedItem.IsChecked(1))
-                    {
+					if (editedItem.IsChecked(1))
+					{
 						//TODO: Attach phys???
 						throw new NotImplementedException("Mesh set phys");
-                    }
-                    else
-                    {
+					}
+					else
+					{
 						throw new NotImplementedException("Mesh detach phys");
-                    }
+					}
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }

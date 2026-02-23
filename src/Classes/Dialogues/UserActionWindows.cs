@@ -1,6 +1,4 @@
-using System.Drawing;
 using Godot;
-using static Godot.Window;
 
 namespace Mallet.src.Classes.Dialogues
 {

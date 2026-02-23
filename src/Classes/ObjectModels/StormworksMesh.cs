@@ -8,7 +8,6 @@ using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using Mallet.src.Exceptions.Converter;
 using Mallet.src.Exceptions.Mesh;
 using Mallet.src.Static;
 
@@ -17,7 +16,7 @@ namespace Mallet.src.Classes.ObjectModels
 	/// <summary>
 	/// Represents a Stormworks Mesh. Instance with static methods.
 	/// </summary>
-	public partial class StormworksMesh : 
+	public partial class StormworksMesh :
 		MeshInstance3D,
 		IStormworksLike,
 		IStormworksLoadable<StormworksMesh>,
@@ -30,7 +29,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -56,7 +55,7 @@ namespace Mallet.src.Classes.ObjectModels
 		/// Private constructor for StormworksMesh.
 		/// Use static methods to instance publicly.
 		/// </summary>
-		private StormworksMesh(string romPath, Mesh mesh) 
+		private StormworksMesh(string romPath, Mesh mesh)
 		{
 			Mesh = mesh;
 			RomPath = romPath;
@@ -102,7 +101,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
 
-			var stormworksMesh = new StormworksMesh(romPath,mesh)
+			var stormworksMesh = new StormworksMesh(romPath, mesh)
 			{
 				Transform = transform
 			};
@@ -153,7 +152,6 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 	}
 }
-	
 
 
-	
+

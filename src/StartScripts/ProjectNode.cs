@@ -1,9 +1,9 @@
+using System;
+using System.IO;
 using Godot;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;
 using Microsoft.VisualBasic.FileIO;
-using System;
-using System.IO;
 
 public partial class ProjectNode : PanelContainer
 {
@@ -37,8 +37,8 @@ public partial class ProjectNode : PanelContainer
 			var warning = new UserActionWindows.AcceptWindow($"The project directory could not be found! Cancelling action.");
 			AddChild(warning);
 			return;
-		}																
-		FileSystem.DeleteDirectory(projectDirectory,UIOption.OnlyErrorDialogs,RecycleOption.SendToRecycleBin); //using filesystem because i dont believe file.delete supports recycle
+		}
+		FileSystem.DeleteDirectory(projectDirectory, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin); //using filesystem because i dont believe file.delete supports recycle
 		FileSystem.DeleteDirectory(modDirectory, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
 		NodeDeleted.Invoke(this);
 	}

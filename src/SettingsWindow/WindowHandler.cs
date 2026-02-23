@@ -1,6 +1,5 @@
 using Godot;
 using Mallet.src.Singletons;
-using System;
 
 public partial class WindowHandler : Window
 {

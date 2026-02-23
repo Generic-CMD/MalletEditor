@@ -1,15 +1,14 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using Godot;
+using Mallet.src.Classes.Dialogues;
+using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
-using System.IO;
-using System;
-using System.Xml.Linq;
 using Mallet.src.Static;
-using Mallet.src.Classes.Editor;
-using System.Linq;
-using Mallet.src.AssetEditor;
-using Mallet.src.Classes.Tile;
-using Mallet.src.Classes.Dialogues;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -54,7 +53,7 @@ namespace Mallet.src.Classes.ObjectModels
 				return;
 			}
 			parentTile.AssetInstanceCounter++;
-			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath,parentTile);
+			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath, parentTile);
 			parentTile.AddChild(newAsset);
 			newAsset.GroupChildren(parentTile);
 			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
@@ -74,34 +73,34 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			if (InitializedTiles)
 			{
-                //Todo: figure out a better error for this
+				//Todo: figure out a better error for this
 				throw new NotImplementedException("Tiles already initialized.");
 			}
-            //check for duplicate references to same tile in the tile list (should never happen, but who knows)
-            EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
+			//check for duplicate references to same tile in the tile list (should never happen, but who knows)
+			EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
 
-            // Load Tiles
-            foreach (string tileFilename in EditorState.LoadedTiles)
-            {
+			// Load Tiles
+			foreach (string tileFilename in EditorState.LoadedTiles)
+			{
 				LoadTile(tileFilename);
 			}
-            // Position them so they are center to the camera
-            PositionContents();
+			// Position them so they are center to the camera
+			PositionContents();
 			InitializedTiles = true;
-        }
-        private void PositionContents()
-        {
-            float minX = float.MaxValue, maxX = float.MinValue;
-            float minZ = float.MaxValue, maxZ = float.MinValue;
-            foreach (Node3D tile in GetChildren())
-            {
-                minX = Mathf.Min(tile.Position.X, minX);
-                maxX = Mathf.Max(tile.Position.X, maxX);
-                minZ = Mathf.Min(tile.Position.Z, minZ);
-                maxZ = Mathf.Max(tile.Position.Z, maxZ);
-            }
-            Position = new Vector3(-(minX + maxX) / 2, 0, (minZ + maxZ) / 2);
-        }
+		}
+		private void PositionContents()
+		{
+			float minX = float.MaxValue, maxX = float.MinValue;
+			float minZ = float.MaxValue, maxZ = float.MinValue;
+			foreach (Node3D tile in GetChildren())
+			{
+				minX = Mathf.Min(tile.Position.X, minX);
+				maxX = Mathf.Max(tile.Position.X, maxX);
+				minZ = Mathf.Min(tile.Position.Z, minZ);
+				maxZ = Mathf.Max(tile.Position.Z, maxZ);
+			}
+			Position = new Vector3(-(minX + maxX) / 2, 0, (minZ + maxZ) / 2);
+		}
 		public void Save()
 		{
 			string initialPath = Path.Join
@@ -115,17 +114,17 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				if (potentialTile is StormworksTile tile)
 				{
-                    XDocument serializedTile = tile.SerializeToXML();
-                    
-                    string intermediateTile = IntermediateTileXMLConverter.ToStormworksRepresentation(serializedTile);
-                    File.WriteAllText(Path.Join(initialPath, tile.Name+".xml"), intermediateTile);
-                    if (tile.HasTrees())
-                    {
-                        XDocument tileTrees = tile.Trees.SerializeToXML();
-                        //string intermediateTrees = IntermediateTileXMLConverter.ToStormworksRepresentation(tileTrees);
-                        File.WriteAllText(Path.Join(initialPath, tile.Name + "_instances.xml"), tileTrees.ToString());
-                    }
-                }
+					XDocument serializedTile = tile.SerializeToXML();
+
+					string intermediateTile = IntermediateTileXMLConverter.ToStormworksRepresentation(serializedTile);
+					File.WriteAllText(Path.Join(initialPath, tile.Name + ".xml"), intermediateTile);
+					if (tile.HasTrees())
+					{
+						XDocument tileTrees = tile.Trees.SerializeToXML();
+						//string intermediateTrees = IntermediateTileXMLConverter.ToStormworksRepresentation(tileTrees);
+						File.WriteAllText(Path.Join(initialPath, tile.Name + "_instances.xml"), tileTrees.ToString());
+					}
+				}
 			}
 		}
 	}

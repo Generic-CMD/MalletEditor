@@ -1,6 +1,5 @@
 using Godot;
 using Mallet.src.Classes.Editor;
-using System;
 
 public partial class Camera : PanelContainer
 {
@@ -19,6 +18,6 @@ public partial class Camera : PanelContainer
 		ZoomSpeed.Text = json.CameraZoom.ToString();
 		HorizontalInvert.ButtonPressed = (bool)json.HorizontalInvert;
 		VerticalInvert.ButtonPressed = (bool)json.VerticalInvert;
-		Save.Pressed += () => MalletConfigJSONManager.SerializeJSON(null,null,HorizontalSensitivity.Text.ToFloat(), VerticalSensitivity.Text.ToFloat(), ZoomSpeed.Text.ToFloat(), HorizontalInvert.ButtonPressed, VerticalInvert.ButtonPressed);
+		Save.Pressed += () => MalletConfigJSONManager.SerializeJSON(null, null, HorizontalSensitivity.Text.ToFloat(), VerticalSensitivity.Text.ToFloat(), ZoomSpeed.Text.ToFloat(), HorizontalInvert.ButtonPressed, VerticalInvert.ButtonPressed);
 	}
 }

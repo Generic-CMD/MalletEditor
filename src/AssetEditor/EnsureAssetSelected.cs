@@ -1,7 +1,6 @@
 using Godot;
 using Mallet.src.AssetEditor;
 using Mallet.src.Singletons;
-using System;
 
 public partial class EnsureAssetSelected : PanelContainer
 {

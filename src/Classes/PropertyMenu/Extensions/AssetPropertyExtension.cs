@@ -20,13 +20,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			identifier.SetText(1, AttachedAsset.Name);
 
 			UnpackButton = extensionRoot.CreateChild();
-			UnpackButton.SetText(0,"Unpack Asset");
-			UnpackButton.AddButton(0,GD.Load<Texture2D>("res://icons/unpack_icon.svg"), 1);
+			UnpackButton.SetText(0, "Unpack Asset");
+			UnpackButton.AddButton(0, GD.Load<Texture2D>("res://icons/unpack_icon.svg"), 1);
 		}
 
-		public void HandleItemEdited(TreeItem editedItem) {}
+		public void HandleItemEdited(TreeItem editedItem) { }
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
-		{ 
+		{
 			if (clickedButton == UnpackButton)
 			{
 				GD.Print("Button pressed");
@@ -35,4 +35,3 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 	}
 }
- 

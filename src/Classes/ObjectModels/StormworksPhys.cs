@@ -14,7 +14,7 @@ using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
-	public partial class StormworksPhys : 
+	public partial class StormworksPhys :
 		MeshInstance3D,
 		IStormworksLike,
 		IStormworksLoadable<StormworksPhys>,
@@ -27,7 +27,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -51,7 +51,7 @@ namespace Mallet.src.Classes.ObjectModels
 			Mesh = mesh;
 			Visible = false;
 		}
-        public override void _Ready()
+		public override void _Ready()
 		{
 			AddToGroup(ElementType);
 		}
@@ -127,7 +127,7 @@ namespace Mallet.src.Classes.ObjectModels
 
 			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
 
-			var stormworksPhys = new StormworksPhys(romPath,mesh)
+			var stormworksPhys = new StormworksPhys(romPath, mesh)
 			{
 				Transform = transform
 			};
@@ -141,7 +141,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public static StormworksPhys LoadFromMesh(string romPath)
 		{
 			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
-			var stormworksMesh = new StormworksPhys(romPath,mesh);
+			var stormworksMesh = new StormworksPhys(romPath, mesh);
 			return stormworksMesh;
 		}
 		public XElement SerializeToXML()

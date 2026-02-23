@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
 using Godot;
 
 namespace Mallet.src.Classes.Editor
@@ -33,7 +31,7 @@ namespace Mallet.src.Classes.Editor
 			PointOffset = offset;
 			MinDistance = min;
 			SampleAttempts = attempts;
-			MaxDistanceMultiplier = max; 
+			MaxDistanceMultiplier = max;
 
 			InitializeGrid();
 			GeneratePoints();
@@ -58,7 +56,7 @@ namespace Mallet.src.Classes.Editor
 		public static void GeneratePoints()
 		{
 			var rng = new RandomNumberGenerator();
-			var firstPoint = new Vector2(rng.RandfRange(0, ChunkSize.X),rng.RandfRange(0, ChunkSize.Y));
+			var firstPoint = new Vector2(rng.RandfRange(0, ChunkSize.X), rng.RandfRange(0, ChunkSize.Y));
 			AddPoint(firstPoint);
 
 			while (ActiveList.Count > 0)
@@ -96,7 +94,7 @@ namespace Mallet.src.Classes.Editor
 
 		public static Vector2 PointToGridPos(Vector2 point)
 		{
-			return new Vector2((int)(point.X /GridCellSize), (int)(point.Y / GridCellSize));
+			return new Vector2((int)(point.X / GridCellSize), (int)(point.Y / GridCellSize));
 		}
 
 		public static Vector2 GenerateRandomPointAround(Vector2 point)
@@ -104,7 +102,7 @@ namespace Mallet.src.Classes.Editor
 			var rng = new RandomNumberGenerator();
 			var r = rng.RandfRange(MinDistance, MaxDistanceMultiplier * MinDistance);
 			var angle = rng.Randf() * float.Tau;
-			return point + new Vector2((float)Math.Cos(angle),(float)Math.Sin(angle)) * r;
+			return point + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * r;
 		}
 
 		public static bool IsValidPoint(Vector2 point)

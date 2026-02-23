@@ -49,7 +49,7 @@ namespace Mallet.src.Abstract
 		/// <summary>
 		/// If this object belongs to an asset
 		/// </summary>
-		
+
 		///<summary>
 		/// Asset this object belongs tos
 		/// </summary>

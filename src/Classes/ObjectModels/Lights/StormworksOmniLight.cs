@@ -1,3 +1,5 @@
+using System;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
@@ -5,8 +7,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using System;
-using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -35,7 +35,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation

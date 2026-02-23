@@ -1,12 +1,12 @@
+using System;
+using System.IO;
+using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-using System;
-using System.IO;
-using System.Linq;
 
 namespace Mallet.src.Classes.Tile
 {

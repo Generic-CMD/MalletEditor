@@ -1,31 +1,27 @@
-using System;
 using System.IO;
-using System.Linq;
 using Godot;
-using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-using Mallet.src.Abstract;
-using Mallet.src.Classes.Tile;
-using Mallet.src.Classes.Editor;
 
 public partial class AddObjectMenu : PopupMenu
 {
-    private partial class AddDialog : FileDialog
-    {
-        public AddDialog(string[] Filter)
-        {
-            UseNativeDialog = true;
-            Access = FileDialog.AccessEnum.Filesystem;
-            FileMode = FileDialog.FileModeEnum.OpenFile;
-            Title = "Select File to Add";
-            OkButtonText = "Select File";
-            Filters = Filter;
-            Visible = true;
-        }
-    }
+	private partial class AddDialog : FileDialog
+	{
+		public AddDialog(string[] Filter)
+		{
+			UseNativeDialog = true;
+			Access = FileDialog.AccessEnum.Filesystem;
+			FileMode = FileDialog.FileModeEnum.OpenFile;
+			Title = "Select File to Add";
+			OkButtonText = "Select File";
+			Filters = Filter;
+			Visible = true;
+		}
+	}
 	private partial class MoveDialog : FileDialog
 	{
 		public MoveDialog(string rootDirectory, string fileName)
@@ -56,21 +52,21 @@ public partial class AddObjectMenu : PopupMenu
 	[Export]
 	Node3D CameraTarget;
 	[Export]
-    StormworksScene StormworksScene;
+	StormworksScene StormworksScene;
 	[Export] MalletEditorServiceProvider EditorServiceProvider;
-    StormworksTileBase ParentNode;
-    FileDialog FileBrowser;
-    Node3D SubjectTile;
+	StormworksTileBase ParentNode;
+	FileDialog FileBrowser;
+	Node3D SubjectTile;
 	AddType SelectedOption;
-    public override void _Ready()
-    {
+	public override void _Ready()
+	{
 		StormworksScene = StormworksScene ?? throw new MissingNodeReferenceException("StormworksScene");
 		CameraTarget = CameraTarget ?? throw new MissingNodeReferenceException("CameraTarget");
 
-        IdPressed += OptionSelected;
-    }
-    private void OptionSelected(long id)
-    {
+		IdPressed += OptionSelected;
+	}
+	private void OptionSelected(long id)
+	{
 		var selectedType = (AddType)id;
 		SelectedOption = selectedType;
 		if (selectedType == AddType.Mesh || selectedType == AddType.PhysicsMesh)
@@ -82,15 +78,15 @@ public partial class AddObjectMenu : PopupMenu
 		{
 			EditorServiceProvider.SpawnObjectInActiveTile(selectedType);
 		}
-    }
+	}
 
-    private void CreatedDialogPathSelected(string firstFilepath)
-    {
+	private void CreatedDialogPathSelected(string firstFilepath)
+	{
 		GD.Print(firstFilepath);
 		if (ProjectResourceResolver.FileIsRomResource(firstFilepath) == ProjectResourceResolver.RomLocation.None)
 		{
 			var fileName = firstFilepath.GetFile();
-			var moveBrowser = new MoveDialog(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName), fileName);
+			var moveBrowser = new MoveDialog(Path.Combine(EditorPreferences.StormworksAppDataDirectory, "data", "mods", EditorState.ActiveProjectName), fileName);
 			moveBrowser.FileSelected += (string newFilepath) =>
 			{
 				GD.Print("lambda");
@@ -104,7 +100,7 @@ public partial class AddObjectMenu : PopupMenu
 			EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, firstFilepath);
 		}
 		FileBrowser.QueueFree();
-    }
+	}
 
 }
 

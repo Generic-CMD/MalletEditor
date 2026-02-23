@@ -1,13 +1,12 @@
 using Godot;
 using Mallet.src.Classes.Editor;
-using System;
 
 public partial class Directories : PanelContainer
 {
 	[Export] private LineEdit AppData;
 	[Export] private LineEdit SteamApp;
 	[Export] private Button Save;
- 	public override void _Ready()
+	public override void _Ready()
 	{
 		var json = MalletConfigJSONManager.DeserializeJSON();
 		AppData.Text = json.SWAppDataDirectory;
@@ -18,5 +17,6 @@ public partial class Directories : PanelContainer
 			SteamApp.Editable = false;
 		}
 		Save.Pressed += () => MalletConfigJSONManager.SerializeJSON(AppData.Text, SteamApp.Text)
-;	}
+;
+	}
 }

@@ -46,10 +46,10 @@ namespace Mallet.src.Classes.Editor
 			}
 			else
 			{
-				var pos2d = new Vector2(Cursor.Position.X,Cursor.Position.Z);
+				var pos2d = new Vector2(Cursor.Position.X, Cursor.Position.Z);
 				return GetTileFromPosition(pos2d);
 			}
-			
+
 		}
 
 		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = null)
@@ -87,6 +87,6 @@ namespace Mallet.src.Classes.Editor
 			obj.GlobalPosition = Cursor.GlobalPosition;
 			return obj;
 		}
-		
+
 	}
 }

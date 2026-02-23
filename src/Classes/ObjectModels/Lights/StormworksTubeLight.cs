@@ -1,3 +1,5 @@
+using System;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
@@ -5,15 +7,13 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using System;
-using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
 	internal partial class TubeLightRepresentiveMesh : CylinderMesh
 	{
 		//Originally i was going to reuse this for the collider but then I didnt so here it stays.
-		internal TubeLightRepresentiveMesh(float radius,float length)
+		internal TubeLightRepresentiveMesh(float radius, float length)
 		{
 			BottomRadius = radius;
 			TopRadius = radius;
@@ -113,7 +113,7 @@ namespace Mallet.src.Classes.ObjectModels
 			//TODO: Potential optimization for instanced wireframe materials with the same colors
 			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
 			coloredWireframe.SetShaderParameter("albedo", LightColor);
-			representitiveMesh.Mesh = new TubeLightRepresentiveMesh(Radius,Length);
+			representitiveMesh.Mesh = new TubeLightRepresentiveMesh(Radius, Length);
 			representitiveMesh.MaterialOverride = coloredWireframe;
 			AddChild(representitiveMesh);
 			LightRepresentation = representitiveMesh;

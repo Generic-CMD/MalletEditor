@@ -1,11 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -21,48 +16,48 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			extensionRoot.SetText(0, "Rotation Logic");
 
 			TreeItem identifier = extensionRoot.CreateChild();
-				identifier.SetText(0, "ID");
-				identifier.SetText(1, AttachedElement.Name);
-				identifier.SetEditable(1, true);
-			
+			identifier.SetText(0, "ID");
+			identifier.SetText(1, AttachedElement.Name);
+			identifier.SetEditable(1, true);
+
 			TreeItem parent = extensionRoot.CreateChild();
-				parent.SetText(0, "Parent ID");
-				parent.SetText(1, AttachedElement.ParentId);
-				parent.SetEditable(1, true);
+			parent.SetText(0, "Parent ID");
+			parent.SetText(1, AttachedElement.ParentId);
+			parent.SetEditable(1, true);
 
 			TreeItem properties = extensionRoot.CreateChild();
-				properties.SetText(0, "Properties");
+			properties.SetText(0, "Properties");
 
 			TreeItem target = properties.CreateChild();
-				target.SetText(0, "Target");
-				target.SetText(1, AttachedElement.Target);
-				target.SetEditable(1, true);
+			target.SetText(0, "Target");
+			target.SetText(1, AttachedElement.Target);
+			target.SetEditable(1, true);
 
 			TreeItem delta = properties.CreateChild();
-				delta.SetText(0, "Rotation Delta");
-				var xChild = delta.CreateChild();
-				xChild.SetText(0, "X"); xChild.SetEditable(1, true);
-				xChild.SetText(1, AttachedElement.RotationDelta.X.ToString());
+			delta.SetText(0, "Rotation Delta");
+			var xChild = delta.CreateChild();
+			xChild.SetText(0, "X"); xChild.SetEditable(1, true);
+			xChild.SetText(1, AttachedElement.RotationDelta.X.ToString());
 
-				var yChild = delta.CreateChild();
-				yChild.SetText(0, "Y"); yChild.SetEditable(1, true);
-				yChild.SetText(1, AttachedElement.RotationDelta.Y.ToString());
+			var yChild = delta.CreateChild();
+			yChild.SetText(0, "Y"); yChild.SetEditable(1, true);
+			yChild.SetText(1, AttachedElement.RotationDelta.Y.ToString());
 
 			var zChild = delta.CreateChild();
-				zChild.SetText(0, "Z"); zChild.SetEditable(1, true);
-				zChild.SetText(1, AttachedElement.RotationDelta.Z.ToString());
+			zChild.SetText(0, "Z"); zChild.SetEditable(1, true);
+			zChild.SetText(1, AttachedElement.RotationDelta.Z.ToString());
 
 			TreeItem ison = properties.CreateChild();
-				ison.SetText(0, "Is On");
-				ison.SetCellMode(1, TreeItem.TreeCellMode.Check);
-				ison.SetChecked(1, AttachedElement.IsOn);
-				ison.SetEditable(1, true);
+			ison.SetText(0, "Is On");
+			ison.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			ison.SetChecked(1, AttachedElement.IsOn);
+			ison.SetEditable(1, true);
 
 			TreeItem windspeed = properties.CreateChild();
-				windspeed.SetText(0, "Use Wind Speed");
-				windspeed.SetCellMode(1,TreeItem.TreeCellMode.Check);
-				windspeed.SetEditable(1, true);
-				windspeed.SetChecked(1, AttachedElement.IsUseWindSpeed);
+			windspeed.SetText(0, "Use Wind Speed");
+			windspeed.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			windspeed.SetEditable(1, true);
+			windspeed.SetChecked(1, AttachedElement.IsUseWindSpeed);
 		}
 
 		private enum ExtensionRootChildren
@@ -114,7 +109,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					case PropertyChildren.WindSpeed:
 						AttachedElement.IsUseWindSpeed = editedItem.IsChecked(1);
 						break;
-						
+
 
 				}
 			}

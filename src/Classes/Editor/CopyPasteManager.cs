@@ -1,12 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
-using System;
-using System.Collections.Generic;
-using System.Xml.Linq;
 
 namespace Mallet.src.Classes.Editor
 {

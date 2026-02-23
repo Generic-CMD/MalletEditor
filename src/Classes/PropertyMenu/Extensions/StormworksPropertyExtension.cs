@@ -18,24 +18,24 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			extensionRoot.SetText(0, "Stormworks Object");
 
 			TreeItem id = extensionRoot.CreateChild();
-				id.SetText(0, "Id");
-				id.SetText(1, Target.Id);
-				id.SetEditable(1, true);
+			id.SetText(0, "Id");
+			id.SetText(1, Target.Id);
+			id.SetEditable(1, true);
 
 			TreeItem parentId = extensionRoot.CreateChild();
-				parentId.SetText(0, "Parent Id");
-				parentId.SetText(1, Target.ParentId);
-				parentId.SetEditable(1, true);
+			parentId.SetText(0, "Parent Id");
+			parentId.SetText(1, Target.ParentId);
+			parentId.SetEditable(1, true);
 
 			TreeItem seasonalFlags = extensionRoot.CreateChild();
-				seasonalFlags.SetText(0, "Seasonal Flag");
-				seasonalFlags.SetCellMode(1, TreeItem.TreeCellMode.Range);
-				seasonalFlags.SetText(1, "None,Christmas,Halloween");
-				seasonalFlags.SetEditable(1, true);
-				seasonalFlags.SetRange(1, (double)Target.SeasonalFlag);
+			seasonalFlags.SetText(0, "Seasonal Flag");
+			seasonalFlags.SetCellMode(1, TreeItem.TreeCellMode.Range);
+			seasonalFlags.SetText(1, "None,Christmas,Halloween");
+			seasonalFlags.SetEditable(1, true);
+			seasonalFlags.SetRange(1, (double)Target.SeasonalFlag);
 
 		}
-		public void HandleItemEdited(TreeItem editedItem) 
+		public void HandleItemEdited(TreeItem editedItem)
 		{
 			int index = editedItem.GetIndex();
 			switch ((ExtensionRootChildren)index)

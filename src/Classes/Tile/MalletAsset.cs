@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Data.Common;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -10,7 +9,6 @@ using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Converters;
-using Mallet.src.Singletons;
 using Mallet.src.Static;
 
 namespace Mallet.src.Classes.Tile
@@ -27,7 +25,7 @@ namespace Mallet.src.Classes.Tile
 		public bool Scalable { get; set; } = false;
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
-		public bool IsGenerated { get; set; } = false;	
+		public bool IsGenerated { get; set; } = false;
 		public string AssetFilePath { get; set; }
 
 		public event EventHandler LocalTransformChanged;
@@ -82,7 +80,7 @@ namespace Mallet.src.Classes.Tile
 			camera.DeselectObject(this);
 			parentTile.RemoveChild(this);
 			QueueFree();
-			
+
 		}
 		public void SerializeAsset()
 		{
@@ -91,10 +89,10 @@ namespace Mallet.src.Classes.Tile
 			var stringDoc = IntermediateTileXMLConverter.ToStormworksRepresentation(xDocument);
 			File.WriteAllText(AssetFilePath, stringDoc);
 		}
-		public static MalletAsset InitializeAsset(string filePath, StormworksTileBase tile = null, bool exposed = false) 
+		public static MalletAsset InitializeAsset(string filePath, StormworksTileBase tile = null, bool exposed = false)
 		{
 			string id;
-		
+
 			if (tile == null) { id = "none"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
 
 			var newAsset = new MalletAsset(filePath, id);
@@ -113,7 +111,7 @@ namespace Mallet.src.Classes.Tile
 			string id;
 			if (tile == null) { id = "generated_asset"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
 			var newAsset = new MalletAsset(filePath, id);
-		
+
 			newAsset.IsGenerated = true;
 			tile.AddChild(newAsset);
 
@@ -133,7 +131,7 @@ namespace Mallet.src.Classes.Tile
 		public void GroupChildren(StormworksTileBase tile)
 		{
 			foreach (IStormworksLike child in GetTree().GetNodesInGroup(SerializationIdentifier))
-			{ 
+			{
 				child.AssetId = tile.AssetInstanceCounter;
 				child.AddToGroup(tile.SerializationIdentifier);
 			}

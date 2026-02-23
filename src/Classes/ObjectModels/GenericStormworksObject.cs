@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Converters;
@@ -44,7 +39,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var mesh = new SphereMesh()
 			{
 				Radius = radius,
-				Height = radius*2,
+				Height = radius * 2,
 				Material = GD.Load<Material>(material),
 			};
 			return mesh;

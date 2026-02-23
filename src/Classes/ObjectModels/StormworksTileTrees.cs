@@ -19,13 +19,13 @@ namespace Mallet.src.Classes.ObjectModels
 				TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
 				Mesh = treeMesh
 			};
-            VisibilityRangeEnd = 5000;
-        }
-        public override void _Ready()
-        {
-            AddToGroup("trees");
-        }
-        private Transform3D ConvertTreeTransform(XElement TreeElement)
+			VisibilityRangeEnd = 5000;
+		}
+		public override void _Ready()
+		{
+			AddToGroup("trees");
+		}
+		private Transform3D ConvertTreeTransform(XElement TreeElement)
 		{
 			Vector3 PositionVec = new Vector3(float.Parse(TreeElement.Attribute("x")?.Value ?? "0"), float.Parse(TreeElement.Attribute("y")?.Value ?? "0"), float.Parse(TreeElement.Attribute("z")?.Value ?? "0"));
 			float ScaleFloat = float.Parse(TreeElement.Attribute("w")?.Value ?? "1");
@@ -46,13 +46,13 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			int InstanceIndex = 0;
 			var TreeElements = TreeDocument.Root.Elements("T");
-            Multimesh.InstanceCount = TreeElements.Count();
+			Multimesh.InstanceCount = TreeElements.Count();
 			foreach (XElement Element in TreeElements)
 			{
 				var MeshTransform = ConvertTreeTransform(Element.Element("p"));
-                Multimesh.SetInstanceTransform(InstanceIndex, MeshTransform);
-                InstanceIndex += 1;
-            }
+				Multimesh.SetInstanceTransform(InstanceIndex, MeshTransform);
+				InstanceIndex += 1;
+			}
 		}
 		public XDocument SerializeToXML()
 		{
@@ -82,4 +82,3 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 	}
 }
- 

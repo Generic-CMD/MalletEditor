@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -12,7 +10,6 @@ using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
-using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {

@@ -1,6 +1,5 @@
 using Godot;
 using Mallet.src.Classes.Editor;
-using System;
 
 public partial class Editor : PanelContainer
 {

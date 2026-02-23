@@ -1,11 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -21,14 +16,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			extensionRoot.SetText(0, "Fire");
 
 			TreeItem magnitude = extensionRoot.CreateChild();
-				magnitude.SetText(0, "Magnitude");
-				magnitude.SetText(1, AttachedFire.Magnitude.ToString());
-				magnitude.SetEditable(1, true);
+			magnitude.SetText(0, "Magnitude");
+			magnitude.SetText(1, AttachedFire.Magnitude.ToString());
+			magnitude.SetEditable(1, true);
 
 			TreeItem size = extensionRoot.CreateChild();
-				size.SetText(0, "Size");
-				size.SetText(1, AttachedFire.Size.ToString());
-				size.SetEditable(1, true);
+			size.SetText(0, "Size");
+			size.SetText(1, AttachedFire.Size.ToString());
+			size.SetEditable(1, true);
 		}
 		private enum PropertyChildren
 		{

@@ -1,13 +1,11 @@
-using Godot;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Mallet.src.Extensions;
-using Mallet.src.Exceptions;
+using Godot;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
-using Mallet.src.Abstract;
+using Mallet.src.Extensions;
 
 namespace Mallet.src.Converters
 {
@@ -71,7 +69,7 @@ namespace Mallet.src.Converters
 				for (int _ = 0; _ < indexCount; _++)
 				{
 					UInt16 index = reader.ReadUInt16();
-					
+
 					if (index > vertexCount)
 					{
 						throw new CorruptFormatException("Index count is invalid.");
@@ -116,7 +114,7 @@ namespace Mallet.src.Converters
 
 					//Header 8
 					reader.BaseStream.Seek(4 * 3, SeekOrigin.Current);
-					subMeshes.Add(new StormworksSubMesh(name,nameLengthBytes,(ShaderType)shader,indexBufferStart,indexBufferLength));
+					subMeshes.Add(new StormworksSubMesh(name, nameLengthBytes, (ShaderType)shader, indexBufferStart, indexBufferLength));
 				}
 			}
 			int[] indicesArray = indices.ToArray();

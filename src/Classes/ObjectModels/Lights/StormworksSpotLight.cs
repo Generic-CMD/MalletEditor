@@ -1,3 +1,5 @@
+using System;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
@@ -5,8 +7,6 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
-using System;
-using System.Xml.Linq;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -40,7 +40,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
-		
+
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -123,8 +123,8 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement ColorElement = lightElement.Element("color");
 			// Take color as an overbright -- considering a brightness reduction factor at a later point.
 			var color = new Color(
-				float.Parse(ColorElement.Attribute("x")?.Value ?? "0"), 
-				float.Parse(ColorElement.Attribute("y")?.Value ?? "0"), 
+				float.Parse(ColorElement.Attribute("x")?.Value ?? "0"),
+				float.Parse(ColorElement.Attribute("y")?.Value ?? "0"),
 				float.Parse(ColorElement.Attribute("z")?.Value ?? "0")
 			);
 			var light = new StormworksSpotLight()

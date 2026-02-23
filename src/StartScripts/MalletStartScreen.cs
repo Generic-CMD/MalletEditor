@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.Json;
 using Godot;
 using Mallet.src.Classes.Dialogues;
@@ -115,7 +114,7 @@ public partial class MalletStartScreen : Control
 		var projectDirectory = ProjectsDir.PathJoin(projectName);
 		var modDirectory = ProjectSettings.GlobalizePath($@"{AppDataDirectory}\data\mods\{projectName}");
 
-		if (Exists(projectDirectory) || (Exists(modDirectory) &! omitMod))
+		if (Exists(projectDirectory) || (Exists(modDirectory) & !omitMod))
 		{
 			var warningWindow = new UserActionWindows.AcceptWindow("There is already a project with this name!");
 			AddChild(warningWindow);

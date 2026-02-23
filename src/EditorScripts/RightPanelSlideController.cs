@@ -1,4 +1,3 @@
-using System;
 using Godot;
 
 public partial class RightPanelSlideController : PanelContainer
@@ -19,6 +18,6 @@ public partial class RightPanelSlideController : PanelContainer
 
 	private void SlideButtonToggled(bool toggledOn)
 	{
-		contentPanel.Visible=!toggledOn;
+		contentPanel.Visible = !toggledOn;
 	}
 }

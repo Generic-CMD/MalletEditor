@@ -1,8 +1,7 @@
+using System.Collections.Generic;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
-using System;
-using System.Collections.Generic;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {

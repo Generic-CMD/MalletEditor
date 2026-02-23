@@ -1,12 +1,10 @@
+using System.Collections.Generic;
+using System.IO;
 using Godot;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 
 public partial class ProjectExplorer : VBoxContainer
 {
@@ -37,7 +35,7 @@ public partial class ProjectExplorer : VBoxContainer
 
 	public override void _Ready()
 	{
-		ModDirectory = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName);
+		ModDirectory = Path.Combine(EditorPreferences.StormworksAppDataDirectory, "data", "mods", EditorState.ActiveProjectName);
 		projectRoot = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}";
 		projectFolders = Directory.GetDirectories(projectRoot);
 		projectFiles = Directory.GetFiles(projectRoot);
@@ -77,9 +75,9 @@ public partial class ProjectExplorer : VBoxContainer
 				continue;
 			}
 			GD.Print(file);
-			EditorServiceProvider.SpawnObjectInActiveTile(selectedType,ProjectResourceResolver.ResolveGlobalPath(file));
+			EditorServiceProvider.SpawnObjectInActiveTile(selectedType, ProjectResourceResolver.ResolveGlobalPath(file));
 		}
-	
+
 	}
 
 	private void MainDirectoryChanged(object sender, FileSystemEventArgs e)
@@ -144,8 +142,8 @@ public partial class ProjectExplorer : VBoxContainer
 			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.Folder, folder.GetFile());
 			FileBoxContainer.AddChild(node);
 			explorerNode.ExplorerNodeClicked += SubDirectoryEntered;
-		} 
-		
+		}
+
 		foreach (string file in projectFiles)
 		{
 

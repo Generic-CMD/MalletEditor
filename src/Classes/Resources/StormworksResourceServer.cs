@@ -1,8 +1,8 @@
+using System;
+using System.Collections.Generic;
 using Godot;
 using Mallet.src.Converters;
 using Mallet.src.Exceptions.Mesh;
-using System;
-using System.Collections.Generic;
 
 namespace Mallet.src.Classes.Resources
 {

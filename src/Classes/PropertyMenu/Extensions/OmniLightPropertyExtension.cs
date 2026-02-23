@@ -1,8 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
-using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
-using System;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -12,15 +10,15 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		private enum TreeItems
 		{
 			SetColorButton,
-            RadiusField
+			RadiusField
 		}
-		public OmniLightPropertyExtension (StormworksOmniLight attachedLight)
+		public OmniLightPropertyExtension(StormworksOmniLight attachedLight)
 		{
 			AttachedLight = attachedLight;
 		}
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
-			extensionRoot.SetText(0,"Omni Light");
+			extensionRoot.SetText(0, "Omni Light");
 			extensionRoot.SetEditable(0, false);
 
 			var radiusItem = extensionRoot.CreateChild();
@@ -31,7 +29,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
-            int index = editedItem.GetIndex();
+			int index = editedItem.GetIndex();
 			string editedText = editedItem.GetText(1);
 			switch ((TreeItems)index)
 			{
@@ -41,13 +39,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					if (!parseSuccess)
 					{
 						//Reset to the previous value if invalid.
-						editedItem.SetText(1,AttachedLight.Radius.ToString());
+						editedItem.SetText(1, AttachedLight.Radius.ToString());
 						break;
 					}
 					AttachedLight.SetRadius(outRadius);
 					break;
 			}
-        }
-		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) {}
+		}
+		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
 	}
 }

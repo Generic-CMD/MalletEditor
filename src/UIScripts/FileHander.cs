@@ -11,16 +11,16 @@ public partial class FileHander : PopupMenu
 	{
 		IdPressed += ItemWasPressed;
 	}
-    public enum FileMenuTabs
-    {
-        Save,
-        Discard,
-        ReturnTo,
-        Settings
-    }
-    private void ItemWasPressed(long id)
+	public enum FileMenuTabs
 	{
-		switch((FileMenuTabs)id)
+		Save,
+		Discard,
+		ReturnTo,
+		Settings
+	}
+	private void ItemWasPressed(long id)
+	{
+		switch ((FileMenuTabs)id)
 		{
 			case FileMenuTabs.Save:
 				try
@@ -41,7 +41,7 @@ public partial class FileHander : PopupMenu
 				return;
 			case FileMenuTabs.Settings:
 				var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
-				SceneRoot.AddChild(window);	
+				SceneRoot.AddChild(window);
 				return;
 		}
 	}

@@ -1,14 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Singletons;
-using static Mallet.src.Classes.Editor.TreeBrush;
 
 namespace Mallet.src.Classes.Editor
 {
@@ -99,7 +93,7 @@ namespace Mallet.src.Classes.Editor
 				}
 				newObject.Transform = selectedObject.Transform;
 				parent.AddChild(newObject);
-				newObject.Position += new Vector3(OffsetX*i, OffsetY*i, OffsetZ*i);
+				newObject.Position += new Vector3(OffsetX * i, OffsetY * i, OffsetZ * i);
 			}
 		}
 	}

@@ -9,8 +9,6 @@ using Mallet.src.Converters;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Tile;
 using Mallet.src.Extensions;
-using Mallet.src.Singletons;
-using Mallet.src.Static;
 
 namespace Mallet.src.Classes.Tile
 {
@@ -29,7 +27,7 @@ namespace Mallet.src.Classes.Tile
 		/// Creates a new tile
 		/// </summary>
 		/// <param name="serializationIdentifier"></param>
-		internal StormworksTileBase(string serializationIdentifier)  
+		internal StormworksTileBase(string serializationIdentifier)
 		{
 			SerializationIdentifier = serializationIdentifier;
 		}
@@ -56,26 +54,27 @@ namespace Mallet.src.Classes.Tile
 				AddToAssetGroup(obj);
 			}
 		}
-        public T InstansiateObjectFromXML<T>(XElement xml) where T : 
-			Node3D, 
+		public T InstansiateObjectFromXML<T>(XElement xml) where T :
+			Node3D,
 			IStormworksLike,
 			IStormworksLoadable<T>
-        {
+		{
 			var obj = T.LoadFromXML(xml);
-			AssignDefaultValues(xml,obj); //this isnt pretty but will do
+			AssignDefaultValues(xml, obj); //this isnt pretty but will do
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
-			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; };
-			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId); 
+			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; }
+			;
+			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId);
 			AddStormworksObject(obj);
-            return obj;
-        }
+			return obj;
+		}
 		private void AddToAssetGroup(IStormworksLike obj)
 		{
 			if (!AssetGroups.ContainsKey(obj.AssetId))
 				AssetGroups[obj.AssetId] = new List<IStormworksLike>();
 			AssetGroups[obj.AssetId].Add(obj);
 		}
-		private void SetSerializationData(IStormworksLike obj) 
+		private void SetSerializationData(IStormworksLike obj)
 		{
 			obj.AddToGroup(SerializationIdentifier);
 			obj.AddToGroup(obj.ElementType);
@@ -87,32 +86,32 @@ namespace Mallet.src.Classes.Tile
 		/// </summary>
 		/// <exception cref=""></exception>
 		/// <param name="tileXML"></param>
-        internal void LoadFromXML(XDocument tileXML)
-        {
-            var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
-            var allPhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh").ToList();
-            foreach (XElement meshElement in allMeshElements)
-            {
+		internal void LoadFromXML(XDocument tileXML)
+		{
+			var allMeshElements = tileXML.Descendants("meshes").Elements("mesh");
+			var allPhysicsElements = tileXML.Descendants("physics_meshes").Elements("physics_mesh").ToList();
+			foreach (XElement meshElement in allMeshElements)
+			{
 				var mesh = InstansiateObjectFromXML<StormworksMesh>(meshElement);
-                foreach (XElement physicsElement in allPhysicsElements)
-                {
-                    string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
-                    string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
-                    if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
+				foreach (XElement physicsElement in allPhysicsElements)
+				{
+					string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
+					string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
+					if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
 					var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
 					RemoveChild(phys);
 					mesh.AddChild(phys);
-                    allPhysicsElements.Remove(physicsElement);
-                    //can only find one match
-                    break;
-                }
-            }
-            foreach (XElement element in allPhysicsElements)
-            {
-                InstansiateObjectFromXML<StormworksPhys>(element);
-            }
+					allPhysicsElements.Remove(physicsElement);
+					//can only find one match
+					break;
+				}
+			}
+			foreach (XElement element in allPhysicsElements)
+			{
+				InstansiateObjectFromXML<StormworksPhys>(element);
+			}
 			// Generic Elements that don't require special treatment
 			var allSpotElements = tileXML.Descendants("lights_spot").Elements("light");
 			foreach (XElement element in allSpotElements)
@@ -230,12 +229,12 @@ namespace Mallet.src.Classes.Tile
 
 		}
 		public void ReconstructAssets()
-		{ 
+		{
 			foreach (var (assetId, group) in AssetGroups)
 			{
 				AssetInstanceCounter++;
 				var asset = MalletAsset.FromExistingObjects(group, string.Empty, this);
-				
+
 				asset.BuildCollider();
 			}
 		}
@@ -247,32 +246,33 @@ namespace Mallet.src.Classes.Tile
 			objectRoot.Add(transformElement);
 		}
 		public XDocument SerializeToXML()
-        {
+		{
 			XDocument tileXml = CreateEmptyTileDefinition();
-            XElement definition = tileXml.Element("definition");
-            foreach (IStormworksLike stormworksObject in GetTree().GetNodesInGroup(SerializationIdentifier))
-            {
-                XElement stormworksObjectXML = stormworksObject.SerializeToXML();
-                if (stormworksObject.DefaultTransformSerialization)
-                {
+			XElement definition = tileXml.Element("definition");
+			foreach (IStormworksLike stormworksObject in GetTree().GetNodesInGroup(SerializationIdentifier))
+			{
+				XElement stormworksObjectXML = stormworksObject.SerializeToXML();
+				if (stormworksObject.DefaultTransformSerialization)
+				{
 					SerializeObjectTransform(stormworksObjectXML, stormworksObject);
-                }
+				}
 				//Serialize default attributes
 				stormworksObjectXML.Add(
-					stormworksObject.Id != null ? new XAttribute("id", stormworksObject.Id): null,
-					stormworksObject.ParentId != null ? new XAttribute("parent_id", stormworksObject.ParentId): null,
+					stormworksObject.Id != null ? new XAttribute("id", stormworksObject.Id) : null,
+					stormworksObject.ParentId != null ? new XAttribute("parent_id", stormworksObject.ParentId) : null,
 					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null,
-					stormworksObject.AssetId != 0 ? new XAttribute("m_asset_id",stormworksObject.AssetId) : null
+					stormworksObject.AssetId != 0 ? new XAttribute("m_asset_id", stormworksObject.AssetId) : null
 				);
-                XElement rootForObject = definition.Element(stormworksObject.ElementType);
+				XElement rootForObject = definition.Element(stormworksObject.ElementType);
 				if (rootForObject is null)
 				{
 					throw new TileSerializationException($"ElementType \"{stormworksObject.ElementType}\" is not valid!");
 				}
-                rootForObject.Add(stormworksObjectXML);
-            };
+				rootForObject.Add(stormworksObjectXML);
+			}
+			;
 			return tileXml;
-        }
+		}
 		public static XDocument CreateEmptyTileDefinition()
 		{
 			return new(
@@ -315,17 +315,17 @@ namespace Mallet.src.Classes.Tile
 			);
 		}
 		private static bool CheckSyncedTransforms(XElement MeshInstance, XElement PhysInstance)
-        {
-            Transform3D MeshTransform = StormworksTransformConverter.FromTransformElement(MeshInstance.Element("transform"));
-            Transform3D PhysTransform = StormworksTransformConverter.FromTransformElement(PhysInstance.Element("transform"));
-            if (MeshTransform == PhysTransform)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-    }
+		{
+			Transform3D MeshTransform = StormworksTransformConverter.FromTransformElement(MeshInstance.Element("transform"));
+			Transform3D PhysTransform = StormworksTransformConverter.FromTransformElement(PhysInstance.Element("transform"));
+			if (MeshTransform == PhysTransform)
+			{
+				return true;
+			}
+			else
+			{
+				return false;
+			}
+		}
+	}
 }

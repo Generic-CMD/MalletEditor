@@ -1,7 +1,7 @@
+using System;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
-using System;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {

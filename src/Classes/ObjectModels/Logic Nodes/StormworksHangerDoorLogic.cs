@@ -6,7 +6,6 @@ using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
-using Mallet.src.Static;
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksHangarDoorLogic :

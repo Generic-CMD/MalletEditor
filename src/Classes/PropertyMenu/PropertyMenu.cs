@@ -1,11 +1,7 @@
-using Godot;
-using Mallet.src.Abstract;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+using Godot;
+using Mallet.src.Abstract;
 
 namespace Mallet.src.Classes.PropertyMenu
 {
@@ -105,7 +101,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			if (Selected is not null)
 			{
 				ClearPreviousSelected();
-			}			
+			}
 			Selected = selected;
 			MenuExtensions = selected.GetMenuExtension();
 			selected.LocalTransformChanged += HandleLocalTransformUpdate;
@@ -160,7 +156,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			int componentIndex = editedItem.GetIndex();
 			string newPositionString = editedItem.GetText(1);
 			bool parseResult = float.TryParse(newPositionString, out float newPositionComponent);
-			if (!parseResult)   
+			if (!parseResult)
 			{
 				editedItem.SetText(1, Selected.Transform.Origin[componentIndex].ToString());
 				return;
@@ -185,7 +181,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			}
 		}
 		private void HandleItemListEdit()
-		{ 
+		{
 			if (Selected is null)
 			{
 				//Ignores edits on init.
@@ -211,7 +207,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			if (ExtensionRoots.Contains(menuRoot))
 			{
 				var extension = GetExtensionFromRootIndex(menuRoot.GetIndex());
-				extension.HandleButtonClicked(clickedButton,column,id,mouseButtonIndex);
+				extension.HandleButtonClicked(clickedButton, column, id, mouseButtonIndex);
 			}
 		}
 		private void HandleLocalTransformUpdate(object sender, EventArgs _e)
