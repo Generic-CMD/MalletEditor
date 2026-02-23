@@ -1,5 +1,6 @@
-using System.Windows.Forms;
+using System;
 using Godot;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 public partial class FileHander : PopupMenu
 {
@@ -22,7 +23,14 @@ public partial class FileHander : PopupMenu
 		switch((FileMenuTabs)id)
 		{
 			case FileMenuTabs.Save:
-				stormworksScene.Save();
+				try
+				{
+					stormworksScene.Save();
+				}
+				catch (Exception ex)
+				{
+					ExceptionDialouge.Instance("Failed to save project!", ex);
+				}
 				return;
 			case FileMenuTabs.Discard:
 				return;
