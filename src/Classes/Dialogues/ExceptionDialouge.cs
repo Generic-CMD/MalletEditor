@@ -16,6 +16,7 @@ namespace Mallet.src.Classes.Dialogues
 		[Export] private RichTextLabel exceptionLabel;
 		[Export] private RichTextLabel messageLabel;
 		[Export] private Button closeButton;
+		[Export] private Button copyButton;
 		public override void _Ready()
 		{
 			exceptionLabel = exceptionLabel ?? throw new MissingNodeReferenceException("exceptionLabel");
@@ -24,6 +25,11 @@ namespace Mallet.src.Classes.Dialogues
 
 			exceptionLabel.Text = exceptionText;
 			messageLabel.Text = messageText;
+
+			copyButton.Pressed += () =>
+			{
+				DisplayServer.ClipboardSet($"Exception Label: {messageLabel.Text}, C# Exception: {exceptionLabel.Text}");
+			};
 
 			CloseRequested += () =>
 			{
