@@ -14,7 +14,7 @@ namespace Mallet.src.Converters
 				return SeasonalFlagType.None;
 			}
             //This should throw an error but just parse it baybeee
-            if (seasonalFlag < 0 | seasonalFlag > (int)SeasonalFlagType.Halloween)
+            if (seasonalFlag < 0 | seasonalFlag > (int)SeasonalFlagType.Christmas)
             {
                 return SeasonalFlagType.None;
             }

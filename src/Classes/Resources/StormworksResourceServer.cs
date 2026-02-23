@@ -1,9 +1,8 @@
 using Godot;
-using System;
-using System.Collections.Generic;
 using Mallet.src.Converters;
 using Mallet.src.Exceptions.Mesh;
-using Mallet.src.Exceptions.Converter;
+using System;
+using System.Collections.Generic;
 
 namespace Mallet.src.Classes.Resources
 {
@@ -16,7 +15,7 @@ namespace Mallet.src.Classes.Resources
 
 		private static ArrayMesh LoadFromFile(string path)
 		{
-			
+
 			var ext = path.GetExtension();
 			switch (ext)
 			{
@@ -39,18 +38,14 @@ namespace Mallet.src.Classes.Resources
 		/// <inheritdoc cref="StormworksMeshConverter.FromFile(string)" path="/exception"></inheritdoc>/>
 		public static ArrayMesh GetMesh(string path)
 		{
-			if (cache.TryGetValue(path,out var reference) && (ArrayMesh)reference.GetRef() is var mesh && mesh is not null)
+			if (cache.TryGetValue(path, out var reference) && (ArrayMesh)reference.GetRef() is var mesh && mesh is not null)
 			{
 				return mesh;
 			}
 			else
 			{
-				ArrayMesh newMesh = LoadFromFile(path);
-				if (newMesh is null)
-				{
-					throw new LoadMeshException("Attempted to load from a path that is not a .phys or .mesh");
-				}
-				cache.Add(path, GodotObject.WeakRef(newMesh));
+				ArrayMesh newMesh = LoadFromFile(path) ?? throw new LoadMeshException("Attempted to load from a path that is not a .phys or .mesh");
+				cache[path] = GodotObject.WeakRef(newMesh);
 				return newMesh;
 			}
 		}

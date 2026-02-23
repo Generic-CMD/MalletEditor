@@ -134,9 +134,6 @@ namespace Mallet.src.Converters
 					Vector3 modifiedPosition = positions[index];
 					Vector3 modifiedNormals = normals[index];
 
-					//modifiedPosition *= -1;
-					////modifiedNormals *= -1;
-
 					subMeshPositions.Add(modifiedPosition);
 					subMeshNormals.Add(modifiedNormals);
 					subMeshColors.Add(colors[index]);

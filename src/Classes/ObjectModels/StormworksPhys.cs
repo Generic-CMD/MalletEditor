@@ -153,7 +153,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup(
-				new DummyPropertyExtension()
+				new StormworksPropertyExtension(this)
 			);
 		}
 	}

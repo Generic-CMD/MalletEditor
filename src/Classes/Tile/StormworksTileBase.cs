@@ -7,6 +7,7 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Exceptions.Tile;
 using Mallet.src.Extensions;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
@@ -46,9 +47,9 @@ namespace Mallet.src.Classes.Tile
 		}
 		private void AssignDefaultValues(XElement xml, IStormworksLike obj) //TODO: make this work for ID and parentID too
 		{
-			obj.Id = xml.Element("id")?.Value;
-			obj.ParentId = xml.Element("parent_id")?.Value;
-			obj.SeasonalFlag = SeasonalTypeParser.FromXMLValueString(xml.Element("seasonal_flags")?.Value);
+			obj.Id = xml.Attribute("id")?.Value;
+			obj.ParentId = xml.Attribute("parent_id")?.Value;
+			obj.SeasonalFlag = SeasonalTypeParser.FromXMLValueString(xml.Attribute("seasonal_flags")?.Value);
 			obj.AssetId = int.Parse(xml.Attribute("m_asset_id")?.Value ?? "0");
 			if (obj.AssetId != 0)
 			{
@@ -98,9 +99,10 @@ namespace Mallet.src.Classes.Tile
                     string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
                     string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
                     if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
-					var phys = StormworksPhys.LoadFromXML(physicsElement);
+					var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
+					RemoveChild(phys);
 					mesh.AddChild(phys);
                     allPhysicsElements.Remove(physicsElement);
                     //can only find one match
@@ -265,14 +267,10 @@ namespace Mallet.src.Classes.Tile
                 XElement rootForObject = definition.Element(stormworksObject.ElementType);
 				if (rootForObject is null)
 				{
-					GD.PushError("root for object was nil!");
-					continue;
-					//Erm... this should never happen but if something isn't defined correctly...
+					throw new TileSerializationException($"ElementType \"{stormworksObject.ElementType}\" is not valid!");
 				}
                 rootForObject.Add(stormworksObjectXML);
             };
-            
-			
 			return tileXml;
         }
 		public static XDocument CreateEmptyTileDefinition()
@@ -299,7 +297,7 @@ namespace Mallet.src.Classes.Tile
 					new XElement("door_logic_nodes"),
 					new XElement("light_logic_nodes"),
 					new XElement("rotation_logic_nodes"),
-					new XElement("hanger_door_logic_nodes"),
+					new XElement("hangar_door_logic_nodes"),
 					new XElement("audio_logic_nodes"),
 
 					new XElement("tile_markers"),

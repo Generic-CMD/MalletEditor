@@ -24,8 +24,8 @@ namespace Mallet.src.Static
 		public static string ResolveGlobalPath(string rompath)
 		{
 			ArgumentNullException.ThrowIfNull(rompath, nameof(rompath));
-			string modPath = Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName,rompath);
-			string gamePath = Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom", rompath);
+			string modPath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksAppDataDirectory,"data","mods",EditorState.ActiveProjectName,rompath));
+			string gamePath = Path.GetFullPath(Path.Combine(EditorPreferences.StormworksSteamDirectory,"rom", rompath));
 			if (File.Exists(modPath))
 			{
 				return modPath;

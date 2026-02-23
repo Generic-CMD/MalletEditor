@@ -32,7 +32,14 @@ namespace Mallet.src.Classes.ObjectModels
 		private bool InitializedTiles = false;
 		public override void _Ready()
 		{
-			LoadTiles();
+			try
+			{
+				LoadTiles();
+			}
+			catch (Exception ex)
+			{
+
+			}
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 		}
 

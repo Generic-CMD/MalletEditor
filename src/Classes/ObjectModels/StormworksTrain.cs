@@ -71,7 +71,7 @@ namespace Mallet.src.Classes.ObjectModels
 				specificLink.Add(new XAttribute("id", link));
 				linkElement.Add(specificLink);
 			}
-			element.Add(new XAttribute("id", Id), linkElement);
+			element.Add(linkElement);
 			return element;
 		}
 		public static StormworksTrain LoadFromXML(XElement xml)
