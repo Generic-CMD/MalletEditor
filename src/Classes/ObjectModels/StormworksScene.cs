@@ -9,6 +9,7 @@ using Mallet.src.Classes.Editor;
 using System.Linq;
 using Mallet.src.AssetEditor;
 using Mallet.src.Classes.Tile;
+using Mallet.src.Classes.Dialogues;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -38,7 +39,7 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			catch (Exception ex)
 			{
-
+				ExceptionDialouge.Instance("Failed to load tiles!", ex);
 			}
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 		}

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dhn4i0o5lkrms"]
+[gd_scene format=3 uid="uid://ch47v0kyy7nw6"]
 
 [ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
 [ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="2_ykq38"]
@@ -17,6 +17,7 @@ bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_5gven"]
 frames = 8
+one_shot = true
 frame_0/texture = ExtResource("2_ykq38")
 frame_0/duration = 0.13
 frame_1/texture = ExtResource("3_ct8oc")
@@ -68,7 +69,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="ExceptionDialogue" type="Window" unique_id=709442541]
+[node name="ExceptionDialogue" type="Window" unique_id=709442541 node_paths=PackedStringArray("exceptionLabel", "messageLabel", "closeButton")]
 oversampling_override = 1.0
 title = "Mallet - Guru Meditation"
 initial_position = 2
@@ -78,6 +79,9 @@ exclusive = true
 unresizable = true
 always_on_top = true
 script = ExtResource("1_ku26u")
+exceptionLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/RichTextLabel")
+messageLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/RichTextLabel")
+closeButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2/Button")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
 
