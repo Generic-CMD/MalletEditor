@@ -207,6 +207,10 @@ layout_mode = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
 
+Changelog (Darwin 0.0.2)
+		- Fixed FirstStartScreen not progressing
+		- Fixed Asset Editor inversion
+
 Thank you for using our tool!"
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=571940644]
@@ -342,7 +346,7 @@ theme_override_styles/separator = SubResource("StyleBoxFlat_71136")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 12
-text = "0.0.1"
+text = "0.0.2"
 
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=120343930]
 custom_minimum_size = Vector2(6, 25)
