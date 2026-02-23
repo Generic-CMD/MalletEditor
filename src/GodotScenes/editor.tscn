@@ -61,8 +61,8 @@
 [ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="53_0dm8w"]
 [ext_resource type="Script" uid="uid://dih68u60j3b84" path="res://src/EditorScripts/EditorCamera.cs" id="53_f3goy"]
 [ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://src/EditorMaterials/WorldGrid.gdshader" id="54_6tb6t"]
-[ext_resource type="PackedScene" uid="uid://cardb0dfgexox" path="res://src/GodotScenes/ToolWindows/Tree.tscn" id="54_sn2a3"]
-[ext_resource type="PackedScene" uid="uid://byls7fl3w3n6s" path="res://src/GodotScenes/ToolWindows/Array.tscn" id="55_4bspc"]
+[ext_resource type="PackedScene" uid="uid://0u5v46x71gvo" path="res://src/GodotScenes/ToolWindows/Tree.tscn" id="54_sn2a3"]
+[ext_resource type="PackedScene" uid="uid://dvs2vklly0pa0" path="res://src/GodotScenes/ToolWindows/Array.tscn" id="55_4bspc"]
 [ext_resource type="Script" uid="uid://cndeosty0dysi" path="res://src/EditorScripts/EditorRoot.cs" id="56_wuxpb"]
 [ext_resource type="Script" uid="uid://442jofa28phn" path="res://src/Classes/ObjectModels/StormworksScene.cs" id="57_owuil"]
 [ext_resource type="Script" uid="uid://c1c7mgy1ebhcf" path="res://src/AssetEditor/AssetEditorRoot.cs" id="58_nhrnf"]
@@ -259,6 +259,7 @@ sky_material = SubResource("ProceduralSkyMaterial_8fjbt")
 
 [sub_resource type="Environment" id="Environment_8fjbt"]
 background_mode = 2
+background_energy_multiplier = 3.14
 sky = SubResource("Sky_ahj02")
 ssao_enabled = true
 ssil_enabled = true

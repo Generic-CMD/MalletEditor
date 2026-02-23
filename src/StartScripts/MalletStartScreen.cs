@@ -41,6 +41,8 @@ public partial class MalletStartScreen : Control
 	private string configDir = ProjectSettings.GlobalizePath("user://config.json");
 	public override void _Ready()
 	{
+		GetTree().AutoAcceptQuit = true;
+
 		root = (Panel)FindChild("Panel", true, true);
 
 		SelectProjectButton.Pressed += ProjectSelected;

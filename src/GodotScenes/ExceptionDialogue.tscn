@@ -72,7 +72,7 @@ corner_radius_bottom_left = 5
 oversampling_override = 1.0
 title = "Mallet - Guru Meditation"
 initial_position = 2
-size = Vector2i(400, 200)
+size = Vector2i(500, 200)
 wrap_controls = true
 exclusive = true
 unresizable = true
@@ -124,7 +124,7 @@ layout_mode = 2
 size_flags_vertical = 6
 text = "The operation was interrupted."
 
-[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751 node_paths=PackedStringArray("details")]
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751 node_paths=PackedStringArray("details", "parent")]
 layout_mode = 2
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fn2gh")
@@ -138,10 +138,11 @@ alignment = 0
 expand_icon = true
 script = ExtResource("11_fn2gh")
 details = NodePath("../RichTextLabel")
+parent = NodePath("../../../..")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1217997513]
 visible = false
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(450, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
