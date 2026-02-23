@@ -259,7 +259,6 @@ sky_material = SubResource("ProceduralSkyMaterial_8fjbt")
 
 [sub_resource type="Environment" id="Environment_8fjbt"]
 background_mode = 2
-background_energy_multiplier = 3.14
 sky = SubResource("Sky_ahj02")
 ssao_enabled = true
 ssil_enabled = true

@@ -72,8 +72,10 @@ AssetHolderViewport = NodePath("VBoxContainer/AssetPreviewContainer/PreviewViewp
 layout_mode = 2
 
 [node name="HorizontalOrganizer" type="HBoxContainer" parent="VBoxContainer" unique_id=836183170]
+custom_minimum_size = Vector2(336, 0)
 layout_mode = 2
 theme_override_constants/separation = 11
+alignment = 1
 
 [node name="Panel2" type="Panel" parent="VBoxContainer/HorizontalOrganizer" unique_id=1332731710]
 custom_minimum_size = Vector2(5, 0)
