@@ -45,7 +45,7 @@ public partial class MalletFirstStart : Control
 	{
 		MalletConfigJSONManager.CreateEmptyJSON();
 		MalletConfigJSONManager.SerializeJSON(AppDataEdit.Text, SteamEdit.Text);
-		GetTree().ChangeSceneToFile("res://src/GodotScenes/Start.tscn");
-		Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://MapBinCache"));
+		GetTree().ChangeSceneToFile("res://src/GodotScenes/start.tscn");
+		Directory.CreateDirectory(ProjectSettings.GlobalizePath("user://mapbincache"));
 	}
 }
