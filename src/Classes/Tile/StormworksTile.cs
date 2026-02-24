@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
@@ -60,7 +61,9 @@ namespace Mallet.src.Classes.Tile
 			}
 			string treeInstanceFileName = TileName + "_instances" + ".xml";
 			string treeInstanceFilePath = ProjectResourceResolver.ResolveGlobalPath($"data/tiles/{treeInstanceFileName}");
-			string treeMeshPath = ProjectResourceResolver.ResolveGlobalPath("meshes/trees/fir_tree_lod_2.mesh");
+
+			var treeQuality = MalletProjectJSONManager.DeserializeJSON().TreeQuality;
+			string treeMeshPath = ProjectResourceResolver.ResolveGlobalPath(ProjectResourceResolver.TreeQualityStrings[(int)treeQuality]);
 			ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
 			StormworksTileTrees TileTrees = new(treeMesh);
 			if (File.Exists(treeInstanceFilePath))

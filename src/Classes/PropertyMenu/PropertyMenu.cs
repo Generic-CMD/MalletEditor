@@ -167,7 +167,24 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private void HandleRotationItemListEdited(TreeItem editedItem)
 		{
+			int componentIndex = editedItem.GetIndex();
+			string newRotationString = editedItem.GetText(1);
+			bool parseResult = float.TryParse(newRotationString, out float newRotationDegrees);
 
+			Vector3 currentEuler = Selected.Transform.Basis.GetEuler();
+
+			if (!parseResult)
+			{
+				editedItem.SetText(1, (currentEuler[componentIndex] * 180f / float.Pi).ToString());
+				return;
+			}
+
+			Vector3 newEuler = currentEuler;
+			newEuler[componentIndex] = newRotationDegrees * float.Pi / 180f;
+
+			Transform3D newTransform = Selected.Transform;
+			newTransform.Basis = Basis.FromEuler(newEuler);
+			Selected.Transform = newTransform;
 		}
 		private void HandleTransformsEdited(TreeItem editedItem)
 		{

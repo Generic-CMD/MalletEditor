@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Godot;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;
 
 namespace Mallet.src.Classes.Editor
@@ -39,7 +40,6 @@ namespace Mallet.src.Classes.Editor
 		public float? CameraZoom { get; set; }
 		public bool? HorizontalInvert { get; set; }
 		public bool? VerticalInvert { get; set; }
-
 		public int? WindowMode { get; set; }
 
 	}
@@ -59,7 +59,7 @@ namespace Mallet.src.Classes.Editor
 				CameraZoom = 10,
 				HorizontalInvert = false,
 				VerticalInvert = false,
-				WindowMode = 0
+				WindowMode = 0,
 			};
 			string EmptyConfigJSON = JsonSerializer.Serialize(NewConfigJSON);
 			File.Create(ConfigJSONDirectory).Close();
@@ -79,7 +79,6 @@ namespace Mallet.src.Classes.Editor
 				HorizontalInvert = horizInvert ?? oldConfig.HorizontalInvert,
 				VerticalInvert = vertInvert ?? oldConfig.VerticalInvert,
 				WindowMode = windowMode ?? oldConfig.WindowMode
-
 			};
 			string generatedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);
 			File.WriteAllText(ConfigJSONDirectory, generatedConfigJSON);
@@ -133,7 +132,7 @@ namespace Mallet.src.Classes.Editor
 			if (!(File.Exists(ProjectJSONDirectory)))
 			{
 				//TODO: Work w/ error handling
-				throw new FileNotFoundException("Project JSON");
+				ExceptionDialouge.Instance("Failed to open project!", new FileNotFoundException($"Project JSON at attempted {ProjectJSONDirectory}"));
 			}
 			var RawProjectJSON = File.ReadAllText(ProjectJSONDirectory);
 			return JsonSerializer.Deserialize<ProjectJSON>(RawProjectJSON);

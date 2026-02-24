@@ -513,12 +513,12 @@ item_13/id = 13
 item_14/text = "Mission Zone"
 item_14/icon = ExtResource("34_p2wg2")
 item_14/id = 14
-item_15/text = "Ladder"
-item_15/icon = ExtResource("28_us6fx")
-item_15/id = 15
-item_16/text = "Dynamic Marker"
-item_16/icon = ExtResource("36_m7dx3")
-item_16/id = 16
+item_15/text = "Dynamic Marker"
+item_15/icon = ExtResource("36_m7dx3")
+item_15/id = 16
+item_16/text = "Ladder"
+item_16/icon = ExtResource("28_us6fx")
+item_16/id = 15
 item_17/text = "Perch"
 item_17/icon = ExtResource("29_5mm8q")
 item_17/id = 17
@@ -541,6 +541,7 @@ EditorServiceProvider = NodePath("../../../../../../../../MalletEditorServicePro
 
 [node name="Object" type="PopupMenu" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/EditorBar/HFlowContainer/MenuBar" unique_id=832696303]
 auto_translate_mode = 1
+oversampling_override = 1.0
 size = Vector2i(200, 200)
 hide_on_checkable_item_selection = false
 
@@ -712,6 +713,7 @@ custom_minimum_size = Vector2(60, 50)
 layout_mode = 2
 tooltip_text = "Array Tool"
 theme_override_styles/normal = ExtResource("37_mv7v1")
+disabled = true
 toggle_mode = true
 button_group = ExtResource("38_xr4ja")
 icon = ExtResource("43_ehpx1")
@@ -1037,7 +1039,7 @@ theme_override_styles/separator = SubResource("StyleBoxFlat_4bspc")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 12
-text = "0.0.2"
+text = "0.0.3"
 
 [node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=281947910]
 custom_minimum_size = Vector2(6, 25)

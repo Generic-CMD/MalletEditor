@@ -10,6 +10,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		private readonly StormworksInteractable AttachedInteractable;
 		private enum TreeTypes
 		{
+			InteractableSize,
 			DisplayLabel,
 			TargetObjectId,
 			InteractType
@@ -54,7 +55,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			//TODO: REFACTOR TO CUSTOM MENU
 			TreeItem TreeInteract = extensionRoot.CreateChild();
 			TreeInteract.SetText(0, "Interact Type");
-			TreeInteract.SetCellMode(1, TreeItem.TreeCellMode.Custom);
+			TreeInteract.SetCellMode(1, TreeItem.TreeCellMode.Range);
 			TreeInteract.SetText(1, "Mechanical,Sleep,Workbench,Purchase,Wardrobe");
 			TreeInteract.SetEditable(1, true);
 			TreeInteract.SetRange(1, (int)AttachedInteractable.InteractType);
@@ -71,10 +72,11 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						AttachedInteractable.Label = editedText;
 						break;
 					case TreeTypes.TargetObjectId:
+						GD.Print($"Edited Text In TARGET: {editedText}");
 						AttachedInteractable.TargetObjectId = editedText;
 						break;
 					case TreeTypes.InteractType:
-						GD.Print($"Edited Text: {editedText}");
+						GD.Print($"Edited Text IN INTERACT: {editedText}");
 						AttachedInteractable.InteractType = (InteractableType)editedItem.GetRange(1);
 						break;
 				}

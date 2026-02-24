@@ -66,6 +66,13 @@ namespace Mallet.src.Static
 			None
 		}
 
+		public static Dictionary<int?, string> TreeQualityStrings = new Dictionary<int?, string>()
+		{
+			[0] = "meshes/trees/fir_tree_lod_2.mesh",
+			[1] = "meshes/trees/fir_tree_lod_1.mesh",
+			[2] = "meshes/trees/fir_tree.mesh"
+		};
+
 		/// <summary>
 		/// Checks if the global <paramref name="path"/> is inside the rom directory.
 		/// </summary>

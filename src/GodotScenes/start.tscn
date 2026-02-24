@@ -104,6 +104,7 @@ albedo_color = Color(0.945098, 0.227451, 0.227451, 0.643137)
 size = Vector2(20000, 20000)
 
 [node name="start" type="Control" unique_id=37905767 node_paths=PackedStringArray("SelectProjectButton", "NewProjectButton", "OpenRepositoryButton", "OpenPreferencesButton", "ImportProjectButton", "ProjectPopulator", "SettingButton")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -206,6 +207,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ic6y7")
 layout_mode = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
+
+Changelog (Darwin 0.0.3)
+		- Fixed rotation transforms
+		- Fixed interactable dropdown
+		- Fixed interactable ID setting
 
 Changelog (Darwin 0.0.2)
 		- Fixed FirstStartScreen not progressing
@@ -346,7 +352,7 @@ theme_override_styles/separator = SubResource("StyleBoxFlat_71136")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 12
-text = "0.0.2"
+text = "0.0.3"
 
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=120343930]
 custom_minimum_size = Vector2(6, 25)

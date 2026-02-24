@@ -147,6 +147,10 @@ public partial class MalletStartScreen : Control
 			return;
 		}
 		var projectName = ProjectPopulator.SelectedProject.Name;
+		if (projectName == null || projectName == string.Empty)
+		{
+			ExceptionDialouge.Instance("Cannot resolve project name!", new ArgumentNullException());
+		}
 
 		EditorState.ActiveProjectName = projectName;
 
