@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dr5q7gneds2lw" path="res://icons/history_icon.svg" id="13_p4g4k"]
 [ext_resource type="Script" uid="uid://cuv6owhbml3m3" path="res://src/UIScripts/SelectedProjectHeader.cs" id="14_sn2a3"]
 [ext_resource type="Texture2D" uid="uid://celiw5if6ln36" path="res://icons/main_scene.svg" id="15_4bspc"]
+[ext_resource type="Script" uid="uid://dxbr4fh7kdvwx" path="res://src/UIScripts/Edit.cs" id="16_5mm8q"]
 [ext_resource type="Texture2D" uid="uid://3m2uqfm82yvf" path="res://icons/asset_scene.svg" id="16_8fjbt"]
 [ext_resource type="Script" uid="uid://dbdyfjsjkcd66" path="res://src/UIScripts/PopdownUIHideMenu.cs" id="16_p2wg2"]
 [ext_resource type="Script" uid="uid://dd5hjep7ou4bi" path="res://src/UIScripts/EditorSceneController.cs" id="17_ahj02"]
@@ -398,6 +399,7 @@ SceneRoot = NodePath("../../../../../..")
 auto_translate_mode = 1
 oversampling_override = 1.0
 size = Vector2i(148, 116)
+visible = true
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
 item_count = 4
@@ -416,6 +418,7 @@ item_2/disabled = true
 item_3/text = "Select Terrain"
 item_3/checkable = 1
 item_3/id = 3
+script = ExtResource("16_5mm8q")
 
 [node name="Window" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=361924436 node_paths=PackedStringArray("Right", "Explorer", "Asset", "Property")]
 item_count = 4

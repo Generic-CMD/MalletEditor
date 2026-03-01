@@ -68,6 +68,7 @@ theme_override_fonts/font = ExtResource("4_wlj0e")
 theme_override_font_sizes/font_size = 12
 text = "Folder Name"
 horizontal_alignment = 1
+text_overrun_behavior = 5
 
 [node name="Button" type="Button" parent="." unique_id=90709114]
 layout_mode = 2
