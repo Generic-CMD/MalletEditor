@@ -25,7 +25,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			if (clickedButton == Root)
 			{
-				ColorPickerDialouge.Instance(SetColorCallback, AttachedLight.LightColor);
+				ColorPickerDialog.Instance(SetColorCallback, AttachedLight.LightColor);
 			}
 		}
 	}

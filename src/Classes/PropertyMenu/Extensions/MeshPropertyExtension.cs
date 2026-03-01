@@ -10,7 +10,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		private enum ExtensionRootChildren
 		{
 			Filepath,
-			HasPhys
+			HasPhys,
+			IsTerrain
 		}
 		private readonly StormworksMesh AttachedMesh;
 		public MeshPropertyExtension(StormworksMesh attachedMesh)
@@ -21,7 +22,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			extensionRoot.SetText(0, "Mesh");
 
-
 			TreeItem MeshPather = extensionRoot.CreateChild();
 			MeshPather.SetText(0, "Mesh Filepath");
 			MeshPather.SetText(1, AttachedMesh.RomPath);
@@ -30,7 +30,15 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			TreeItem PhysSettings = extensionRoot.CreateChild();
 			PhysSettings.SetText(0, "Has Phys");
 			PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			PhysSettings.SetChecked(1, AttachedMesh.GetAttachedPhys() is not null);
 			PhysSettings.SetEditable(1, true);
+
+			TreeItem IsTerrain = extensionRoot.CreateChild();
+			IsTerrain.SetText(0, "Is Terrain");
+			IsTerrain.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			IsTerrain.SetChecked(1, AttachedMesh.IsTerrain);
+			IsTerrain.SetEditable(1, true);
+
 			if (AttachedMesh.GetAttachedPhys() is not null)
 			{
 				PhysSettings.SetChecked(1, true);
@@ -53,6 +61,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					{
 						throw new NotImplementedException("Mesh detach phys");
 					}
+				case ExtensionRootChildren.IsTerrain:
+					AttachedMesh.IsTerrain = editedItem.IsChecked(1);
+					break;
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }

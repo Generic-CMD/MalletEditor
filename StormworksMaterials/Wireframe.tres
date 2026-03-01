@@ -1,9 +1,8 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bsdvv1srb2f1k"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bsdvv1srb2f1k"]
 
 [ext_resource type="Shader" uid="uid://c606rlccsjhtg" path="res://StormworksMaterials/Shaders/Wireframe.gdshader" id="1_imusd"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_imusd")
-shader_parameter/albedo = Color(0, 0, 0, 1)
-shader_parameter/outline_width = 3.0
+shader_parameter/albedo = Vector4(0, 0, 0, 1)

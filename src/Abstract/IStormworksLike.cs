@@ -54,6 +54,5 @@ namespace Mallet.src.Abstract
 		/// Asset this object belongs tos
 		/// </summary>
 		public int AssetId { get; set; }
-
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -50,7 +51,10 @@ namespace Mallet.src.Classes.ObjectModels
 		/// The rom-relative path for this mesh
 		/// </summary>
 		public string RomPath { get; private set; }
-		public StormworksPhys ChildPhysicsObject { get; private set; }
+		/// <summary>
+		/// <c>True</c> if the mesh is terrain.
+		/// </summary>
+		public bool IsTerrain { get; set; } = false;
 		/// <summary>
 		/// Private constructor for StormworksMesh.
 		/// Use static methods to instance publicly.
@@ -93,18 +97,27 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			ArgumentNullException.ThrowIfNull(meshXML, nameof(meshXML));
 
+
+
 			var pathAttribute = meshXML.Attribute("file_name");
 			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh has no valid path attribute!");
 
 			XElement transformElement = meshXML.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = StormworksMeshConverter.FromFile(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
 
 			var stormworksMesh = new StormworksMesh(romPath, mesh)
 			{
 				Transform = transform
 			};
+
+			//Clipboard only gives the xml element
+			if (meshXML.Parent is not null)
+			{
+				if (meshXML.Parent.Elements().ToList().IndexOf(meshXML) == 0) stormworksMesh.IsTerrain = true;
+			}
+
 			return stormworksMesh;
 		}
 		/// <summary>

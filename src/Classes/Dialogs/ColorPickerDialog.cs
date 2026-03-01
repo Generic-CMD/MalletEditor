@@ -3,9 +3,9 @@ using Godot;
 
 namespace Mallet.src.Classes.Dialogues
 {
-	public partial class ColorPickerDialouge : Window
+	public partial class ColorPickerDialog : Window
 	{
-		private ColorPickerDialouge() { }
+		private ColorPickerDialog() { }
 		[Export]
 		private ColorPicker ColorPicker;
 		private Color StartingColor;
@@ -28,7 +28,7 @@ namespace Mallet.src.Classes.Dialogues
 		}
 		public static void Instance(Action<Color> callback, Color startingColor)
 		{
-			var colorPicker = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate<ColorPickerDialouge>();
+			var colorPicker = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ColorPickerWindow.tscn").Instantiate<ColorPickerDialog>();
 			var tree = Engine.GetMainLoop() as SceneTree;
 			tree.Root.AddChild(colorPicker);
 			colorPicker.Callback = callback;

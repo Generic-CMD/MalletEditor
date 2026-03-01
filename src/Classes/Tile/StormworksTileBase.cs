@@ -31,6 +31,9 @@ namespace Mallet.src.Classes.Tile
 		{
 			SerializationIdentifier = serializationIdentifier;
 		}
+		/// <summary>
+		/// The number of assets attached to this tile.
+		/// </summary>
 		public int AssetInstanceCounter;
 		/// <summary>
 		/// Parents the IStormworksLike object to this tile. Sets the appropriate SerializationIdentifier and LoadableContainer on the object.
