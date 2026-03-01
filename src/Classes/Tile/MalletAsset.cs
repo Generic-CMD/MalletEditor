@@ -64,15 +64,15 @@ namespace Mallet.src.Classes.Tile
 				//TODO: Window for this
 			}
 
-			var children = GetChildren().OfType<IStormworksLike>();
-			foreach (var child in children)
+			var children = GetTree().GetNodesInGroup(SerializationIdentifier);
+			foreach (IStormworksLike child in children)
 			{
 				var initialTransform = child.GlobalTransform;
 				RemoveChild((Node)child);
 				parentTile.AddStormworksObject(child);
 				child.BuildCollider();
 				child.GlobalTransform = initialTransform;
-				child.AssetId = 0;
+				child.AssetId = 0; 
 			}
 
 

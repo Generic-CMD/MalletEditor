@@ -1,44 +1,54 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 using Godot;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
-public partial class ProjectExplorer : VBoxContainer
+public partial class ProjectExplorer : PanelContainer
 {
-
-
-
-
 	[Export] private HFlowContainer FileBoxContainer;
-
-	[Export] private RichTextLabel DirectoryLabel;
-	private string ModDirectory;
-	private string[] projectFolders;
-	private string[] projectFiles;
-	[Export] MalletEditorServiceProvider EditorServiceProvider;
+	[Export] private Label DirectoryLabel;
+	[Export] private MalletEditorServiceProvider EditorServiceProvider;
 	[Export] private TextureButton BackButton;
 	[Export] private Button AddButton;
+	[Export] private Button ProjectModButton;
+	[Export] private Button StormworksGameButton;
+	[Export] private Label SelectedFilesLabel;
+	[Export] private LineEdit SearchLineEdit;
+	[Export] private OptionButton FileTypeFilter;
+
+	private enum FileTypeFilterMode
+	{
+		All = 0,
+		Mesh = 1,
+		Phys = 2
+	}
+
+	private string modRootDirectory;
+	private string gameRootDirectory;
+	private string activeRootDirectory;
+
+	private string projectRoot;
+	private string modRelativePath;
 
 	private List<string> selectedFiles = new List<string>();
 
-	private string modRelativePath;
-
-
-	private string projectRoot;
-
 	private PackedScene nodePreload = GD.Load<PackedScene>("res://src/GodotScenes/explorernode.tscn");
-
 	private FileSystemWatcher projectMonitor;
+
+	private int scanGeneration = 0;
 
 	public override void _Ready()
 	{
-		ModDirectory = Path.Combine(EditorPreferences.StormworksAppDataDirectory, "data", "mods", EditorState.ActiveProjectName);
-		projectRoot = $"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}";
-		projectFolders = Directory.GetDirectories(projectRoot);
-		projectFiles = Directory.GetFiles(projectRoot);
+		modRootDirectory = Path.Combine(EditorPreferences.StormworksAppDataDirectory, "data", "mods", EditorState.ActiveProjectName);
+		gameRootDirectory = Path.Combine(EditorPreferences.StormworksSteamDirectory, "rom");
+
+		SwitchToDirectory(modRootDirectory);
 
 		projectMonitor = new FileSystemWatcher(projectRoot);
 		projectMonitor.Changed += MainDirectoryChanged;
@@ -47,18 +57,37 @@ public partial class ProjectExplorer : VBoxContainer
 		projectMonitor.Renamed += MainDirectoryChanged;
 		projectMonitor.EnableRaisingEvents = true;
 
-		PopulateExplorerNodes(projectRoot);
-		modRelativePath = $"mods/{EditorState.ActiveProjectName}";
-		UpdatePathHeader();
-
 		BackButton.Pressed += SubDirectoryExited;
+		AddButton.Pressed += AddSelectedObjects;
 
-		AddButton.Pressed += AddObjectFromExplorer;
+		ProjectModButton.Pressed += () => SwitchToDirectory(modRootDirectory);
+		StormworksGameButton.Pressed += () => SwitchToDirectory(gameRootDirectory);
+
+		SearchLineEdit.TextChanged += _ => ApplyFilter();
+		FileTypeFilter.ItemSelected += _ => ApplyFilter();
 	}
 
-	private void AddObjectFromExplorer()
+	private void SwitchToDirectory(string rootDirectory)
 	{
-		foreach (string file in selectedFiles)
+		activeRootDirectory = rootDirectory;
+		projectRoot = rootDirectory;
+		ClearSelection();
+
+		if (projectMonitor != null)
+			projectMonitor.Path = projectRoot;
+
+		modRelativePath = rootDirectory == modRootDirectory
+			? $"mods/{EditorState.ActiveProjectName}"
+			: "rom";
+
+		UpdatePathHeader();
+		UpdateSelectedLabel();
+		PopulateExplorerNodes(projectRoot);
+	}
+
+	public void AddSelectedFile(string file)
+	{
+		try
 		{
 			var extension = file.GetExtension();
 			AddType selectedType;
@@ -66,75 +95,168 @@ public partial class ProjectExplorer : VBoxContainer
 			{
 				selectedType = AddType.Mesh;
 			}
-			else if (extension != "phys")
+			else if (extension == "phys")
 			{
 				selectedType = AddType.PhysicsMesh;
 			}
 			else
 			{
-				continue;
+				throw new InvalidDataException("Object is not of type mesh or phys");
 			}
-			GD.Print(file);
 			EditorServiceProvider.SpawnObjectInActiveTile(selectedType, ProjectResourceResolver.ResolveGlobalPath(file));
 		}
+		catch (Exception ex)
+		{
+			GD.Print("caught exception");
+			ExceptionDialouge.Instance("Failed to add object to scene!", ex);
+		}
+	}
 
+	private void AddSelectedObjects()
+	{
+		foreach (string file in selectedFiles)
+		{
+			AddSelectedFile(file);
+		}
 	}
 
 	private void MainDirectoryChanged(object sender, FileSystemEventArgs e)
 	{
 		CallDeferred(nameof(PopulateExplorerNodes), projectRoot);
 	}
+
 	private void UpdatePathHeader()
 	{
-		var truncatedPath = Path.GetFullPath(projectRoot).Split(@"\mods\");
-		DirectoryLabel.Text = truncatedPath[1];
+		var truncatedPath = Path.GetFullPath(projectRoot).Split(@"\data\");
+		DirectoryLabel.Text = truncatedPath.Length > 1 ? truncatedPath[1] : projectRoot;
 	}
+
+	private void UpdateSelectedLabel()
+	{
+		if (SelectedFilesLabel != null)
+			SelectedFilesLabel.Text = $"{selectedFiles.Count} Files Selected";
+	}
+
+	private void ClearSelection()
+	{
+		selectedFiles.Clear();
+		UpdateSelectedLabel();
+	}
+
+	private void ClearSearch()
+	{
+		if (SearchLineEdit != null)
+			SearchLineEdit.Text = "";
+	}
+
+	private void ApplyFilter()
+	{
+		string query = SearchLineEdit?.Text ?? "";
+		var filterMode = (FileTypeFilterMode)(FileTypeFilter?.Selected ?? 0);
+
+		foreach (var child in FileBoxContainer.GetChildren())
+		{
+			if (child is not ExplorerNode node) continue;
+
+			// Folders always pass the type filter, only check search
+			if (node.NodeType == ExplorerNode.ExplorerType.Folder)
+			{
+				node.Visible = string.IsNullOrEmpty(query) ||
+					node.Name.ToString().Contains(query, StringComparison.OrdinalIgnoreCase);
+				continue;
+			}
+
+			// File type filter
+			bool passesTypeFilter = filterMode switch
+			{
+				FileTypeFilterMode.Mesh => node.filePath.GetExtension() == "mesh",
+				FileTypeFilterMode.Phys => node.filePath.GetExtension() == "phys",
+				_ => true
+			};
+
+			// Search filter
+			bool passesSearchFilter = string.IsNullOrEmpty(query) ||
+				node.Name.ToString().Contains(query, StringComparison.OrdinalIgnoreCase);
+
+			node.Visible = passesTypeFilter && passesSearchFilter;
+		}
+	}
+
 	private void NodeClicked(ExplorerNode node)
 	{
-		if (node.NodeType == ExplorerNode.ExplorerType.Folder)
-		{
-			SubDirectoryEntered(node);
-		}
-		else if (node.NodeType == ExplorerNode.ExplorerType.File)
+		if (node.NodeType == ExplorerNode.ExplorerType.File)
 		{
 			if (node.button.ButtonPressed)
 			{
-				selectedFiles.Add(node.filePath);
+				if (!selectedFiles.Contains(node.filePath))
+					selectedFiles.Add(node.filePath);
 			}
 			else
 			{
 				selectedFiles.Remove(node.filePath);
 			}
+			UpdateSelectedLabel();
 		}
 	}
+
 	private void SubDirectoryEntered(ExplorerNode node)
 	{
-		modRelativePath = modRelativePath.PathJoin(node.Name);
-		DirectoryLabel.Text = modRelativePath;
 		projectRoot = projectRoot.PathJoin(node.Name);
+		ClearSelection();
 		ClearNodes();
-		PopulateExplorerNodes(projectRoot);
 		projectMonitor.Path = projectRoot;
 		UpdatePathHeader();
+		PopulateExplorerNodes(projectRoot);
 	}
+
 	private void SubDirectoryExited()
 	{
-		if (Path.GetFullPath(projectRoot) == Path.GetFullPath(@$"{EditorPreferences.StormworksAppDataDirectory}/data/mods/{EditorState.ActiveProjectName}")) return;
-		GD.Print(projectRoot);
+		if (Path.GetFullPath(projectRoot) == Path.GetFullPath(activeRootDirectory)) return;
+
 		projectRoot = Directory.GetParent(projectRoot).ToString();
+		ClearSelection();
 		ClearNodes();
-		PopulateExplorerNodes(projectRoot);
 		projectMonitor.Path = projectRoot;
 		UpdatePathHeader();
+		PopulateExplorerNodes(projectRoot);
 	}
 
 	private void PopulateExplorerNodes(string directory)
 	{
-		GD.Print("Finding new folders");
-		projectFolders = Directory.GetDirectories(directory);
-		projectFiles = Directory.GetFiles(directory);
+		int generation = Interlocked.Increment(ref scanGeneration);
+
 		ClearNodes();
-		foreach (string folder in projectFolders)
+
+		var thread = new Thread(() =>
+		{
+			string[] folders;
+			string[] files;
+
+			try
+			{
+				folders = Directory.GetDirectories(directory);
+				files = Directory.GetFiles(directory);
+			}
+			catch (System.Exception e)
+			{
+				GD.PrintErr($"ProjectExplorer: failed to scan '{directory}': {e.Message}");
+				return;
+			}
+
+			if (generation != scanGeneration) return;
+
+			CallDeferred(nameof(BuildNodes), folders, files, generation);
+		});
+
+		thread.IsBackground = true;
+		thread.Start();
+	}
+
+	private void BuildNodes(string[] folders, string[] files, int generation)
+	{
+		if (generation != scanGeneration) return;
+
+		foreach (string folder in folders)
 		{
 			var node = nodePreload.Instantiate();
 			var explorerNode = node as ExplorerNode;
@@ -144,22 +266,24 @@ public partial class ProjectExplorer : VBoxContainer
 			explorerNode.ExplorerNodeClicked += SubDirectoryEntered;
 		}
 
-		foreach (string file in projectFiles)
+		foreach (string file in files)
 		{
-
 			var node = nodePreload.Instantiate();
 			var explorerNode = node as ExplorerNode;
 			explorerNode.Name = file.GetFile();
 			explorerNode.filePath = file;
-			GD.Print(file);
 			explorerNode.InstantiateNode(ExplorerNode.ExplorerType.File, file.GetFile());
 			FileBoxContainer.AddChild(node);
 			explorerNode.ExplorerNodeClicked += NodeClicked;
+			explorerNode.ExplorerNodeRequestAdd += (ExplorerNode node) => AddSelectedFile(node.filePath);
 		}
 
+		ApplyFilter();
 	}
+
 	private void ClearNodes()
 	{
+		ClearSearch();
 		foreach (var child in FileBoxContainer.GetChildren())
 		{
 			FileBoxContainer.RemoveChild(child);
@@ -167,4 +291,3 @@ public partial class ProjectExplorer : VBoxContainer
 		}
 	}
 }
-

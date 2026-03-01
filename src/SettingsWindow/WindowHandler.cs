@@ -3,10 +3,10 @@ using Mallet.src.Singletons;
 
 public partial class WindowHandler : Window
 {
-	[Export] private Button Save;
+	[Export] Button Discard;
 	public override void _Ready()
 	{
 		CloseRequested += () => QueueFree();
-		Save.Pressed += () => EditorPreferences.NotifyPreferencesChanged(this);
+		Discard.Pressed += () => QueueFree();	
 	}
 }

@@ -1,0 +1,406 @@
+[gd_scene format=3 uid="uid://pw5y2g6br4dr"]
+
+[ext_resource type="Texture2D" uid="uid://bubxm8rxig4xe" path="res://icons/malletlogos/mallet_big.png" id="1_5aiop"]
+[ext_resource type="Script" uid="uid://bsnhve8wn66be" path="res://src/UIScripts/KeybindWindow.cs" id="2_0w3i5"]
+[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="2_mobib"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="3_0w3i5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8mru"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tdyu1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nuvxq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8l6h"]
+
+[sub_resource type="Theme" id="Theme_c3eyp"]
+default_font = ExtResource("3_0w3i5")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("3_0w3i5")
+Label/styles/focus = SubResource("StyleBoxFlat_nuvxq")
+Label/styles/normal = SubResource("StyleBoxEmpty_q8l6h")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdyu1"]
+bg_color = Color(0.105882354, 0.12156863, 0.13333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Window" type="Window" unique_id=1122167479]
+oversampling_override = 1.0
+title = "Mallet Keybinds"
+initial_position = 2
+size = Vector2i(1000, 500)
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+theme_override_fonts/title_font = ExtResource("2_mobib")
+script = ExtResource("2_0w3i5")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1604931924]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_w8mru")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=2010269933]
+layout_mode = 2
+alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/HBoxContainer" unique_id=30727290]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_tdyu1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1399718167]
+custom_minimum_size = Vector2(0, 450)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=696624852]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=102004607]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("1_5aiop")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=375697804]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_mobib")
+text = "MALLET KEYBINDS"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=579023909]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=247215964]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1393262975]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2013403156]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="tools" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1221157145]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0w3i5")
+text = "TRANSFORM"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools" unique_id=975249419]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 455.0
+offset_bottom = 212.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer" unique_id=1531725799]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer" unique_id=563924837]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer" unique_id=550979244]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Move Gizmo"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer" unique_id=1214003342]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer2" unique_id=1099111852]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer2" unique_id=673141719]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Rotate Gizmo"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer" unique_id=982321217]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer3" unique_id=695890289]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer3" unique_id=1924029744]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Scale Gizmo"
+
+[node name="tools2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1594858818]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0w3i5")
+text = "CAMERA"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2" unique_id=1540348806]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 455.0
+offset_bottom = 212.0
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer" unique_id=136090174]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer4" unique_id=575098919]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "MMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer4" unique_id=952628112]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Pan Camera"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer" unique_id=384592791]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer3" unique_id=499232181]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "RMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer3" unique_id=1972607929]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Move Camera to Position"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer" unique_id=1315396980]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer5" unique_id=2078184965]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer5" unique_id=1324251193]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Focus on Selected Object"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer" unique_id=1538942784]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer2" unique_id=552276708]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "RMB + Drag"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer2" unique_id=2095018172]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Move Camera Smoothly"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer" unique_id=564484414]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer" unique_id=371408574]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Shift+MMB+Drag"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools2/VBoxContainer/HBoxContainer" unique_id=1130835061]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Move Camera Along Axis"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1322607081]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="tools" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1176418043]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0w3i5")
+text = "EDITOR"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools" unique_id=1212918376]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 455.0
+offset_bottom = 212.0
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=224280231]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer4" unique_id=125093526]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "LMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer4" unique_id=1115740733]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Select Object"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=1681183985]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer5" unique_id=1994060041]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Shift+LMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer5" unique_id=340831971]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Select Objects (Experimental)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=1207903128]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer" unique_id=1214326308]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Shift+Tab"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer" unique_id=1931996362]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Change Gizmo Space"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=1788914791]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer2" unique_id=1418261919]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Control+Z"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer2" unique_id=396086243]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Undo"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=1279972711]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer3" unique_id=1597072756]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Control+X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer3" unique_id=1966140501]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Redo"
+
+[node name="HSeparator3" type="HSeparator" parent="PanelContainer/HBoxContainer" unique_id=1466904085]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_tdyu1")

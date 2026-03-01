@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.PropertyMenu
 {
@@ -44,7 +45,13 @@ namespace Mallet.src.Classes.PropertyMenu
 		{
 			HiddenRoot = CreateItem();
 
+			TreeItem parentTile = HiddenRoot.CreateChild();
+			parentTile.SetText(0, "Parent Tile");
+
 			GenericRoot = HiddenRoot.CreateChild();
+
+			
+
 			GenericRoot.SetText(0, "Transforms");
 
 			var positionElement = GenericRoot.CreateChild();
@@ -122,6 +129,18 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private void UpdateBaseProperties()
 		{
+			var transformElement = HiddenRoot.GetChild(0);
+
+			var parent = Selected.GetParent();
+			if (parent is StormworksTileBase)
+			{
+				transformElement.SetText(1, parent.Name);
+			}
+			else
+			{
+				transformElement.SetText(1, parent.GetParent().Name); //HACK: this isnt pretty but until we have a way to identify if a phys is attached to a mesh, this is the only way
+			}
+
 			var positionElement = GenericRoot.GetChild(0);
 			var rotationElement = GenericRoot.GetChild(1);
 

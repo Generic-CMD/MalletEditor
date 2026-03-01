@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Godot;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
@@ -11,13 +12,16 @@ public partial class StartScreenTileLoader : Node3D
 		TileDirectory = $"{EditorPreferences.StormworksSteamDirectory}/rom/data/tiles";
 		string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");
 		Random RandomClass = new();
-	//TODO: goto is kind of bad practice, should probably just use a loop and continue; to select randomly.
-	SKIPMOON:
-		var RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
-		if (RandomSelection.Contains("moon") || RandomSelection.Contains("track") || RandomSelection.Contains("island_33") || RandomSelection.Contains("mega_island") || RandomSelection.Contains("arid_island") || RandomSelection.Contains("arctic") || RandomSelection.Contains("volcanic"))
+
+		string[] ExcludedKeywords = ["moon", "track", "island_33", "mega_island", "arid_island", "arctic", "volcanic","island_42_volcano","ice_shelf"];
+
+		string RandomSelection;
+		do
 		{
-			goto SKIPMOON;
+			RandomSelection = AllFiles[RandomClass.Next(AllFiles.Length)];
 		}
+		while (ExcludedKeywords.Any(RandomSelection.Contains));
+
 		var stormworksTile = StormworksTile.LoadFromXML(RandomSelection);
 		AddChild(stormworksTile);
 	}

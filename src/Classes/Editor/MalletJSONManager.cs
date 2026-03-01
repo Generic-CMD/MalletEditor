@@ -27,9 +27,7 @@ namespace Mallet.src.Classes.Editor
 	{
 		public List<string>? LastSelectedTiles { get; set; }
 		public List<string>? TilesSelectedEver { get; set; }
-		public float? CullStartDistance { get; set; }
 		public TreeQualityType? TreeQuality { get; set; }
-		public TreeModelType? TreeModel { get; set; }
 	}
 	public class ConfigJSON
 	{
@@ -41,6 +39,10 @@ namespace Mallet.src.Classes.Editor
 		public bool? HorizontalInvert { get; set; }
 		public bool? VerticalInvert { get; set; }
 		public int? WindowMode { get; set; }
+		public int? ProjectExplorerH { get; set; }
+		public int? ProjectExplorerV { get; set; }
+
+		public float? EditorBrightness { get; set; }
 
 	}
 
@@ -60,13 +62,16 @@ namespace Mallet.src.Classes.Editor
 				HorizontalInvert = false,
 				VerticalInvert = false,
 				WindowMode = 0,
+				ProjectExplorerH = 0,
+				ProjectExplorerV = 0,
+				EditorBrightness = 3
 			};
 			string EmptyConfigJSON = JsonSerializer.Serialize(NewConfigJSON);
 			File.Create(ConfigJSONDirectory).Close();
 			File.WriteAllText(ConfigJSONDirectory, EmptyConfigJSON);
 		}
 
-		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null, int? windowMode = null)
+		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null, int? windowMode = null, int? explorerH = null, int? explorerV = null, float? brightness = null)
 		{
 			var oldConfig = DeserializeJSON();
 			var UpdatedConfigJSON = new ConfigJSON()
@@ -78,7 +83,10 @@ namespace Mallet.src.Classes.Editor
 				CameraZoom = camZoom ?? oldConfig.CameraZoom,
 				HorizontalInvert = horizInvert ?? oldConfig.HorizontalInvert,
 				VerticalInvert = vertInvert ?? oldConfig.VerticalInvert,
-				WindowMode = windowMode ?? oldConfig.WindowMode
+				WindowMode = windowMode ?? oldConfig.WindowMode,
+				ProjectExplorerH = explorerH ?? oldConfig.ProjectExplorerH,
+				ProjectExplorerV = explorerV ?? oldConfig.ProjectExplorerV,
+				EditorBrightness = brightness ?? oldConfig.EditorBrightness
 			};
 			string generatedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);
 			File.WriteAllText(ConfigJSONDirectory, generatedConfigJSON);
@@ -91,50 +99,49 @@ namespace Mallet.src.Classes.Editor
 	}
 	public static class MalletProjectJSONManager
 	{
-		private static string ProjectJSONDirectory = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
 
-		public static void CreateEmptyJSON()
+		public static void CreateEmptyJSON(string projectName)
 		{
+			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{projectName}//project.json");
 			var NewProjectJSON = new ProjectJSON()
 			{
 				LastSelectedTiles = new List<string>(),
 				TilesSelectedEver = new List<string>(),
-				CullStartDistance = 1500f,
-				TreeQuality = TreeQualityType.Medium,
-				TreeModel = TreeModelType.Normal
+				TreeQuality = TreeQualityType.Medium
 			};
 			string EmptyProjectJSON = JsonSerializer.Serialize(NewProjectJSON);
-			File.Create(ProjectJSONDirectory).Close();
-			File.WriteAllText(ProjectJSONDirectory, EmptyProjectJSON);
+			File.Create(jsonFilePath).Close();
+			File.WriteAllText(jsonFilePath, EmptyProjectJSON);
 		}
 		//HACK: THERE IS PROBABLY A BETTER WAY TO DO THIS (PASSING EMPTY)!!
 		/// <summary>
 		/// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
 		/// </summary>
 		///
-		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, float? cullStart = null, TreeQualityType? quality = null, TreeModelType? model = null)
+		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, TreeQualityType? quality = null)
 		{
+			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
 			var EmptyList = new List<string>();
 			var oldJSON = DeserializeJSON();
 			var UpdatedProjectJSON = new ProjectJSON()
 			{
 				LastSelectedTiles = currentTiles ?? oldJSON.LastSelectedTiles,
 				TilesSelectedEver = tilesHistory ?? oldJSON.TilesSelectedEver,
-				CullStartDistance = cullStart ?? oldJSON.CullStartDistance,
-				TreeQuality = quality ?? oldJSON.TreeQuality,
-				TreeModel = model ?? oldJSON.TreeModel
+				TreeQuality = quality ?? oldJSON.TreeQuality
 			};
 			string GeneratedProjectJSON = JsonSerializer.Serialize(UpdatedProjectJSON);
-			File.WriteAllText(ProjectJSONDirectory, GeneratedProjectJSON);
+			File.WriteAllText(jsonFilePath, GeneratedProjectJSON);
 		}
 		public static ProjectJSON DeserializeJSON()
 		{
-			if (!(File.Exists(ProjectJSONDirectory)))
+			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
+			GD.Print($"Attempted to find project json at {jsonFilePath}");
+			if (!(File.Exists(jsonFilePath)))
 			{
 				//TODO: Work w/ error handling
-				ExceptionDialouge.Instance("Failed to open project!", new FileNotFoundException($"Project JSON at attempted {ProjectJSONDirectory}"));
+				ExceptionDialouge.Instance("Failed to open project!", new FileNotFoundException($"Project JSON at attempted {jsonFilePath}"));
 			}
-			var RawProjectJSON = File.ReadAllText(ProjectJSONDirectory);
+			var RawProjectJSON = File.ReadAllText(jsonFilePath);
 			return JsonSerializer.Deserialize<ProjectJSON>(RawProjectJSON);
 		}
 	}

@@ -1,27 +1,35 @@
 using Godot;
 using Mallet.src.Classes.Editor;
 
-public partial class Editor : PanelContainer
+public partial class Editor : Button
 {
-	[Export] private LineEdit CullingDistance;
 	[Export] private OptionButton TreeQuality;
-	[Export] private OptionButton TreeModel;
-	[Export] private Button Save;
+	[Export] private Slider BrightnessSlider;
+	 
 
 	public override void _Ready()
 	{
+
+
 		if (GetTree().CurrentScene.Name != "editor")
 		{
-			CullingDistance.Editable = false;
 			TreeQuality.Disabled = true;
-			TreeModel.Disabled = true;
 			return;
 		}
 		var json = MalletProjectJSONManager.DeserializeJSON();
-		CullingDistance.Text = json.CullStartDistance.ToString();
 		TreeQuality.Selected = (int)json.TreeQuality;
-		TreeModel.Selected = (int)json.TreeModel;
+		var configJson = MalletConfigJSONManager.DeserializeJSON();
+		BrightnessSlider.Value = (float)configJson.EditorBrightness;
+		SettingsSaveHandler.RequestSaveSettings += OnSave;
 
-		Save.Pressed += () => MalletProjectJSONManager.SerializeJSON(null, null, CullingDistance.Text.ToFloat(), (TreeQualityType)TreeQuality.Selected, (TreeModelType)TreeModel.Selected);
+	}
+	public override void _ExitTree()
+	{
+		SettingsSaveHandler.RequestSaveSettings -= OnSave;
+	}
+	private void OnSave()
+	{
+		MalletProjectJSONManager.SerializeJSON(quality: (TreeQualityType)TreeQuality.Selected);
+		MalletConfigJSONManager.SerializeJSON(brightness: (float)BrightnessSlider.Value);
 	}
 }

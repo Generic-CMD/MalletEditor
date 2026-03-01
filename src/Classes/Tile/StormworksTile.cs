@@ -61,8 +61,16 @@ namespace Mallet.src.Classes.Tile
 			}
 			string treeInstanceFileName = TileName + "_instances" + ".xml";
 			string treeInstanceFilePath = ProjectResourceResolver.ResolveGlobalPath($"data/tiles/{treeInstanceFileName}");
-
-			var treeQuality = MalletProjectJSONManager.DeserializeJSON().TreeQuality;
+			TreeQualityType treeQuality;
+			if (EditorState.ActiveProjectName != string.Empty) //this occurs on the start menu, so we'll just assume a medium quality
+			{
+				treeQuality = (TreeQualityType) MalletProjectJSONManager.DeserializeJSON().TreeQuality;
+			}
+			else
+			{
+				treeQuality = TreeQualityType.Medium;
+			}
+			
 			string treeMeshPath = ProjectResourceResolver.ResolveGlobalPath(ProjectResourceResolver.TreeQualityStrings[(int)treeQuality]);
 			ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
 			StormworksTileTrees TileTrees = new(treeMesh);

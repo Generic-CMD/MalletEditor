@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions

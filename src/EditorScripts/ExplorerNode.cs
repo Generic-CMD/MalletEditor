@@ -13,6 +13,7 @@ public partial class ExplorerNode : PanelContainer
 
 
 	public event Action<ExplorerNode> ExplorerNodeClicked;
+	public event Action<ExplorerNode> ExplorerNodeRequestAdd;
 	public enum ExplorerType //TODO: maybe expand to mesh, etc
 	{
 		Folder,
@@ -21,6 +22,16 @@ public partial class ExplorerNode : PanelContainer
 	public ExplorerType NodeType;
 	public override void _Ready()
 	{
+		button.GuiInput += (InputEvent e) =>
+		{
+			if (e is InputEventMouseButton mouse &&
+				mouse.ButtonIndex == MouseButton.Left &&
+				mouse.DoubleClick)
+			{
+				ExplorerNodeRequestAdd.Invoke(this);
+			}
+		};
+
 		button.Pressed += () => ExplorerNodeClicked.Invoke(this);
 	}
 	public void InstantiateNode(ExplorerType type, string fileName)

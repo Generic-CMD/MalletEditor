@@ -5,6 +5,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
@@ -31,6 +32,7 @@ public partial class EditorCamera : Camera3D
 	/// <remarks>
 	/// 
 	[Export] float HoldDownCameraMoveSpeed = 2f;
+	[Export] Label3D TileLabel;
 
 	/// <summary>
 	/// The time when the move camera action was first activated.
@@ -43,7 +45,7 @@ public partial class EditorCamera : Camera3D
 	private TransformAction partialTransform;
 
 	[Export] Gizmo3D GizmoInstance;
-
+	[Export] MalletEditorServiceProvider MalletEditorServiceProvider;
 	private float Zoom;
 	private float ZoomSpeed;
 	private float HorizontalSensitivity;
@@ -82,24 +84,6 @@ public partial class EditorCamera : Camera3D
 			}
 		}
 
-		if (@event is InputEventMouseMotion mouseEvent && Input.IsActionPressed("camera_pan"))
-		{
-			int hInvert = 1;
-			int vInvert = 1;
-			if (HorizontalInvert) hInvert = -1;
-			if (VerticalInvert) vInvert = -1;
-			var mouseDelta = mouseEvent.ScreenRelative;
-			var CameraSpeedX = 0.01f * HorizontalSensitivity / 15 * hInvert;
-			var CameraSpeedY = 0.01f * VerticalSensitivity / 15 * vInvert;
-			var rot_x = mouseDelta.X;
-			var rot_y = mouseDelta.Y;
-
-			float cameraMainRotX = cameraMain.Rotation.X;
-			float cameraOrbitRotY = cameraOrbit.Rotation.Y;
-
-			cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x, CameraSpeedX));
-			cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, CameraSpeedY));
-		}
 
 
 		if (Input.IsActionJustPressed("center_camera"))
@@ -114,9 +98,39 @@ public partial class EditorCamera : Camera3D
 			if (raycastPrint.Count != 0)
 			{
 				cameraMain.Position = (Vector3)raycastPrint["position"];
+				TileLabel.Text = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(cameraMain.Position.X,cameraMain.Position.Z))?.Name ?? "No Tile"; //cannot use FindActiveTile() because its position of cursor updates after this is set
 			}
 		}
 
+		if (@event is InputEventMouseMotion mouseEvent)
+		{
+			if (Input.IsActionPressed("camera_shift_drag"))
+			{
+				var panSpeed = 0.003f * Zoom;
+				var basis = GlobalTransform.Basis;
+				cameraMain.Position -= basis.X * mouseEvent.ScreenRelative.X * panSpeed;
+				cameraMain.Position += basis.Y * mouseEvent.ScreenRelative.Y * panSpeed;
+			}
+
+			else if (Input.IsActionPressed("camera_pan"))
+			{
+				int hInvert = 1;
+				int vInvert = 1;
+				if (HorizontalInvert) hInvert = -1;
+				if (VerticalInvert) vInvert = -1;
+				var mouseDelta = mouseEvent.ScreenRelative;
+				var CameraSpeedX = 0.01f * HorizontalSensitivity / 15 * hInvert;
+				var CameraSpeedY = 0.01f * VerticalSensitivity / 15 * vInvert;
+				var rot_x = mouseDelta.X;
+				var rot_y = mouseDelta.Y;
+
+				float cameraMainRotX = cameraMain.Rotation.X;
+				float cameraOrbitRotY = cameraOrbit.Rotation.Y;
+
+				cameraMain.RotateObjectLocal(Vector3.Down, Mathf.Lerp(cameraMainRotX, (float)rot_x, CameraSpeedX));
+				cameraOrbit.RotateObjectLocal(Vector3.Left, Mathf.Lerp(cameraOrbitRotY, (float)rot_y, CameraSpeedY));
+			}
+		}
 
 		#endregion
 		#region Selecting & Deleting objects
@@ -151,14 +165,10 @@ public partial class EditorCamera : Camera3D
 		if (SingleSelect || GroupSelect)
 		{
 			var rayCast = MouseRay();
-			if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform)
-			{
-				return;
-			}
-			if (GizmoInstance.Hovering || GizmoInstance.Editing)
-			{
-				return;
-			}
+			if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform) return;
+			
+			if (GizmoInstance.Hovering || GizmoInstance.Editing) return;
+			
 			if (rayCast.Count == 0 && SingleSelect)
 			{
 				DeselectAllObjects();
@@ -168,18 +178,21 @@ public partial class EditorCamera : Camera3D
 			var collider = (Node3D)rayCast["collider"];
 			GD.Print(collider.Name);
 			var StormworksObject = collider.GetParent<Node3D>();
+			if (StormworksObject is StormworksMesh mesh)
+			{
+				if (mesh.IsTerrain && EditorState.TerrainSelectable) return;
+			}
 			if (StormworksObject.Visible == false)
 			{
+				if (StormworksObject is not StormworksPhys) return;
 				if (StormworksObject.GetParent() is ISelectable)
 				{
 					StormworksObject = StormworksObject.GetParent<Node3D>();
 				}
 			}
 
-			if (StormworksObject.GetParent() is not StormworksTileBase)
-			{
-				return;
-			}
+			if (StormworksObject.GetParent() is not StormworksTileBase) return;
+
 			if (StormworksObject is ISelectable SelectableObject)
 			{
 				//TODO: We are keeping track of the selected objects
@@ -212,7 +225,7 @@ public partial class EditorCamera : Camera3D
 			}
 
 		}
-
+		//scalable
 		EditorState.SelectedObjects = SelectedObjects;
 		#endregion
 	}
@@ -243,7 +256,7 @@ public partial class EditorCamera : Camera3D
 	public override void _Ready()
 	{
 		LoadPreferences();
-		EditorPreferences.PreferencesChanged += (object sender) => LoadPreferences();
+		SettingsSaveHandler.OnSettingsSaved += LoadPreferences;
 
 		SelectedObjects = new List<Node3D>();
 
@@ -254,6 +267,8 @@ public partial class EditorCamera : Camera3D
 		GizmoInstance.TransformBegin += HandleTransformBegin;
 		GizmoInstance.TransformEnd += HandleTransformEnd;
 		GizmoInstance.Mode = Gizmo3D.ToolMode.Move;
+
+
 	}
 
 	private void HandleTransformBegin(int mode)

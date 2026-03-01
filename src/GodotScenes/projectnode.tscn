@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvrmtftx25hx2" path="res://src/StartScripts/ProjectNode.cs" id="1_uqual"]
 [ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="2_n6m2l"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="3_kthkb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wly0n"]
 bg_color = Color(0.129412, 0.145098, 0.160784, 1)
@@ -68,6 +69,7 @@ size_flags_horizontal = 3
 [node name="name" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=97683985]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_kthkb")
 theme_override_font_sizes/font_size = 15
 text = "Project Name"
 horizontal_alignment = 1
@@ -77,6 +79,7 @@ text_overrun_behavior = 1
 [node name="creation" type="Label" parent="HBoxContainer2/PanelContainer/HBoxContainer" unique_id=451483479]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_kthkb")
 theme_override_font_sizes/font_size = 15
 text = "Date Created"
 horizontal_alignment = 2
@@ -85,6 +88,7 @@ text_overrun_behavior = 1
 
 [node name="select" type="Button" parent="HBoxContainer2/PanelContainer" unique_id=1391875996]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_kthkb")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_625vj")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kthkb")
 theme_override_styles/hover = SubResource("StyleBoxFlat_n6m2l")

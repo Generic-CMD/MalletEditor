@@ -123,8 +123,8 @@ public partial class MalletStartScreen : Control
 
 		//generate mallet project directory structure
 		EditorState.ActiveProjectName = projectName;
-		CreateDirectory($@"{projectDirectory}\assets");
-		MalletProjectJSONManager.CreateEmptyJSON();
+		CreateDirectory($@"{projectDirectory}/assets");
+		MalletProjectJSONManager.CreateEmptyJSON(projectName);
 
 		//generate stormworks mod directory structure
 		if (!omitMod)

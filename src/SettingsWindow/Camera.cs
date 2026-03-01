@@ -1,23 +1,31 @@
+using System.Runtime.CompilerServices;
 using Godot;
 using Mallet.src.Classes.Editor;
 
-public partial class Camera : PanelContainer
+public partial class Camera : Button
 {
-	[Export] private LineEdit HorizontalSensitivity;
-	[Export] private LineEdit VerticalSensitivity;
-	[Export] private LineEdit ZoomSpeed;
-	[Export] private CheckBox HorizontalInvert;
-	[Export] private CheckBox VerticalInvert;
-	[Export] private Button Save;
+	[Export] private Slider HorizontalSensitivity;
+	[Export] private Slider VerticalSensitivity;
+	[Export] private Slider ZoomSpeed;
+	[Export] private CheckButton HorizontalInvert;
+	[Export] private CheckButton VerticalInvert;
 
 	public override void _Ready()
 	{
 		var json = MalletConfigJSONManager.DeserializeJSON();
-		HorizontalSensitivity.Text = json.HorizontalSensitivity.ToString();
-		VerticalSensitivity.Text = json.VerticalSensitivity.ToString();
-		ZoomSpeed.Text = json.CameraZoom.ToString();
+		HorizontalSensitivity.Value = (float) json.HorizontalSensitivity;
+		VerticalSensitivity.Value = (float)json.VerticalSensitivity;
+		ZoomSpeed.Value = (float)json.CameraZoom;
 		HorizontalInvert.ButtonPressed = (bool)json.HorizontalInvert;
 		VerticalInvert.ButtonPressed = (bool)json.VerticalInvert;
-		Save.Pressed += () => MalletConfigJSONManager.SerializeJSON(null, null, HorizontalSensitivity.Text.ToFloat(), VerticalSensitivity.Text.ToFloat(), ZoomSpeed.Text.ToFloat(), HorizontalInvert.ButtonPressed, VerticalInvert.ButtonPressed);
+		SettingsSaveHandler.RequestSaveSettings += OnSave;
+	}
+	private void OnSave()
+	{
+		MalletConfigJSONManager.SerializeJSON(horizSens: (float)HorizontalSensitivity.Value, vertSens: (float)VerticalSensitivity.Value, camZoom: (float)ZoomSpeed.Value, horizInvert: HorizontalInvert.ButtonPressed, vertInvert: VerticalInvert.ButtonPressed);
+	}
+	public override void _ExitTree()
+	{
+		SettingsSaveHandler.RequestSaveSettings -= OnSave;
 	}
 }

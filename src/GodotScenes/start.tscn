@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="4_ic6y7"]
 [ext_resource type="Script" uid="uid://12ojog8xjgcw" path="res://src/UIScripts/DiscordRedirect.cs" id="5_ic6y7"]
 [ext_resource type="Script" uid="uid://dcg32b27bwpd0" path="res://src/StartScripts/StartScreenTileLoader.cs" id="5_vlinr"]
+[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="5_yom1p"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="6_71136"]
 [ext_resource type="Material" uid="uid://be4fed0712nj8" path="res://ocean.tres" id="6_yom1p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlinr"]
@@ -170,6 +172,7 @@ theme_override_constants/separation = 8
 [node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1532902679]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("5_yom1p")
 theme_override_font_sizes/font_size = 22
 text = "Projects"
 horizontal_alignment = 1
@@ -193,6 +196,7 @@ Container = NodePath(".")
 [node name="title2" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left" unique_id=1213655751]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("5_yom1p")
 theme_override_font_sizes/font_size = 22
 text = "Mallet Updates"
 horizontal_alignment = 1
@@ -206,6 +210,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ic6y7")
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/left/updatelog" unique_id=1776764321]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/normal_font = ExtResource("6_71136")
 text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
 
 Changelog (Darwin 0.0.3)
@@ -243,6 +248,7 @@ stretch_mode = 5
 [node name="title" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/r" unique_id=170498368]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("5_yom1p")
 theme_override_font_sizes/font_size = 40
 text = "Mallet Editor"
 horizontal_alignment = 1
@@ -257,6 +263,7 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("6_71136")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Open Selected Project
@@ -266,6 +273,7 @@ text = "Open Selected Project
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("6_71136")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create New Project
@@ -275,6 +283,7 @@ text = "Create New Project
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("6_71136")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Create Project from Stormworks Mod"
@@ -283,6 +292,7 @@ text = "Create Project from Stormworks Mod"
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("6_71136")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Preferences
@@ -292,6 +302,7 @@ text = "Preferences
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_fonts/font = ExtResource("6_71136")
 theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_bgotp")
 text = "Repository

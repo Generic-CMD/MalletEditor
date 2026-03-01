@@ -24,7 +24,7 @@ public partial class EditorSceneParameterController : Node3D
 			}
 		}
 		GD.Print(EditorState.LoadedTiles);
-		MalletProjectJSONManager.SerializeJSON(EditorState.LoadedTiles, TilesSelectedAtAnyPoint, null, null);
+		MalletProjectJSONManager.SerializeJSON(currentTiles: EditorState.LoadedTiles,tilesHistory: TilesSelectedAtAnyPoint);
 	}
 	public override void _Notification(int what)
 	{
