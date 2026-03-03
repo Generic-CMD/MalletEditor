@@ -88,9 +88,10 @@ namespace Mallet.src.Classes.ObjectModels
 				Collider.QueueFree();
 				Collider = null;
 			}
-			SphereShape3D colliderShape = new()
+			CylinderShape3D colliderShape = new()
 			{
-				Radius = Radius / 8
+				Radius = Radius,
+				Height = Length,
 			};
 			CollisionShape3D collider = new();
 			collider.Shape = colliderShape;
@@ -116,6 +117,7 @@ namespace Mallet.src.Classes.ObjectModels
 			representitiveMesh.Mesh = new TubeLightRepresentiveMesh(Radius, Length);
 			representitiveMesh.MaterialOverride = coloredWireframe;
 			AddChild(representitiveMesh);
+			BuildCollider();
 			LightRepresentation = representitiveMesh;
 			return representitiveMesh;
 		}

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhn4i0o5lkrms"]
 
 [ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_2b3ej"]
-[ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
+[ext_resource type="Script" path="res://src/Classes/Dialogues/ExceptionDialouge.cs" id="1_ku26u"]
 [ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="2_ykq38"]
 [ext_resource type="Texture2D" uid="uid://7v5q55gjlm7w" path="res://Animations/Error/mallet_error_frame2_hd.png" id="3_ct8oc"]
 [ext_resource type="Texture2D" uid="uid://cd6tkmop2oj8d" path="res://Animations/Error/mallet_error_frame3_hd.png" id="4_fn2gh"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="9_w7g4s"]
 [ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="10_ct8oc"]
 [ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="10_x2ghk"]
-[ext_resource type="Script" uid="uid://cqpaaj1n7xifx" path="res://src/Classes/Dialogues/ExceptionDialogDetailsButton.cs" id="11_fn2gh"]
+[ext_resource type="Script" path="res://src/Classes/Dialogues/ExceptionDialogDetailsButton.cs" id="11_fn2gh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykq38"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)

@@ -16,6 +16,8 @@ public partial class EditorCamera : Camera3D
 	[Export]
 	private PropertyMenu PropertyMenu;
 
+	[Export] private Button ScaleButton;
+	[Export] private Gizmo3D Gizmo;
 	/// <summary>
 	/// How long to hold down the camera move to raycast action before it becomes continuous.
 	/// (In milliseconds)
@@ -178,10 +180,7 @@ public partial class EditorCamera : Camera3D
 			var collider = (Node3D)rayCast["collider"];
 			GD.Print(collider.Name);
 			var StormworksObject = collider.GetParent<Node3D>();
-			if (StormworksObject is StormworksMesh mesh)
-			{
-				if (mesh.IsTerrain && EditorState.TerrainSelectable) return;
-			}
+
 			if (StormworksObject.Visible == false)
 			{
 				if (StormworksObject is not StormworksPhys) return;
@@ -189,6 +188,14 @@ public partial class EditorCamera : Camera3D
 				{
 					StormworksObject = StormworksObject.GetParent<Node3D>();
 				}
+			}
+
+			
+
+			if (StormworksObject is StormworksMesh mesh)
+			{
+				if (mesh.IsTerrain && !EditorState.TerrainSelectable) return;
+				if ((float)StormworksObject.Get("transparency") == 1.0f) return;
 			}
 
 			if (StormworksObject.GetParent() is not StormworksTileBase) return;
@@ -226,14 +233,32 @@ public partial class EditorCamera : Camera3D
 
 		}
 		//scalable
+		UpdateScaleButton();
+
 		EditorState.SelectedObjects = SelectedObjects;
 		#endregion
+	}
+	private void UpdateScaleButton()
+	{
+		bool anyNonScalable = SelectedObjects
+			.OfType<IStormworksLike>()
+			.Any(obj => !obj.Scalable);
+
+		ScaleButton.Disabled = anyNonScalable;
+		if (anyNonScalable)
+		{
+			if (Gizmo.Mode == Gizmo3D.ToolMode.Scale)
+			{
+				Gizmo.Mode = Gizmo3D.ToolMode.Move;
+			}
+		}
 	}
 	public void DeselectObject(Node3D obj)
 	{
 		GizmoInstance.Deselect(obj);
 		SelectedObjects.Remove(obj);
 		PropertyMenu.Deselect();
+		UpdateScaleButton();
 	}
 	private void DeselectAllObjects()
 	{
@@ -243,6 +268,7 @@ public partial class EditorCamera : Camera3D
 			PropertyMenu.Deselect();
 		}
 		SelectedObjects.RemoveAll(x => x != null);
+		UpdateScaleButton();
 	}
 	private void LoadPreferences()
 	{

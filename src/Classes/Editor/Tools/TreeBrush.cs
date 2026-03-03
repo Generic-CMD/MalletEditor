@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using static System.Net.Mime.MediaTypeNames;
 
 
 namespace Mallet.src.Classes.Editor
@@ -23,6 +24,7 @@ namespace Mallet.src.Classes.Editor
 		public float TreeMinimumSize { get; set; } = 0.8f;
 		public float TreeMaximumSize { get; set; } = 1.3f;
 		public float MaxDepth { get; set; } = 1f;
+		public float BrushStrength { get; set; } = 3f;
 		[Export] public PanelContainer ToolWindow { get; set; }
 
 		public bool Active { get; set; }
@@ -32,29 +34,44 @@ namespace Mallet.src.Classes.Editor
 		public MultiMeshInstance3D TargetTrees { get; set; }
 		private int attempts = 0;
 
+		void BindFloatField(LineEdit field, Func<float> variable, Action<float> value)
+		{
+			field.TextSubmitted += (string text) =>
+			{
+				if (float.TryParse(text, out float number) && number >= 0) value(number);
+				else field.Text = variable().ToString();
+			};
+		}
+
 		public override void _Ready()
 		{
 			BrushObject = CreateBrushArea();
+
+			TreeConfig config = ToolWindow as TreeConfig;
+
+
+			BindFloatField(config.BrushSize, () => BrushRadius, v => BrushRadius = v);
+			BindFloatField(config.PlantDepth, () => MaxDepth, v => MaxDepth = v);
+			BindFloatField(config.Density, () => TreeDensity, v => TreeDensity = v);
+			BindFloatField(config.MinHeight, () => TreeMinimumSize, v => TreeMinimumSize = v);
+			BindFloatField(config.MaxHeight, () => TreeMaximumSize, v => TreeMaximumSize = v);
+			BindFloatField(config.BrushStrength, () => BrushStrength, v => BrushStrength = v);
+
+			config.BrushSize.TextSubmitted += ChangeRadius;
+
+			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
+			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
+
 		}
 
 		public void FetchToolWindow()
 		{
-			TreeConfig config = ToolWindow as TreeConfig;
-
-			config.BrushSize.TextSubmitted += ChangeRadius;
-			config.Strength.TextSubmitted += (string text) => MaxDepth = text.ToFloat();
-			config.Density.TextSubmitted += (string text) => TreeDensity = text.ToFloat();
-			config.MinHeight.TextSubmitted += (string text) => TreeMinimumSize = text.ToFloat();
-			config.MaxHeight.TextSubmitted += (string text) => TreeMaximumSize = text.ToFloat();
-
-			config.AddTrees.Pressed += () => ModeSelected = TreeToolState.Add;
-			config.EraseTrees.Pressed += () => ModeSelected = TreeToolState.Erase;
 			ToolWindow.Visible = true;
 		}
 		private void ChangeRadius(string text)
 		{
+
 			var brush = BrushObject.Mesh as CylinderMesh;
-			BrushRadius = text.ToFloat();
 			brush.BottomRadius = BrushRadius;
 			brush.TopRadius = BrushRadius;
 
@@ -68,20 +85,28 @@ namespace Mallet.src.Classes.Editor
 		public override void _Process(double delta)
 		{
 			timeLast += (float)delta;
-		}
-		public override void _UnhandledInput(InputEvent @event)
-		{
-			if (@event is InputEventMouseMotion)
-			{
-				MoveBrushArea();
-			}
-			if (Input.IsActionPressed("mouse_left") && timeLast >= 0.003)
+			if (unhandledMouse && Input.IsActionPressed("mouse_left") && timeLast >= (0.09f / Mathf.Clamp(BrushStrength, 0.1f, 30f)))
 			{
 				if (!Active) return;
 				UseTool();
 				timeLast = 0f;
 			}
 		}
+
+		private bool unhandledMouse = false;
+		public override void _UnhandledInput(InputEvent @event)
+		{
+			if (@event is InputEventMouseMotion)
+			{
+				MoveBrushArea();
+			}
+			if (@event is InputEventMouseButton btn && btn.ButtonIndex == MouseButton.Left)
+			{
+				unhandledMouse = btn.Pressed;
+			}
+
+		}
+		[Export] MalletEditorServiceProvider MalletEditorServiceProvider;
 		public void MoveBrushArea()
 		{
 			var camera = GetViewport().GetCamera3D() as EditorCamera;
@@ -89,11 +114,8 @@ namespace Mallet.src.Classes.Editor
 			if (raycast.Count == 0) return;
 			BrushObject.Position = (Vector3)raycast["position"];
 			Node3D Collider = (Node3D)raycast["collider"];
-			var IntermediateTreeObject = Collider.GetParent().GetParent().GetNodeOrNull<MultiMeshInstance3D>("TileTrees"); //HACK: once the static to extract the closest tile to the cursor is done (generic) there will be a much cleaner way to find the multimesh.
-			if (IntermediateTreeObject != null)
-			{
-				TargetTrees = IntermediateTreeObject;
-			}
+			var tile = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(BrushObject.Position.X, BrushObject.Position.Z));
+			TargetTrees = tile.GetNode<MultiMeshInstance3D>("TileTrees");
 		}
 		public MeshInstance3D CreateBrushArea()
 		{
@@ -147,9 +169,12 @@ namespace Mallet.src.Classes.Editor
 		}
 		public void AddTrees()
 		{
+			GD.Print("add trees ran");
 			var brushCenter = new Vector2(BrushObject.GlobalPosition.X, BrushObject.GlobalPosition.Z);
 			var area = (float)(Math.PI * Math.Pow(BrushRadius, 2));
-			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0, 0), new Vector2(BrushRadius * 2, BrushRadius * 2), min: area / TreeDensity);
+			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0, 0), new Vector2(BrushRadius * 2, BrushRadius * 2), min: TreeDensity)
+				.Take((int)BrushStrength)
+				.ToList();
 
 			var random = new Random();
 
@@ -157,27 +182,26 @@ namespace Mallet.src.Classes.Editor
 			var instanceCount = currentMultiMesh.InstanceCount;
 
 			var newInstances = new List<Transform3D>();
-			// i need to store the old instances because for some reason, godot clears the entire multimesh whenever instances change
 			for (int i = 0; i < instanceCount; i++)
 			{
-				newInstances.Add(currentMultiMesh.GetInstanceTransform(i));
+				var t = currentMultiMesh.GetInstanceTransform(i);
+				if (t.Basis.Scale != Vector3.Zero)
+					newInstances.Add(t);
 			}
 
 			foreach (var point in points)
 			{
 				var centered = point - new Vector2(BrushRadius, BrushRadius);
-				//density
+				var globalP = new Vector2(brushCenter.X + centered.X, brushCenter.Y + centered.Y);
+
+				if (globalP.DistanceTo(brushCenter) >= BrushRadius) continue;
+
 				if (newInstances.Any(instance =>
 				{
-					var globalP = new Vector2(brushCenter.X + centered.X, brushCenter.Y + centered.Y);
 					var globalOld = TargetTrees.ToGlobal(instance.Origin);
-					return globalP.DistanceTo(new Vector2(globalOld.X, globalOld.Z)) < TreeDensity || globalP.DistanceTo(brushCenter) >= BrushRadius;
-				}))
-				{
-					GD.Print("Trees close");
-					continue;
-				}
-				GD.Print("Trees not close");
+					return globalP.DistanceTo(new Vector2(globalOld.X, globalOld.Z)) < TreeDensity;
+				})) continue;
+
 				var brushCastPoint = new Vector3(brushCenter.X + centered.X, 10000, brushCenter.Y + centered.Y);
 
 				var doubleRandom = random.NextDouble();
@@ -190,48 +214,46 @@ namespace Mallet.src.Classes.Editor
 					points.Remove(point);
 					continue;
 				}
-				//gotta do some wack shit here because c# doesnt let you generate a random float between two values..?
-
 
 				doubleRandom = random.NextDouble();
 				float randomSize = (float)(TreeMinimumSize + (doubleRandom * (TreeMaximumSize - TreeMinimumSize)));
 
-
 				var scaledBasis = Basis.Identity.Scaled(new Vector3(randomSize, randomSize, randomSize));
-
 				var transform = new Transform3D(scaledBasis, localCast);
-
 				newInstances.Add(transform);
 			}
 
-			//repopulate old trees
 			currentMultiMesh.InstanceCount = newInstances.Count;
-
 			for (int i = 0; i < newInstances.Count; i++)
 			{
-				//GD.Print($"New instance transform {newInstances[i]}");
 				currentMultiMesh.SetInstanceTransform(i, newInstances[i]);
 			}
 		}
 
 		public void EraseTrees()
 		{
-
-			var zero = Transform3D.Identity.Scaled(Vector3.Zero);
-
 			MultiMesh TargetMesh = TargetTrees.Multimesh;
+
+			var surviving = new List<Transform3D>();
+
 			for (int instance = 0; instance < TargetMesh.InstanceCount; instance++)
 			{
-				Vector3 ThisInstanceTransform = TargetTrees.ToGlobal(TargetMesh.GetInstanceTransform(instance).Origin);
+				Transform3D instanceTransform = TargetMesh.GetInstanceTransform(instance);
+				Vector3 globalPos = TargetTrees.ToGlobal(instanceTransform.Origin);
 
-				Vector3 InstanceFlattenedTransform = new Vector3(ThisInstanceTransform.X, 0, ThisInstanceTransform.Z);
-				Vector3 BrushFlattenedTransform = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
+				Vector3 flatInstance = new Vector3(globalPos.X, 0, globalPos.Z);
+				Vector3 flatBrush = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
 
-				if (InstanceFlattenedTransform.DistanceTo(BrushFlattenedTransform) <= BrushRadius)
+				if (flatInstance.DistanceTo(flatBrush) > BrushRadius)
 				{
-					GD.Print("Brush Has Point");
-					TargetMesh.SetInstanceTransform(instance, zero);
+					surviving.Add(instanceTransform);
 				}
+			}
+
+			TargetMesh.InstanceCount = surviving.Count;
+			for (int i = 0; i < surviving.Count; i++)
+			{
+				TargetMesh.SetInstanceTransform(i, surviving[i]);
 			}
 		}
 		private Vector3 RandomPointInRadius(float radius)
@@ -258,4 +280,3 @@ namespace Mallet.src.Classes.Editor
 		}
 	}
 }
-

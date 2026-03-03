@@ -124,7 +124,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="tools" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1221157145]
-custom_minimum_size = Vector2(0, 120)
+custom_minimum_size = Vector2(0, 165)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_0w3i5")
 text = "TRANSFORM"
@@ -189,6 +189,24 @@ vertical_alignment = 1
 layout_mode = 2
 theme = SubResource("Theme_c3eyp")
 text = "- Scale Gizmo"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer" unique_id=515229195]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer6" unique_id=1629918026]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Control+Gizmo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer/tools/VBoxContainer/HBoxContainer6" unique_id=1316278782]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Snap Placement to Grid"
 
 [node name="tools2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1594858818]
 custom_minimum_size = Vector2(0, 150)
