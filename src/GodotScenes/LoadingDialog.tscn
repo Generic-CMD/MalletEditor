@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cmlllr42i6c8m"]
+
+[ext_resource type="Texture2D" uid="uid://c6h3axx1vn8lx" path="res://Animations/Loading/mallet_loading_frame1_hd.png" id="1_2pa5p"]
+[ext_resource type="Script" uid="uid://cyt32d8pu70g6" path="res://src/Classes/Dialogs/LoadingDialog.cs" id="1_6be12"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="1_7is1l"]
+[ext_resource type="FontFile" uid="uid://b8cj4kqtexswv" path="res://fonts/jetbrains/JetBrainsMonoNL-Regular.ttf" id="1_plxur"]
+[ext_resource type="Texture2D" uid="uid://ckoc3oap61igt" path="res://Animations/Loading/mallet_loading_frame2_hd.png" id="2_7is1l"]
+[ext_resource type="Texture2D" uid="uid://c0fmb3rfwoniy" path="res://Animations/Loading/mallet_loading_frame3_hd.png" id="3_plxur"]
+[ext_resource type="Texture2D" uid="uid://cy16qsmglw1wa" path="res://Animations/Loading/mallet_loading_frame4_hd.png" id="4_6be12"]
+[ext_resource type="Texture2D" uid="uid://piecjr51y31k" path="res://Animations/Loading/mallet_loading_frame5_hd.png" id="5_arslj"]
+[ext_resource type="Texture2D" uid="uid://cyydrgyhto14f" path="res://Animations/Loading/mallet_loading_frame6_hd.png" id="6_5dn5x"]
+[ext_resource type="Texture2D" uid="uid://cusjoghdgo84g" path="res://Animations/Loading/mallet_loading_frame7_hd.png" id="7_nq47a"]
+[ext_resource type="Texture2D" uid="uid://ckmi0cx0qildg" path="res://Animations/Loading/mallet_loading_frame8_hd.png" id="8_7ql45"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7is1l"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b4lvw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2pa5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7is1l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_plxur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6be12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_arslj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5dn5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nq47a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7ql45")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="LoadingDialog" type="Window" unique_id=1730951348 node_paths=PackedStringArray("loadingBar", "eventLabel", "loadingAnimation")]
+oversampling_override = 1.0
+title = "Loading"
+initial_position = 2
+size = Vector2i(400, 100)
+exclusive = true
+unresizable = true
+script = ExtResource("1_6be12")
+loadingBar = NodePath("CanvasLayer/Panel/ProgressBar")
+eventLabel = NodePath("CanvasLayer/Panel/Label")
+loadingAnimation = NodePath("CanvasLayer/AnimatedSprite2D")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=904000342]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=87988228]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7is1l")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Panel" unique_id=350063410]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 58.0
+offset_right = 391.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("1_plxur")
+max_value = 1.0
+value = 0.5
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel" unique_id=399465461]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 18.0
+offset_right = 391.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("1_7is1l")
+theme_override_font_sizes/font_size = 14
+text = "Loading Tile: mega_island_12_6.xml"
+clip_text = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=2141873514]
+position = Vector2(46, 50)
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_b4lvw")
+frame_progress = 0.47230056

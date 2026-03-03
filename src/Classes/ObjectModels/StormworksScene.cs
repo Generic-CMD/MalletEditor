@@ -79,9 +79,12 @@ namespace Mallet.src.Classes.ObjectModels
 			//check for duplicate references to same tile in the tile list (should never happen, but who knows)
 			EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
 
+			var loadingDialog = LoadingDialog.Instance(EditorState.LoadedTiles.Count);
+
 			// Load Tiles
 			foreach (string tileFilename in EditorState.LoadedTiles)
 			{
+				loadingDialog.Report($"Loading Tile: {tileFilename}");
 				LoadTile(tileFilename);
 			}
 			// Position them so they are center to the camera

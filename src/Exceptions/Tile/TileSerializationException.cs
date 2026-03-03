@@ -2,9 +2,9 @@ using System;
 
 namespace Mallet.src.Exceptions.Tile
 {
-	public class TileSerializationException : Exception
+	public class TreeLoadException : Exception
 	{
-		public TileSerializationException(string message)
+		public TreeLoadException(string message)
 		 : base(message)
 		{ }
 	}

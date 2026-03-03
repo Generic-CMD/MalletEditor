@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://cmlnl5dtdnuqj"]
+[gd_scene format=3 uid="uid://cmlnl5dtdnuqj"]
 
-[ext_resource type="Script" uid="uid://d2ee7jyepuqre" path="res://src/Classes/Dialogues/ColorPickerDialouge.cs" id="1_xousx"]
+[ext_resource type="Script" uid="uid://cchgcrc0danxx" path="res://src/Classes/Dialogs/ColorPickerDialog.cs" id="1_xousx"]
 
 [node name="Window" type="Window" node_paths=PackedStringArray("ColorPicker")]
 title = "Choose Color"
