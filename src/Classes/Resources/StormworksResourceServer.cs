@@ -31,7 +31,7 @@ namespace Mallet.src.Classes.Resources
 		/// Returns a mesh given a path
 		/// </summary>
 		/// <param name="path">
-		/// Rom-relative path to 
+		/// Rom-relative path to the mesh
 		/// </param>
 		/// <exception cref="ArgumentNullException"></exception>
 		/// <exception cref="LoadMeshException"></exception>

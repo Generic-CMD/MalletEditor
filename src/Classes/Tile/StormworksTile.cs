@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
+using Mallet.src.Exceptions.Tile;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
@@ -13,6 +16,12 @@ namespace Mallet.src.Classes.Tile
 {
 	public partial class StormworksTile : StormworksTileBase
 	{
+		private static readonly Dictionary<int?, string> TreeQualityStrings = new Dictionary<int?, string>()
+		{
+			[0] = "meshes/trees/fir_tree_lod_2.mesh",
+			[1] = "meshes/trees/fir_tree_lod_1.mesh",
+			[2] = "meshes/trees/fir_tree.mesh"
+		};
 		public StormworksTileTrees Trees { get; private set; }
 		public string TileName { get; private set; }
 		/// <summary>
@@ -59,8 +68,6 @@ namespace Mallet.src.Classes.Tile
 			{
 				throw new InvalidOperationException($"Attempted to load trees while they were already loaded for tile {TileName}");
 			}
-			string treeInstanceFileName = TileName + "_instances" + ".xml";
-			string treeInstanceFilePath = ProjectResourceResolver.ResolveGlobalPath($"data/tiles/{treeInstanceFileName}");
 			TreeQualityType treeQuality;
 			if (EditorState.ActiveProjectName != string.Empty) //this occurs on the start menu, so we'll just assume a medium quality
 			{
@@ -70,9 +77,11 @@ namespace Mallet.src.Classes.Tile
 			{
 				treeQuality = TreeQualityType.Medium;
 			}
-			
-			string treeMeshPath = ProjectResourceResolver.ResolveGlobalPath(ProjectResourceResolver.TreeQualityStrings[(int)treeQuality]);
-			ArrayMesh treeMesh = StormworksMeshConverter.FromFile(treeMeshPath);
+			string treeInstanceFileName = TileName + "_instances" + ".xml";
+			string treeInstanceFilePath = ProjectResourceResolver.ResolveGlobalPath($"data/tiles/{treeInstanceFileName}");
+
+			string treeMeshPath = ProjectResourceResolver.ResolveGlobalPath(TreeQualityStrings[(int)treeQuality]);
+			ArrayMesh treeMesh = StormworksResourceServer.GetMesh(treeMeshPath);
 			StormworksTileTrees TileTrees = new(treeMesh);
 			if (File.Exists(treeInstanceFilePath))
 			{

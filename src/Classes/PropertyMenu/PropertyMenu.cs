@@ -50,8 +50,6 @@ namespace Mallet.src.Classes.PropertyMenu
 
 			GenericRoot = HiddenRoot.CreateChild();
 
-			
-
 			GenericRoot.SetText(0, "Transforms");
 
 			var positionElement = GenericRoot.CreateChild();
@@ -225,7 +223,6 @@ namespace Mallet.src.Classes.PropertyMenu
 			}
 			TreeItem editedItem = GetEdited();
 			TreeItem menuRoot = GetMenuRoot(editedItem);
-			GD.Print(menuRoot);
 			//HACK: this is a bit yucky but it works
 			if (menuRoot == GenericRoot)
 			{

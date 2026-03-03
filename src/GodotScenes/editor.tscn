@@ -397,6 +397,7 @@ adjustment_enabled = true
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
 
 [node name="editor" type="Node3D" unique_id=62326677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09969139, 0)
 script = ExtResource("1_t3iq8")
 metadata/_edit_horizontal_guides_ = [-229.0]
 

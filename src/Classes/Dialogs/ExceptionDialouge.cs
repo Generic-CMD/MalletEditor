@@ -7,7 +7,6 @@ namespace Mallet.src.Classes.Dialogues
 	{
 		private string exceptionText;
 		private string messageText;
-		private Action callback;
 		[Export] private RichTextLabel exceptionLabel;
 		[Export] private RichTextLabel messageLabel;
 		[Export] private Button closeButton;
