@@ -1657,6 +1657,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8624382, 1.1899223, 0)
 pixel_size = 0.02
 offset = Vector2(200, 3.835)
 billboard = 1
+no_depth_test = true
 text = "tile"
 font = ExtResource("7_vc3dm")
 font_size = 45
