@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Collections.Concurrent;
 using Godot;
 using Mallet.src.Converters;
 using Mallet.src.Exceptions.Mesh;
@@ -11,7 +11,7 @@ namespace Mallet.src.Classes.Resources
 	/// </summary>
 	public static class StormworksResourceServer
 	{
-		private static readonly Dictionary<string, WeakRef> cache = [];
+		private static readonly ConcurrentDictionary<string, WeakRef> cache = [];
 
 		private static ArrayMesh LoadFromFile(string path)
 		{
@@ -50,18 +50,16 @@ namespace Mallet.src.Classes.Resources
 			}
 		}
 		/// <summary>
-		/// Culls empty references from the internal cache.
+		/// Culls null references from the internal cache.<br/>
+		/// Should be called a bit after an editor unload event when many references are likely to become invalid (due to the GC doing its thing).
 		/// </summary>
-		/// <remarks>
-		/// Should be called during an editor unload event when many references are likely to become invalid
-		/// </remarks>
 		public static void Cull()
 		{
 			foreach (var pair in cache)
 			{
 				if ((ArrayMesh)pair.Value.GetRef() is null)
 				{
-					cache.Remove(pair.Key);
+					cache.TryRemove(pair);
 				}
 			}
 		}

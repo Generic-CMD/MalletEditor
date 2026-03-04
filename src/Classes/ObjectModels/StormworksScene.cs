@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Classes.Dialogues;
@@ -38,7 +39,7 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			catch (Exception ex)
 			{
-				ExceptionDialouge.Instance("Failed to load tiles!", ex);
+				ExceptionDialog.Instance("Failed to load tiles!", ex);
 			}
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 		}
@@ -58,11 +59,11 @@ namespace Mallet.src.Classes.ObjectModels
 			newAsset.GroupChildren(parentTile);
 			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
 		}
-		private void LoadTile(string filename)
+		private async Task LoadTile(string filename)
 		{
 			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
 			GD.Print($"resolved path for tile: {path}");
-			var newTile = StormworksTile.LoadFromXML(path);
+			var newTile = await StormworksTile.LoadFromXMLAsync(path);
 			AddChild(newTile);
 			newTile.BuildColliders();
 			newTile.PositionByFilename();
@@ -82,10 +83,11 @@ namespace Mallet.src.Classes.ObjectModels
 			var loadingDialog = LoadingDialog.Instance(EditorState.LoadedTiles.Count);
 
 			// Load Tiles
+			
 			foreach (string tileFilename in EditorState.LoadedTiles)
 			{
 				loadingDialog.Report($"Loading Tile: {tileFilename}");
-				LoadTile(tileFilename);
+				Task loadTask = LoadTile(tileFilename);
 			}
 			// Position them so they are center to the camera
 			PositionContents();

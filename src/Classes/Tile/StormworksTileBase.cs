@@ -102,6 +102,7 @@ namespace Mallet.src.Classes.Tile
 					string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
 					if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
 					var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
+					mesh.AddStormworksObject(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
 					RemoveChild(phys);
@@ -273,7 +274,6 @@ namespace Mallet.src.Classes.Tile
 				}
 				rootForObject.Add(stormworksObjectXML);
 			}
-			;
 			return tileXml;
 		}
 		public static XDocument CreateEmptyTileDefinition()

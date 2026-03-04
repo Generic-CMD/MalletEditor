@@ -3,7 +3,7 @@ using Godot;
 
 namespace Mallet.src.Classes.Dialogues
 {
-	public partial class ExceptionDialouge : Window
+	public partial class ExceptionDialog : Window
 	{
 		private string exceptionText;
 		private string messageText;
@@ -35,7 +35,7 @@ namespace Mallet.src.Classes.Dialogues
 				QueueFree();
 			};
 		}
-		public static ExceptionDialouge Instance(string message, Exception ex)
+		public static ExceptionDialog Instance(string message, Exception ex)
 		{
 
 			var exceptionDialouge = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/Dialogs/ExceptionDialogue.tscn").Instantiate<ExceptionDialouge>();

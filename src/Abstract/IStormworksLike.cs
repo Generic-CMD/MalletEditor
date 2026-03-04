@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Godot;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
 
@@ -31,6 +32,17 @@ namespace Mallet.src.Abstract
 		/// </summary>
 		public bool DefaultTransformSerialization { get; }
 		/// <summary>
+		/// The tile that contains this object.
+		/// </summary>
+		/// <remarks>
+		/// This should only be set by the instanciator (I.E: <c>StormworksLoadable</c>)
+		/// </remarks>
+		public StormworksTileBase TileContainer { get; set; }
+		///<summary>
+		/// Asset this object belongs tos
+		/// </summary>
+		public int AssetId { get; set; }
+		/// <summary>
 		/// Serializes the object into an XML element
 		/// </summary>
 		/// <remarks>
@@ -39,20 +51,5 @@ namespace Mallet.src.Abstract
 		/// </remarks>
 		/// <returns>XElement of the object</returns>
 		public XElement SerializeToXML();
-		/// <summary>
-		/// The tile that contains this object.
-		/// </summary>
-		/// <remarks>
-		/// This should only be set by the instanciator (I.E: <c>StormworksLoadable</c>)
-		/// </remarks>
-		public StormworksTileBase TileContainer { get; set; }
-		/// <summary>
-		/// If this object belongs to an asset
-		/// </summary>
-
-		///<summary>
-		/// Asset this object belongs tos
-		/// </summary>
-		public int AssetId { get; set; }
 	}
 }

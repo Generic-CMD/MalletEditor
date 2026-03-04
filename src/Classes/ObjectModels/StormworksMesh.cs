@@ -97,8 +97,6 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			ArgumentNullException.ThrowIfNull(meshXML, nameof(meshXML));
 
-
-
 			var pathAttribute = meshXML.Attribute("file_name");
 			string romPath = pathAttribute?.Value ?? throw new LoadMeshException("Mesh has no valid path attribute!");
 

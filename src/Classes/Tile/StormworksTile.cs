@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
@@ -50,6 +51,10 @@ namespace Mallet.src.Classes.Tile
 			tile.LoadFromXML(document);
 			tile.LoadTrees();
 			return tile;
+		}
+		public static Task<StormworksTile> LoadFromXMLAsync(string xmlPath)
+		{
+			return Task.Run(() => LoadFromXML(xmlPath));
 		}
 		public void BuildColliders()
 		{
