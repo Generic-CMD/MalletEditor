@@ -16,7 +16,6 @@ namespace Mallet.src.Classes.Editor
 	[GlobalClass]
 	public partial class MalletEditorServiceProvider : Node
 	{
-		//HACK: REFACTOR
 		[Export] private Node3D Cursor;
 		[Export] private StormworksScene EditorScene;
 		public override void _Ready()
@@ -47,8 +46,11 @@ namespace Mallet.src.Classes.Editor
 			}
 			else
 			{
-				var pos2d = new Vector2(Cursor.Position.X, Cursor.Position.Z);
-				return GetTileFromPosition(pos2d);
+				var pos2d = new Vector2(Cursor.GlobalPosition.X, Cursor.GlobalPosition.Z);
+				GD.Print($" position of cursor resolved to (x:{pos2d.X} y: {pos2d.Y})");
+				var tile = GetTileFromPosition(pos2d);
+				GD.Print($" tile of cursor resolved to {tile.Name}");
+				return tile;
 			}
 
 		}

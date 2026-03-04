@@ -83,6 +83,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			}
 			else
 			{
+				GD.Print($"tree index: {TreeIndex} ");
 				switch (TreeIndex) // 0 us x, 1 is y, 2 is z, little bit of magic numbers here but i really cant care to add another enum - working with these trees is = annoying.. 
 				{
 					case 0:

@@ -51,7 +51,6 @@
 [ext_resource type="ButtonGroup" uid="uid://bhoaokyvymf55" path="res://ToolbarButtons.tres" id="38_xr4ja"]
 [ext_resource type="Texture2D" uid="uid://bg0xxia8fqvmw" path="res://icons/rotate_icon.svg" id="39_jvilf"]
 [ext_resource type="Texture2D" uid="uid://br7wccsgfmq27" path="res://icons/scale_icon.svg" id="40_7kcos"]
-[ext_resource type="Texture2D" uid="uid://sekqdyngujl3" path="res://icons/draw.svg" id="41_pfwdd"]
 [ext_resource type="Texture2D" uid="uid://bnyfhdld4yaao" path="res://icons/volcanic_icon.svg" id="41_us6fx"]
 [ext_resource type="Texture2D" uid="uid://c2w8n8wgjwqp6" path="res://icons/tree.svg" id="42_a7vw1"]
 [ext_resource type="Texture2D" uid="uid://dpasablljug7e" path="res://icons/array.svg" id="43_ehpx1"]
@@ -784,7 +783,7 @@ move = NodePath("move")
 rotate = NodePath("rotate")
 scale = NodePath("scale")
 raycast = NodePath("raycast")
-pen = NodePath("pen")
+pen = NodePath("")
 tree = NodePath("tree")
 array = NodePath("array")
 gizmo = NodePath("../../../../../../../../../Gizmo3D")
@@ -843,17 +842,6 @@ toggle_mode = true
 button_group = ExtResource("38_xr4ja")
 shortcut = SubResource("Shortcut_8fjbt")
 icon = ExtResource("44_4bspc")
-icon_alignment = 1
-expand_icon = true
-
-[node name="pen" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar" unique_id=717205765]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_override_styles/normal = ExtResource("37_mv7v1")
-disabled = true
-toggle_mode = true
-button_group = ExtResource("38_xr4ja")
-icon = ExtResource("41_pfwdd")
 icon_alignment = 1
 expand_icon = true
 

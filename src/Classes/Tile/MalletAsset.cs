@@ -23,7 +23,7 @@ namespace Mallet.src.Classes.Tile
 		public bool IsPacked { get; set; } = true; //TODO: Potentially place in constructor?
 		public bool IsExposed { get; set; } = false;
 		public bool Scalable { get; set; } = false;
-		public bool Selectable { get; set; } = true;
+		public bool Selectable { get; set; } = false;
 		public bool Locked { get; set; } = false;
 		public bool IsGenerated { get; set; } = false;
 		public string AssetFilePath { get; set; }
