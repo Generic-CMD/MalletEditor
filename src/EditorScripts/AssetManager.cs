@@ -6,6 +6,7 @@ using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
+using Mallet.src.Classes.Dialogs;
 
 
 internal partial class AssetDialog : FileDialog
@@ -64,21 +65,14 @@ public partial class AssetManager : VBoxContainer
 	#region Handling for adding new assets
 	private void RequestCreateAsset()
 	{
-		var fieldWindow = GD.Load<PackedScene>("res://src/GodotScenes/FieldWindow.tscn").Instantiate() as FieldWindow; // TODO: implement in user action window
-		AddChild(fieldWindow);
-
-		fieldWindow.Title = "Mallet Editor";
-		fieldWindow.Label.Text = "Please provide a unique name for the new asset!";
-
-		fieldWindow.UserInputSubmitted += CreateNewAssetContainer;
-
+		UserFieldDialog.Instance("Please provide a unique name for the new asset!", (string input) => CreateNewAssetContainer(input));
 	}
 	private void CreateNewAssetContainer(string UserInput)
 	{
 		var NewName = UserInput;
 		if (File.Exists($"{AssetEditorState.AssetStorageDirectory}/{NewName}.malletasset"))
 		{
-			var warning = new UserActionWindows.AcceptWindow("There is already an asset with this name!");
+			NotificationDialog.Instance("Asset already exists!");
 			return;
 		}
 		var NewXDoc = CreateNewAssetXML("MALLETASSET", NewName);

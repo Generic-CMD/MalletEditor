@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Singletons;
@@ -57,7 +58,7 @@ namespace Mallet.src.Classes.Editor
 		{
 			if (EditorState.SelectedObjects.Count > 1)
 			{
-				var window = new UserActionWindows.AcceptWindow("You cannot array multiple objects at once!");
+				NotificationDialog.Instance("You cannot array multiple objects at once!");
 				return;
 			}
 			var selectedObject = EditorState.SelectedObjects[0];

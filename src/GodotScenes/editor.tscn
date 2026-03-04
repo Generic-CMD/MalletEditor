@@ -406,9 +406,10 @@ Cursor = NodePath("../EditorCamera/TargetPointer")
 EditorScene = NodePath("../EditorRoot/StormworksScene")
 metadata/_custom_type_script = "uid://vk8myph8f0hs"
 
-[node name="CopyPasteManager" type="Node" parent="." unique_id=2084915548 node_paths=PackedStringArray("Cursor", "StormworksScene")]
+[node name="CopyPasteManager" type="Node" parent="." unique_id=2084915548 node_paths=PackedStringArray("Cursor", "MalletEditorServiceProvider", "StormworksScene")]
 script = ExtResource("72_4bspc")
 Cursor = NodePath("../EditorCamera/TargetPointer")
+MalletEditorServiceProvider = NodePath("../MalletEditorServiceProvider")
 StormworksScene = NodePath("../EditorRoot/StormworksScene")
 metadata/_custom_type_script = "uid://bpbtju2t12ve4"
 

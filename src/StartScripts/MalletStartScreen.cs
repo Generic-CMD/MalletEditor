@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Godot;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Converters;
@@ -83,8 +84,7 @@ public partial class MalletStartScreen : Control
 		var modName = Path.GetFileNameWithoutExtension(dir);
 		if (Exists(ProjectsDir.PathJoin(modName)))
 		{
-			var warning = new UserActionWindows.AcceptWindow("There is already a project with this name! Please rename the mod you are attempting to import.");
-			AddChild(warning);
+			NotificationDialog.Instance("There is already a project with this name! Please rename the mod you are attempting to import.");
 			return;
 		}
 		CreateNewProject(modName, true);
@@ -93,12 +93,7 @@ public partial class MalletStartScreen : Control
 
 	private void RequestCreateNewProject()
 	{
-		var window = GD.Load<PackedScene>("res://src/GodotScenes/FieldWindow.tscn").Instantiate() as FieldWindow; //TODO: Include this in useractionwindow]
-		AddChild(window);
-		window.Title = "Mallet Editor";
-		window.Label.Text = "Please provide a unique name for the new project!";
-
-		window.UserInputSubmitted += (string input) => CreateNewProject(input, false);
+		var window = UserFieldDialog.Instance("Please provide a unique name for the new project!", (string input) => CreateNewProject(input, false));
 	}
 
 	private void CreateNewProject(string UserInput, bool omitMod)
@@ -107,8 +102,7 @@ public partial class MalletStartScreen : Control
 		var invalidChars = Path.GetInvalidFileNameChars();
 		if (projectName.Any(c => invalidChars.Contains(c)))
 		{
-			var warningWindow = new UserActionWindows.AcceptWindow("The provided project name contains an invalid character!");
-			AddChild(warningWindow);
+			NotificationDialog.Instance("The provided project name contains an invalid character!");
 			return;
 		}
 		var projectDirectory = ProjectsDir.PathJoin(projectName);
@@ -116,8 +110,7 @@ public partial class MalletStartScreen : Control
 
 		if (Exists(projectDirectory) || (Exists(modDirectory) & !omitMod))
 		{
-			var warningWindow = new UserActionWindows.AcceptWindow("There is already a project with this name!");
-			AddChild(warningWindow);
+			NotificationDialog.Instance("There is already a project with this name!");
 			return;
 		}
 
@@ -142,8 +135,7 @@ public partial class MalletStartScreen : Control
 	{
 		if (ProjectPopulator.SelectedProject == null)
 		{
-			var window = new UserActionWindows.AcceptWindow("You have not selected a project to load! To select a project, you need to click on it in the list!");
-			AddChild(window);
+			NotificationDialog.Instance("You have not selected a project to load! To select a project, you need to click on it in the list!");
 			return;
 		}
 		var projectName = ProjectPopulator.SelectedProject.Name;

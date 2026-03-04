@@ -1710,5 +1710,5 @@ void fragment() {
 	/// </summary>
 	/// <param name="rotation">The current rotation.</param>
 	/// <returns>The new rotation.</returns>
-	protected virtual Vector3 EditRotate(Vector3 rotation) => rotation;
+	protected virtual Vector3 EditRotate(Vector3 rotation) => -rotation;
 }

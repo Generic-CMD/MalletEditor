@@ -34,7 +34,7 @@ public partial class LoadingDialog : Window, IProgress<string>
 	}
 	public static LoadingDialog Instance(int numberOfEvents)
 	{
-		var loadingDialog = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/LoadingDialog.tscn").Instantiate<LoadingDialog>();
+		var loadingDialog = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/Dialogs/LoadingDialog.tscn").Instantiate<LoadingDialog>();
 		loadingDialog.totalEvents = numberOfEvents;
 		var tree = Engine.GetMainLoop() as SceneTree;
 		tree.Root.AddChild(loadingDialog);

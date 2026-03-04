@@ -38,7 +38,7 @@ namespace Mallet.src.Classes.Dialogues
 		public static ExceptionDialouge Instance(string message, Exception ex)
 		{
 
-			var exceptionDialouge = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/ExceptionDialogue.tscn").Instantiate<ExceptionDialouge>();
+			var exceptionDialouge = ResourceLoader.Load<PackedScene>("res://src/GodotScenes/Dialogs/ExceptionDialogue.tscn").Instantiate<ExceptionDialouge>();
 			exceptionDialouge.exceptionText = ex.ToString();
 			exceptionDialouge.messageText = message;
 			var tree = Engine.GetMainLoop() as SceneTree;

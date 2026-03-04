@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dhn4i0o5lkrms"]
 
-[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_36j1c"]
-[ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogs/ExceptionDialog.cs" id="2_2luxn"]
-[ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="2_xu6ae"]
-[ext_resource type="Texture2D" uid="uid://7v5q55gjlm7w" path="res://Animations/Error/mallet_error_frame2_hd.png" id="3_2luxn"]
-[ext_resource type="Texture2D" uid="uid://cd6tkmop2oj8d" path="res://Animations/Error/mallet_error_frame3_hd.png" id="4_eek4n"]
-[ext_resource type="Texture2D" uid="uid://dfxf11fv416sj" path="res://Animations/Error/mallet_error_frame4_hd.png" id="5_r8udm"]
-[ext_resource type="Texture2D" uid="uid://dtd4143c7e374" path="res://Animations/Error/mallet_error_frame5_hd.png" id="6_hhra5"]
-[ext_resource type="Texture2D" uid="uid://4uy3li4logq0" path="res://Animations/Error/mallet_error_frame6_hd.png" id="7_dx1ql"]
-[ext_resource type="Texture2D" uid="uid://bnt7w6j31gina" path="res://Animations/Error/mallet_error_frame7_hd.png" id="8_7amte"]
-[ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="9_6yqyy"]
-[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="10_elc2g"]
-[ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="11_8br35"]
+[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_g68vd"]
+[ext_resource type="Script" uid="uid://dpoqtrb2k2wsh" path="res://src/Classes/Dialogs/ExceptionDialog.cs" id="2_54juj"]
+[ext_resource type="Texture2D" uid="uid://kmmq6sh0s3rr" path="res://Animations/Error/mallet_error_frame1_hd.png" id="3_wimh0"]
+[ext_resource type="Texture2D" uid="uid://7v5q55gjlm7w" path="res://Animations/Error/mallet_error_frame2_hd.png" id="4_6ul5j"]
+[ext_resource type="Texture2D" uid="uid://cd6tkmop2oj8d" path="res://Animations/Error/mallet_error_frame3_hd.png" id="5_f5456"]
+[ext_resource type="Texture2D" uid="uid://dfxf11fv416sj" path="res://Animations/Error/mallet_error_frame4_hd.png" id="6_6ch2e"]
+[ext_resource type="Texture2D" uid="uid://dtd4143c7e374" path="res://Animations/Error/mallet_error_frame5_hd.png" id="7_6wtls"]
+[ext_resource type="Texture2D" uid="uid://4uy3li4logq0" path="res://Animations/Error/mallet_error_frame6_hd.png" id="8_auvkr"]
+[ext_resource type="Texture2D" uid="uid://bnt7w6j31gina" path="res://Animations/Error/mallet_error_frame7_hd.png" id="9_yjem6"]
+[ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="10_bcahu"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="11_2mkls"]
+[ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="12_oi0bm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykq38"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
@@ -19,21 +19,21 @@ bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_5gven"]
 frames = 8
 one_shot = true
-frame_0/texture = ExtResource("2_xu6ae")
+frame_0/texture = ExtResource("3_wimh0")
 frame_0/duration = 0.13
-frame_1/texture = ExtResource("3_2luxn")
+frame_1/texture = ExtResource("4_6ul5j")
 frame_1/duration = 0.13
-frame_2/texture = ExtResource("4_eek4n")
+frame_2/texture = ExtResource("5_f5456")
 frame_2/duration = 0.13
-frame_3/texture = ExtResource("5_r8udm")
+frame_3/texture = ExtResource("6_6ch2e")
 frame_3/duration = 0.13
-frame_4/texture = ExtResource("6_hhra5")
+frame_4/texture = ExtResource("7_6wtls")
 frame_4/duration = 0.13
-frame_5/texture = ExtResource("7_dx1ql")
+frame_5/texture = ExtResource("8_auvkr")
 frame_5/duration = 0.13
-frame_6/texture = ExtResource("8_7amte")
+frame_6/texture = ExtResource("9_yjem6")
 frame_6/duration = 0.13
-frame_7/texture = ExtResource("9_6yqyy")
+frame_7/texture = ExtResource("10_bcahu")
 frame_7/duration = 0.13
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fn2gh"]
@@ -79,8 +79,8 @@ wrap_controls = true
 exclusive = true
 unresizable = true
 always_on_top = true
-theme_override_fonts/title_font = ExtResource("1_36j1c")
-script = ExtResource("2_2luxn")
+theme_override_fonts/title_font = ExtResource("1_g68vd")
+script = ExtResource("2_54juj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
 
@@ -119,27 +119,27 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_fonts/normal_font = ExtResource("10_elc2g")
+theme_override_fonts/normal_font = ExtResource("11_2mkls")
 text = "An error has occured in process x. "
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1234209075]
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 size_flags_vertical = 6
-theme_override_fonts/normal_font = ExtResource("10_elc2g")
+theme_override_fonts/normal_font = ExtResource("11_2mkls")
 text = "The operation was interrupted."
 
 [node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751]
 layout_mode = 2
 theme_override_constants/icon_max_width = 14
-theme_override_fonts/font = ExtResource("10_elc2g")
+theme_override_fonts/font = ExtResource("11_2mkls")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fn2gh")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_x2ghk")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_2b3ej")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ujthl")
 toggle_mode = true
 text = "Details"
-icon = ExtResource("11_8br35")
+icon = ExtResource("12_oi0bm")
 alignment = 0
 expand_icon = true
 
@@ -149,7 +149,7 @@ custom_minimum_size = Vector2(450, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme_override_fonts/normal_font = ExtResource("10_elc2g")
+theme_override_fonts/normal_font = ExtResource("11_2mkls")
 theme_override_styles/normal = SubResource("StyleBoxFlat_fn2gh")
 text = "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
 
@@ -163,7 +163,7 @@ custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("10_elc2g")
+theme_override_fonts/font = ExtResource("11_2mkls")
 theme_override_styles/normal = SubResource("StyleBoxFlat_x2ghk")
 text = "OK"
 
@@ -172,6 +172,6 @@ custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("10_elc2g")
+theme_override_fonts/font = ExtResource("11_2mkls")
 theme_override_styles/normal = SubResource("StyleBoxFlat_x2ghk")
 text = "Copy"

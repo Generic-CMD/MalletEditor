@@ -1,4 +1,5 @@
 using Godot;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;
 
@@ -22,8 +23,7 @@ public partial class SelectorSceneController : HBoxContainer
 	{
 		if (EditorState.LoadedTiles.Count < 1)
 		{
-			var window = new UserActionWindows.AcceptWindow("You have not selected any tiles!");
-			AddChild(window);
+			NotificationDialog.Instance("You have not selected any tiles!");
 			return;
 		}
 		GetTree().ChangeSceneToFile("res://src/GodotScenes/editor.tscn");

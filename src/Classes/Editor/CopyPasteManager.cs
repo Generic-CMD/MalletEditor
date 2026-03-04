@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Tile;
@@ -25,6 +26,7 @@ namespace Mallet.src.Classes.Editor
 	public partial class CopyPasteManager : Node
 	{
 		[Export] private Node3D Cursor;
+		[Export] private MalletEditorServiceProvider MalletEditorServiceProvider;
 		public List<ClipboardEntry> Clipboard = new List<ClipboardEntry>();
 		public override void _UnhandledInput(InputEvent @event)
 		{
@@ -32,14 +34,12 @@ namespace Mallet.src.Classes.Editor
 			{
 				if (EditorState.SelectedObjects.Count < 1)
 				{
-					var window = new UserActionWindows.AcceptWindow("No Object Selected!");
-					AddChild(window);
+					NotificationDialog.Instance("No Object Selected!");
 					return;
 				}
 				else if (EditorState.SelectedObjects.Count > 1) //TODO: will eventually support multi-object ctrlc v
 				{
-					var window = new UserActionWindows.AcceptWindow("More than one object selected, cannot copy!");
-					AddChild(window);
+					NotificationDialog.Instance("More than one object selected, cannot copy!");
 					return;
 				}
 
@@ -51,8 +51,7 @@ namespace Mallet.src.Classes.Editor
 				}
 				else
 				{
-					var window = new UserActionWindows.AcceptWindow("Object cannot be copied (not a member of IStormworksLike)!");
-					AddChild(window);
+					NotificationDialog.Instance("Object cannot be copied (not a member of IStormworksLike)!");
 					return;
 				}
 			}
@@ -60,8 +59,7 @@ namespace Mallet.src.Classes.Editor
 			{
 				if (Clipboard.Count < 1)
 				{
-					var window = new UserActionWindows.AcceptWindow("Clipboard is empty!");
-					AddChild(window);
+					NotificationDialog.Instance("Clipboard is empty!");
 					return;
 				}
 				var cEntry = Clipboard[Clipboard.Count - 1];
@@ -70,7 +68,7 @@ namespace Mallet.src.Classes.Editor
 					.GetMethod("InstansiateObjectFromXML")
 					.MakeGenericMethod(cEntry.Type);
 
-				var obj = (Node3D)method.Invoke(TestFind(), new object[] { cEntry.Data });
+				var obj = (Node3D)method.Invoke(MalletEditorServiceProvider.GetActiveTile(), new object[] { cEntry.Data });
 				obj.GlobalPosition = Cursor.GlobalPosition;
 				var selectableObj = obj as ISelectable;
 				selectableObj.BuildCollider();
@@ -86,25 +84,5 @@ namespace Mallet.src.Classes.Editor
 			}
 		}
 		[Export] StormworksScene StormworksScene;
-		public StormworksTile TestFind()
-		{
-			var Camera2DPosition = new Vector2(Cursor.GlobalPosition.X, Cursor.GlobalPosition.Z);
-			foreach (StormworksTile Tile in StormworksScene.GetChildren())
-			{
-				var Tile2DPosition = new Vector2(Tile.GlobalPosition.X, Tile.GlobalPosition.Z);
-				var XDifference = Math.Abs(Camera2DPosition.X - Tile2DPosition.X);
-				var YDifference = Math.Abs(Camera2DPosition.Y - Tile2DPosition.Y);
-
-				if (XDifference <= 500 && YDifference <= 500)
-				{
-					return Tile;
-				}
-				else
-				{
-					return null;
-				}
-			}
-			return null;
-		}
 	}
 }

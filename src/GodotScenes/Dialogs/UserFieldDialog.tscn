@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cuynhqid8stgl"]
+
+[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_1hhek"]
+[ext_resource type="Script" uid="uid://qyo42rrtkw0p" path="res://src/Classes/Dialogs/UserFieldDialog.cs" id="2_jcept"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="2_lb3i1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqt17"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hhek"]
+bg_color = Color(0.078431375, 0.09019608, 0.101960786, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytlp6"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20706424, 0.22944656, 0.2563073, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="UserFieldDialog" type="Window" unique_id=1683226094 node_paths=PackedStringArray("messageLabel", "UserEdit", "okButton", "cancelButton")]
+oversampling_override = 1.0
+title = "Enter Name"
+initial_position = 2
+size = Vector2i(500, 225)
+theme_override_fonts/title_font = ExtResource("1_1hhek")
+script = ExtResource("2_jcept")
+messageLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/VBoxContainer/RichTextLabel")
+UserEdit = NodePath("CanvasLayer/PanelContainer/VBoxContainer/VBoxContainer/LineEdit")
+okButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/Button")
+cancelButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/Button2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1685211868]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=118618823]
+custom_minimum_size = Vector2(0, 225)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_iqt17")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=1711870053]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=25593841]
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=689470496]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_lb3i1")
+text = "Text Here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/PanelContainer/VBoxContainer/VBoxContainer" unique_id=1921179949]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1hhek")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=395755919]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=891862048]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_lb3i1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ytlp6")
+text = "Submit"
+
+[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=455178895]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_lb3i1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ytlp6")
+text = "Cancel"

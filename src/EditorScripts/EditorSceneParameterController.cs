@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Godot;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Singletons;
@@ -30,13 +31,7 @@ public partial class EditorSceneParameterController : Node3D
 	{
 		if (what == NotificationWMCloseRequest)
 		{
-			var window = new UserActionWindows.ConfirmationWindow("Are you sure you want to close the editor? Any unsaved progress will be lost!")
-			{
-				OkButtonText = "Close Editor"
-			};
-			AddChild(window);
-			window.GetOkButton().Pressed += () => GetTree().Quit();
-			window.GetCancelButton().Pressed += () => window.QueueFree();
+			UserActionDialog.Instance("Are you sure you want to close the editor? Any unsaved progress will be lost!", () => GetTree().Quit());
 		}
 	}
 }

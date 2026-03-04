@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using Godot;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;
 using Microsoft.VisualBasic.FileIO;
@@ -23,9 +24,7 @@ public partial class ProjectNode : PanelContainer
 
 	private void RequestDeleteAsset()
 	{
-		var window = new UserActionWindows.ConfirmationWindow($"Are you sure you want to delete the project ({Name})? You can only recover the project through the recycle bin!");
-		AddChild(window);
-		window.GetOkButton().Pressed += DeleteAsset;
+		UserActionDialog.Instance($"Are you sure you want to delete the project ({Name})? You can only recover the project through the recycle bin!", () => DeleteAsset());
 	}
 
 	private void DeleteAsset()
@@ -34,8 +33,7 @@ public partial class ProjectNode : PanelContainer
 		var modDirectory = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}\\data\\mods\\").PathJoin(Name);
 		if (!(Directory.Exists(projectDirectory) && Directory.Exists(modDirectory)))
 		{
-			var warning = new UserActionWindows.AcceptWindow($"The project directory could not be found! Cancelling action.");
-			AddChild(warning);
+			ExceptionDialouge.Instance($"The project directory could not be found!", new FileNotFoundException(projectDirectory));
 			return;
 		}
 		FileSystem.DeleteDirectory(projectDirectory, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin); //using filesystem because i dont believe file.delete supports recycle

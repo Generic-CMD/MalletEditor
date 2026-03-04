@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bbl1mcgdml4r8"]
 
-[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_feas3"]
-[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="9_vhitg"]
+[ext_resource type="FontFile" uid="uid://ddlrpxrbjfx6o" path="res://fonts/jetbrains/JetBrainsMono-Bold.ttf" id="1_g3ds3"]
+[ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="2_1ualm"]
+[ext_resource type="Script" uid="uid://dp3nex188bn10" path="res://src/Classes/Dialogs/NotificationDialog.cs" id="2_lbx6o"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqt17"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytlp6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ualm"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 border_width_left = 2
 border_width_top = 2
@@ -19,12 +20,15 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="NotificationDialog" type="Window" unique_id=1683226094]
+[node name="NotificationDialog" type="Window" unique_id=1683226094 node_paths=PackedStringArray("messageLabel", "okButton")]
 oversampling_override = 1.0
 title = "Info"
 initial_position = 2
 size = Vector2i(500, 200)
-theme_override_fonts/title_font = ExtResource("1_feas3")
+theme_override_fonts/title_font = ExtResource("1_g3ds3")
+script = ExtResource("2_lbx6o")
+messageLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/RichTextLabel")
+okButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/Button")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1685211868]
 
@@ -48,16 +52,21 @@ custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_fonts/normal_font = ExtResource("9_vhitg")
-text = "An error has occured in process x. "
+theme_override_fonts/normal_font = ExtResource("2_1ualm")
+text = "Text Here"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=891862048]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=97220876]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=574013733]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("9_vhitg")
-theme_override_styles/normal = SubResource("StyleBoxFlat_ytlp6")
-text = "OK"
+theme_override_fonts/font = ExtResource("2_1ualm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ualm")
+text = "Ok"
