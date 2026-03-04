@@ -6,8 +6,8 @@
 transparency = 1
 albedo_color = Color(2.21, 1, 1, 0.315)
 albedo_texture = ExtResource("1_p8yjt")
-uv1_scale = Vector3(1.5, 1.5, 1.5)
 uv1_triplanar = true
+uv1_world_triplanar = true
 
 [resource]
 next_pass = SubResource("StandardMaterial3D_fn1c7")
@@ -15,3 +15,4 @@ transparency = 1
 blend_mode = 1
 cull_mode = 2
 albedo_color = Color(0, 0.553, 0.553, 0.088)
+uv2_world_triplanar = true

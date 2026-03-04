@@ -31,7 +31,7 @@ namespace Mallet.src.Classes.PropertyMenu
 		/// The roots of extensions on the property menu, corresponding with the order of the <see cref="PropertyExtensionGroup"></see>
 		/// </summary>
 		/// <remarks>
-		/// When accessing MenuExtensions using the indexes from ExtensionRoot TreeItems, accessors should subtract the index by 1 to account for the <see cref="GenericRoot"/>
+		/// When accessing MenuExtensions using the indexes from ExtensionRoot TreeItems, accessors should subtract the index by 2 to account for the <see cref="GenericRoot"/> and <see cref="HiddenRoot"/>
 		/// </remarks>
 		private readonly List<TreeItem> ExtensionRoots = [];
 		public PropertyMenu()
@@ -94,6 +94,7 @@ namespace Mallet.src.Classes.PropertyMenu
 				extensionRoot.Free();
 			}
 			ExtensionRoots.Clear();
+			MenuExtensions?.Dispose();
 			if (Selected is not null)
 			{
 				Selected.LocalTransformChanged -= HandleLocalTransformUpdate;
@@ -166,7 +167,7 @@ namespace Mallet.src.Classes.PropertyMenu
 		}
 		private IPropertyMenuExtension GetExtensionFromRootIndex(int index)
 		{
-			return MenuExtensions[index - 1];
+			return MenuExtensions[index - 2];
 		}
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{

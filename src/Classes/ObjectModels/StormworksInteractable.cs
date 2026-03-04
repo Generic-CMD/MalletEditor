@@ -13,7 +13,8 @@ namespace Mallet.src.Classes.ObjectModels
 		MeshInstance3D,
 		IStormworksLike,
 		IStormworksLoadable<StormworksInteractable>,
-		ISelectable
+		ISelectable,
+		IScaleDependant
 	{
 		#region IStormworksLike Properties Implementation
 		public string Id { get; set; }
@@ -30,6 +31,9 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = true;
+
+		public StaticBody3D ColliderBody { get; set; }
+
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -49,19 +53,18 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		internal partial class InteractableRepresentative : BoxMesh
 		{
-			internal InteractableRepresentative(Vector3 DefinedSize)
+			internal InteractableRepresentative()
 			{
-				Size = DefinedSize;
+				Size = Vector3.One;
 				Material = GD.Load<StandardMaterial3D>(@"res://src/EditorMaterials/InteractableMaterial.tres");
 			}
 		}
-		private void BuildRepresentation(Vector3 size)
+		private void BuildRepresentation()
 		{
-			Mesh = new InteractableRepresentative(size);
+			Mesh = new InteractableRepresentative();
 		}
 		public static StormworksInteractable CreateDefault()
 		{
-			var defaultSize = new Vector3(1, 1, 1);
 			var obj = new StormworksInteractable()
 			{
 				Transform = Transform3D.Identity,
@@ -69,22 +72,28 @@ namespace Mallet.src.Classes.ObjectModels
 				Label = string.Empty,
 				InteractType = InteractableType.Mechanical,
 			};
-			obj.BuildRepresentation(defaultSize);
+			obj.BuildRepresentation();
 			return obj;
 		}
 		public CollisionShape3D BuildCollider()
 		{
+			if (ColliderBody != null) ColliderBody.QueueFree();
 			StaticBody3D MeshStat = new();
 			CollisionShape3D Collider = new();
 			Collider.Shape = Mesh.CreateTrimeshShape();
 			MeshStat.AddChild(Collider);
 			AddChild(MeshStat);
+			ColliderBody = MeshStat;
 			return Collider;
 		}
-		private Vector3 PlaceInteractable(XElement transform, XElement size)
+		private void PlaceInteractable(XElement transform, XElement size)
 		{
 			Transform = StormworksTransformConverter.FromTransformElement(transform);
-			return new Vector3(float.Parse(size.Attribute("x")?.Value ?? "0"), float.Parse(size.Attribute("y")?.Value ?? "0"), float.Parse(size.Attribute("z")?.Value ?? "0"));
+			Scale = new Vector3(
+				float.Parse(size.Attribute("x")?.Value ?? "1"),
+				float.Parse(size.Attribute("y")?.Value ?? "1"),
+				float.Parse(size.Attribute("z")?.Value ?? "1")
+			);
 		}
 		public static StormworksInteractable LoadFromXML(XElement element)
 		{
@@ -97,7 +106,8 @@ namespace Mallet.src.Classes.ObjectModels
 			};
 			var transform = element.Element("transform");
 			var size = element.Element("size");
-			interactable.BuildRepresentation(interactable.PlaceInteractable(transform, size));
+			interactable.BuildRepresentation();
+			interactable.PlaceInteractable(transform, size);
 			return interactable;
 		}
 		public XElement SerializeToXML()

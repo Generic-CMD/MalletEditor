@@ -13,7 +13,8 @@ namespace Mallet.src.Classes.ObjectModels
 		GenericStormworksObject,
 		IStormworksLike,
 		IStormworksLoadable<StormworksMissionZone>,
-		ISelectable
+		ISelectable,
+		IScaleDependant
 	{
 		#region IStormworksLike Properties Implementation
 		public string ElementType { get; } = "mission_zones";
@@ -27,7 +28,7 @@ namespace Mallet.src.Classes.ObjectModels
 		#region ISelectable Properties Implementation
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
-		public bool Scalable { get; set; } = false;
+		public bool Scalable { get; set; } = true;
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -39,19 +40,20 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public float AudioReverbGain { get; set; }
 		public float AudioReverbAmount { get; set; }
-		public Vector3 Size { get; set; }
 		public Vector3 OuterScale { get; set; } = Vector3.One;
 		public Vector3 OuterOffset { get; set; }
+		public StaticBody3D ColliderBody { get; set; }
+
 		private void BuildRepresentation()
 		{
-			Mesh = CreateObjectRepresentitive(Size, "res://src/EditorMaterials/MissionZoneMaterial.tres");
+			Mesh = CreateObjectRepresentitive(Vector3.One, "res://src/EditorMaterials/MissionZoneMaterial.tres");
 		}
 		public static StormworksMissionZone CreateDefault()
 		{
 			var obj = new StormworksMissionZone()
 			{
 				Transform = Transform3D.Identity,
-				Size = Vector3.One,
+				Scale = Vector3.One,
 				OuterScale = Vector3.One,
 				OuterOffset = Vector3.Zero,
 				AudioReverbGain = 0f,
@@ -68,9 +70,9 @@ namespace Mallet.src.Classes.ObjectModels
 				AudioReverbAmount != 0 ? new XAttribute("audio_reverb_amount", AudioReverbAmount) : null
 			);
 			var sizeEl = new XElement("size");
-			if (Size.X != 0) sizeEl.Add(new XAttribute("x", Size.X.ToString()));
-			if (Size.Y != 0) sizeEl.Add(new XAttribute("y", Size.Y.ToString()));
-			if (Size.Z != 0) sizeEl.Add(new XAttribute("z", Size.Z.ToString()));
+			if (Scale.X != 1) sizeEl.Add(new XAttribute("x", Scale.X.ToString()));
+			if (Scale.Y != 1) sizeEl.Add(new XAttribute("y", Scale.Y.ToString()));
+			if (Scale.Z != 1) sizeEl.Add(new XAttribute("z", Scale.Z.ToString()));
 			element.Add(sizeEl);
 			var outerScaleEl = new XElement("outer_scale");
 			if (OuterScale.X != 1) outerScaleEl.Add(new XAttribute("x", OuterScale.X.ToString()));
@@ -93,11 +95,11 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				AudioReverbGain = float.Parse(xml.Attribute("audio_reverb_gain")?.Value ?? "0"),
 				AudioReverbAmount = float.Parse(xml.Attribute("audio_reverb_amount")?.Value ?? "0"),
-				Size = ParseVec3(sizeEl),
 				OuterScale = ParseVec3(outerScaleEl, Vector3.One),
 				OuterOffset = ParseVec3(outerOffsetEl),
 			};
 			newElement.BuildRepresentation();
+			newElement.Scale = ParseVec3(sizeEl, Vector3.One);
 			newElement.PositionObject(xml.Element("transform"));
 			return newElement;
 		}

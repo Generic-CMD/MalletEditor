@@ -12,9 +12,9 @@ namespace Mallet.src.Classes.ObjectModels
 {
 	internal partial class EditAreaRepresentative : BoxMesh
 	{
-		internal EditAreaRepresentative(Vector3 ProvidedSize)
+		internal EditAreaRepresentative()
 		{
-			Size = ProvidedSize;
+			Size = Vector3.One;
 			Material = GD.Load<StandardMaterial3D>(@"res://src//EditorMaterials/EditMaterial.tres");
 		}
 	}
@@ -22,7 +22,8 @@ namespace Mallet.src.Classes.ObjectModels
 		MeshInstance3D,
 		IStormworksLike,
 		IStormworksLoadable<StormworksEditArea>,
-		ISelectable
+		ISelectable,
+		IScaleDependant
 	{
 		#region IStormworksLike Properties Implementation
 		public string Id { get; set; }
@@ -39,6 +40,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool Selectable { get; set; } = true;
 		public bool Locked { get; set; } = false;
 		public bool Scalable { get; set; } = true;
+		public StaticBody3D ColliderBody { get; set; }
 		public event EventHandler LocalTransformChanged;
 		public override void _Notification(int what)
 		{
@@ -52,33 +54,31 @@ namespace Mallet.src.Classes.ObjectModels
 		public bool IsInvisibleVehicle { set; get; }
 		public CollisionShape3D BuildCollider()
 		{
+			if (ColliderBody != null) ColliderBody.QueueFree();
 			StaticBody3D MeshStat = new();
 			CollisionShape3D Collider = new();
 			Collider.Shape = Mesh.CreateTrimeshShape();
 			MeshStat.AddChild(Collider);
 			AddChild(MeshStat);
+			ColliderBody = MeshStat;
 			return Collider;
 		}
-		public void CreateInteractableRepresenative(Vector3 Size)
+		private void BuildRepresentation()
 		{
-			Mesh = new EditAreaRepresentative(Size);
-		}
-		private void BuildRepresentation(Vector3 size)
-		{
-			Mesh = new EditAreaRepresentative(size);
+			Mesh = new EditAreaRepresentative();
 		}
 		public static StormworksEditArea CreateDefault()
 		{
-			var defaultSize = new Vector3(1, 1, 1);
 			var obj = new StormworksEditArea()
 			{
 				Transform = Transform3D.Identity,
+				Scale = Vector3.One,
 				Id = "editarea",
 				GridSize = 0,
 				IsStatic = false,
 				IsInvisibleVehicle = false,
 			};
-			obj.BuildRepresentation(defaultSize);
+			obj.BuildRepresentation();
 			return obj;
 		}
 		public static StormworksEditArea LoadFromXML(XElement element)
@@ -91,11 +91,6 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				throw new NotImplementedException("Editarea has no size element");
 			}
-			var size = new Vector3(
-				float.Parse(sizeElement.Attribute("x")?.Value ?? "0"),
-				float.Parse(sizeElement.Attribute("y")?.Value ?? "0"),
-				float.Parse(sizeElement.Attribute("z")?.Value ?? "0")
-			);
 			var editArea = new StormworksEditArea()
 			{
 				GridSize = int.Parse(element.Attribute("grid_size")?.Value ?? "0"),
@@ -104,7 +99,12 @@ namespace Mallet.src.Classes.ObjectModels
 				IsInvisibleVehicle = bool.Parse(element.Attribute("is_invisible_vehicle")?.Value ?? "false"),
 				Transform = transform
 			};
-			editArea.BuildRepresentation(size);
+			editArea.BuildRepresentation();
+			editArea.Scale = new Vector3(
+				float.Parse(sizeElement.Attribute("x")?.Value ?? "1"),
+				float.Parse(sizeElement.Attribute("y")?.Value ?? "1"),
+				float.Parse(sizeElement.Attribute("z")?.Value ?? "1")
+			);
 			return editArea;
 		}
 		public XElement SerializeToXML()

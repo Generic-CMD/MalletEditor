@@ -1,18 +1,23 @@
 using System.Xml.Linq;
 using Godot;
+using Mallet.src.Abstract;
 using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class GenericStormworksObject : MeshInstance3D
 	{
+
+		public StaticBody3D ColliderBody { get; set; }
 		public CollisionShape3D BuildCollider()
 		{
+			if (ColliderBody != null) ColliderBody.QueueFree();
 			StaticBody3D staticBody = new();
 			CollisionShape3D collider = new();
 			collider.Shape = Mesh.CreateTrimeshShape();
 			staticBody.AddChild(collider);
 			AddChild(staticBody);
+			ColliderBody = staticBody;
 			return collider;
 		}
 

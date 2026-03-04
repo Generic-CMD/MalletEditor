@@ -194,8 +194,8 @@ public partial class EditorCamera : Camera3D
 
 			if (StormworksObject is StormworksMesh mesh)
 			{
-				if (mesh.IsTerrain && !EditorState.TerrainSelectable) return;
-				if ((float)StormworksObject.Get("transparency") == 1.0f) return;
+				if (mesh.IsTerrain && !EditorState.TerrainSelectable) { DeselectAllObjects(); return; }
+				if ((float)StormworksObject.Get("transparency") == 1.0f) { DeselectAllObjects(); return; }
 			}
 
 			if (StormworksObject.GetParent() is not StormworksTileBase) return;

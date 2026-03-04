@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
@@ -19,27 +20,33 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			AttachedInteractable = interactable;
 		}
+		private TreeItem ScaleX, ScaleY, ScaleZ; //TODO: potentially avoid promoting these to global variables, but needed atm for transform handling
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
 			extensionRoot.SetText(0, "Interactable");
 
 			#region Scale Specific Tree
+
+
 			TreeItem TreeScaleParent = extensionRoot.CreateChild();
 			TreeScaleParent.SetText(0, "Interactable Size");
-			TreeItem ScaleX = TreeScaleParent.CreateChild();
+			ScaleX = TreeScaleParent.CreateChild();
 			ScaleX.SetText(1, AttachedInteractable.Scale.X.ToString());
 			ScaleX.SetText(0, "X");
 			ScaleX.SetEditable(1, true);
 
-			TreeItem ScaleY = TreeScaleParent.CreateChild();
+			ScaleY = TreeScaleParent.CreateChild();
 			ScaleY.SetText(1, AttachedInteractable.Scale.Y.ToString());
 			ScaleY.SetText(0, "Y");
 			ScaleY.SetEditable(1, true);
 
-			TreeItem ScaleZ = TreeScaleParent.CreateChild();
+			ScaleZ = TreeScaleParent.CreateChild();
 			ScaleZ.SetText(1, AttachedInteractable.Scale.Z.ToString());
 			ScaleZ.SetText(0, "Z");
 			ScaleZ.SetEditable(1, true);
+
+			//need to do this since the size is practically a transform element
+			AttachedInteractable.LocalTransformChanged += HandleScaleChange;
 			#endregion
 
 			TreeItem TreeLabel = extensionRoot.CreateChild();
@@ -59,6 +66,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			TreeInteract.SetText(1, "Mechanical,Sleep,Workbench,Purchase,Wardrobe");
 			TreeInteract.SetEditable(1, true);
 			TreeInteract.SetRange(1, (int)AttachedInteractable.InteractType);
+		}
+		public void HandleScaleChange(object sender, EventArgs e)
+		{
+			ScaleX.SetText(1, AttachedInteractable.Scale.X.ToString());
+			ScaleY.SetText(1, AttachedInteractable.Scale.Y.ToString());
+			ScaleZ.SetText(1, AttachedInteractable.Scale.Z.ToString());
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
@@ -99,5 +112,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
+
+		public void Dispose()
+		{
+			AttachedInteractable.LocalTransformChanged -= HandleScaleChange;
+		}
 	}
 }

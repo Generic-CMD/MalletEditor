@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
@@ -7,6 +8,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 	public class MissionZonePropertyExtension : IPropertyMenuExtension
 	{
 		private readonly StormworksMissionZone AttachedElement;
+		private TreeItem SizeX, SizeY, SizeZ;
 
 		public MissionZonePropertyExtension(StormworksMissionZone attachedElement)
 		{
@@ -31,20 +33,22 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			TreeItem size = extensionRoot.CreateChild();
 			size.SetText(0, "Size");
 
-			TreeItem sizeX = size.CreateChild();
-			sizeX.SetText(0, "X");
-			sizeX.SetText(1, AttachedElement.Size.X.ToString());
-			sizeX.SetEditable(1, true);
+			SizeX = size.CreateChild();
+			SizeX.SetText(0, "X");
+			SizeX.SetText(1, AttachedElement.Scale.X.ToString());
+			SizeX.SetEditable(1, true);
 
-			TreeItem sizeY = size.CreateChild();
-			sizeY.SetText(0, "Y");
-			sizeY.SetText(1, AttachedElement.Size.Y.ToString());
-			sizeY.SetEditable(1, true);
+			SizeY = size.CreateChild();
+			SizeY.SetText(0, "Y");
+			SizeY.SetText(1, AttachedElement.Scale.Y.ToString());
+			SizeY.SetEditable(1, true);
 
-			TreeItem sizeZ = size.CreateChild();
-			sizeZ.SetText(0, "Z");
-			sizeZ.SetText(1, AttachedElement.Size.Z.ToString());
-			sizeZ.SetEditable(1, true);
+			SizeZ = size.CreateChild();
+			SizeZ.SetText(0, "Z");
+			SizeZ.SetText(1, AttachedElement.Scale.Z.ToString());
+			SizeZ.SetEditable(1, true);
+
+			AttachedElement.LocalTransformChanged += HandleScaleChange;
 
 			// Outer Scale
 			TreeItem outerScale = extensionRoot.CreateChild();
@@ -103,6 +107,18 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
 		private enum Vec3Children { X, Y, Z }
 
+		private void HandleScaleChange(object sender, EventArgs e)
+		{
+			SizeX.SetText(1, AttachedElement.Scale.X.ToString());
+			SizeY.SetText(1, AttachedElement.Scale.Y.ToString());
+			SizeZ.SetText(1, AttachedElement.Scale.Z.ToString());
+		}
+
+		public void Dispose()
+		{
+			AttachedElement.LocalTransformChanged -= HandleScaleChange;
+		}
+
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			var parentText = editedItem.GetParent().GetText(0);
@@ -122,12 +138,12 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			}
 			else if (parentText == "Size")
 			{
-				var s = AttachedElement.Size;
+				var s = AttachedElement.Scale;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.Size = new Godot.Vector3(float.Parse(editedItem.GetText(1)), s.Y, s.Z); break;
-					case Vec3Children.Y: AttachedElement.Size = new Godot.Vector3(s.X, float.Parse(editedItem.GetText(1)), s.Z); break;
-					case Vec3Children.Z: AttachedElement.Size = new Godot.Vector3(s.X, s.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.Scale = new Vector3(float.Parse(editedItem.GetText(1)), s.Y, s.Z); break;
+					case Vec3Children.Y: AttachedElement.Scale = new Vector3(s.X, float.Parse(editedItem.GetText(1)), s.Z); break;
+					case Vec3Children.Z: AttachedElement.Scale = new Vector3(s.X, s.Y, float.Parse(editedItem.GetText(1))); break;
 				}
 			}
 			else if (parentText == "Outer Scale")
@@ -135,9 +151,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var os = AttachedElement.OuterScale;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.OuterScale = new Godot.Vector3(float.Parse(editedItem.GetText(1)), os.Y, os.Z); break;
-					case Vec3Children.Y: AttachedElement.OuterScale = new Godot.Vector3(os.X, float.Parse(editedItem.GetText(1)), os.Z); break;
-					case Vec3Children.Z: AttachedElement.OuterScale = new Godot.Vector3(os.X, os.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.OuterScale = new Vector3(float.Parse(editedItem.GetText(1)), os.Y, os.Z); break;
+					case Vec3Children.Y: AttachedElement.OuterScale = new Vector3(os.X, float.Parse(editedItem.GetText(1)), os.Z); break;
+					case Vec3Children.Z: AttachedElement.OuterScale = new Vector3(os.X, os.Y, float.Parse(editedItem.GetText(1))); break;
 				}
 			}
 			else if (parentText == "Outer Offset")
@@ -145,9 +161,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var oo = AttachedElement.OuterOffset;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.OuterOffset = new Godot.Vector3(float.Parse(editedItem.GetText(1)), oo.Y, oo.Z); break;
-					case Vec3Children.Y: AttachedElement.OuterOffset = new Godot.Vector3(oo.X, float.Parse(editedItem.GetText(1)), oo.Z); break;
-					case Vec3Children.Z: AttachedElement.OuterOffset = new Godot.Vector3(oo.X, oo.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.OuterOffset = new Vector3(float.Parse(editedItem.GetText(1)), oo.Y, oo.Z); break;
+					case Vec3Children.Y: AttachedElement.OuterOffset = new Vector3(oo.X, float.Parse(editedItem.GetText(1)), oo.Z); break;
+					case Vec3Children.Z: AttachedElement.OuterOffset = new Vector3(oo.X, oo.Y, float.Parse(editedItem.GetText(1))); break;
 				}
 			}
 		}

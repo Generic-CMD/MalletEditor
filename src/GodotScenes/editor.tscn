@@ -772,7 +772,7 @@ size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "pen", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
 custom_minimum_size = Vector2(60, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -783,7 +783,6 @@ move = NodePath("move")
 rotate = NodePath("rotate")
 scale = NodePath("scale")
 raycast = NodePath("raycast")
-pen = NodePath("")
 tree = NodePath("tree")
 array = NodePath("array")
 gizmo = NodePath("../../../../../../../../../Gizmo3D")
