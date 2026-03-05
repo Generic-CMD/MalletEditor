@@ -139,7 +139,7 @@ namespace Mallet.src.Classes.Editor
 			if (!(File.Exists(jsonFilePath)))
 			{
 				//TODO: Work w/ error handling
-				ExceptionDialouge.Instance("Failed to open project!", new FileNotFoundException($"Project JSON at attempted {jsonFilePath}"));
+				ExceptionDialog.Instance("Failed to open project!", new FileNotFoundException($"Project JSON at attempted {jsonFilePath}"));
 			}
 			var RawProjectJSON = File.ReadAllText(jsonFilePath);
 			return JsonSerializer.Deserialize<ProjectJSON>(RawProjectJSON);

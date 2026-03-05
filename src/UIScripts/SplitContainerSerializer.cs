@@ -23,7 +23,7 @@ public partial class SplitContainerSerializer : VSplitContainer
 		}
 		catch (Exception ex)
 		{
-			ExceptionDialouge.Instance("Could not find offset data in JSON! Try deleting config.json and restarting Mallet.", ex);
+			ExceptionDialog.Instance("Could not find offset data in JSON! Try deleting config.json and restarting Mallet.", ex);
 		}
 	}
 }

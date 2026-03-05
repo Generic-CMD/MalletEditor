@@ -1,7 +1,12 @@
 using System;
+using System.IO;
+using System.Linq.Expressions;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Dialogs;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Extensions;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -18,6 +23,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			AttachedMesh = attachedMesh;
 		}
+		TreeItem PhysPathItem;
+		TreeItem PhysSettingsItem;
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
 			extensionRoot.SetText(0, "Mesh");
@@ -27,43 +34,83 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			MeshPather.SetText(1, AttachedMesh.RomPath);
 			MeshPather.SetEditable(1, true);
 
-			TreeItem PhysSettings = extensionRoot.CreateChild();
-			PhysSettings.SetText(0, "Has Phys");
-			PhysSettings.SetCellMode(1, TreeItem.TreeCellMode.Check);
-			PhysSettings.SetChecked(1, AttachedMesh.GetAttachedPhys() is not null);
-			PhysSettings.SetEditable(1, true);
+			PhysSettingsItem = extensionRoot.CreateChild();
+			PhysSettingsItem.SetText(0, "Has Phys");
+			PhysSettingsItem.SetCellMode(1, TreeItem.TreeCellMode.Check);
+			PhysSettingsItem.SetChecked(1, AttachedMesh.GetAttachedPhys() is not null);
+			PhysSettingsItem.SetEditable(1, true);
+
+			if (PhysSettingsItem.IsChecked(1))
+			{
+				PhysPathItem = PhysSettingsItem.CreateChild();
+				PhysPathItem.SetText(0, "Phys Filepath");
+				PhysPathItem.SetText(1, AttachedMesh.GetAttachedPhys().RomPath);
+				PhysPathItem.SetEditable(1, true);
+
+			}
 
 			TreeItem IsTerrain = extensionRoot.CreateChild();
 			IsTerrain.SetText(0, "Is Terrain");
 			IsTerrain.SetCellMode(1, TreeItem.TreeCellMode.Check);
 			IsTerrain.SetChecked(1, AttachedMesh.IsTerrain);
 			IsTerrain.SetEditable(1, true);
-
-			if (AttachedMesh.GetAttachedPhys() is not null)
+		}
+		public void CreatePhysFileItem(string path)
+		{
+			PhysPathItem = PhysSettingsItem.CreateChild();
+			PhysPathItem.SetText(0, "Phys Filepath");
+			PhysPathItem.SetEditable(1, true);
+			StormworksPhys phys;
+			try
 			{
-				PhysSettings.SetChecked(1, true);
+				phys = StormworksPhys.LoadFromMesh(path);
+				AttachedMesh.AddStormworksObject(phys);
+				PhysPathItem.SetText(1, AttachedMesh.GetAttachedPhys().RomPath);
+			}
+			catch (Exception e) 
+			{
+				ExceptionDialog.Instance("Cannot create phys!", e);
+				PhysSettingsItem.SetChecked(1,false);
 			}
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			int index = editedItem.GetIndex();
-			switch ((ExtensionRootChildren)index)
+			var parent = editedItem.GetParent();
+			if (parent.GetText(0) == "Mesh")
 			{
-				case ExtensionRootChildren.Filepath:
-					throw new NotImplementedException("Mesh set filepath");
-				case ExtensionRootChildren.HasPhys:
-					if (editedItem.IsChecked(1))
-					{
-						//TODO: Attach phys???
-						throw new NotImplementedException("Mesh set phys");
-					}
-					else
-					{
-						throw new NotImplementedException("Mesh detach phys");
-					}
-				case ExtensionRootChildren.IsTerrain:
-					AttachedMesh.IsTerrain = editedItem.IsChecked(1);
-					break;
+				switch ((ExtensionRootChildren)index)
+				{
+					case ExtensionRootChildren.Filepath:
+						AttachedMesh.LoadMesh(editedItem.GetText(1));
+						break;
+					case ExtensionRootChildren.HasPhys:
+						if (editedItem.IsChecked(1))
+						{
+							if (PhysPathItem is null)
+							{
+								UserFieldDialog.Instance("Please provide a rom-relative filepath for the attached phys!", (string path) => CreatePhysFileItem(path));
+							}
+						}
+						else
+						{
+							GD.Print("Attempting to remove phys");
+							var attachedPhys = AttachedMesh.GetAttachedPhys();
+							if (attachedPhys is null) NotificationDialog.Instance("No child phys found!");
+							AttachedMesh.RemoveChild(attachedPhys);
+							attachedPhys.QueueFree();
+							PhysSettingsItem.RemoveChild(PhysPathItem);
+							PhysPathItem = null;
+						}
+						break;
+					case ExtensionRootChildren.IsTerrain:
+						AttachedMesh.IsTerrain = editedItem.IsChecked(1);
+						break;
+				}
+			}
+			else
+			{
+				AttachedMesh.GetAttachedPhys().LoadMesh(editedItem.GetText(1));	
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }

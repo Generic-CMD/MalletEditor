@@ -33,7 +33,7 @@ public partial class ProjectNode : PanelContainer
 		var modDirectory = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}\\data\\mods\\").PathJoin(Name);
 		if (!(Directory.Exists(projectDirectory) && Directory.Exists(modDirectory)))
 		{
-			ExceptionDialouge.Instance($"The project directory could not be found!", new FileNotFoundException(projectDirectory));
+			ExceptionDialog.Instance($"The project directory could not be found!", new FileNotFoundException(projectDirectory));
 			return;
 		}
 		FileSystem.DeleteDirectory(projectDirectory, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin); //using filesystem because i dont believe file.delete supports recycle
