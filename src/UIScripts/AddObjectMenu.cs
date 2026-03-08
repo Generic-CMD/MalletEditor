@@ -96,14 +96,14 @@ public partial class AddObjectMenu : PopupMenu
 				File.Copy(firstFilepath, newFilepath);
 
 				try { EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, newFilepath, firstFilepath); } 
-				catch (Exception ex) { ExceptionDialouge.Instance("Failed to add object!", ex);  }
+				catch (Exception ex) { ExceptionDialog.Instance("Failed to add object!", ex);  }
 					
 			};
 		}
 		else
 		{
 			try { EditorServiceProvider.SpawnObjectInActiveTile(SelectedOption, romPath: firstFilepath);  }
-			catch (Exception ex) { ExceptionDialouge.Instance("Failed to add object!", ex); }
+			catch (Exception ex) { ExceptionDialog.Instance("Failed to add object!", ex); }
 		}
 		FileBrowser.QueueFree();
 	}

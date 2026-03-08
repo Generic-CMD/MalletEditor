@@ -14,15 +14,9 @@ namespace Mallet.src.Classes.Dialogs
 		{
 			messageLabel.Text = messageText;
 
-			CloseRequested += () =>
-			{
-				QueueFree();
-			};
-
-			okButton.Pressed += () =>
-			{
-				QueueFree();
-			};
+			CloseRequested += QueueFree;
+			cancelButton.Pressed += QueueFree;
+			okButton.Pressed += QueueFree;
 		}
 		public static UserFieldDialog Instance(string message, Action<string> onConfirm)
 		{

@@ -396,7 +396,6 @@ adjustment_enabled = true
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_q0a35"]
 
 [node name="editor" type="Node3D" unique_id=62326677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09969139, 0)
 script = ExtResource("1_t3iq8")
 metadata/_edit_horizontal_guides_ = [-229.0]
 
@@ -459,7 +458,7 @@ theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 12
 flat = true
 
-[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot")]
+[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "Gizmo")]
 oversampling_override = 1.0
 size = Vector2i(242, 108)
 theme_override_constants/icon_max_width = 17
@@ -480,6 +479,7 @@ item_3/id = 3
 script = ExtResource("10_gnk7o")
 stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 SceneRoot = NodePath("../../../../../..")
+Gizmo = NodePath("../../../../../../Gizmo3D")
 
 [node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=988113261]
 auto_translate_mode = 1
@@ -1478,6 +1478,7 @@ custom_minimum_size = Vector2(379, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+mouse_force_pass_scroll_events = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_eqr3n")
 
 [node name="Constructor" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer" unique_id=1750532935 node_paths=PackedStringArray("AssetContainer", "AddAsset", "ImportAsset")]

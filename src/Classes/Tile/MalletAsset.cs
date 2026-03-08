@@ -99,7 +99,7 @@ namespace Mallet.src.Classes.Tile
 			newAsset.IsExposed = exposed;
 			if (!File.Exists(filePath))
 			{
-				ExceptionDialouge.Instance($"Asset failed to load. Saving beyond this point WILL result in the loss of any placed instance of this asset.", new FileNotFoundException(filePath));
+				ExceptionDialog.Instance($"Asset failed to load. Saving beyond this point WILL result in the loss of any placed instance of this asset.", new FileNotFoundException(filePath));
 				throw new FileNotFoundException(filePath);
 			}
 			var xDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(filePath); //TODO: error handling

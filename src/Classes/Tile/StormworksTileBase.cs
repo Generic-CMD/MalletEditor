@@ -243,7 +243,12 @@ namespace Mallet.src.Classes.Tile
 		}
 		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
 		{
+
 			Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);
+			if (stormworksObject.Scalable)
+			{
+				localizedTransform = localizedTransform.Scaled(new Vector3(0, 0, 0));
+			}
 			if (localizedTransform == Transform3D.Identity) return;
 			XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
 			objectRoot.Add(transformElement);
