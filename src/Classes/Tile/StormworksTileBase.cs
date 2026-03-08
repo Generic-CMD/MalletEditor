@@ -100,12 +100,10 @@ namespace Mallet.src.Classes.Tile
 					string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
 					string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
 					if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
-					var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
+					var phys = StormworksPhys.LoadFromXML(physicsElement);
 					mesh.AddStormworksObject(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
-					RemoveChild(phys);
-					mesh.AddChild(phys);
 					allPhysicsElements.Remove(physicsElement);
 					//can only find one match
 					break;

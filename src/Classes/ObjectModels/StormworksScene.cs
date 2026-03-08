@@ -25,9 +25,14 @@ namespace Mallet.src.Classes.ObjectModels
 			Visible = true;
 		}
 	}
-
 	public partial class StormworksScene : Node3D
 	{
+		private class TileTaskResult
+		{
+			public bool Status;
+			public string Filename;
+			public Exception Exception;
+		}
 		[Export] private MalletEditorServiceProvider EditorServiceProvider;
 		[Export] public Node3D CameraTarget;
 
@@ -60,15 +65,23 @@ namespace Mallet.src.Classes.ObjectModels
 			newAsset.GroupChildren(parentTile);
 			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
 		}
-		private async Task LoadTile(string filename)
+		private async Task<TileTaskResult> LoadTile(string filename, IProgress<string> progress)
 		{
-			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
-			var newTile = await StormworksTile.LoadFromXMLAsync(path);
-			newTile.BuildColliders();
-			newTile.PositionByFilename();
-			newTile.InstanceOcean();
-			newTile.ReconstructAssets();
-			CallDeferred(MethodName.AddChild, newTile);
+			try
+			{
+				string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
+				var newTile = await StormworksTile.LoadFromXMLAsync(path);
+				progress.Report($"Loaded {filename}.xml");
+				newTile.PositionByFilename();
+				newTile.InstanceOcean();
+				newTile.ReconstructAssets();
+				CallDeferred(MethodName.AddChild, newTile);
+				return new TileTaskResult() { Status = true };
+			}
+			catch (Exception ex)
+			{
+				return new TileTaskResult { Status = false, Filename = filename, Exception = ex };
+			}
 		}
 		public async void LoadTiles()
 		{
@@ -83,14 +96,19 @@ namespace Mallet.src.Classes.ObjectModels
 			var loadingDialog = LoadingDialog.Instance(EditorState.LoadedTiles.Count);
 
 			// Load Tiles
-			List<Task> tasks = [];
+			List<Task<TileTaskResult>> tasks = [];
 			foreach (string tileFilename in EditorState.LoadedTiles)
 			{
-				Task loadTask = LoadTile(tileFilename);
+				Task<TileTaskResult> loadTask = LoadTile(tileFilename,loadingDialog);
 				tasks.Add(loadTask);
 			}
 			await Task.WhenAll(tasks);
-			
+			foreach (Task<TileTaskResult> task in tasks)
+			{
+				if (task.Result.Status) continue;
+				ExceptionDialog.Instance($"Failed to load tile {task.Result.Filename}!", task.Result.Exception);
+			} 
+			loadingDialog.QueueFree();
 			// Position them so they are center to the camera
 			PositionContents();
 			InitializedTiles = true;

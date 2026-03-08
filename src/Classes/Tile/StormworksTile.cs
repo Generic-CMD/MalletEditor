@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
+using System.Threading;
 using System.Threading.Tasks;
 using Godot;
 using Mallet.src.Abstract;
@@ -9,7 +11,7 @@ using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
-using Mallet.src.Exceptions.Tile;
+using Mallet.src.Extensions;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
@@ -49,18 +51,26 @@ namespace Mallet.src.Classes.Tile
 			GD.Print($"Resolved tile name is {tileName}");
 			var tile = new StormworksTile(tileName);
 			tile.LoadFromXML(document);
+			tile.BuildColliders();
 			tile.LoadTrees();
 			return tile;
 		}
+		/// <inheritdoc cref="LoadFromXML(string)"/>
 		public static Task<StormworksTile> LoadFromXMLAsync(string xmlPath)
 		{
 			return Task.Run(() => LoadFromXML(xmlPath));
 		}
+		/// <summary>
+		/// Builds colliders for all IStormworksLike objects attached to the tile.
+		/// </summary>
 		public void BuildColliders()
 		{
-			foreach (ISelectable selectable in GetTree().GetNodesInGroup(SerializationIdentifier))
+			foreach (Node node in this.RecursiveGetChildren())
 			{
-				selectable.BuildCollider();
+				if (node is ISelectable selectable)
+				{
+					selectable.BuildCollider();
+				}
 			}
 		}
 		public bool HasTrees()
