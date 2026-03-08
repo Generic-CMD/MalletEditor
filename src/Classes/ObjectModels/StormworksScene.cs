@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.Collections.Generic;
 using Godot;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
@@ -62,15 +63,14 @@ namespace Mallet.src.Classes.ObjectModels
 		private async Task LoadTile(string filename)
 		{
 			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
-			GD.Print($"resolved path for tile: {path}");
 			var newTile = await StormworksTile.LoadFromXMLAsync(path);
-			AddChild(newTile);
 			newTile.BuildColliders();
 			newTile.PositionByFilename();
 			newTile.InstanceOcean();
 			newTile.ReconstructAssets();
+			CallDeferred(MethodName.AddChild, newTile);
 		}
-		public void LoadTiles()
+		public async void LoadTiles()
 		{
 			if (InitializedTiles)
 			{
@@ -83,12 +83,14 @@ namespace Mallet.src.Classes.ObjectModels
 			var loadingDialog = LoadingDialog.Instance(EditorState.LoadedTiles.Count);
 
 			// Load Tiles
-			
+			List<Task> tasks = [];
 			foreach (string tileFilename in EditorState.LoadedTiles)
 			{
-				loadingDialog.Report($"Loading Tile: {tileFilename}");
 				Task loadTask = LoadTile(tileFilename);
+				tasks.Add(loadTask);
 			}
+			await Task.WhenAll(tasks);
+			
 			// Position them so they are center to the camera
 			PositionContents();
 			InitializedTiles = true;

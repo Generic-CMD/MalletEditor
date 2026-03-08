@@ -1,6 +1,7 @@
 using Godot;
 using Mallet.src.Classes.Dialogues;
 using System;
+using System.Threading;
 
 public partial class LoadingDialog : Window, IProgress<string>
 {
@@ -9,6 +10,13 @@ public partial class LoadingDialog : Window, IProgress<string>
 	[Export] private AnimatedSprite2D loadingAnimation;
 	private int totalEvents;
 	private int completedEvents;
+	private SynchronizationContext synchronizationContext;
+	private SendOrPostCallback updateCallback;
+	private LoadingDialog()
+	{
+		synchronizationContext = SynchronizationContext.Current ?? new SynchronizationContext();
+		updateCallback = new SendOrPostCallback(Update);
+	}
 	public override void _Ready()
 	{
 		loadingBar = loadingBar ?? throw new MissingNodeReferenceException("bar");
@@ -25,12 +33,16 @@ public partial class LoadingDialog : Window, IProgress<string>
 			QueueFree();
 		}
 	}
-	public void Report(string value)
+	private void Update(object? state)
 	{
 		IncrementEvents();
 		if (!IsNodeReady()) return; //Ignore reports when this node is not ready since we can't show anything
-		eventLabel.Text = value;
+		eventLabel.Text = (string)state ?? "No Event?";
 		loadingBar.Value = completedEvents / (float)totalEvents;
+	}
+	public void Report(string value)
+	{
+		synchronizationContext.Post(updateCallback,value);
 	}
 	public static LoadingDialog Instance(int numberOfEvents)
 	{

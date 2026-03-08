@@ -108,7 +108,7 @@ public partial class ProjectExplorer : PanelContainer
 		catch (Exception ex)
 		{
 			GD.Print("caught exception");
-			ExceptionDialouge.Instance("Failed to add object to scene!", ex);
+			ExceptionDialog.Instance("Failed to add object to scene!", ex);
 		}
 	}
 
