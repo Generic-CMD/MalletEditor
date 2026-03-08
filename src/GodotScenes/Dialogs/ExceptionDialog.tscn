@@ -12,29 +12,44 @@
 [ext_resource type="Texture2D" uid="uid://bpu8nppqw6fa1" path="res://Animations/Error/mallet_error_frame_8_hd.png" id="10_bcahu"]
 [ext_resource type="FontFile" uid="uid://d12itavj715na" path="res://fonts/jetbrains/JetBrainsMono-Regular.ttf" id="11_2mkls"]
 [ext_resource type="Texture2D" uid="uid://c0pwct40ou83e" path="res://icons/arrowr_icon.svg" id="12_oi0bm"]
+[ext_resource type="Script" uid="uid://cqpaaj1n7xifx" path="res://src/Classes/Dialogs/ExceptionDialogDetailsButton.cs" id="13_54juj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ykq38"]
 bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_5gven"]
-frames = 8
-one_shot = true
-frame_0/texture = ExtResource("3_wimh0")
-frame_0/duration = 0.13
-frame_1/texture = ExtResource("4_6ul5j")
-frame_1/duration = 0.13
-frame_2/texture = ExtResource("5_f5456")
-frame_2/duration = 0.13
-frame_3/texture = ExtResource("6_6ch2e")
-frame_3/duration = 0.13
-frame_4/texture = ExtResource("7_6wtls")
-frame_4/duration = 0.13
-frame_5/texture = ExtResource("8_auvkr")
-frame_5/duration = 0.13
-frame_6/texture = ExtResource("9_yjem6")
-frame_6/duration = 0.13
-frame_7/texture = ExtResource("10_bcahu")
-frame_7/duration = 0.13
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54juj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wimh0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wimh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6ul5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f5456")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6ch2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6wtls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_auvkr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_yjem6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_bcahu")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fn2gh"]
 
@@ -70,7 +85,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="ExceptionDialogue" type="Window" unique_id=709442541]
+[node name="ExceptionDialogue" type="Window" unique_id=709442541 node_paths=PackedStringArray("exceptionLabel", "messageLabel", "closeButton", "copyButton", "animation")]
 oversampling_override = 1.0
 title = "Mallet - Guru Meditation"
 initial_position = 2
@@ -81,6 +96,11 @@ unresizable = true
 always_on_top = true
 theme_override_fonts/title_font = ExtResource("1_g68vd")
 script = ExtResource("2_54juj")
+exceptionLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/Details")
+messageLabel = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/MainTitle")
+closeButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2/OkButton")
+copyButton = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2/CopyButton")
+animation = NodePath("CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/AnimatedSprite2D")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647271956]
 
@@ -102,19 +122,21 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1627152337]
-custom_minimum_size = Vector2(80, 80)
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=797691312]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-texture = SubResource("AnimatedTexture_5gven")
-expand_mode = 1
+theme_override_styles/separator = SubResource("StyleBoxFlat_54juj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=447584799]
+position = Vector2(47, 50)
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_wimh0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1204046861]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=417975136]
+[node name="MainTitle" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=417975136]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -122,14 +144,14 @@ size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("11_2mkls")
 text = "An error has occured in process x. "
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1234209075]
+[node name="Interrupted" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1234209075]
 custom_minimum_size = Vector2(0, 23)
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_fonts/normal_font = ExtResource("11_2mkls")
 text = "The operation was interrupted."
 
-[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751]
+[node name="ExpandButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1869309751 node_paths=PackedStringArray("details", "parent")]
 layout_mode = 2
 theme_override_constants/icon_max_width = 14
 theme_override_fonts/font = ExtResource("11_2mkls")
@@ -142,14 +164,18 @@ text = "Details"
 icon = ExtResource("12_oi0bm")
 alignment = 0
 expand_icon = true
+script = ExtResource("13_54juj")
+details = NodePath("../Details")
+parent = NodePath("../../../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1217997513]
+[node name="Details" type="RichTextLabel" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1217997513]
 visible = false
 custom_minimum_size = Vector2(450, 200)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("11_2mkls")
+theme_override_font_sizes/normal_font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_fn2gh")
 text = "\"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
 
@@ -158,7 +184,7 @@ layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=425700448]
+[node name="OkButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=425700448]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -167,7 +193,7 @@ theme_override_fonts/font = ExtResource("11_2mkls")
 theme_override_styles/normal = SubResource("StyleBoxFlat_x2ghk")
 text = "OK"
 
-[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=622718350]
+[node name="CopyButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=622718350]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4

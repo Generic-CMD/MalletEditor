@@ -22,7 +22,7 @@ namespace Mallet.src.Classes.Tile
 		/// Used to identify objects that are to be serialized with this tile.
 		/// </summary>
 		public string SerializationIdentifier { get; protected set; }
-		Dictionary<int, List<IStormworksLike>> AssetGroups = new Dictionary<int, List<IStormworksLike>>();
+		private readonly Dictionary<int, List<IStormworksLike>> AssetGroups = [];
 		/// <summary>
 		/// Creates a new tile
 		/// </summary>
@@ -66,7 +66,6 @@ namespace Mallet.src.Classes.Tile
 			AssignDefaultValues(xml, obj); //this isnt pretty but will do
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; }
-			;
 			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId);
 			AddStormworksObject(obj);
 			return obj;
@@ -101,12 +100,10 @@ namespace Mallet.src.Classes.Tile
 					string PhysID = Path.GetFileNameWithoutExtension(physicsElement.Attribute("file_name").Value);
 					string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
 					if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
-					var phys = InstansiateObjectFromXML<StormworksPhys>(physicsElement);
+					var phys = StormworksPhys.LoadFromXML(physicsElement);
 					mesh.AddStormworksObject(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
-					RemoveChild(phys);
-					mesh.AddChild(phys);
 					allPhysicsElements.Remove(physicsElement);
 					//can only find one match
 					break;
