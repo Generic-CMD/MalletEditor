@@ -54,6 +54,7 @@ public partial class FileHander : PopupMenu
 	{
 		EditorState.LoadedTiles.Clear();
 		EditorState.SelectedObjects.Clear();
+		EditorState.TilesSelectable = false;
 		Gizmo.ClearSelection();
 		GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");
 	}

@@ -2,16 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cchgcrc0danxx" path="res://src/Classes/Dialogs/ColorPickerDialog.cs" id="1_xousx"]
 
-[node name="Window" type="Window" node_paths=PackedStringArray("ColorPicker")]
+[node name="Window" type="Window" unique_id=125182770 node_paths=PackedStringArray("ColorPicker")]
+oversampling_override = 1.0
 title = "Choose Color"
 initial_position = 1
-size = Vector2i(298, 572)
+size = Vector2i(298, 607)
 wrap_controls = true
 unresizable = true
 popup_window = true
 script = ExtResource("1_xousx")
 ColorPicker = NodePath("ColorPicker")
 
-[node name="ColorPicker" type="ColorPicker" parent="."]
+[node name="ColorPicker" type="ColorPicker" parent="." unique_id=365121717]
 offset_right = 298.0
-offset_bottom = 572.0
+offset_bottom = 607.0
+edit_alpha = false
+edit_intensity = false

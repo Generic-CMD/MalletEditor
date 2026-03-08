@@ -227,6 +227,7 @@ namespace Mallet.src.Classes.PropertyMenu
 			//HACK: this is a bit yucky but it works
 			if (menuRoot == GenericRoot)
 			{
+				if (Selected.Locked) return;
 				HandleTransformsEdited(editedItem);
 			}
 			else if (ExtensionRoots.Contains(menuRoot))

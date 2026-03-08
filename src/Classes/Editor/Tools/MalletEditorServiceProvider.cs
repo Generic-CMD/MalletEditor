@@ -103,7 +103,7 @@ namespace Mallet.src.Classes.Editor
 					}
 					break;
 				case AddType.PhysicsMesh: obj = StormworksPhys.LoadFromMesh(ProjectResourceResolver.GetRomPath(romPath)); break;
-				case AddType.OmniLight: obj = StormworksOmniLight.CreateDefault(); break;
+				case AddType.OmniLight: obj = StormworksOmniLight.CreateDefault(1f); break;
 				case AddType.SpotLight: obj = StormworksSpotLight.CreateDefault(); break;
 				case AddType.TubeLight: obj = StormworksTubeLight.CreateDefault(); break;
 				case AddType.Screen: obj = StormworksScreen.CreateDefault(); break;

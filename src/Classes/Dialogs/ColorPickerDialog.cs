@@ -32,7 +32,8 @@ namespace Mallet.src.Classes.Dialogues
 			var tree = Engine.GetMainLoop() as SceneTree;
 			tree.Root.AddChild(colorPicker);
 			colorPicker.Callback = callback;
-			colorPicker.StartingColor = startingColor;
+			var pickerObject = colorPicker.GetChild<ColorPicker>(0);
+			pickerObject.Color = startingColor;
 		}
 	}
 }

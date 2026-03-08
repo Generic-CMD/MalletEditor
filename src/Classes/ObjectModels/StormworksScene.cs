@@ -41,7 +41,16 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				ExceptionDialog.Instance("Failed to load tiles!", ex);
 			}
+			EditorState.TileSelectionChanged += ToggleTileColliders;
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
+		}
+
+		private void ToggleTileColliders(bool state)
+		{
+			foreach (StormworksTile tile in GetChildren())
+			{
+				tile.GetCollider().Disabled = !state;
+			}
 		}
 
 		private void AddNewAssetToTargetTile(AssetObjectController controller)

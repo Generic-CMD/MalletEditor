@@ -28,6 +28,8 @@ namespace Mallet.src.Classes.Editor
 		public List<string>? LastSelectedTiles { get; set; }
 		public List<string>? TilesSelectedEver { get; set; }
 		public TreeQualityType? TreeQuality { get; set; }
+		public float? EditorBrightness { get; set; }
+
 	}
 	public class ConfigJSON
 	{
@@ -41,9 +43,6 @@ namespace Mallet.src.Classes.Editor
 		public int? WindowMode { get; set; }
 		public int? ProjectExplorerH { get; set; }
 		public int? ProjectExplorerV { get; set; }
-
-		public float? EditorBrightness { get; set; }
-
 	}
 
 	public static class MalletConfigJSONManager
@@ -63,15 +62,14 @@ namespace Mallet.src.Classes.Editor
 				VerticalInvert = false,
 				WindowMode = 0,
 				ProjectExplorerH = 0,
-				ProjectExplorerV = 0,
-				EditorBrightness = 3
+				ProjectExplorerV = 0
 			};
 			string EmptyConfigJSON = JsonSerializer.Serialize(NewConfigJSON);
 			File.Create(ConfigJSONDirectory).Close();
 			File.WriteAllText(ConfigJSONDirectory, EmptyConfigJSON);
 		}
 
-		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null, int? windowMode = null, int? explorerH = null, int? explorerV = null, float? brightness = null)
+		public static void SerializeJSON(string? appdataDir = null, string? steamDir = null, float? horizSens = null, float? vertSens = null, float? camZoom = null, bool? horizInvert = null, bool? vertInvert = null, int? windowMode = null, int? explorerH = null, int? explorerV = null)
 		{
 			var oldConfig = DeserializeJSON();
 			var UpdatedConfigJSON = new ConfigJSON()
@@ -86,7 +84,6 @@ namespace Mallet.src.Classes.Editor
 				WindowMode = windowMode ?? oldConfig.WindowMode,
 				ProjectExplorerH = explorerH ?? oldConfig.ProjectExplorerH,
 				ProjectExplorerV = explorerV ?? oldConfig.ProjectExplorerV,
-				EditorBrightness = brightness ?? oldConfig.EditorBrightness
 			};
 			string generatedConfigJSON = JsonSerializer.Serialize(UpdatedConfigJSON);
 			File.WriteAllText(ConfigJSONDirectory, generatedConfigJSON);
@@ -99,7 +96,6 @@ namespace Mallet.src.Classes.Editor
 	}
 	public static class MalletProjectJSONManager
 	{
-
 		public static void CreateEmptyJSON(string projectName)
 		{
 			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{projectName}//project.json");
@@ -107,7 +103,8 @@ namespace Mallet.src.Classes.Editor
 			{
 				LastSelectedTiles = new List<string>(),
 				TilesSelectedEver = new List<string>(),
-				TreeQuality = TreeQualityType.Medium
+				TreeQuality = TreeQualityType.Medium,
+				EditorBrightness = 3.14f
 			};
 			string EmptyProjectJSON = JsonSerializer.Serialize(NewProjectJSON);
 			File.Create(jsonFilePath).Close();
@@ -118,7 +115,7 @@ namespace Mallet.src.Classes.Editor
 		/// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
 		/// </summary>
 		///
-		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, TreeQualityType? quality = null)
+		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, TreeQualityType? quality = null, float? brightness = null)
 		{
 			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
 			var EmptyList = new List<string>();
@@ -127,7 +124,8 @@ namespace Mallet.src.Classes.Editor
 			{
 				LastSelectedTiles = currentTiles ?? oldJSON.LastSelectedTiles,
 				TilesSelectedEver = tilesHistory ?? oldJSON.TilesSelectedEver,
-				TreeQuality = quality ?? oldJSON.TreeQuality
+				TreeQuality = quality ?? oldJSON.TreeQuality,
+				EditorBrightness = brightness ?? oldJSON.EditorBrightness
 			};
 			string GeneratedProjectJSON = JsonSerializer.Serialize(UpdatedProjectJSON);
 			File.WriteAllText(jsonFilePath, GeneratedProjectJSON);

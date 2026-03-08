@@ -2,14 +2,13 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
 
-namespace Mallet.src.Classes.PropertyMenu.Extensions
+namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 {
 	public class TubeLightPropertyExtension : IPropertyMenuExtension
 	{
 		private readonly StormworksTubeLight AttachedLight;
 		private enum TreeItems
 		{
-			SetColorButton,
 			RadiusField,
 			LengthField,
 		}
@@ -21,18 +20,16 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			extensionRoot.SetText(0, "Tube Light");
 			extensionRoot.SetEditable(0, false);
-
 			var radiusItem = extensionRoot.CreateChild();
 			radiusItem.SetText(0, "Radius");
 			radiusItem.SetEditable(0, false);
 			radiusItem.SetText(1, AttachedLight.Radius.ToString());
 			radiusItem.SetEditable(1, true);
-
 			var lengthItem = extensionRoot.CreateChild();
-			radiusItem.SetText(0, "Length");
-			radiusItem.SetEditable(0, false);
-			radiusItem.SetText(1, AttachedLight.Length.ToString());
-			radiusItem.SetEditable(1, true);
+			lengthItem.SetText(0, "Length");
+			lengthItem.SetEditable(0, false);
+			lengthItem.SetText(1, AttachedLight.Length.ToString());
+			lengthItem.SetEditable(1, true);
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
@@ -41,26 +38,20 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			switch ((TreeItems)index)
 			{
 				case TreeItems.RadiusField:
-					float outRadius;
-					bool parseSuccess = float.TryParse(editedText, out outRadius);
-					if (!parseSuccess)
+					if (!float.TryParse(editedText, out float outRadius))
 					{
-						//Reset to the previous value if invalid.
 						editedItem.SetText(1, AttachedLight.Radius.ToString());
 						break;
 					}
-					AttachedLight.SetRadius(outRadius);
+					AttachedLight.FromRadiusLength(outRadius, AttachedLight.Length);
 					break;
 				case TreeItems.LengthField:
-					float outLength;
-					bool lengthSuccess = float.TryParse(editedText, out outLength);
-					if (!lengthSuccess)
+					if (!float.TryParse(editedText, out float outLength))
 					{
-						//Reset to the previous value if invalid.
 						editedItem.SetText(1, AttachedLight.Length.ToString());
 						break;
 					}
-					AttachedLight.SetRadius(outLength);
+					AttachedLight.FromRadiusLength(AttachedLight.Radius, outLength);
 					break;
 			}
 		}

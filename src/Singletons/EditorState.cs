@@ -14,6 +14,12 @@ namespace Mallet.src.Singletons
 		public static string TargetContinent;
 		public static List<Node3D> SelectedObjects;
 		public static bool TerrainSelectable = false;
+		public static bool TilesSelectable = false;
+		public static Action<bool> TileSelectionChanged;
+		public static void NotifySelectionModeChanged(bool change)
+		{
+			TileSelectionChanged.Invoke(change);
+		}
 
 	}
 }

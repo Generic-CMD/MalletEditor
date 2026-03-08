@@ -153,6 +153,13 @@ ZoomSpeed = NodePath("../../../settings container/camerasettings/container/appda
 HorizontalInvert = NodePath("../../../settings container/camerasettings/container/appdata2/HBoxContainer/VBoxContainer/CheckButton")
 VerticalInvert = NodePath("../../../settings container/camerasettings/container/appdata2/HBoxContainer/VBoxContainer2/CheckButton")
 
+[node name="Label" type="Label" parent="HBoxContainer/settings nav/VBoxContainer" unique_id=1523287610]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+theme_override_font_sizes/font_size = 14
+text = "Project"
+horizontal_alignment = 1
+
 [node name="editor" type="Button" parent="HBoxContainer/settings nav/VBoxContainer" unique_id=772893082 node_paths=PackedStringArray("TreeQuality", "BrightnessSlider")]
 layout_mode = 2
 theme_override_constants/icon_max_width = 22
@@ -192,6 +199,7 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_waqlk")
 
 [node name="windowsettings" type="HBoxContainer" parent="HBoxContainer/settings container" unique_id=1694861034]
+visible = false
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer/settings container/windowsettings" unique_id=171133246]

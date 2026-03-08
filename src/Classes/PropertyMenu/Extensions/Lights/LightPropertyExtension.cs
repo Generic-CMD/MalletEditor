@@ -3,7 +3,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
 
-namespace Mallet.src.Classes.PropertyMenu.Extensions
+namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 {
 	public class LightPropertyExtension(IStormworksLight light) : IPropertyMenuExtension
 	{

@@ -15,8 +15,9 @@ public partial class EditorCamera : Camera3D
 {
 	[Export]
 	private PropertyMenu PropertyMenu;
-
+	[Export] private Button MoveButton;
 	[Export] private Button ScaleButton;
+	[Export] private Button RotateButton;
 	[Export] private Gizmo3D Gizmo;
 	/// <summary>
 	/// How long to hold down the camera move to raycast action before it becomes continuous.
@@ -171,16 +172,21 @@ public partial class EditorCamera : Camera3D
 			
 			if (GizmoInstance.Hovering || GizmoInstance.Editing) return;
 			
-			if (rayCast.Count == 0 && SingleSelect)
+			if (rayCast.Count == 0)
 			{
-				DeselectAllObjects();
+				if (SingleSelect) DeselectAllObjects();
 				return;
 			}
 
 			var collider = (Node3D)rayCast["collider"];
 			GD.Print(collider.Name);
 			var StormworksObject = collider.GetParent<Node3D>();
-
+			if (StormworksObject is StormworksTile)
+			{
+				DeselectAllObjects();
+				SelectObject(StormworksObject);
+				return;
+			}
 			if (StormworksObject.Visible == false)
 			{
 				if (StormworksObject is not StormworksPhys) return;
@@ -213,9 +219,7 @@ public partial class EditorCamera : Camera3D
 						DeselectAllObjects();
 					}
 
-					PropertyMenu.Select(SelectableObject);
-					GizmoInstance.Select(StormworksObject);
-					SelectedObjects.Add(StormworksObject);
+					SelectObject(StormworksObject);
 					GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");
 				}
 				else
@@ -233,32 +237,47 @@ public partial class EditorCamera : Camera3D
 
 		}
 		//scalable
-		UpdateScaleButton();
+		UpdateToolButtons();
 
 		EditorState.SelectedObjects = SelectedObjects;
 		#endregion
 	}
-	private void UpdateScaleButton()
+	private void UpdateToolButtons()
 	{
 		bool anyNonScalable = SelectedObjects
 			.OfType<IStormworksLike>()
 			.Any(obj => !obj.Scalable);
 
-		ScaleButton.Disabled = anyNonScalable;
-		if (anyNonScalable)
+		bool anyLocked = SelectedObjects
+			.OfType<ISelectable>()
+			.Any(obj => obj.Locked);
+
+		MoveButton.Disabled = anyLocked;
+		ScaleButton.Disabled = anyNonScalable || anyLocked;
+		RotateButton.Disabled = anyLocked;
+
+		if (anyLocked)
 		{
-			if (Gizmo.Mode == Gizmo3D.ToolMode.Scale)
-			{
-				Gizmo.Mode = Gizmo3D.ToolMode.Move;
-			}
+			Gizmo.Mode = default;
 		}
+		else if (anyNonScalable && Gizmo.Mode == Gizmo3D.ToolMode.Scale)
+		{
+			Gizmo.Mode = Gizmo3D.ToolMode.Move;
+		}
+	}
+	public void SelectObject(Node3D obj)
+	{
+
+		PropertyMenu.Select((ISelectable)obj);
+		GizmoInstance.Select(obj); //TODO: Inode3D?
+		SelectedObjects.Add(obj);
 	}
 	public void DeselectObject(Node3D obj)
 	{
 		GizmoInstance.Deselect(obj);
 		SelectedObjects.Remove(obj);
 		PropertyMenu.Deselect();
-		UpdateScaleButton();
+		UpdateToolButtons();
 	}
 	private void DeselectAllObjects()
 	{
@@ -268,7 +287,7 @@ public partial class EditorCamera : Camera3D
 			PropertyMenu.Deselect();
 		}
 		SelectedObjects.RemoveAll(x => x != null);
-		UpdateScaleButton();
+		UpdateToolButtons();
 	}
 	private void LoadPreferences()
 	{

@@ -4,6 +4,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.PropertyMenu.Extensions.Lights;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -22,7 +23,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 	}
 	public partial class StormworksOmniLight :
-		OmniLight3D,
+		MeshInstance3D,
 		IStormworksLight,
 		IStormworksLike,
 		IStormworksLoadable<StormworksOmniLight>,
@@ -52,10 +53,12 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 		}
 		#endregion
-		ShaderMaterial WireframeMaterial;
-		private MeshInstance3D LightRepresentation { get; set; }
-		private Node3D Collider { get; set; }
-		public float Radius { get; set; } = 1.0f;
+
+		ShaderMaterial WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
+		private MeshInstance3D LightNode{ get; set; }
+		public float Radius { get; set; }
+		public Color LightColor { get; set; } = new Color(255,255,255,255);
+	
 		public StormworksOmniLight()
 		{
 			SetNotifyLocalTransform(true);
@@ -72,99 +75,77 @@ namespace Mallet.src.Classes.ObjectModels
 				)
 			);
 		}
-		public override void _Ready()
-		{
-			WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials//Wireframe.tres");
-			SetRadius(Radius);
-		}
-		public CollisionShape3D BuildCollider()
-		{
-			if (Collider != null)
-			{
-				RemoveChild(Collider);
-				Collider.QueueFree();
-				Collider = null;
-			}
-			SphereShape3D colliderShape = new()
-			{
-				Radius = Radius / 8
-			};
-			CollisionShape3D collider = new();
-			collider.Shape = colliderShape;
-			StaticBody3D StaticBody3D = new();
-			AddChild(StaticBody3D);
-			StaticBody3D.AddChild(collider);
-			Collider = StaticBody3D;
-			return collider;
-		}
-		private MeshInstance3D CreateLightRepresenation()
-		{
-			if (LightRepresentation != null)
-			{
-				RemoveChild(LightRepresentation);
-				LightRepresentation.QueueFree();
-				LightRepresentation = null;
-			}
-			MeshInstance3D representitiveMesh = new();
-
-			//TODO: Potential optimization for instanced wireframe materials with the same colors
-			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
-			coloredWireframe.SetShaderParameter("albedo", LightColor);
-			representitiveMesh.Mesh = new OmniLightRepresentationMesh(Radius);
-			representitiveMesh.MaterialOverride = coloredWireframe;
-			AddChild(representitiveMesh);
-			LightRepresentation = representitiveMesh;
-			return representitiveMesh;
-		}
 		public static StormworksOmniLight LoadFromXML(XElement LightElement)
 		{
-			XElement TransformElement = LightElement.Element("transform");
-
-			var transform = StormworksTransformConverter.FromTransformElement(TransformElement);
-
-			XAttribute seasonalFlagAttribute = LightElement.Attribute("seasonal_flags");
-			var seasonalFlag = SeasonalTypeParser.FromXMLValueString(seasonalFlagAttribute?.Value);
+			XElement transformElement = LightElement.Element("transform");
+			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
 			var radius = float.Parse(LightElement.Attribute("radius")?.Value ?? "0");
-
 			XElement ColorElement = LightElement.Element("color");
-			// Take color as an overbright -- considering a brightness reduction factor at a later point.
-
+			// Take color as an overbright
+			// considering a brightness reduction factor at a later point
 			var color = new Color(
 				float.Parse(ColorElement.Attribute("x")?.Value ?? "0"),
 				float.Parse(ColorElement.Attribute("y")?.Value ?? "0"),
 				float.Parse(ColorElement.Attribute("z")?.Value ?? "0")
 			);
 
-			var light = new StormworksOmniLight()
-			{
-				LightColor = color,
-				Transform = transform,
-				Radius = radius,
-				SeasonalFlag = seasonalFlag
-			};
+			var light = new StormworksOmniLight();
+			light.Transform = transform;
+			light.FromRadius(radius);
+			light.BuildCollider();
+			light.LightColor = color;
+			light.SetColor(color);
 			return light;
 		}
-		public new void SetColor(Color color)
-		{
-			LightColor = color;
-			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
-			shader.SetShaderParameter("albedo", LightColor);
-		}
-		public static StormworksOmniLight CreateDefault()
-		{
-			return new StormworksOmniLight()
-			{
-				LightColor = new Color(1, 1, 1),
-				Transform = Transform3D.Identity,
-				Radius = 1.0f,
-			};
-		}
-		public void SetRadius(float radius)
+
+		public Mesh FromRadius(float radius)
 		{
 			Radius = radius;
-			CreateLightRepresenation();
-			BuildCollider();
+			//TODO: Potential optimization for instanced wireframe materials with the same color
+			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
+			coloredWireframe.SetShaderParameter("albedo", LightColor);
+			GD.Print("attempting new mesh");
+			Mesh = new OmniLightRepresentationMesh(Radius);
+			MaterialOverride = coloredWireframe;
+			var collider = GetCollider();
+			if (collider != null) collider.Shape = Mesh.CreateConvexShape(true);
+			return Mesh;
+		}
+		public CollisionShape3D GetCollider()
+		{
+			foreach (var child in GetChildren())
+			{
+				if (child is StaticBody3D body)
+				{
+					return (CollisionShape3D)body.GetChild(0);
+				}
+			}
+			return null;
+		}
+		public CollisionShape3D BuildCollider() 
+		{
+			CollisionShape3D collider = new();
+			collider.Shape = Mesh.CreateConvexShape(true);
+			StaticBody3D StaticBody3D = new();
+			AddChild(StaticBody3D);
+			StaticBody3D.AddChild(collider);
+			return collider;
+		}
+
+		public void SetColor(Color color)
+		{
+			LightColor = color;
+			var shader = (ShaderMaterial)MaterialOverride;
+			shader.SetShaderParameter("albedo", LightColor);
+		}
+		public static StormworksOmniLight CreateDefault(float radius)
+		{
+			var light = new StormworksOmniLight();
+			light.FromRadius(1f);
+			light.BuildCollider();
+
+			return light;
 		}
 		public PropertyExtensionGroup GetMenuExtension()
 		{

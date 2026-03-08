@@ -78,7 +78,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_r3oho")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ytlp6")
-text = "Submit"
+text = "Ok"
 
 [node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=455178895]
 custom_minimum_size = Vector2(150, 40)

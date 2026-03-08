@@ -13,13 +13,12 @@ public partial class Editor : Button
 
 		if (GetTree().CurrentScene.Name != "editor")
 		{
-			TreeQuality.Disabled = true;
+			Disabled = true;
 			return;
 		}
 		var json = MalletProjectJSONManager.DeserializeJSON();
 		TreeQuality.Selected = (int)json.TreeQuality;
-		var configJson = MalletConfigJSONManager.DeserializeJSON();
-		BrightnessSlider.Value = (float)configJson.EditorBrightness;
+		BrightnessSlider.Value = (float)json.EditorBrightness;
 		SettingsSaveHandler.RequestSaveSettings += OnSave;
 
 	}
@@ -30,6 +29,6 @@ public partial class Editor : Button
 	private void OnSave()
 	{
 		MalletProjectJSONManager.SerializeJSON(quality: (TreeQualityType)TreeQuality.Selected);
-		MalletConfigJSONManager.SerializeJSON(brightness: (float)BrightnessSlider.Value);
+		MalletProjectJSONManager.SerializeJSON(brightness: (float)BrightnessSlider.Value);
 	}
 }

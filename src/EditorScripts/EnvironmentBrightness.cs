@@ -6,12 +6,12 @@ public partial class EnvironmentBrightness : WorldEnvironment
 {
 	public override void _Ready()
 	{
-		Environment.BackgroundEnergyMultiplier = (float)MalletConfigJSONManager.DeserializeJSON().EditorBrightness;
+		Environment.BackgroundEnergyMultiplier = (float)MalletProjectJSONManager.DeserializeJSON().EditorBrightness;
 
 
 		SettingsSaveHandler.OnSettingsSaved +=  () =>
 		{
-			Environment.BackgroundEnergyMultiplier = (float)MalletConfigJSONManager.DeserializeJSON().EditorBrightness;
+			Environment.BackgroundEnergyMultiplier = (float)MalletProjectJSONManager.DeserializeJSON().EditorBrightness;
 
 		};
 	}

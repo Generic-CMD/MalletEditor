@@ -436,20 +436,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
-[node name="HFlowContainer" type="HFlowContainer" parent="MainEditorUI/RootLayout/HeaderBar" unique_id=1328552443]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/HeaderBar" unique_id=81186674]
 layout_mode = 2
+size_flags_vertical = 4
 
-[node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer" unique_id=416442282]
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=416442282]
 clip_contents = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
-[node name="TextureRect" type="TextureRect" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer" unique_id=1231432754]
+[node name="TextureRect" type="TextureRect" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=1231432754]
 layout_mode = 2
 texture = ExtResource("4_gsutb")
 expand_mode = 2
 
-[node name="MenuBar" type="MenuBar" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer" unique_id=398890439]
+[node name="MenuBar" type="MenuBar" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=398890439]
 layout_mode = 2
 mouse_filter = 1
 theme = SubResource("Theme_sn2a3")
@@ -458,7 +459,7 @@ theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 12
 flat = true
 
-[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "Gizmo")]
+[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "Gizmo")]
 oversampling_override = 1.0
 size = Vector2i(242, 108)
 theme_override_constants/icon_max_width = 17
@@ -481,13 +482,13 @@ stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 SceneRoot = NodePath("../../../../../..")
 Gizmo = NodePath("../../../../../../Gizmo3D")
 
-[node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=988113261]
+[node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=988113261]
 auto_translate_mode = 1
 oversampling_override = 1.0
 size = Vector2i(148, 116)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
-item_count = 4
+item_count = 5
 item_0/text = "Undo"
 item_0/icon = ExtResource("11_0dm8w")
 item_0/id = 0
@@ -503,9 +504,12 @@ item_2/disabled = true
 item_3/text = "Select Terrain"
 item_3/checkable = 1
 item_3/id = 3
+item_4/text = "Select Tiles"
+item_4/checkable = 1
+item_4/id = 4
 script = ExtResource("16_5mm8q")
 
-[node name="Window" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=361924436 node_paths=PackedStringArray("Right", "Explorer", "Asset", "Property")]
+[node name="Window" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=361924436 node_paths=PackedStringArray("Right", "Explorer", "Asset", "Property")]
 item_count = 4
 item_0/text = "Right Menu"
 item_0/checkable = 1
@@ -529,7 +533,7 @@ Explorer = NodePath("../../../../ViewportLayout/VBoxContainer/Remaining Viewport
 Asset = NodePath("../../../../ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/AssetManagerContainer")
 Property = NodePath("../../../../ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/PropertyContainer")
 
-[node name="Help" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HFlowContainer/MenuBar" unique_id=2044662661]
+[node name="Help" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=2044662661]
 auto_translate_mode = 1
 oversampling_override = 1.0
 size = Vector2i(155, 100)
@@ -546,8 +550,9 @@ item_2/id = 2
 item_2/disabled = true
 script = ExtResource("17_us6fx")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/HeaderBar" unique_id=1978903545]
+[node name="RichTextLabel" type="RichTextLabel" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=1978903545]
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_fonts/normal_font = ExtResource("7_vc3dm")
@@ -556,6 +561,12 @@ text = "Selected Project:"
 horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("14_sn2a3")
+
+[node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=1579215219]
+clip_contents = true
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_kwc7g")
 
 [node name="ViewportLayout" type="HBoxContainer" parent="MainEditorUI/RootLayout" unique_id=1260881797]
 layout_mode = 2
@@ -1653,12 +1664,14 @@ font_size = 45
 
 [node name="CameraCenter" type="Node3D" parent="EditorCamera" unique_id=35239861]
 
-[node name="Camera3D" type="Camera3D" parent="EditorCamera/CameraCenter" unique_id=784829211 node_paths=PackedStringArray("PropertyMenu", "ScaleButton", "Gizmo", "TileLabel", "targetSphere", "actionManager", "GizmoInstance", "MalletEditorServiceProvider", "ToolNode", "TreeTool", "cameraOrbit", "cameraMain")]
+[node name="Camera3D" type="Camera3D" parent="EditorCamera/CameraCenter" unique_id=784829211 node_paths=PackedStringArray("PropertyMenu", "MoveButton", "ScaleButton", "RotateButton", "Gizmo", "TileLabel", "targetSphere", "actionManager", "GizmoInstance", "MalletEditorServiceProvider", "ToolNode", "TreeTool", "cameraOrbit", "cameraMain")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
 far = 35000.0
 script = ExtResource("53_f3goy")
 PropertyMenu = NodePath("../../../MainEditorUI/RootLayout/ViewportLayout/RightScreenPanel/HBoxContainer/ContentContainer/VBoxContainer/PropertyContainer/VBoxContainer/PropertyMenu")
+MoveButton = NodePath("../../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar/move")
 ScaleButton = NodePath("../../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar/scale")
+RotateButton = NodePath("../../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar/rotate")
 Gizmo = NodePath("../../../Gizmo3D")
 TileLabel = NodePath("../../TargetPointer/Label3D")
 targetSphere = NodePath("../../TargetPointer")

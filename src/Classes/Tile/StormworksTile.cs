@@ -7,6 +7,8 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.PropertyMenu;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
 using Mallet.src.Exceptions.Tile;
@@ -15,16 +17,34 @@ using Mallet.src.Static;
 
 namespace Mallet.src.Classes.Tile
 {
-	public partial class StormworksTile : StormworksTileBase
+	public partial class StormworksTile : StormworksTileBase, ISelectable
 	{
+		#region ISelectable Implementation
+		public bool Scalable { get; set; } = true;
+		public bool Locked { get; set; } = true;
+		public bool Selectable { get; set; } = false;
+		#endregion 
+
+		#region Tile Properties
+		public bool IsIsland { get; set; }
+		public int TileType {  get; set; }
+		public bool IsPurchaseable { get; set; }
+		public int PurchaseCost { get; set; }
+		public int SeaFloorHeight { get; set; }
+		#endregion
 		private static readonly Dictionary<int?, string> TreeQualityStrings = new Dictionary<int?, string>()
 		{
 			[0] = "meshes/trees/fir_tree_lod_2.mesh",
 			[1] = "meshes/trees/fir_tree_lod_1.mesh",
 			[2] = "meshes/trees/fir_tree.mesh"
 		};
+
+		public event EventHandler LocalTransformChanged;
+
 		public StormworksTileTrees Trees { get; private set; }
 		public string TileName { get; private set; }
+
+
 		/// <summary>
 		/// Private constructor, instance with static method.
 		/// </summary>
@@ -47,8 +67,18 @@ namespace Mallet.src.Classes.Tile
 			var document = IntermediateTileXMLConverter.FromStormworksRepresentation(xmlPath);
 			var tileName = Path.GetFileNameWithoutExtension(xmlPath);
 			GD.Print($"Resolved tile name is {tileName}");
+
 			var tile = new StormworksTile(tileName);
+
+			var tileProperties = document.Element("definition");
+			tile.IsIsland = bool.Parse(tileProperties.Attribute("is_island")?.Value ?? "false");
+			tile.TileType = int.Parse(tileProperties.Attribute("tile_type")?.Value ?? "0");
+			tile.IsPurchaseable = bool.Parse(tileProperties.Attribute("is_purchaseable")?.Value ?? "false");
+			tile.PurchaseCost = int.Parse(tileProperties.Attribute("purchase_cost")?.Value ?? "0");
+			tile.SeaFloorHeight = int.Parse(tileProperties.Attribute("sea_floor_height")?.Value ?? "0");
+
 			tile.LoadFromXML(document);
+			tile.BuildCollider();
 			tile.LoadTrees();
 			return tile;
 		}
@@ -143,6 +173,49 @@ namespace Mallet.src.Classes.Tile
 				MaterialOverride = GD.Load<StandardMaterial3D>("res://ocean.tres")
 			};
 			AddChild(oceanMesh);
+		}
+
+		public PropertyExtensionGroup GetMenuExtension()
+		{
+			return new PropertyExtensionGroup()
+			{
+				new StormworksTilePropertyExtension(this)
+			};
+
+		}
+		/// <summary>
+		/// Returns tile collider as StaticBody3D, or null if nothing found
+		/// </summary>
+		///<returns>StaticBody3D | Null</returns>
+		public CollisionShape3D GetCollider()
+		{
+			foreach (var child in GetChildren())
+			{
+				if (child.Name == "TileCollider")
+				{
+					var collider = child.GetChild(0); //will always be the collisionshape
+					return (CollisionShape3D) collider;
+				}
+			}
+			return null;
+		}
+		public CollisionShape3D BuildCollider()
+		{
+			var shape = new BoxShape3D()
+			{
+				Size = new Vector3(1000,500,1000)
+			};
+			var collider = new CollisionShape3D()
+			{
+				Shape = shape
+			};
+			var body = new StaticBody3D();
+			AddChild(body);
+			body.AddChild(collider);
+			collider.Disabled = true;
+			body.Name = "TileCollider";
+			
+			return collider;
 		}
 	}
 }

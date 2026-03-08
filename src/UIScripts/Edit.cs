@@ -9,7 +9,8 @@ public partial class Edit : PopupMenu
 		Undo,
 		Redo,
 		History,
-		Terrain
+		Terrain,
+		TileMode
 	}
 	public override void _Ready()
 	{
@@ -24,6 +25,11 @@ public partial class Edit : PopupMenu
 			case Options.Terrain:
 				EditorState.TerrainSelectable = !EditorState.TerrainSelectable;
 				SetItemChecked((int)id, EditorState.TerrainSelectable);
+				break;
+			case Options.TileMode:
+				EditorState.TilesSelectable = !EditorState.TilesSelectable;
+				SetItemChecked((int)id, EditorState.TilesSelectable);
+				EditorState.NotifySelectionModeChanged(EditorState.TilesSelectable);
 				break;
 		}
 	}

@@ -12,8 +12,7 @@ public partial class Directories : Button
 		SteamApp.Text = json.SWSteamDirectory;
 		if (GetTree().CurrentScene.Name != "start") //TODO: possibly a better way to find scene?
 		{
-			AppData.Editable = false;
-			SteamApp.Editable = false;
+			Disabled = true;
 		}
 		SettingsSaveHandler.RequestSaveSettings += OnSave;
 ;
