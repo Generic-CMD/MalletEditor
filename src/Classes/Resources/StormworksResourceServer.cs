@@ -12,7 +12,7 @@ namespace Mallet.src.Classes.Resources
 	public static class StormworksResourceServer
 	{
 		private static readonly ConcurrentDictionary<string, WeakRef> cache = [];
-
+		private static readonly ConcurrentDictionary<string, object> pathLocks = [];
 		private static ArrayMesh LoadFromFile(string path)
 		{
 
@@ -38,16 +38,25 @@ namespace Mallet.src.Classes.Resources
 		/// <inheritdoc cref="StormworksMeshConverter.FromFile(string)" path="/exception"></inheritdoc>/>
 		public static ArrayMesh GetMesh(string path)
 		{
-			if (cache.TryGetValue(path, out var reference) && (ArrayMesh)reference.GetRef() is var mesh && mesh is not null)
+			if (cache.TryGetValue(path, out var reference) && (ArrayMesh)reference.GetRef() is var mesh && mesh is not null) return mesh;
+			var pathLock = pathLocks.GetOrAdd(path, _ => new object());
+			lock (pathLock)
 			{
-				return mesh;
+				//confirm that no other thread has won the race and already loaded
+				if (cache.TryGetValue(path, out var lockedref) && (ArrayMesh)lockedref.GetRef() is var lockedMesh)
+				{
+					return lockedMesh;
+				}
+				else
+				{
+					ArrayMesh newMesh = LoadFromFile(path) ?? throw new LoadMeshException("Attempted to load from a path that is not a .phys or .mesh");
+					cache[path] = GodotObject.WeakRef(newMesh);
+					return newMesh;
+				}
+
 			}
-			else
-			{
-				ArrayMesh newMesh = LoadFromFile(path) ?? throw new LoadMeshException("Attempted to load from a path that is not a .phys or .mesh");
-				cache[path] = GodotObject.WeakRef(newMesh);
-				return newMesh;
-			}
+
+
 		}
 		/// <summary>
 		/// Culls null references from the internal cache.<br/>

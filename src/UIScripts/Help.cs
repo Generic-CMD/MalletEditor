@@ -1,5 +1,6 @@
-using Godot;
 using System;
+using Godot;
+using Mallet.src.Classes.Resources;
 
 public partial class Help : PopupMenu
 {
@@ -21,7 +22,7 @@ public partial class Help : PopupMenu
 		switch (option)
 		{
 			case Options.Keybinds:
-				var window = GD.Load<PackedScene>("res://src/GodotScenes/KeybindWindow.tscn").Instantiate();
+				var window = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/KeybindWindow.tscn").Instantiate();
 				GetTree().Root.AddChild(window);
 				break;
 		}

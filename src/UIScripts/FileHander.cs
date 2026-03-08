@@ -4,6 +4,7 @@ using Godot;
 using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Singletons;
 public partial class FileHander : PopupMenu
 {
@@ -44,7 +45,7 @@ public partial class FileHander : PopupMenu
 				UserActionDialog.Instance("Are you sure you want to close the editor? Any unsaved progress will be lost!",OnConfirmReturn);
 				return;
 			case FileMenuTabs.Settings:
-				var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
+				var window = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
 				SceneRoot.AddChild(window);
 				return;
 		}

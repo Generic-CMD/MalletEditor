@@ -5,6 +5,7 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.PropertyMenu.Extensions.Lights;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -54,7 +55,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		#endregion
 
-		ShaderMaterial WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
+		ShaderMaterial WireframeMaterial =GodotResourceServer.Get<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
 		private MeshInstance3D LightNode{ get; set; }
 		public float Radius { get; set; }
 		public Color LightColor { get; set; } = new Color(255,255,255,255);
@@ -93,21 +94,19 @@ namespace Mallet.src.Classes.ObjectModels
 			var light = new StormworksOmniLight();
 			light.Transform = transform;
 			light.FromRadius(radius);
-			light.BuildCollider();
 			light.LightColor = color;
 			light.SetColor(color);
 			return light;
 		}
-
+		private ShaderMaterial coloredWireframe;
 		public Mesh FromRadius(float radius)
 		{
 			Radius = radius;
-			//TODO: Potential optimization for instanced wireframe materials with the same color
-			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
+			coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
 			coloredWireframe.SetShaderParameter("albedo", LightColor);
 			GD.Print("attempting new mesh");
 			Mesh = new OmniLightRepresentationMesh(Radius);
-			MaterialOverride = coloredWireframe;
+			GodotResourceServer.SetMaterialOverride(this, coloredWireframe);
 			var collider = GetCollider();
 			if (collider != null) collider.Shape = Mesh.CreateConvexShape(true);
 			return Mesh;
@@ -136,8 +135,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public void SetColor(Color color)
 		{
 			LightColor = color;
-			var shader = (ShaderMaterial)MaterialOverride;
-			shader.SetShaderParameter("albedo", LightColor);
+			coloredWireframe.SetShaderParameter("albedo", LightColor);
 		}
 		public static StormworksOmniLight CreateDefault(float radius)
 		{

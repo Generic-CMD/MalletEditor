@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Resources;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
 {
@@ -62,7 +63,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
 		private Texture2D GetAddIcon()
 		{
-			return GD.Load<Texture2D>("res://icons/add_icon.svg");
+			return GodotResourceServer.Get<Texture2D>("res://icons/add_icon.svg");
 		}
 	}
 }

@@ -4,6 +4,7 @@ using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -15,7 +16,7 @@ namespace Mallet.src.Classes.ObjectModels
 		internal EditAreaRepresentative()
 		{
 			Size = Vector3.One;
-			Material = GD.Load<StandardMaterial3D>(@"res://src//EditorMaterials/EditMaterial.tres");
+			Material = GodotResourceServer.Get<StandardMaterial3D>(@"res://src//EditorMaterials/EditMaterial.tres");
 		}
 	}
 	public partial class StormworksEditArea :
@@ -57,7 +58,7 @@ namespace Mallet.src.Classes.ObjectModels
 			if (ColliderBody != null) ColliderBody.QueueFree();
 			StaticBody3D MeshStat = new();
 			CollisionShape3D Collider = new();
-			Collider.Shape = Mesh.CreateTrimeshShape();
+			Collider.Shape = Mesh.CreateConvexShape();
 			MeshStat.AddChild(Collider);
 			AddChild(MeshStat);
 			ColliderBody = MeshStat;

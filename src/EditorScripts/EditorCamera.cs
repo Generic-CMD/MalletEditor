@@ -61,11 +61,23 @@ public partial class EditorCamera : Camera3D
 	[Export] Node3D cameraOrbit;
 	[Export] Node3D cameraMain;
 
+	private Vector2 pendingMousePos;
+	private GodotCollections::Dictionary cachedRayResult = new();
+
+	private bool pendingCameraMove = false;
+	private bool pendingSingleSelect = false;
+	private bool pendingGroupSelect = false;
+	private bool pendingDeselect = false;
+	private bool pendingDelete = false;
+	private bool pendingCenterCamera = false;
+
 	private Vector2 _rotation = Vector2.Zero;
 	Vector2 mouseDelta;
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		pendingMousePos = GetViewport().GetMousePosition();
+
 		#region camera movement and panning
 		if (@event is InputEventMouseButton mousePress)
 		{
@@ -91,18 +103,18 @@ public partial class EditorCamera : Camera3D
 
 		if (Input.IsActionJustPressed("center_camera"))
 		{
-			cameraMain.Position = GizmoInstance.Position;
+			pendingCenterCamera = true;
 		}
 		if (Input.IsActionJustPressed("mouse_right"))
 		{
 			HoldDownCameraMoveStartTime = Time.GetTicksMsec();
-
-			var raycastPrint = MouseRay();
-			if (raycastPrint.Count != 0)
-			{
-				cameraMain.Position = (Vector3)raycastPrint["position"];
-				TileLabel.Text = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(cameraMain.Position.X,cameraMain.Position.Z))?.Name ?? "No Tile"; //cannot use FindActiveTile() because its position of cursor updates after this is set
-			}
+			pendingCameraMove = true;
+			//var raycastPrint = MouseRay();
+			//if (raycastPrint.Count != 0)
+			//{
+			//	cameraMain.Position = (Vector3)raycastPrint["position"];
+			//	TileLabel.Text = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(cameraMain.Position.X,cameraMain.Position.Z))?.Name ?? "No Tile"; //cannot use FindActiveTile() because its position of cursor updates after this is set
+			//}
 		}
 
 		if (@event is InputEventMouseMotion mouseEvent)
@@ -139,106 +151,262 @@ public partial class EditorCamera : Camera3D
 		#region Selecting & Deleting objects
 		if (Input.IsActionJustPressed("delete"))
 		{
-			if (SelectedObjects.Count == 0)
-			{
-				return;
-			}
-			var DeletedList = new List<Node3D>();
-			foreach (var obj in SelectedObjects.ToList())
-			{
+			pendingDelete = true;
+			//if (SelectedObjects.Count == 0)
+			//{
+			//	return;
+			//}
+			//var DeletedList = new List<Node3D>();
+			//foreach (var obj in SelectedObjects.ToList())
+			//{
 
-				DeletedList.Add(obj);
+			//	DeletedList.Add(obj);
 
-				if (obj is ISelectable)
-				{
-					GizmoInstance.Deselect(obj);
-					SelectedObjects.Remove(obj);
-				}
-			}
-			DeleteAction deleteA = new(DeletedList);
-			deleteA.Redo();
+			//	if (obj is ISelectable)
+			//	{
+			//		GizmoInstance.Deselect(obj);
+			//		SelectedObjects.Remove(obj);
+			//	}
+			//}
+			//DeleteAction deleteA = new(DeletedList);
+			//deleteA.Redo();
 
-			actionManager.Add(deleteA);
-			PropertyMenu.Deselect();
+			//actionManager.Add(deleteA);
+			//PropertyMenu.Deselect();
 		}
 
 		bool GroupSelect = Input.IsActionPressed("group_select", true);
 		bool SingleSelect = Input.IsActionJustPressed("mouse_left", true);
+		if (SingleSelect) pendingSingleSelect = true;
+		if (GroupSelect) pendingGroupSelect = true;
+		//if (SingleSelect || GroupSelect)
+		//{
+		//	var rayCast = MouseRay();
+		//	if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform) return;
+			
+		//	if (GizmoInstance.Hovering || GizmoInstance.Editing) return;
+			
+		//	if (rayCast.Count == 0)
+		//	{
+		//		if (SingleSelect) DeselectAllObjects();
+		//		return;
+		//	}
 
-		if (SingleSelect || GroupSelect)
+		//	var collider = (Node3D)rayCast["collider"];
+		//	GD.Print(collider.Name);
+		//	var StormworksObject = collider.GetParent<Node3D>();
+		//	if (StormworksObject is StormworksTile)
+		//	{
+		//		DeselectAllObjects();
+		//		SelectObject(StormworksObject);
+		//		return;
+		//	}
+		//	if (StormworksObject.Visible == false)
+		//	{
+		//		if (StormworksObject is not StormworksPhys) return;
+		//		if (StormworksObject.GetParent() is ISelectable)
+		//		{
+		//			StormworksObject = StormworksObject.GetParent<Node3D>();
+		//		}
+		//	}
+
+			
+
+		//	if (StormworksObject is StormworksMesh mesh)
+		//	{
+		//		if (mesh.IsTerrain && !EditorState.TerrainSelectable) { DeselectAllObjects(); return; }
+		//		if ((float)StormworksObject.Get("transparency") == 1.0f) { DeselectAllObjects(); return; }
+		//	}
+
+		//	if (StormworksObject.GetParent() is not StormworksTileBase) return;
+
+		//	if (StormworksObject is ISelectable SelectableObject)
+		//	{
+		//		//TODO: We are keeping track of the selected objects
+		//		//over 3 classes, we should probably unify these into one
+		//		//or at least one reference of the list of the selected objects
+		//		//which is then passed to each
+		//		if (!SelectedObjects.Contains(StormworksObject))
+		//		{
+		//			if (SingleSelect)
+		//			{
+		//				DeselectAllObjects();
+		//			}
+
+		//			SelectObject(StormworksObject);
+		//			GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");
+		//		}
+		//		else
+		//		{
+		//			if (GroupSelect)
+		//			{
+		//				DeselectObject(StormworksObject);
+		//			}
+		//			else
+		//			{
+		//				DeselectAllObjects();
+		//			}
+		//		}
+		//	}
+
+		//}
+		//scalable
+		//UpdateToolButtons();
+
+		//EditorState.SelectedObjects = SelectedObjects;
+		#endregion
+	}
+	public override void _PhysicsProcess(double delta)
+	{
+		#region Raycast Cache
+		cachedRayResult = MouseRay(pendingMousePos);
+		#endregion
+
+		#region Camera Controls
+		if (pendingCenterCamera)
 		{
-			var rayCast = MouseRay();
-			if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform) return;
-			
-			if (GizmoInstance.Hovering || GizmoInstance.Editing) return;
-			
-			if (rayCast.Count == 0)
-			{
-				if (SingleSelect) DeselectAllObjects();
-				return;
-			}
+			cameraMain.Position = GizmoInstance.Position;
+			pendingCenterCamera = false;
+		}
 
-			var collider = (Node3D)rayCast["collider"];
-			GD.Print(collider.Name);
-			var StormworksObject = collider.GetParent<Node3D>();
-			if (StormworksObject is StormworksTile)
+		if (pendingCameraMove)
+		{
+			if (cachedRayResult.Count != 0)
 			{
-				DeselectAllObjects();
-				SelectObject(StormworksObject);
-				return;
+				cameraMain.Position = (Vector3)cachedRayResult["position"];
+				TileLabel.Text = MalletEditorServiceProvider
+					.GetTileFromPosition(new Vector2(cameraMain.Position.X, cameraMain.Position.Z))
+					?.Name ?? "No Tile";
 			}
-			if (StormworksObject.Visible == false)
+			pendingCameraMove = false;
+		}
+		#endregion
+
+		#region Delete Selected Objects
+		if (pendingDelete)
+		{
+			pendingDelete = false;
+
+			if (SelectedObjects.Count > 0)
 			{
-				if (StormworksObject is not StormworksPhys) return;
-				if (StormworksObject.GetParent() is ISelectable)
+				var deletedList = new List<Node3D>();
+
+				foreach (var obj in SelectedObjects.ToList())
 				{
-					StormworksObject = StormworksObject.GetParent<Node3D>();
-				}
-			}
+					deletedList.Add(obj);
 
-			
-
-			if (StormworksObject is StormworksMesh mesh)
-			{
-				if (mesh.IsTerrain && !EditorState.TerrainSelectable) { DeselectAllObjects(); return; }
-				if ((float)StormworksObject.Get("transparency") == 1.0f) { DeselectAllObjects(); return; }
-			}
-
-			if (StormworksObject.GetParent() is not StormworksTileBase) return;
-
-			if (StormworksObject is ISelectable SelectableObject)
-			{
-				//TODO: We are keeping track of the selected objects
-				//over 3 classes, we should probably unify these into one
-				//or at least one reference of the list of the selected objects
-				//which is then passed to each
-				if (!SelectedObjects.Contains(StormworksObject))
-				{
-					if (SingleSelect)
+					if (obj is ISelectable)
 					{
-						DeselectAllObjects();
+						GizmoInstance.Deselect(obj);
+						SelectedObjects.Remove(obj);
 					}
+				}
 
-					SelectObject(StormworksObject);
-					GD.Print($"Selected Object {StormworksObject} new Selected List is {SelectedObjects}");
+				DeleteAction deleteA = new(deletedList);
+				deleteA.Redo();
+				actionManager.Add(deleteA);
+
+				PropertyMenu.Deselect();
+			}
+		}
+		#endregion
+
+		#region Selection Flags
+		bool doSingle = pendingSingleSelect;
+		bool doGroup = pendingGroupSelect;
+
+		pendingSingleSelect = false;
+		pendingGroupSelect = false;
+		#endregion
+
+		#region Object Selection
+		if (doSingle || doGroup)
+		{
+			if (EditorState.ActiveTool == Mallet.src.Enum.ToolType.Transform &&
+				!GizmoInstance.Hovering && !GizmoInstance.Editing)
+			{
+				if (cachedRayResult.Count == 0)
+				{
+					if (doSingle)
+						DeselectAllObjects();
 				}
 				else
 				{
-					if (GroupSelect)
-					{
-						DeselectObject(StormworksObject);
-					}
-					else
+					var collider = (Node3D)cachedRayResult["collider"];
+					GD.Print(collider.Name);
+
+					var stormworksObject = collider.GetParent<Node3D>();
+
+					#region Tile Selection
+					if (stormworksObject is StormworksTile)
 					{
 						DeselectAllObjects();
+						SelectObject(stormworksObject);
+					}
+					#endregion
+					else
+					{
+						#region Hidden Object Handling
+						if (stormworksObject.Visible == false)
+						{
+							if (stormworksObject is not StormworksPhys)
+								goto done;
+
+							if (stormworksObject.GetParent() is ISelectable)
+								stormworksObject = stormworksObject.GetParent<Node3D>();
+						}
+						#endregion
+
+						#region Mesh Rules
+						if (stormworksObject is StormworksMesh mesh)
+						{
+							if (mesh.IsTerrain && !EditorState.TerrainSelectable)
+							{
+								DeselectAllObjects();
+								goto done;
+							}
+
+							if ((float)stormworksObject.Get("transparency") == 1.0f)
+							{
+								DeselectAllObjects();
+								goto done;
+							}
+						}
+						#endregion
+
+						if (stormworksObject.GetParent() is not StormworksTileBase)
+							goto done;
+
+						#region Selectable Objects
+						if (stormworksObject is ISelectable)
+						{
+							if (!SelectedObjects.Contains(stormworksObject))
+							{
+								if (doSingle)
+									DeselectAllObjects();
+
+								SelectObject(stormworksObject);
+
+								GD.Print($"Selected Object {stormworksObject} new Selected List is {SelectedObjects}");
+							}
+							else
+							{
+								if (doGroup)
+									DeselectObject(stormworksObject);
+								else
+									DeselectAllObjects();
+							}
+						}
+						#endregion
 					}
 				}
 			}
-
 		}
-		//scalable
-		UpdateToolButtons();
+	#endregion
 
+	done:
+		#region Final State Updates
+		UpdateToolButtons();
 		EditorState.SelectedObjects = SelectedObjects;
 		#endregion
 	}
@@ -353,21 +521,20 @@ public partial class EditorCamera : Camera3D
 		}
 	}
 
-	public GodotCollections::Dictionary MouseRay()
+	public GodotCollections::Dictionary MouseRay(Vector2 mousePos)
 	{
-		var mousePos = GetViewport().GetMousePosition();
 		var rayLength = 100000;
 		var from = ProjectRayOrigin(mousePos);
 		var to = from + ProjectRayNormal(mousePos) * rayLength;
 		var space = GetWorld3D().DirectSpaceState;
+		if (space == null) return new GodotCollections::Dictionary();
+
 		var rayQuery = new PhysicsRayQueryParameters3D();
 		rayQuery.From = from;
 		rayQuery.To = to;
-		var raycastResult = space.IntersectRay(rayQuery);
-
-		// todo: if there was no hit, try again against the water surface
-		// todo: or implement a sea floor for the ray to intersect with.
-
-		return raycastResult;
+		return space.IntersectRay(rayQuery);
 	}
+
+	// treebrush compat
+	public GodotCollections::Dictionary MouseRay() => MouseRay(GetViewport().GetMousePosition());
 }

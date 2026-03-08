@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Resources;
 using static System.Net.Mime.MediaTypeNames;
 
 
@@ -121,8 +122,7 @@ namespace Mallet.src.Classes.Editor
 		{
 			MeshInstance3D MeshInstance = new();
 			MeshInstance.Visible = false;
-
-			MeshInstance.MaterialOverride = GD.Load<Material>("res://StormworksMaterials/Wireframe.tres");
+			GodotResourceServer.SetMaterialOverride(MeshInstance, GodotResourceServer.Get<Material>("res://StormworksMaterials/Wireframe.tres"));
 			MeshInstance.Mesh = new CylinderMesh()
 			{
 				BottomRadius = BrushRadius,

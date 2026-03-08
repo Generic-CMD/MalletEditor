@@ -6,6 +6,7 @@ using Godot;
 using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using static System.IO.Directory;
@@ -161,7 +162,7 @@ public partial class MalletStartScreen : Control
 
 	private void OpenPreferences()
 	{
-		var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
+		var window = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
 		AddChild(window);
 	}
 }

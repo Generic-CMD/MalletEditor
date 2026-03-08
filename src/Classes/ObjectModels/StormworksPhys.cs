@@ -59,7 +59,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			StaticBody3D StaticBody3D = new StaticBody3D();
 			CollisionShape3D MeshCollider = new CollisionShape3D();
-			MeshCollider.Shape = Mesh.CreateTrimeshShape();
+			MeshCollider.Shape = Mesh.CreateConvexShape();
 			AddChild(StaticBody3D);
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;

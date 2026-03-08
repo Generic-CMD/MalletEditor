@@ -1,4 +1,4 @@
-using Godot;
+	using Godot;
 using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;

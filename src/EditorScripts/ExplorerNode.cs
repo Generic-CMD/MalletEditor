@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using Mallet.src.Classes.Resources;
 
 public partial class ExplorerNode : PanelContainer
 {
@@ -36,8 +37,8 @@ public partial class ExplorerNode : PanelContainer
 	}
 	public void InstantiateNode(ExplorerType type, string fileName)
 	{
-		fileIcon = GD.Load<Texture2D>("res://icons/explorerfile_icon.svg");
-		folderIcon = GD.Load<Texture2D>("res://icons/folder_icon.svg");
+		fileIcon = GodotResourceServer.Get<Texture2D>("res://icons/explorerfile_icon.svg");
+		folderIcon = GodotResourceServer.Get<Texture2D>("res://icons/folder_icon.svg");
 		NodeType = type;
 		if (type == ExplorerType.Folder)
 		{

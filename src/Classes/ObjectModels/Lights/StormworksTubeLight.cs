@@ -5,6 +5,7 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.PropertyMenu.Extensions.Lights;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
@@ -53,7 +54,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		#endregion
 
-		ShaderMaterial WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
+		ShaderMaterial WireframeMaterial = GodotResourceServer.Get<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
 		private MeshInstance3D LightRepresentation { get; set; }
 		public float Radius { get; set; } = 1.0f;
 		public float Length { get; set; } = 1.0f;
@@ -65,6 +66,7 @@ namespace Mallet.src.Classes.ObjectModels
 			AddToGroup(ElementType);
 		}
 
+		private ShaderMaterial coloredWireframe;
 		public Mesh FromRadiusLength(float radius, float length)
 		{
 			Radius = radius;
@@ -77,12 +79,12 @@ namespace Mallet.src.Classes.ObjectModels
 				LightRepresentation = null;
 			}
 
-			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
+			coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
 			coloredWireframe.SetShaderParameter("albedo", LightColor);
 
 			LightRepresentation = new MeshInstance3D();
 			LightRepresentation.Mesh = new TubeLightRepresentiveMesh(Radius, Length);
-			LightRepresentation.MaterialOverride = coloredWireframe;
+			GodotResourceServer.SetMaterialOverride(LightRepresentation, coloredWireframe);
 			LightRepresentation.RotateObjectLocal(new Vector3(0, 0, 1), Mathf.DegToRad(90));
 			AddChild(LightRepresentation);
 
@@ -119,8 +121,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public void SetColor(Color color)
 		{
 			LightColor = color;
-			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
-			shader.SetShaderParameter("albedo", LightColor);
+			coloredWireframe.SetShaderParameter("albedo", LightColor);
 		}
 
 		public XElement SerializeToXML()
@@ -151,7 +152,6 @@ namespace Mallet.src.Classes.ObjectModels
 			light.Transform = transform;
 			light.LightColor = color;
 			light.FromRadiusLength(radius, length);
-			light.BuildCollider();
 			light.SetColor(color);
 			return light;
 		}

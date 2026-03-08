@@ -1,12 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using System.Collections.Generic;
 using Godot;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
@@ -50,7 +51,10 @@ namespace Mallet.src.Classes.ObjectModels
 			EditorState.TileSelectionChanged += ToggleTileColliders;
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 		}
-
+		public override void _Process(double delta)
+		{
+			GodotResourceServer.ProcessMainThread();
+		}
 		private void ToggleTileColliders(bool state)
 		{
 			foreach (StormworksTile tile in GetChildren())
@@ -81,16 +85,24 @@ namespace Mallet.src.Classes.ObjectModels
 				string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
 				var newTile = await StormworksTile.LoadFromXMLAsync(path);
 				progress.Report($"Loaded {filename}.xml");
-				newTile.PositionByFilename();
-				newTile.InstanceOcean();
+
 				newTile.ReconstructAssets();
-				CallDeferred(MethodName.AddChild, newTile);
+				CallDeferred(MethodName.SyncTile, newTile);
 				return new TileTaskResult() { Status = true };
 			}
 			catch (Exception ex)
 			{
 				return new TileTaskResult { Status = false, Filename = filename, Exception = ex };
 			}
+		}
+		private void SyncTile(StormworksTile tile)
+		{
+			AddChild(tile);
+			tile.PositionByFilename();
+			tile.InstanceOcean();
+			//tile.BuildColliders();
+			if (tile.Trees is not null)
+				tile.AddChild(tile.Trees);
 		}
 		public async void LoadTiles()
 		{

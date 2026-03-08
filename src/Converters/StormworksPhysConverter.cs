@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Godot;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Exceptions.Converter;
 using Mallet.src.Extensions;
 
@@ -63,7 +64,7 @@ namespace Mallet.src.Converters
 				meshData[(int)Mesh.ArrayType.Index] = indices.ToArray();
 			}
 			mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, meshData);
-			Material material = (Material)GD.Load("res://StormworksMaterials/Wireframe.tres");
+			Material material = GodotResourceServer.Get<Material>("res://StormworksMaterials/Wireframe.tres");
 			mesh.SurfaceSetMaterial(0, material);
 			return mesh;
 		}

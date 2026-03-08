@@ -14,7 +14,7 @@ public partial class LoadingDialog : Window, IProgress<string>
 	private SendOrPostCallback updateCallback;
 	private LoadingDialog()
 	{
-		synchronizationContext = SynchronizationContext.Current ?? new SynchronizationContext();
+		synchronizationContext = GodotSynchronizationContext.Current ?? new SynchronizationContext();
 		updateCallback = new SendOrPostCallback(Update);
 	}
 	public override void _Ready()
@@ -42,7 +42,8 @@ public partial class LoadingDialog : Window, IProgress<string>
 	}
 	public void Report(string value)
 	{
-		synchronizationContext.Post(updateCallback,value);
+		//CallDeferred(MethodName.Update, value);
+		synchronizationContext.Post(updateCallback, value);
 	}
 	public static LoadingDialog Instance(int numberOfEvents)
 	{

@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
@@ -14,7 +15,7 @@ namespace Mallet.src.Classes.ObjectModels
 			if (ColliderBody != null) ColliderBody.QueueFree();
 			StaticBody3D staticBody = new();
 			CollisionShape3D collider = new();
-			collider.Shape = Mesh.CreateTrimeshShape();
+			collider.Shape = Mesh.CreateConvexShape();
 			staticBody.AddChild(collider);
 			AddChild(staticBody);
 			ColliderBody = staticBody;
@@ -26,7 +27,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var mesh = new BoxMesh()
 			{
 				Size = size,
-				Material = GD.Load<Material>(material)
+				Material = GodotResourceServer.Get<Material>(material)
 			};
 			return mesh;
 		}
@@ -35,7 +36,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var mesh = new PlaneMesh()
 			{
 				Size = size,
-				Material = GD.Load<Material>(material)
+				Material = GodotResourceServer.Get<Material>(material)
 			};
 			return mesh;
 		}
@@ -45,7 +46,7 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				Radius = radius,
 				Height = radius * 2,
-				Material = GD.Load<Material>(material),
+				Material = GodotResourceServer.Get<Material>(material)
 			};
 			return mesh;
 		}

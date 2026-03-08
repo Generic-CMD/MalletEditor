@@ -5,9 +5,11 @@ using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.PropertyMenu.Extensions.Lights;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Static;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -38,6 +40,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
 		public bool DefaultTransformSerialization { get; } = true;
 		public StormworksTileBase TileContainer { get; set; }
+		
 		public int AssetId { get; set; }
 		#endregion
 		#region ISelectable Properties Implementation
@@ -55,7 +58,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		#endregion
 
-		ShaderMaterial WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
+		ShaderMaterial WireframeMaterial = GodotResourceServer.Get<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
 		public float LightRange { get; set; } = 100f;
 		public float LightFOV { get; set; } = 2.0f;
 		public Color LightColor { get; set; } = new Color(1, 1, 1);
@@ -67,6 +70,7 @@ namespace Mallet.src.Classes.ObjectModels
 			AddToGroup(ElementType);
 		}
 
+		private ShaderMaterial coloredWireframe;
 		public Mesh FromRangeFov(float range, float fov)
 		{
 			LightRange = range;
@@ -79,12 +83,12 @@ namespace Mallet.src.Classes.ObjectModels
 				LightRepresentation = null;
 			}
 
-			ShaderMaterial coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
+			coloredWireframe = (ShaderMaterial)WireframeMaterial.Duplicate();
 			coloredWireframe.SetShaderParameter("albedo", LightColor);
 
 			LightRepresentation = new MeshInstance3D();
 			LightRepresentation.Mesh = new SpotLightMeshRepresentation(LightRange, LightFOV);
-			LightRepresentation.MaterialOverride = coloredWireframe;
+			GodotResourceServer.SetMaterialOverride(LightRepresentation, coloredWireframe);
 			LightRepresentation.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			LightRepresentation.Position = new Vector3(0, 0, LightRange / 2);
 			AddChild(LightRepresentation);
@@ -92,7 +96,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var collider = GetCollider();
 			if (collider != null)
 			{
-				collider.Shape = LightRepresentation.Mesh.CreateTrimeshShape();
+				collider.Shape = LightRepresentation.Mesh.CreateConvexShape();
 				collider.Position = new Vector3(0, 0, LightRange / 2);
 			}
 
@@ -112,7 +116,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public CollisionShape3D BuildCollider()
 		{
 			CollisionShape3D collider = new();
-			collider.Shape = LightRepresentation.Mesh.CreateTrimeshShape();
+			collider.Shape = LightRepresentation.Mesh.CreateConvexShape();
 			collider.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			collider.Position = new Vector3(0, 0, LightRange / 2);
 			StaticBody3D staticBody = new();
@@ -124,8 +128,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public void SetColor(Color color)
 		{
 			LightColor = color;
-			var shader = (ShaderMaterial)LightRepresentation.MaterialOverride;
-			shader.SetShaderParameter("albedo", LightColor);
+			coloredWireframe.SetShaderParameter("albedo", LightColor);
 		}
 
 		public XElement SerializeToXML()
@@ -158,7 +161,6 @@ namespace Mallet.src.Classes.ObjectModels
 			light.Transform = transform;
 			light.LightColor = color;
 			light.FromRangeFov(range, fov);
-			light.BuildCollider();
 			light.SetColor(color);
 			return light;
 		}

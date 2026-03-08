@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection.Metadata.Ecma335;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
@@ -71,19 +72,18 @@ namespace Mallet.src.Classes.Tile
 			GD.Print($"Resolved tile name is {tileName}");
 
 			var tile = new StormworksTile(tileName);
-
 			var tileProperties = document.Element("definition");
 			tile.IsIsland = bool.Parse(tileProperties.Attribute("is_island")?.Value ?? "false");
 			tile.TileType = int.Parse(tileProperties.Attribute("tile_type")?.Value ?? "0");
 			tile.IsPurchaseable = bool.Parse(tileProperties.Attribute("is_purchaseable")?.Value ?? "false");
 			tile.PurchaseCost = int.Parse(tileProperties.Attribute("purchase_cost")?.Value ?? "0");
 			tile.SeaFloorHeight = int.Parse(tileProperties.Attribute("sea_floor_height")?.Value ?? "0");
-
 			tile.LoadFromXML(document);
 			tile.BuildColliders();
-			tile.LoadTrees();
 			return tile;
 		}
+
+
 		/// <inheritdoc cref="LoadFromXML(string)"/>
 		public static Task<StormworksTile> LoadFromXMLAsync(string xmlPath)
 		{
@@ -92,6 +92,7 @@ namespace Mallet.src.Classes.Tile
 		/// <summary>
 		/// Builds colliders for all IStormworksLike objects attached to the tile.
 		/// </summary>
+		/// 
 		public void BuildColliders()
 		{
 			foreach (Node node in this.RecursiveGetChildren())
@@ -132,7 +133,7 @@ namespace Mallet.src.Classes.Tile
 				TileTrees.LoadFromXML(treeInstanceFilePath);
 			}
 			Trees = TileTrees;
-			AddChild(TileTrees);
+			
 		}
 		public void PositionByFilename()
 		{
@@ -179,8 +180,8 @@ namespace Mallet.src.Classes.Tile
 				{
 					Size = new Vector2(1000, 1000)
 				},
-				MaterialOverride = GD.Load<StandardMaterial3D>("res://ocean.tres")
 			};
+			GodotResourceServer.SetMaterialOverride(oceanMesh, GodotResourceServer.Get<StandardMaterial3D>("res://ocean.tres"));
 			AddChild(oceanMesh);
 		}
 

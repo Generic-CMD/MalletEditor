@@ -147,9 +147,14 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public CollisionShape3D BuildCollider()
 		{
+			if (Mesh is null)
+			{
+				GD.PrintErr($"Mesh is null for {RomPath}");
+				return null;
+			}
 			StaticBody3D StaticBody3D = new();
 			CollisionShape3D MeshCollider = new();
-			MeshCollider.Shape = Mesh.CreateTrimeshShape();
+			MeshCollider.Shape = Mesh.CreateConvexShape();
 			AddChild(StaticBody3D);
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;

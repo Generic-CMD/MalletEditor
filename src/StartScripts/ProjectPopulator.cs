@@ -1,12 +1,13 @@
 using System.IO;
 using Godot;
+using Mallet.src.Classes.Resources;
 
 public partial class ProjectPopulator : VBoxContainer
 {
 	[Export] private Control Container;
 	private string ProjectDirectory = ProjectSettings.GlobalizePath("user://projects//");
 	private string[] AllProjects;
-	private PackedScene ProjectNode = GD.Load<PackedScene>("res://src/GodotScenes/projectnode.tscn");
+	private PackedScene ProjectNode = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/projectnode.tscn");
 	public ProjectNode SelectedProject;
 	public override void _Ready()
 	{

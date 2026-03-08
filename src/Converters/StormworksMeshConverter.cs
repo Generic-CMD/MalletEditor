@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Godot;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Enum;
 using Mallet.src.Exceptions.Converter;
 using Mallet.src.Extensions;
@@ -142,7 +143,7 @@ namespace Mallet.src.Converters
 				subMeshData[(int)Mesh.ArrayType.Color] = subMeshColors.ToArray();
 				int surfaceId = arrayMesh.GetSurfaceCount();
 				arrayMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, subMeshData);
-				Material material = (Material)GD.Load($"res://StormworksMaterials/{subMesh.Shader.ToString()}.tres");
+				Material material = GodotResourceServer.Get<Material>($"res://StormworksMaterials/{subMesh.Shader.ToString()}.tres");
 				arrayMesh.SurfaceSetMaterial(surfaceId, material);
 				arrayMesh.SurfaceSetName(surfaceId, subMesh.Name);
 			}

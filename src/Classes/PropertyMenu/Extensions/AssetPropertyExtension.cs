@@ -1,5 +1,6 @@
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions
@@ -21,7 +22,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 
 			UnpackButton = extensionRoot.CreateChild();
 			UnpackButton.SetText(0, "Unpack Asset");
-			UnpackButton.AddButton(0, GD.Load<Texture2D>("res://icons/unpack_icon.svg"), 1);
+			UnpackButton.AddButton(0, GodotResourceServer.Get<Texture2D>("res://icons/unpack_icon.svg"), 1);
 		}
 
 		public void HandleItemEdited(TreeItem editedItem) { }

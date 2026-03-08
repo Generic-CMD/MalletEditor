@@ -5,6 +5,7 @@ using System.Threading;
 using Godot;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Enum;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
@@ -38,7 +39,7 @@ public partial class ProjectExplorer : PanelContainer
 
 	private List<string> selectedFiles = new List<string>();
 
-	private PackedScene nodePreload = GD.Load<PackedScene>("res://src/GodotScenes/explorernode.tscn");
+	private PackedScene nodePreload = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/explorernode.tscn");
 	private FileSystemWatcher projectMonitor;
 
 	private int scanGeneration = 0;

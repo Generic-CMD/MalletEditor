@@ -2,11 +2,12 @@ using System.IO;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
-using Mallet.src.Classes.Dialogs;
 
 
 internal partial class AssetDialog : FileDialog
@@ -33,7 +34,7 @@ public partial class AssetManager : VBoxContainer
 	private string ProjectAssetDirectory;
 	public override void _Ready()
 	{
-		AssetObject = GD.Load<PackedScene>("res://src/GodotScenes/AssetObject.tscn");
+		AssetObject = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/AssetObject.tscn");
 		ProjectAssetDirectory = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//assets");
 		AddAsset.Disabled = true;
 

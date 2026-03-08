@@ -22,7 +22,7 @@ corner_radius_bottom_left = 5
 
 [node name="UserActionDialog" type="Window" unique_id=1683226094 node_paths=PackedStringArray("messageLabel", "okButton", "cancelButton")]
 oversampling_override = 1.0
-title = "Enter Name"
+title = "Confirm"
 initial_position = 2
 size = Vector2i(500, 200)
 theme_override_fonts/title_font = ExtResource("1_aq67p")

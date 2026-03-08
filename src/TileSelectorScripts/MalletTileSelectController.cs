@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
@@ -30,7 +31,7 @@ public partial class MalletTileSelectController : Control
 	public override void _Ready()
 	{
 		GetTree().AutoAcceptQuit = true;
-		TileObject = GD.Load<PackedScene>("res://src/GodotScenes/tiletemplate.tscn");
+		TileObject = GodotResourceServer.Get<PackedScene>("res://src/GodotScenes/tiletemplate.tscn");
 		TabContainer.TabChanged += SelectorTabChanged;
 		EditorState.TargetContinent = "mega_island";
 		var _ = LoadTileGrid();

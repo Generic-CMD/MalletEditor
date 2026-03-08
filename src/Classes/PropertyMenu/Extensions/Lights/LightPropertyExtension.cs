@@ -2,6 +2,7 @@ using System;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
+using Mallet.src.Classes.Resources;
 
 namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 {
@@ -18,7 +19,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 
 			Root = extensionRoot.CreateChild();
 			Root.SetText(0, "Set Color");
-			Root.AddButton(1, (Texture2D)GD.Load("res://icons/color_icon.svg"));
+			Root.AddButton(1, GodotResourceServer.Get<Texture2D>("res://icons/color_icon.svg"));
 		}
 		public void HandleItemEdited(TreeItem editedItem) { }
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex)
