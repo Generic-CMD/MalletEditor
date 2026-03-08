@@ -22,7 +22,7 @@ namespace Mallet.src.Classes.Tile
 		/// Used to identify objects that are to be serialized with this tile.
 		/// </summary>
 		public string SerializationIdentifier { get; protected set; }
-		private readonly Dictionary<int, List<IStormworksLike>> AssetGroups = [];
+		Dictionary<int, List<IStormworksLike>> AssetGroups = new Dictionary<int, List<IStormworksLike>>();
 		/// <summary>
 		/// Creates a new tile
 		/// </summary>
@@ -66,6 +66,7 @@ namespace Mallet.src.Classes.Tile
 			AssignDefaultValues(xml, obj); //this isnt pretty but will do
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; }
+			;
 			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId);
 			AddStormworksObject(obj);
 			return obj;

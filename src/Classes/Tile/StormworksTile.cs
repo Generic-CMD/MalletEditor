@@ -2,9 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection.Metadata.Ecma335;
-using System.Threading;
-using System.Threading.Tasks;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
@@ -13,7 +10,7 @@ using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Resources;
 using Mallet.src.Converters;
-using Mallet.src.Extensions;
+using Mallet.src.Exceptions.Tile;
 using Mallet.src.Singletons;
 using Mallet.src.Static;
 
@@ -25,11 +22,13 @@ namespace Mallet.src.Classes.Tile
 		public bool Scalable { get; set; } = true;
 		public bool Locked { get; set; } = true;
 		public bool Selectable { get; set; } = false;
-		#endregion 
+
+		public event EventHandler LocalTransformChanged;
+		#endregion
 
 		#region Tile Properties
 		public bool IsIsland { get; set; }
-		public int TileType {  get; set; }
+		public int TileType { get; set; }
 		public bool IsPurchaseable { get; set; }
 		public int PurchaseCost { get; set; }
 		public int SeaFloorHeight { get; set; }
@@ -40,13 +39,8 @@ namespace Mallet.src.Classes.Tile
 			[1] = "meshes/trees/fir_tree_lod_1.mesh",
 			[2] = "meshes/trees/fir_tree.mesh"
 		};
-
-		public event EventHandler LocalTransformChanged;
-
 		public StormworksTileTrees Trees { get; private set; }
 		public string TileName { get; private set; }
-
-
 		/// <summary>
 		/// Private constructor, instance with static method.
 		/// </summary>
@@ -69,7 +63,6 @@ namespace Mallet.src.Classes.Tile
 			var document = IntermediateTileXMLConverter.FromStormworksRepresentation(xmlPath);
 			var tileName = Path.GetFileNameWithoutExtension(xmlPath);
 			GD.Print($"Resolved tile name is {tileName}");
-
 			var tile = new StormworksTile(tileName);
 
 			var tileProperties = document.Element("definition");
@@ -80,26 +73,14 @@ namespace Mallet.src.Classes.Tile
 			tile.SeaFloorHeight = int.Parse(tileProperties.Attribute("sea_floor_height")?.Value ?? "0");
 
 			tile.LoadFromXML(document);
-			tile.BuildColliders();
 			tile.LoadTrees();
 			return tile;
 		}
-		/// <inheritdoc cref="LoadFromXML(string)"/>
-		public static Task<StormworksTile> LoadFromXMLAsync(string xmlPath)
-		{
-			return Task.Run(() => LoadFromXML(xmlPath));
-		}
-		/// <summary>
-		/// Builds colliders for all IStormworksLike objects attached to the tile.
-		/// </summary>
 		public void BuildColliders()
 		{
-			foreach (Node node in this.RecursiveGetChildren())
+			foreach (ISelectable selectable in GetTree().GetNodesInGroup(SerializationIdentifier))
 			{
-				if (node is ISelectable selectable)
-				{
-					selectable.BuildCollider();
-				}
+				selectable.BuildCollider();
 			}
 		}
 		public bool HasTrees()
@@ -115,7 +96,7 @@ namespace Mallet.src.Classes.Tile
 			TreeQualityType treeQuality;
 			if (EditorState.ActiveProjectName != string.Empty) //this occurs on the start menu, so we'll just assume a medium quality
 			{
-				treeQuality = (TreeQualityType) MalletProjectJSONManager.DeserializeJSON().TreeQuality;
+				treeQuality = (TreeQualityType)MalletProjectJSONManager.DeserializeJSON().TreeQuality;
 			}
 			else
 			{
@@ -183,7 +164,6 @@ namespace Mallet.src.Classes.Tile
 			};
 			AddChild(oceanMesh);
 		}
-
 		public PropertyExtensionGroup GetMenuExtension()
 		{
 			return new PropertyExtensionGroup()
@@ -203,7 +183,7 @@ namespace Mallet.src.Classes.Tile
 				if (child.Name == "TileCollider")
 				{
 					var collider = child.GetChild(0); //will always be the collisionshape
-					return (CollisionShape3D) collider;
+					return (CollisionShape3D)collider;
 				}
 			}
 			return null;
@@ -212,7 +192,7 @@ namespace Mallet.src.Classes.Tile
 		{
 			var shape = new BoxShape3D()
 			{
-				Size = new Vector3(1000,500,1000)
+				Size = new Vector3(1000, 500, 1000)
 			};
 			var collider = new CollisionShape3D()
 			{
@@ -223,7 +203,7 @@ namespace Mallet.src.Classes.Tile
 			body.AddChild(collider);
 			collider.Disabled = true;
 			body.Name = "TileCollider";
-			
+
 			return collider;
 		}
 	}

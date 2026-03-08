@@ -1692,6 +1692,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_8k32p")
 [node name="Tools" type="Node3D" parent="." unique_id=1950046464]
 
 [node name="TreeBrush" type="Node3D" parent="Tools" unique_id=960565735 node_paths=PackedStringArray("ToolWindow", "MalletEditorServiceProvider")]
+process_mode = 4
 script = ExtResource("67_4bspc")
 ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Tree")
 MalletEditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
