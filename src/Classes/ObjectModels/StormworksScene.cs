@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using Godot;
+using Mallet.src.Abstract;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.Tile;
@@ -41,8 +42,16 @@ namespace Mallet.src.Classes.ObjectModels
 				ExceptionDialog.Instance("Failed to load tiles!", ex);
 			}
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
+			EditorState.TileSelectionChanged += ToggleTileColliders;
 		}
-
+		private void ToggleTileColliders(bool state)
+		{
+			foreach (StormworksTile tile in GetChildren())
+			{
+				if (tile.GetCollider() == null) return;
+				tile.GetCollider().Disabled = !state;
+			}
+		}
 		private void AddNewAssetToTargetTile(AssetObjectController controller)
 		{
 			var parentTile = EditorServiceProvider.GetActiveTile();
