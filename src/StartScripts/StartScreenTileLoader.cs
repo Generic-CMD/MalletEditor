@@ -13,7 +13,7 @@ public partial class StartScreenTileLoader : Node3D
 		string[] AllFiles = Directory.GetFiles(TileDirectory, "*.xml");
 		Random RandomClass = new();
 
-		string[] ExcludedKeywords = ["moon", "track", "island_33", "mega_island", "arid_island", "arctic", "volcanic","island_42_volcano","ice_shelf","instances","seabed","blank"];
+		string[] ExcludedKeywords = ["moon", "track", "island_33", "mega_island", "arid_island", "arctic", "volcanic","island_42_volcano","ice_shelf","instances","seabed","blank","instance"];
 
 		string RandomSelection;
 		do
