@@ -461,10 +461,10 @@ flat = true
 
 [node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "Gizmo")]
 oversampling_override = 1.0
-size = Vector2i(242, 108)
+size = Vector2i(250, 143)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
-item_count = 4
+item_count = 5
 item_0/text = "Save"
 item_0/icon = ExtResource("6_3of2k")
 item_0/id = 0
@@ -474,9 +474,12 @@ item_1/id = 1
 item_2/text = "Return to Selector"
 item_2/icon = ExtResource("8_xvaqr")
 item_2/id = 2
-item_3/text = "Editor Preferences"
-item_3/icon = ExtResource("9_xtkw1")
+item_3/text = "Reload Tiles"
+item_3/icon = ExtResource("39_jvilf")
 item_3/id = 3
+item_4/text = "Editor Preferences"
+item_4/icon = ExtResource("9_xtkw1")
+item_4/id = 4
 script = ExtResource("10_gnk7o")
 stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 SceneRoot = NodePath("../../../../../..")

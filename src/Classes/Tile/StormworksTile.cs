@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.Editor;
@@ -76,6 +77,19 @@ namespace Mallet.src.Classes.Tile
 			tile.LoadTrees();
 			tile.BuildCollider();
 			return tile;
+		}
+		public override XDocument SerializeToXML()
+		{
+			XDocument doc = base.SerializeToXML();
+			var definition = doc.Element("definition");
+			definition.Add(
+				IsIsland != false ? new XAttribute("is_island", true) : null,
+				TileType != 0 ? new XAttribute("tile_type", TileType) : null,
+				IsPurchaseable != false ? new XAttribute("is_purchaseable", IsPurchaseable) : null,
+				PurchaseCost != 0 ? new XAttribute("purchase_cost", PurchaseCost) : null,
+				SeaFloorHeight != 0 ? new XAttribute("sea_floor_height", SeaFloorHeight) : null
+			);
+			return doc;
 		}
 		public void BuildColliders()
 		{
