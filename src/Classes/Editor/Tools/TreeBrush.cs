@@ -117,6 +117,7 @@ namespace Mallet.src.Classes.Editor
 			var tile = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(BrushObject.Position.X, BrushObject.Position.Z));
 			TargetTrees = tile.GetNode<MultiMeshInstance3D>("TileTrees");
 		}
+	
 		public MeshInstance3D CreateBrushArea()
 		{
 			MeshInstance3D MeshInstance = new();
