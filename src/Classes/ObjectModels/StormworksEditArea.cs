@@ -7,6 +7,7 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Extensions;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -109,10 +110,21 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public XElement SerializeToXML()
 		{
+			Transform3D localizedTransform = GlobalTransform.LocalizeTransformPositionTo(TileContainer.GlobalTransform);
+			XElement transformElement;
+			if (localizedTransform != Transform3D.Identity)
+			{
+				transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+			}
+			else
+			{
+				transformElement = null;
+			}
 			return new XElement("edit_area",
 				GridSize != 0 ? new XAttribute("grid_size", GridSize) : null,
 				IsStatic != false ? new XAttribute("is_static", IsStatic) : null,
 				DefaultVehicle != null ? new XAttribute("default_vehicle", DefaultVehicle) : null,
+				transformElement,
 				IsInvisibleVehicle != false ? new XAttribute("is_invisible_vehicle", IsInvisibleVehicle) : null,
 				new XElement("size",
 					new XAttribute("x", Scale.X),

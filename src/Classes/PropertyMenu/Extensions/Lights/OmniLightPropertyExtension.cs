@@ -17,9 +17,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 		}
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
-
+			extensionRoot.SetText(0, "Omni Light");
 			var radiusItem = extensionRoot.CreateChild();
-			radiusItem.SetText(0, "Omni Light");
+			radiusItem.SetText(0, "Radius");
 			radiusItem.SetEditable(0, false);
 			radiusItem.SetText(1, AttachedLight.Radius.ToString());
 			radiusItem.SetEditable(1, true);

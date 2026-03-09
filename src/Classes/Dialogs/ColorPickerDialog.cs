@@ -15,6 +15,7 @@ namespace Mallet.src.Classes.Dialogues
 			ColorPicker = ColorPicker ?? throw new MissingNodeReferenceException("Color Picker");
 			ColorPicker.Color = StartingColor;
 			CloseRequested += CloseRequestedHandler;
+			ColorPicker.ColorChanged += (Color color) => Callback(color);
 		}
 		private void CloseRequestedHandler()
 		{

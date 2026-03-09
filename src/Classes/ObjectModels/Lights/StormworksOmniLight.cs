@@ -57,7 +57,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ShaderMaterial WireframeMaterial = GD.Load<ShaderMaterial>("res://StormworksMaterials/Wireframe.tres");
 		private MeshInstance3D LightNode{ get; set; }
 		public float Radius { get; set; }
-		public Color LightColor { get; set; } = new Color(255,255,255,255);
+		public Color LightColor { get; set; } = new Color(1,1,1,1);
 	
 		public StormworksOmniLight()
 		{

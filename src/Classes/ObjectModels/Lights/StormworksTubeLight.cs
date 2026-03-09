@@ -15,11 +15,11 @@ namespace Mallet.src.Classes.ObjectModels
 	{
 		internal TubeLightRepresentiveMesh(float radius, float length)
 		{
-			BottomRadius = radius;
-			TopRadius = radius;
+			BottomRadius = radius/10;
+			TopRadius = radius/10;
 			Height = length;
 			RadialSegments = 8;
-			Rings = 4;
+			Rings = 0;
 		}
 	}
 	public partial class StormworksTubeLight :
@@ -83,7 +83,7 @@ namespace Mallet.src.Classes.ObjectModels
 			LightRepresentation = new MeshInstance3D();
 			LightRepresentation.Mesh = new TubeLightRepresentiveMesh(Radius, Length);
 			LightRepresentation.MaterialOverride = coloredWireframe;
-			LightRepresentation.RotateObjectLocal(new Vector3(0, 0, 1), Mathf.DegToRad(90));
+			LightRepresentation.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			AddChild(LightRepresentation);
 
 			var collider = GetCollider();
@@ -109,7 +109,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			CollisionShape3D collider = new();
 			collider.Shape = new CylinderShape3D() { Radius = Radius, Height = Length };
-			collider.RotateObjectLocal(new Vector3(0, 0, 1), Mathf.DegToRad(90));
+			collider.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			StaticBody3D staticBody = new();
 			AddChild(staticBody);
 			staticBody.AddChild(collider);

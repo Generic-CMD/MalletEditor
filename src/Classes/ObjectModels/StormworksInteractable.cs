@@ -7,6 +7,7 @@ using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Extensions;
 namespace Mallet.src.Classes.ObjectModels
 {
 	public partial class StormworksInteractable :
@@ -23,7 +24,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ParentId { set; get; }
 		public string ElementType { get; } = "interactables";
 		public StormworksTileBase TileContainer { get; set; }
-		public bool DefaultTransformSerialization { get; } = true;
+		public bool DefaultTransformSerialization { get; } = false;
 		public SeasonalFlagType SeasonalFlag { set; get; }
 		public int AssetId { get; set; }
 		#endregion
@@ -112,10 +113,22 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public XElement SerializeToXML()
 		{
+			Transform3D localizedTransform = GlobalTransform.LocalizeTransformPositionTo(TileContainer.GlobalTransform);
+			XElement transformElement;
+			if (localizedTransform != Transform3D.Identity)
+			{
+				transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+			}
+			else
+			{
+				transformElement = null;
+			}
+
 			return new XElement("interactable",
 				TargetObjectId != null ? new XAttribute("target_object_id", TargetObjectId) : null,
 				Label != string.Empty ? new XAttribute("label", Label) : null,
 				InteractType != InteractableType.Mechanical ? new XAttribute("interact_type", (int)InteractType) : null,
+				transformElement,
 				new XElement("size",
 					new XAttribute("x", Scale.X),
 					new XAttribute("y", Scale.Y),
