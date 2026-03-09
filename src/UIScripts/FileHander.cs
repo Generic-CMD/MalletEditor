@@ -21,6 +21,7 @@ public partial class FileHander : PopupMenu
 		Save,
 		Discard,
 		ReturnTo,
+		ReloadTiles,
 		Settings
 	}
 	private void ItemWasPressed(long id)
@@ -31,6 +32,7 @@ public partial class FileHander : PopupMenu
 				try
 				{
 					stormworksScene.Save();
+					NotificationDialog.Instance("Project saved!");
 				}
 				catch (Exception ex)
 				{
@@ -43,6 +45,17 @@ public partial class FileHander : PopupMenu
 				//TODO: Ensure anything that needs to be set to nothing is, ie does editorstate.selected tiles need to be?
 				UserActionDialog.Instance("Are you sure you want to close the editor? Any unsaved progress will be lost!",OnConfirmReturn);
 				return;
+			case FileMenuTabs.ReloadTiles:
+				try
+				{
+					stormworksScene.ReloadTiles();
+					NotificationDialog.Instance("Tiles Reloaded!");
+				}
+				catch (Exception ex)
+				{
+					ExceptionDialog.Instance("Failed to reload tiles! Restored old tiles to scene.", ex);
+				}
+				break;
 			case FileMenuTabs.Settings:
 				var window = GD.Load<PackedScene>("res://src/GodotScenes/SettingsWindow.tscn").Instantiate();
 				SceneRoot.AddChild(window);

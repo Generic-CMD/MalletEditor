@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -28,7 +29,6 @@ namespace Mallet.src.Classes.ObjectModels
 	{
 		[Export] private MalletEditorServiceProvider EditorServiceProvider;
 		[Export] public Node3D CameraTarget;
-
 		private bool InitializedTiles = false;
 		public override void _Ready()
 		{
@@ -69,6 +69,42 @@ namespace Mallet.src.Classes.ObjectModels
 			newTile.InstanceOcean();
 			newTile.ReconstructAssets();
 		}
+		public void ReloadTiles()
+		{
+			if (!InitializedTiles)
+			{
+				throw new InvalidOperationException("Tiles are not loaded.");
+			}
+			InitializedTiles = false;
+			List<StormworksTile> oldTiles = [];
+			foreach (StormworksTile child in GetChildren())
+			{
+				oldTiles.Add(child);
+				RemoveChild(child);
+			}
+			try
+			{
+				LoadTiles();
+			}
+			catch
+			{
+				//HACK: StormworksScene can be partially loaded
+				foreach (StormworksTile child in GetChildren())
+				{
+					RemoveChild(child);
+				}
+				//Restore old tiles
+				foreach (StormworksTile oldTile in oldTiles)
+				{
+					AddChild(oldTile);
+				}
+				throw;
+			}
+			finally
+			{
+				InitializedTiles = true;
+			}
+		}
 		public void LoadTiles()
 		{
 			if (InitializedTiles)
@@ -79,12 +115,9 @@ namespace Mallet.src.Classes.ObjectModels
 			//check for duplicate references to same tile in the tile list (should never happen, but who knows)
 			EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
 
-			var loadingDialog = LoadingDialog.Instance(EditorState.LoadedTiles.Count);
-
 			// Load Tiles
 			foreach (string tileFilename in EditorState.LoadedTiles)
 			{
-				loadingDialog.Report($"Loading Tile: {tileFilename}");
 				LoadTile(tileFilename);
 			}
 			// Position them so they are center to the camera

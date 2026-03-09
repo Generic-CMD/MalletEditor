@@ -252,7 +252,7 @@ namespace Mallet.src.Classes.Tile
 			XElement transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
 			objectRoot.Add(transformElement);
 		}
-		public XDocument SerializeToXML()
+		public virtual XDocument SerializeToXML()
 		{
 			XDocument tileXml = CreateEmptyTileDefinition();
 			XElement definition = tileXml.Element("definition");
@@ -284,8 +284,6 @@ namespace Mallet.src.Classes.Tile
 			return new(
 				new XDeclaration("1.0", "utf-8", "yes"),
 				new XElement("definition",
-					new XAttribute("is_island", true),
-					new XAttribute("tile_type", 2),
 					new XElement("meshes"),
 
 					new XElement("physics_objects"),
