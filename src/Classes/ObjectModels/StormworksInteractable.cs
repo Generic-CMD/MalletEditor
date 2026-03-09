@@ -123,7 +123,6 @@ namespace Mallet.src.Classes.ObjectModels
 			{
 				transformElement = null;
 			}
-
 			return new XElement("interactable",
 				TargetObjectId != null ? new XAttribute("target_object_id", TargetObjectId) : null,
 				Label != string.Empty ? new XAttribute("label", Label) : null,

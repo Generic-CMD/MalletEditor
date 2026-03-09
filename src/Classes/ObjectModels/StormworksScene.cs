@@ -33,6 +33,11 @@ namespace Mallet.src.Classes.ObjectModels
 		private bool InitializedTiles = false;
 		public override void _Ready()
 		{
+			//HACK: this could be done differently
+			SettingsSaveHandler.OnSettingsSaved += () =>
+			{
+				ReloadTiles();
+			};
 			try
 			{
 				LoadTiles();
