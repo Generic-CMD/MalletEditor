@@ -48,7 +48,40 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
-			throw new NotImplementedException();
+			switch (editedItem.GetText(0))
+			{
+				case "Is Island":
+					AttachedTile.IsIsland = editedItem.IsChecked(1);
+					break;
+
+				case "Tile Type":
+					AttachedTile.TileType = (int)editedItem.GetRange(1);
+					break;
+
+				case "Is Purchaseable":
+					AttachedTile.IsPurchaseable = editedItem.IsChecked(1);
+					if (AttachedTile.IsPurchaseable)
+					{
+						var cost = editedItem.CreateChild();
+						cost.SetText(0, "Purchase Cost"); cost.SetEditable(1, true);
+						cost.SetText(1, AttachedTile.PurchaseCost.ToString());
+					}
+					else
+					{
+						editedItem.GetFirstChild()?.Free();
+					}
+					break;
+
+				case "Purchase Cost":
+					if (int.TryParse(editedItem.GetText(1), out int parsedCost)) AttachedTile.PurchaseCost = parsedCost;
+					else editedItem.SetText(1, AttachedTile.PurchaseCost.ToString());
+					break;
+
+				case "Sea Floor Height":
+					if (int.TryParse(editedItem.GetText(1), out int parsedHeight)) AttachedTile.SeaFloorHeight = parsedHeight;
+					else editedItem.SetText(1, AttachedTile.SeaFloorHeight.ToString());
+					break;
+			}
 		}
 
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex){}

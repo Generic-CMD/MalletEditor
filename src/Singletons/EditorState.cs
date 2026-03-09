@@ -18,7 +18,7 @@ namespace Mallet.src.Singletons
 		public static Action<bool> TileSelectionChanged;
 		public static void NotifySelectionModeChanged(bool change)
 		{
-			TileSelectionChanged.Invoke(change);
+			TileSelectionChanged?.Invoke(change);
 		}
 
 	}

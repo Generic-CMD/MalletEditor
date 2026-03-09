@@ -75,6 +75,7 @@ namespace Mallet.src.Classes.Tile
 
 			tile.LoadFromXML(document);
 			tile.LoadTrees();
+			tile.BuildCollider();
 			return tile;
 		}
 		public override XDocument SerializeToXML()
