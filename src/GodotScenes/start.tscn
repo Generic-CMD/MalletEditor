@@ -213,6 +213,45 @@ theme_override_colors/default_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_fonts/normal_font = ExtResource("6_71136")
 text = "Welcome to Mallet! This is a early version, and you will likely face many bugs or other issues. Please, report any and all issues you face through discord or github! 
 
+Changelog (Darwin 0.1.0)
+		- Added brush strength to treebrush
+		- Meshes that are at 0,0,0 are labelled as \"terrain\" - toggle terrain selection via (edit > select terrain)
+		- New editor font
+		- Reduced font size & size of some UI elements
+		- New editor preferences window
+		- UI elements can be hidden via (window > element)
+		- Project Explorer:
+			- Explorer window can be scaled
+			- Base Stormworks directory can now be navigated, and objects from it can be added
+			- Display # of files selected
+			- Files can be filtered by type
+			- Double clicking on a file will add it to the scene
+		- Added editor keybinds dialog (help > keybinds)
+		- Removed object tab
+		- Tile cursor is on is now indicated next to the pointer
+		- The tile an object belongs to is now indicated in the property menu
+		- Editor brightness is now configurable via (editor preferences > editor > editor brightness)
+			- OLD PROJECTS WILL HAVE TO EITHER BE RECREATED OR JSON MODIFIED TO ADD (\"TreeQuality\":0,\"EditorBrightness\":3.14)
+		- Holding Shift and dragging will move the camera along the viewport axis
+		- Tube lights size, position, and selectability have been implemented or fixed
+		- Scale tool has been limited to scaleable objects (edit areas, interactables)
+		- Attempted to fix meshes being added to the wrong tile
+		- Scaling has been fixed on interactables and edit areas, and scale now changes in the property menu
+		- Multiple editor dialogs have been reworked to keep a consistent theme
+		- Fixed inverted rotation gizmo
+		- New physics wireframe improves z-clipping issues
+		- Fixed scroll passthrough on the asset manager
+		- Attached phys (to mesh) can be attached, changed, or removed through the property menu
+		- Attempted to fix tile selection issues when returning to the selector in the same session
+		- Tiles can now be selected and their \"header\" modified in the property menu via (edit > select tiles)
+		- Attempted to fix light color not serializing properly (brightness will require a revisit in 0.1.5 or 0.2.0)
+		- Fixed omni-light collider size
+		- Attempted to fix issues with all lights having problems with radius, FOV, and length being set in property menu
+		- Editor now indicates when saving is complete
+		- Tree quality can be changed through the editor preferences window
+		- Tiles can be reloaded without restarting the editor (file > reload all tiles)
+		- Some other unlisted bug fixes/future proofing
+
 Changelog (Darwin 0.0.3)
 		- Fixed rotation transforms
 		- Fixed interactable dropdown
@@ -223,6 +262,7 @@ Changelog (Darwin 0.0.2)
 		- Fixed Asset Editor inversion
 
 Thank you for using our tool!"
+autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=571940644]
 custom_minimum_size = Vector2(0, 570)
