@@ -66,7 +66,6 @@ namespace Mallet.src.Classes.Tile
 			AssignDefaultValues(xml, obj); //this isnt pretty but will do
 			obj.AddToGroup(obj.SeasonalFlag.ToString());
 			if (obj.SeasonalFlag != SeasonalFlagType.None) { obj.Visible = false; }
-			;
 			AssetInstanceCounter = Mathf.Max(AssetInstanceCounter, obj.AssetId);
 			AddStormworksObject(obj);
 			return obj;

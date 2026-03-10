@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -77,11 +78,11 @@ namespace Mallet.src.Classes.ObjectModels
 			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
 			GD.Print($"resolved path for tile: {path}");
 			var newTile = StormworksTile.LoadFromXML(path);
-			AddChild(newTile);
-			newTile.BuildColliders();
+			//newTile.BuildColliders();
 			newTile.PositionByFilename();
 			newTile.InstanceOcean();
 			newTile.ReconstructAssets();
+			CallDeferred(MethodName.AddChild,newTile);
 		}
 		public void ReloadTiles()
 		{
@@ -121,22 +122,25 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public void LoadTiles()
 		{
-			if (InitializedTiles)
+			Task.Run(() =>
 			{
-				//Todo: figure out a better error for this
-				throw new NotImplementedException("Tiles already initialized.");
-			}
-			//check for duplicate references to same tile in the tile list (should never happen, but who knows)
-			EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
+				if (InitializedTiles)
+				{
+					//Todo: figure out a better error for this
+					throw new NotImplementedException("Tiles already initialized.");
+				}
+				//check for duplicate references to same tile in the tile list (should never happen, but who knows)
+				EditorState.LoadedTiles = EditorState.LoadedTiles.Distinct().ToList();
 
-			// Load Tiles
-			foreach (string tileFilename in EditorState.LoadedTiles)
-			{
-				LoadTile(tileFilename);
-			}
-			// Position them so they are center to the camera
-			PositionContents();
-			InitializedTiles = true;
+				// Load Tiles
+				foreach (string tileFilename in EditorState.LoadedTiles)
+				{
+					LoadTile(tileFilename);
+				}
+				// Position them so they are center to the camera
+				PositionContents();
+				InitializedTiles = true;
+			});
 		}
 		private void PositionContents()
 		{
