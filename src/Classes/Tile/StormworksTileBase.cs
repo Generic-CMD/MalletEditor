@@ -102,6 +102,7 @@ namespace Mallet.src.Classes.Tile
 					string MeshPath = Path.GetFileNameWithoutExtension(mesh.RomPath);
 					if (!(PhysID == MeshPath || PhysID == MeshPath + "_phys" || CheckSyncedTransforms(meshElement, physicsElement))) continue;
 					var phys = StormworksPhys.LoadFromXML(physicsElement);
+					AssignDefaultValues(physicsElement, phys);
 					mesh.AddStormworksObject(phys);
 					//clear it's transform since its parented
 					phys.Transform = Transform3D.Identity;
