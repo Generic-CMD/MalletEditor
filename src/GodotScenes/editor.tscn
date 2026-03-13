@@ -1707,11 +1707,10 @@ ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContaine
 metadata/_custom_type_script = "uid://b6r4sqn4u3fhe"
 
 [node name="EditorRoot" type="Node3D" parent="." unique_id=1888594007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339569, 7.62939e-06, -0.31234)
 script = ExtResource("56_wuxpb")
 
 [node name="StormworksScene" type="Node3D" parent="EditorRoot" unique_id=123787295 node_paths=PackedStringArray("EditorServiceProvider", "CameraTarget")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(1, -8.742278e-08, 0, 8.742278e-08, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("57_owuil")
 EditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
 CameraTarget = NodePath("../../EditorCamera/TargetPointer")

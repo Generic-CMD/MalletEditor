@@ -33,7 +33,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ParentId { set; get; }
 		public string ElementType { get; } = "edit_areas";
 		public StormworksTileBase TileContainer { get; set; }
-		public bool DefaultTransformSerialization { get; } = true;
+		public bool DefaultTransformSerialization { get; } = false;
 		public SeasonalFlagType SeasonalFlag { set; get; }
 		public int AssetId { get; set; }
 		#endregion
@@ -114,7 +114,8 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement;
 			if (localizedTransform != Transform3D.Identity)
 			{
-				transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+				var modifiedTransform = new Transform3D(localizedTransform.Basis.Orthonormalized(), localizedTransform.Origin);
+				transformElement = StormworksTransformConverter.ToTransformElement(modifiedTransform);
 			}
 			else
 			{

@@ -117,7 +117,8 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement;
 			if (localizedTransform != Transform3D.Identity)
 			{
-				transformElement = StormworksTransformConverter.ToTransformElement(localizedTransform);
+				var modifiedTransform = new Transform3D(localizedTransform.Basis.Orthonormalized(), localizedTransform.Origin);
+				transformElement = StormworksTransformConverter.ToTransformElement(modifiedTransform);
 			}
 			else
 			{
