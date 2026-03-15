@@ -777,8 +777,8 @@ layout_mode = 2
 [node name="VSplitContainer" type="VSplitContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer" unique_id=1542453687 node_paths=PackedStringArray("HorizontalSplit")]
 layout_mode = 2
 size_flags_horizontal = 3
-split_offsets = PackedInt32Array(-90)
-split_offset = -90
+split_offsets = PackedInt32Array(-92)
+split_offset = -92
 script = ExtResource("48_3drae")
 HorizontalSplit = NodePath("HSplitContainer")
 
@@ -1639,7 +1639,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 12
-text = "0.1.0"
+text = "0.1.1"
 
 [node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=281947910]
 custom_minimum_size = Vector2(6, 25)
