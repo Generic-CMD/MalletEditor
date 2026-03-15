@@ -22,7 +22,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public int GridSize { set; get; }
 		public bool IsStatic { set; get; }
 		public string ParentId { set; get; }
-		public string ElementType { get; } = "interactables";
+		public string ElementGroup { get; } = "interactables";
 		public StormworksTileBase TileContainer { get; set; }
 		public bool DefaultTransformSerialization { get; } = false;
 		public SeasonalFlagType SeasonalFlag { set; get; }
@@ -49,7 +49,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public InteractableType InteractType { get; set; }
 		public override void _Ready()
 		{
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 			SetNotifyLocalTransform(true);
 		}
 		internal partial class InteractableRepresentative : BoxMesh

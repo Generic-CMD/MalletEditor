@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -71,6 +73,13 @@ namespace Mallet.src.Classes.Tile
 			AddStormworksObject(obj);
 			return obj;
 		}
+		private void LoadObjectGroup<T>() where T :
+			Node3D,
+			IStormworksLike,
+			IStormworksLoadable<T>
+		{
+
+		}
 		private void AddToAssetGroup(IStormworksLike obj)
 		{
 			if (!AssetGroups.ContainsKey(obj.AssetId))
@@ -80,7 +89,7 @@ namespace Mallet.src.Classes.Tile
 		public void SetSerializationData(IStormworksLike obj)
 		{
 			obj.AddToGroup(SerializationIdentifier);
-			obj.AddToGroup(obj.ElementType);
+			obj.AddToGroup(obj.ElementGroup);
 			obj.SetNotifyLocalTransform(true);
 			obj.TileContainer = this;
 		}
@@ -115,121 +124,37 @@ namespace Mallet.src.Classes.Tile
 			{
 				InstansiateObjectFromXML<StormworksPhys>(element);
 			}
-			// Generic Elements that don't require special treatment
-			var allSpotElements = tileXML.Descendants("lights_spot").Elements("light");
-			foreach (XElement element in allSpotElements)
+			void LoadGroup<T>(string groupName) where T :
+				Node3D,
+				IStormworksLike,
+				IStormworksLoadable<T>
 			{
-				InstansiateObjectFromXML<StormworksSpotLight>(element);
+				var elementsForGroup = tileXML.Descendants(groupName).Elements();
+				foreach (XElement element in elementsForGroup)
+				{
+					InstansiateObjectFromXML<T>(element);
+				}
 			}
-
-			var allOmniElements = tileXML.Descendants("lights_omni").Elements("light");
-			foreach (XElement element in allOmniElements)
-			{
-				InstansiateObjectFromXML<StormworksOmniLight>(element);
-			}
-
-			var allTubeElements = tileXML.Descendants("lights_tube").Elements("light");
-			foreach (XElement element in allTubeElements)
-			{
-				InstansiateObjectFromXML<StormworksTubeLight>(element);
-			}
-
-			var allEditAreas = tileXML.Descendants("edit_areas").Elements("edit_area");
-			foreach (XElement element in allEditAreas)
-			{
-				InstansiateObjectFromXML<StormworksEditArea>(element);
-			}
-
-			var interactables = tileXML.Descendants("interactables").Elements("interactable");
-			foreach (XElement element in interactables)
-			{
-				InstansiateObjectFromXML<StormworksInteractable>(element);
-			}
-
-			var fires = tileXML.Descendants("fires").Elements("fire");
-			foreach (XElement element in fires)
-			{
-				InstansiateObjectFromXML<StormworksFire>(element);
-			}
-
-			var ladders = tileXML.Descendants("ladders").Elements("ladder");
-			foreach (XElement element in ladders)
-			{
-				InstansiateObjectFromXML<StormworksLadder>(element);
-			}
-
-			var tracks = tileXML.Descendants("train_tracks").Elements("track");
-			foreach (XElement element in tracks)
-			{
-				InstansiateObjectFromXML<StormworksTrain>(element);
-			}
-
-			var minerals = tileXML.Descendants("mineral_rocks").Elements("rock");
-			foreach (XElement element in minerals)
-			{
-				InstansiateObjectFromXML<StormworksMineral>(element);
-			}
-
-			var dynamicmarkers = tileXML.Descendants("dynamic_markers").Elements("dynamic_marker");
-			foreach (XElement element in dynamicmarkers)
-			{
-				InstansiateObjectFromXML<StormworksDynamicMarker>(element);
-			}
-
-			var perches = tileXML.Descendants("perches").Elements("perch");
-			foreach (XElement element in perches)
-			{
-				InstansiateObjectFromXML<StormworksPerch>(element);
-			}
-
-			var rotationlogic = tileXML.Descendants("rotation_logic_nodes").Elements("logic");
-			foreach (XElement element in rotationlogic)
-			{
-				InstansiateObjectFromXML<StormworksRotationLogic>(element);
-			}
-
-			var lightlogic = tileXML.Descendants("light_logic_nodes").Elements("logic");
-			foreach (XElement element in lightlogic)
-			{
-				InstansiateObjectFromXML<StormworksLightLogic>(element);
-			}
-
-			var doorlogic = tileXML.Descendants("door_logic_nodes").Elements("logic");
-			foreach (XElement element in doorlogic)
-			{
-				InstansiateObjectFromXML<StormworksDoorLogic>(element);
-			}
-
-			var hangerlogic = tileXML.Descendants("hangar_door_logic_nodes").Elements("logic");
-			foreach (XElement element in hangerlogic)
-			{
-				InstansiateObjectFromXML<StormworksHangarDoorLogic>(element);
-			}
-
-			var audiologic = tileXML.Descendants("audio_logic_nodes").Elements("logic");
-			foreach (XElement element in audiologic)
-			{
-				InstansiateObjectFromXML<StormworksAudioLogic>(element);
-			}
-
-			var tilemarkers = tileXML.Descendants("tile_markers").Elements("markers");
-			foreach (XElement element in tilemarkers)
-			{
-				InstansiateObjectFromXML<StormworksTileMarker>(element);
-			}
-
-			var missionzones = tileXML.Descendants("mission_zones").Elements("zone");
-			foreach (XElement element in missionzones)
-			{
-				InstansiateObjectFromXML<StormworksMissionZone>(element);
-			}
-
-			var volcanoMarkers = tileXML.Descendants("volcano_markers").Elements("volcano");
-			foreach (XElement element in volcanoMarkers)
-			{
-				InstansiateObjectFromXML<StormworksVolcanoMarker>(element);
-			}
-
+			//Generic Elements that do not require special handling
+			LoadGroup<StormworksLightLogic>("lights_spot");
+			LoadGroup<StormworksOmniLight>("lights_omni");
+			LoadGroup<StormworksTubeLight>("lights_tube");
+			LoadGroup<StormworksEditArea>("edit_areas");
+			LoadGroup<StormworksInteractable>("interactables");
+			LoadGroup<StormworksFire>("fires");
+			LoadGroup<StormworksLadder>("ladders");
+			LoadGroup<StormworksTrain>("train_tracks");
+			LoadGroup<StormworksMineral>("mineral_rocks");
+			LoadGroup<StormworksDynamicMarker>("dynamic_markers");
+			LoadGroup<StormworksPerch>("perches");
+			LoadGroup<StormworksRotationLogic>("rotation_logic_nodes");
+			LoadGroup<StormworksLightLogic>("light_logic_nodes");
+			LoadGroup<StormworksDoorLogic>("door_logic_nodes");
+			LoadGroup<StormworksHangarDoorLogic>("hangar_door_logic_nodes");
+			LoadGroup<StormworksAudioLogic>("audio_logic_nodes");
+			LoadGroup<StormworksTileMarker>("tile_markers");
+			LoadGroup<StormworksMissionZone>("mission_zones");
+			LoadGroup<StormworksVolcanoMarker>("volcano_markers");
 		}
 		public void ReconstructAssets()
 		{
@@ -267,10 +192,10 @@ namespace Mallet.src.Classes.Tile
 					stormworksObject.SeasonalFlag != SeasonalFlagType.None ? new XAttribute("seasonal_flags", (int)stormworksObject.SeasonalFlag) : null,
 					stormworksObject.AssetId != 0 ? new XAttribute("m_asset_id", stormworksObject.AssetId) : null
 				);
-				XElement rootForObject = definition.Element(stormworksObject.ElementType);
+				XElement rootForObject = definition.Element(stormworksObject.ElementGroup);
 				if (rootForObject is null)
 				{
-					throw new TileSerializationException($"ElementType \"{stormworksObject.ElementType}\" is not valid!");
+					throw new TileSerializationException($"ElementType \"{stormworksObject.ElementGroup}\" is not valid!");
 				}
 				rootForObject.Add(stormworksObjectXML);
 			}

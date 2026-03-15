@@ -32,7 +32,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "lights_spot";
+		public string ElementGroup { get; } = "lights_spot";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -64,7 +64,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksSpotLight()
 		{
 			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 		}
 
 		public Mesh FromRangeFov(float range, float fov)

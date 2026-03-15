@@ -30,7 +30,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "lights_tube";
+		public string ElementGroup { get; } = "lights_tube";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -62,7 +62,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public StormworksTubeLight()
 		{
 			SetNotifyLocalTransform(true);
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 		}
 
 		public Mesh FromRadiusLength(float radius, float length)

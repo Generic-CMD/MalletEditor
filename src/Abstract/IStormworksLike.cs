@@ -25,8 +25,7 @@ namespace Mallet.src.Abstract
 		/// <summary>
 		/// The xml "group" this object is apart of. ex: "fires"
 		/// </summary>
-		//TODO: Maybe this should be a static on StormworksLoadable?
-		public string ElementType { get; }
+		public string ElementGroup { get; }
 		/// <summary>
 		/// Defines if the object should be given a transform element by the serializer.
 		/// </summary>

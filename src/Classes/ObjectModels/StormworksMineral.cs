@@ -24,7 +24,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "mineral_rocks";
+		public string ElementGroup { get; } = "mineral_rocks";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -47,7 +47,7 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public StormworksMineral()
 		{
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 		}
 		public int OreType { get; set; }
 		private void BuildRepresentation()

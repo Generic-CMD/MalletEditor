@@ -31,7 +31,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public int GridSize { set; get; }
 		public bool IsStatic { set; get; }
 		public string ParentId { set; get; }
-		public string ElementType { get; } = "edit_areas";
+		public string ElementGroup { get; } = "edit_areas";
 		public StormworksTileBase TileContainer { get; set; }
 		public bool DefaultTransformSerialization { get; } = false;
 		public SeasonalFlagType SeasonalFlag { set; get; }

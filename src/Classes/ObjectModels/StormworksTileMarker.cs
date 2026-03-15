@@ -77,7 +77,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "tile_markers";
+		public string ElementGroup { get; } = "tile_markers";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -100,7 +100,7 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public StormworksTileMarker()
 		{
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 		}
 		public MarkerType MarkerType { get; set; }
 		public string StringData { get; set; }

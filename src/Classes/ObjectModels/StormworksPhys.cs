@@ -21,7 +21,7 @@ namespace Mallet.src.Classes.ObjectModels
 		ISelectable
 	{
 		#region IStormworksLike Properties Implementation
-		public string ElementType { get; } = "physics_meshes";
+		public string ElementGroup { get; } = "physics_meshes";
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
@@ -53,7 +53,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		public override void _Ready()
 		{
-			AddToGroup(ElementType);
+			AddToGroup(ElementGroup);
 		}
 		public CollisionShape3D BuildCollider()
 		{
