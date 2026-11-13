@@ -20,7 +20,7 @@ internal partial class ImportProjectDialog : FileDialog
 		FileMode = FileDialog.FileModeEnum.OpenDir;
 		Title = "Select Mod to Import";
 		OkButtonText = "Select Mod Directory";
-		CurrentDir = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}\data\mods\");
+		CurrentDir = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}/data/mods/");
 		Visible = true;
 	}
 }
@@ -106,7 +106,7 @@ public partial class MalletStartScreen : Control
 			return;
 		}
 		var projectDirectory = ProjectsDir.PathJoin(projectName);
-		var modDirectory = ProjectSettings.GlobalizePath($@"{AppDataDirectory}\data\mods\{projectName}");
+		var modDirectory = ProjectSettings.GlobalizePath($@"{AppDataDirectory}/data/mods/{projectName}");
 
 		if (Exists(projectDirectory) || (Exists(modDirectory) & !omitMod))
 		{
@@ -122,10 +122,10 @@ public partial class MalletStartScreen : Control
 		//generate stormworks mod directory structure
 		if (!omitMod)
 		{
-			CreateDirectory($@"{modDirectory}\data\tiles");
-			CreateDirectory($@"{modDirectory}\meshes");
+			CreateDirectory($@"{modDirectory}/data/tiles");
+			CreateDirectory($@"{modDirectory}/meshes");
 			var ModXML = IntermediateTileXMLConverter.CreateTemplateModXML(projectName);
-			File.WriteAllText($@"{modDirectory}\mod.xml", ModXML);
+			File.WriteAllText($@"{modDirectory}/mod.xml", ModXML);
 		}
 
 		GetTree().ChangeSceneToFile("res://src/GodotScenes/selector.tscn");

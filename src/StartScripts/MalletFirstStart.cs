@@ -31,7 +31,7 @@ public partial class MalletFirstStart : Control
 
 		continueMallet.Pressed += advanceButton;
 
-		AppDataEdit.Text = @$"{MSenv.GetFolderPath(MSenv.SpecialFolder.ApplicationData)}\Stormworks";
+		AppDataEdit.Text = @$"{MSenv.GetFolderPath(MSenv.SpecialFolder.ApplicationData)}/Stormworks";
 		foreach (string s in potentialSWpaths)
 		{
 			if (Directory.Exists(s))
