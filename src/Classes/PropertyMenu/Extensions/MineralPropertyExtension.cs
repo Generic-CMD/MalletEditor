@@ -26,7 +26,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 
-			AttachedMineral.OreType = (int)System.Enum.Parse<OreTypes>(editedItem.GetText(1));
+			AttachedMineral.OreType = (int)editedItem.GetRange(1);
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
 	}
