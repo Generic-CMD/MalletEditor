@@ -6,6 +6,8 @@ using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Enum;
+using Mallet.src.Extensions;
+using Mallet.src.Converters;
 
 namespace Mallet.src.Classes.ObjectModels
 {
@@ -21,7 +23,7 @@ namespace Mallet.src.Classes.ObjectModels
 		public string ParentId { get; set; }
 		public string Id { get; set; }
 		public SeasonalFlagType SeasonalFlag { get; set; } = SeasonalFlagType.None;
-		public bool DefaultTransformSerialization { get; } = true;
+		public bool DefaultTransformSerialization { get; } = false;
 		public StormworksTileBase TileContainer { get; set; }
 		public int AssetId { get; set; }
 		#endregion
@@ -69,6 +71,12 @@ namespace Mallet.src.Classes.ObjectModels
 				AudioReverbGain != 0 ? new XAttribute("audio_reverb_gain", AudioReverbGain) : null,
 				AudioReverbAmount != 0 ? new XAttribute("audio_reverb_amount", AudioReverbAmount) : null
 			);
+			Transform3D localized = GlobalTransform.LocalizeTransformPositionTo(TileContainer.GlobalTransform);
+			if (localized != Transform3D.Identity)
+			{
+				var noScale = new Transform3D(localized.Basis.Orthonormalized(), localized.Origin);
+				element.Add(StormworksTransformConverter.ToTransformElement(noScale));
+			}
 			var sizeEl = new XElement("size");
 			if (Scale.X != 1) sizeEl.Add(new XAttribute("x", Scale.X.ToString()));
 			if (Scale.Y != 1) sizeEl.Add(new XAttribute("y", Scale.Y.ToString()));
@@ -99,8 +107,8 @@ namespace Mallet.src.Classes.ObjectModels
 				OuterOffset = ParseVec3(outerOffsetEl),
 			};
 			newElement.BuildRepresentation();
-			newElement.Scale = ParseVec3(sizeEl, Vector3.One);
 			newElement.PositionObject(xml.Element("transform"));
+			newElement.Scale = ParseVec3(sizeEl, Vector3.One);
 			return newElement;
 		}
 		private static Vector3 ParseVec3(XElement el, Vector3? fallback = null)
