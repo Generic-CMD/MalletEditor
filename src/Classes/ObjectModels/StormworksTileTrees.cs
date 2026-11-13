@@ -30,9 +30,7 @@ namespace Mallet.src.Classes.ObjectModels
 			Vector3 PositionVec = new Vector3(float.Parse(TreeElement.Attribute("x")?.Value ?? "0"), float.Parse(TreeElement.Attribute("y")?.Value ?? "0"), float.Parse(TreeElement.Attribute("z")?.Value ?? "0"));
 			float ScaleFloat = float.Parse(TreeElement.Attribute("w")?.Value ?? "1");
 			Vector3 ScaleVec = new Vector3(ScaleFloat, ScaleFloat, ScaleFloat);
-			Basis ScaledBasis = new Basis();
-			ScaledBasis = Basis.Identity;
-			ScaledBasis.Scaled(ScaleVec);
+			Basis ScaledBasis = Basis.Identity.Scaled(ScaleVec);
 
 			return new Transform3D(ScaledBasis, PositionVec);
 		}
