@@ -109,6 +109,7 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			CollisionShape3D collider = new();
 			collider.Shape = LightRepresentation.Mesh.CreateConvexShape();
+			collider.RotateObjectLocal(new Vector3(1, 0, 0), Mathf.DegToRad(90));
 			StaticBody3D staticBody = new();
 			AddChild(staticBody);
 			staticBody.AddChild(collider);
