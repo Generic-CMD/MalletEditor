@@ -31,7 +31,6 @@ namespace Mallet.src.Classes.Editor
 
 		public MeshInstance3D BrushObject { get; set; }
 		private Window ConfigWindow { get; set; }
-		public MultiMeshInstance3D TargetTrees { get; set; }
 		private int attempts = 0;
 
 		void BindFloatField(LineEdit field, Func<float> variable, Action<float> value)
@@ -113,9 +112,6 @@ namespace Mallet.src.Classes.Editor
 			var raycast = camera.MouseRay();
 			if (raycast.Count == 0) return;
 			BrushObject.Position = (Vector3)raycast["position"];
-			Node3D Collider = (Node3D)raycast["collider"];
-			var tile = MalletEditorServiceProvider.GetTileFromPosition(new Vector2(BrushObject.Position.X, BrushObject.Position.Z));
-			TargetTrees = tile.GetNode<MultiMeshInstance3D>("TileTrees");
 		}
 	
 		public MeshInstance3D CreateBrushArea()
@@ -153,11 +149,6 @@ namespace Mallet.src.Classes.Editor
 		}
 		public void UseTool()
 		{
-			if (TargetTrees == null)
-			{
-				return; //TODO: maybe a window
-			}
-
 			switch (ModeSelected)
 			{
 				case TreeToolState.Erase:
@@ -172,23 +163,12 @@ namespace Mallet.src.Classes.Editor
 		{
 			GD.Print("add trees ran");
 			var brushCenter = new Vector2(BrushObject.GlobalPosition.X, BrushObject.GlobalPosition.Z);
-			var area = (float)(Math.PI * Math.Pow(BrushRadius, 2));
 			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0, 0), new Vector2(BrushRadius * 2, BrushRadius * 2), min: TreeDensity)
 				.Take((int)BrushStrength)
 				.ToList();
 
 			var random = new Random();
-
-			var currentMultiMesh = TargetTrees.Multimesh;
-			var instanceCount = currentMultiMesh.InstanceCount;
-
-			var newInstances = new List<Transform3D>();
-			for (int i = 0; i < instanceCount; i++)
-			{
-				var t = currentMultiMesh.GetInstanceTransform(i);
-				if (t.Basis.Scale != Vector3.Zero)
-					newInstances.Add(t);
-			}
+			var tileLists = new Dictionary<MultiMeshInstance3D, List<Transform3D>>();
 
 			foreach (var point in points)
 			{
@@ -197,61 +177,91 @@ namespace Mallet.src.Classes.Editor
 
 				if (globalP.DistanceTo(brushCenter) >= BrushRadius) continue;
 
+				var tile = MalletEditorServiceProvider.GetTileFromPosition(globalP);
+				var trees = tile?.GetNodeOrNull<MultiMeshInstance3D>("TileTrees");
+				if (trees == null) continue;
+
+				if (!tileLists.TryGetValue(trees, out var newInstances))
+				{
+					newInstances = new List<Transform3D>();
+					var existing = trees.Multimesh;
+					for (int i = 0; i < existing.InstanceCount; i++)
+					{
+						var t = existing.GetInstanceTransform(i);
+						if (t.Basis.Scale != Vector3.Zero)
+							newInstances.Add(t);
+					}
+					tileLists[trees] = newInstances;
+				}
+
 				if (newInstances.Any(instance =>
 				{
-					var globalOld = TargetTrees.ToGlobal(instance.Origin);
+					var globalOld = trees.ToGlobal(instance.Origin);
 					return globalP.DistanceTo(new Vector2(globalOld.X, globalOld.Z)) < TreeDensity;
 				})) continue;
 
-				var brushCastPoint = new Vector3(brushCenter.X + centered.X, 10000, brushCenter.Y + centered.Y);
+				var brushCastPoint = new Vector3(globalP.X, 10000, globalP.Y);
 				Vector3? hit = ShootDownwardRay(brushCastPoint);
-				if (hit == null) continue; 
+				if (hit == null) continue;
 
 				var doubleRandom = random.NextDouble();
 				float randomDepth = (float)(0.1 + (doubleRandom * (MaxDepth - 0.1)));
 
-				Vector3 localCast = TargetTrees.ToLocal(hit.Value);
+				Vector3 localCast = trees.ToLocal(hit.Value);
 				localCast += new Vector3(0, -randomDepth, 0);
 
 				doubleRandom = random.NextDouble();
 				float randomSize = (float)(TreeMinimumSize + (doubleRandom * (TreeMaximumSize - TreeMinimumSize)));
 
 				var scaledBasis = Basis.Identity.Scaled(new Vector3(randomSize, randomSize, randomSize));
-				var transform = new Transform3D(scaledBasis, localCast);
-				newInstances.Add(transform);
+				newInstances.Add(new Transform3D(scaledBasis, localCast));
 			}
 
-			currentMultiMesh.InstanceCount = newInstances.Count;
-			for (int i = 0; i < newInstances.Count; i++)
+			foreach (var (trees, instances) in tileLists)
 			{
-				currentMultiMesh.SetInstanceTransform(i, newInstances[i]);
+				trees.Multimesh.InstanceCount = instances.Count;
+				for (int i = 0; i < instances.Count; i++)
+				{
+					trees.Multimesh.SetInstanceTransform(i, instances[i]);
+				}
 			}
 		}
 
 		public void EraseTrees()
 		{
-			MultiMesh TargetMesh = TargetTrees.Multimesh;
+			var flatBrush = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
 
-			var surviving = new List<Transform3D>();
-
-			for (int instance = 0; instance < TargetMesh.InstanceCount; instance++)
+			foreach (var node in GetTree().GetNodesInGroup("trees"))
 			{
-				Transform3D instanceTransform = TargetMesh.GetInstanceTransform(instance);
-				Vector3 globalPos = TargetTrees.ToGlobal(instanceTransform.Origin);
+				if (node is not MultiMeshInstance3D trees) continue;
 
-				Vector3 flatInstance = new Vector3(globalPos.X, 0, globalPos.Z);
-				Vector3 flatBrush = new Vector3(BrushObject.GlobalPosition.X, 0, BrushObject.GlobalPosition.Z);
+				var multimesh = trees.Multimesh;
+				var surviving = new List<Transform3D>();
+				bool removedAny = false;
 
-				if (flatInstance.DistanceTo(flatBrush) > BrushRadius)
+				for (int instance = 0; instance < multimesh.InstanceCount; instance++)
 				{
-					surviving.Add(instanceTransform);
-				}
-			}
+					Transform3D instanceTransform = multimesh.GetInstanceTransform(instance);
+					Vector3 globalPos = trees.ToGlobal(instanceTransform.Origin);
+					Vector3 flatInstance = new Vector3(globalPos.X, 0, globalPos.Z);
 
-			TargetMesh.InstanceCount = surviving.Count;
-			for (int i = 0; i < surviving.Count; i++)
-			{
-				TargetMesh.SetInstanceTransform(i, surviving[i]);
+					if (flatInstance.DistanceTo(flatBrush) > BrushRadius)
+					{
+						surviving.Add(instanceTransform);
+					}
+					else
+					{
+						removedAny = true;
+					}
+				}
+
+				if (!removedAny) continue;
+
+				multimesh.InstanceCount = surviving.Count;
+				for (int i = 0; i < surviving.Count; i++)
+				{
+					multimesh.SetInstanceTransform(i, surviving[i]);
+				}
 			}
 		}
 		private Vector3 RandomPointInRadius(float radius)
