@@ -204,17 +204,14 @@ namespace Mallet.src.Classes.Editor
 				})) continue;
 
 				var brushCastPoint = new Vector3(brushCenter.X + centered.X, 10000, brushCenter.Y + centered.Y);
+				Vector3? hit = ShootDownwardRay(brushCastPoint);
+				if (hit == null) continue; 
 
 				var doubleRandom = random.NextDouble();
 				float randomDepth = (float)(0.1 + (doubleRandom * (MaxDepth - 0.1)));
 
-				Vector3 localCast = TargetTrees.ToLocal(ShootDownwardRay(brushCastPoint));
+				Vector3 localCast = TargetTrees.ToLocal(hit.Value);
 				localCast += new Vector3(0, -randomDepth, 0);
-				if (localCast == Vector3.Zero)
-				{
-					points.Remove(point);
-					continue;
-				}
 
 				doubleRandom = random.NextDouble();
 				float randomSize = (float)(TreeMinimumSize + (doubleRandom * (TreeMaximumSize - TreeMinimumSize)));
@@ -263,7 +260,7 @@ namespace Mallet.src.Classes.Editor
 			float distance = radius * Mathf.Sqrt(GD.Randf());
 			return new Vector3(Mathf.Cos(angle) * distance, 100, Mathf.Sin(angle) * distance) + BrushObject.GlobalPosition;
 		}
-		private Vector3 ShootDownwardRay(Vector3 origin)
+		private Vector3? ShootDownwardRay(Vector3 origin)
 		{
 			RayCast3D RayNode = new RayCast3D();
 			AddChild(RayNode);
@@ -272,7 +269,7 @@ namespace Mallet.src.Classes.Editor
 			RayNode.TargetPosition = new Vector3(0, -origin.Y - 1000, 0);
 
 			RayNode.ForceRaycastUpdate();
-			var point = RayNode.GetCollisionPoint();
+			Vector3? point = RayNode.IsColliding() ? RayNode.GetCollisionPoint() : null;
 
 			RemoveChild(RayNode);
 			RayNode.QueueFree();
