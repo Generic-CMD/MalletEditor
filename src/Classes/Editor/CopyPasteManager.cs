@@ -8,18 +8,21 @@ using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Classes.Tile;
 using Mallet.src.Singletons;
+using Mallet.src.Extensions;
 
 namespace Mallet.src.Classes.Editor
 {
 	public class ClipboardEntry
 	{
-		public ClipboardEntry(Type type, XElement data)
+		public ClipboardEntry(Type type, XElement data, XElement physData=null) 
 		{
 			Type = type;
 			Data = data;
+			PhysData = physData; //HACK: this is a bit silly in my opinion, but is the easiest way until we decide on how to handle child phys of meshes.
 		}
 		public Type Type { get; set; }
 		public XElement Data { get; set; }
+		public XElement PhysData {get; set;}
 	}
 
 	[GlobalClass]
@@ -46,7 +49,12 @@ namespace Mallet.src.Classes.Editor
 				var selectedObject = EditorState.SelectedObjects[0] as ISelectable;
 				if (selectedObject is IStormworksLike stormworksObject)
 				{
-					Clipboard.Add(new ClipboardEntry(stormworksObject.GetType(), stormworksObject.SerializeToXML()));
+					XElement physData = null; //HACK: again, this is really stupid, but in a rush
+					if (selectedObject is StormworksMesh mesh)
+					{
+						physData = mesh.GetAttachedPhys()?.SerializeToXML();
+					}
+					Clipboard.Add(new ClipboardEntry(stormworksObject.GetType(), stormworksObject.SerializeToXML(),physData));
 					CheckTruncateClipboard();
 				}
 				else
@@ -55,7 +63,7 @@ namespace Mallet.src.Classes.Editor
 					return;
 				}
 			}
-			if (Input.IsActionJustPressed("paste"))
+			if (@event.IsActionPressed("paste"))
 			{
 				if (Clipboard.Count < 1)
 				{
@@ -72,6 +80,14 @@ namespace Mallet.src.Classes.Editor
 				obj.GlobalPosition = Cursor.GlobalPosition;
 				var selectableObj = obj as ISelectable;
 				selectableObj.BuildCollider();
+
+				if (obj is StormworksMesh pastedMesh && cEntry.PhysData != null) //HACK: again, i really despise this
+				{
+					var phys = StormworksPhys.LoadFromXML(cEntry.PhysData);
+					pastedMesh.AddStormworksObject(phys);
+					phys.Transform = Transform3D.Identity;
+					phys.BuildCollider();
+				}
 			}
 		}
 
