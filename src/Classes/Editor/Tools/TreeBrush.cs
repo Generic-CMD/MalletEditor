@@ -25,6 +25,7 @@ namespace Mallet.src.Classes.Editor
 		public float TreeMaximumSize { get; set; } = 1.3f;
 		public float MaxDepth { get; set; } = 1f;
 		public float BrushStrength { get; set; } = 3f;
+		private const float MinTreeDensity = 2f;
 		[Export] public PanelContainer ToolWindow { get; set; }
 
 		public bool Active { get; set; }
@@ -51,7 +52,11 @@ namespace Mallet.src.Classes.Editor
 
 			BindFloatField(config.BrushSize, () => BrushRadius, v => BrushRadius = v);
 			BindFloatField(config.PlantDepth, () => MaxDepth, v => MaxDepth = v);
-			BindFloatField(config.Density, () => TreeDensity, v => TreeDensity = v);
+			BindFloatField(config.Density, () => TreeDensity, v =>
+			{
+				TreeDensity = Mathf.Max(v, MinTreeDensity);
+				config.Density.Text = TreeDensity.ToString();
+			});
 			BindFloatField(config.MinHeight, () => TreeMinimumSize, v => TreeMinimumSize = v);
 			BindFloatField(config.MaxHeight, () => TreeMaximumSize, v => TreeMaximumSize = v);
 			BindFloatField(config.BrushStrength, () => BrushStrength, v => BrushStrength = v);
@@ -163,11 +168,11 @@ namespace Mallet.src.Classes.Editor
 		{
 			GD.Print("add trees ran");
 			var brushCenter = new Vector2(BrushObject.GlobalPosition.X, BrushObject.GlobalPosition.Z);
+			var random = new Random();
 			var points = UniformPoissonDiskSampler.PoissonDiscSamplingAlgorithm(new Vector2(0, 0), new Vector2(BrushRadius * 2, BrushRadius * 2), min: TreeDensity)
+				.OrderBy(_ => random.Next())
 				.Take((int)BrushStrength)
 				.ToList();
-
-			var random = new Random();
 			var tileLists = new Dictionary<MultiMeshInstance3D, List<Transform3D>>();
 
 			foreach (var point in points)
@@ -194,9 +199,10 @@ namespace Mallet.src.Classes.Editor
 					tileLists[trees] = newInstances;
 				}
 
+				var gt = trees.GlobalTransform;
 				if (newInstances.Any(instance =>
 				{
-					var globalOld = trees.ToGlobal(instance.Origin);
+					var globalOld = gt * instance.Origin;
 					return globalP.DistanceTo(new Vector2(globalOld.X, globalOld.Z)) < TreeDensity;
 				})) continue;
 

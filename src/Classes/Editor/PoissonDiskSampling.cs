@@ -18,18 +18,20 @@ namespace Mallet.src.Classes.Editor
 
 		public static Vector2 PointOffset; // Adds an offset to the final position if needed
 
-		public static List<List<Vector2?>> Grid;
+		public static Dictionary<(int, int), Vector2> Grid = new Dictionary<(int, int), Vector2>();
 		public static float GridCellSize;
 		public static List<Vector2> ActiveList = new List<Vector2>(); // Used for when generating the list of points
 		public static List<Vector2> Points = new List<Vector2>(); // Stores the final points
 		public static List<Vector2> UsedPoints = new List<Vector2>();
+
+		private static readonly Random Rng = new Random();
 
 		public static List<Vector2> PoissonDiscSamplingAlgorithm(Vector2 offset, Vector2 size, float min = 30.0f, int attempts = 30, float max = 2.0f)
 		{
 			ClearOld();
 			ChunkSize = size;
 			PointOffset = offset;
-			MinDistance = min;
+			MinDistance = Mathf.Max(min, 0.05f);
 			SampleAttempts = attempts;
 			MaxDistanceMultiplier = max;
 
@@ -41,28 +43,16 @@ namespace Mallet.src.Classes.Editor
 		public static void InitializeGrid()
 		{
 			GridCellSize = (float)(MinDistance / Math.Sqrt(2));
-			var gridWidth = (int)(ChunkSize.X / GridCellSize);
-			var gridHeight = (int)(ChunkSize.Y / GridCellSize);
-			Grid = new List<List<Vector2?>>(gridWidth);
-			for (int i = 0; i <= gridWidth; i++)
-			{
-				Grid.Add(new List<Vector2?>());
-				for (int j = 0; j <= gridHeight; j++)
-				{
-					Grid[i].Add(null);
-				}
-			}
+			Grid = new Dictionary<(int, int), Vector2>();
 		}
 		public static void GeneratePoints()
 		{
-			var rng = new RandomNumberGenerator();
-			var firstPoint = new Vector2(rng.RandfRange(0, ChunkSize.X), rng.RandfRange(0, ChunkSize.Y));
+			var firstPoint = new Vector2(Rng.NextSingle() * ChunkSize.X, Rng.NextSingle() * ChunkSize.Y);
 			AddPoint(firstPoint);
 
 			while (ActiveList.Count > 0)
 			{
-				var random = new Random();
-				var randInt = random.Next(ActiveList.Count);
+				var randInt = Rng.Next(ActiveList.Count);
 				var point = ActiveList[randInt];
 
 				var isFound = false;
@@ -79,7 +69,8 @@ namespace Mallet.src.Classes.Editor
 
 				if (!isFound)
 				{
-					ActiveList.Remove(point);
+					ActiveList[randInt] = ActiveList[ActiveList.Count - 1];
+					ActiveList.RemoveAt(ActiveList.Count - 1);
 				}
 			}
 		}
@@ -89,7 +80,7 @@ namespace Mallet.src.Classes.Editor
 			Points.Add(point);
 			ActiveList.Add(point);
 			var gridPos = PointToGridPos(point);
-			Grid[(int)gridPos.X][(int)gridPos.Y] = point;
+			Grid[((int)gridPos.X, (int)gridPos.Y)] = point;
 		}
 
 		public static Vector2 PointToGridPos(Vector2 point)
@@ -99,9 +90,8 @@ namespace Mallet.src.Classes.Editor
 
 		public static Vector2 GenerateRandomPointAround(Vector2 point)
 		{
-			var rng = new RandomNumberGenerator();
-			var r = rng.RandfRange(MinDistance, MaxDistanceMultiplier * MinDistance);
-			var angle = rng.Randf() * float.Tau;
+			var r = MinDistance + Rng.NextSingle() * (MaxDistanceMultiplier * MinDistance - MinDistance);
+			var angle = Rng.NextSingle() * float.Tau;
 			return point + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * r;
 		}
 
@@ -109,20 +99,17 @@ namespace Mallet.src.Classes.Editor
 		{
 			if (point.X < 0 || point.X >= ChunkSize.X || point.Y < 0 || point.Y >= ChunkSize.Y) return false;
 			var gridPos = PointToGridPos(point);
+			int gx = (int)gridPos.X;
+			int gy = (int)gridPos.Y;
 			for (int i = -1; i <= 2; i++)
 			{
 				for (int j = -1; j <= 2; j++)
 				{
-					var neighborPos = gridPos + new Vector2(i, j);
-					if (neighborPos.X >= 0 && neighborPos.X < Grid.Count && neighborPos.Y >= 0 && neighborPos.Y < Grid[0].Count)
+					if (Grid.TryGetValue((gx + i, gy + j), out var neighborPoint))
 					{
-						var neighborPoint = Grid[(int)neighborPos.X][(int)neighborPos.Y];
-						if (neighborPoint != null)
+						if (point.DistanceTo(neighborPoint) < MinDistance)
 						{
-							if (point.DistanceTo((Vector2)neighborPoint) < MinDistance)
-							{
-								return false;
-							}
+							return false;
 						}
 					}
 				}
@@ -134,7 +121,7 @@ namespace Mallet.src.Classes.Editor
 			Points.Clear();
 			ActiveList.Clear();
 			UsedPoints.Clear();
-			Grid?.Clear();
+			Grid.Clear();
 		}
 	}
 }
