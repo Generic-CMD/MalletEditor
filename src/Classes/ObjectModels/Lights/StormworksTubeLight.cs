@@ -89,7 +89,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var collider = GetCollider();
 			if (collider != null)
 			{
-				collider.Shape = new CylinderShape3D() { Radius = Radius, Height = Length };
+				collider.Shape = LightRepresentation.Mesh.CreateConvexShape();
 			}
 
 			return LightRepresentation.Mesh;
