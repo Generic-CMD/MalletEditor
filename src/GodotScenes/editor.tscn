@@ -774,13 +774,12 @@ vertical_alignment = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport" unique_id=332839892]
 layout_mode = 2
 
-[node name="VSplitContainer" type="VSplitContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer" unique_id=1542453687 node_paths=PackedStringArray("HorizontalSplit")]
+[node name="VSplitContainer" type="VSplitContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer" unique_id=1542453687]
 layout_mode = 2
 size_flags_horizontal = 3
 split_offsets = PackedInt32Array(-90)
 split_offset = -90
 script = ExtResource("48_3drae")
-HorizontalSplit = NodePath("")
 
 [node name="EditorScreen" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer" unique_id=474770337]
 layout_mode = 2

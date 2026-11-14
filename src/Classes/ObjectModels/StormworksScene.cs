@@ -74,7 +74,7 @@ namespace Mallet.src.Classes.ObjectModels
 		}
 		private void LoadTile(string filename)
 		{
-			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data\tiles\{filename}.xml");
+			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data/tiles/{filename}.xml");
 			GD.Print($"resolved path for tile: {path}");
 			var newTile = StormworksTile.LoadFromXML(path);
 			AddChild(newTile);
