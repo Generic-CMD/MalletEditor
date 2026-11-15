@@ -10,7 +10,7 @@ public partial class SplitContainerSerializer : VSplitContainer
 	public override void _Ready() 
 	{
 		CallDeferred(MethodName.LoadSavedOffset); // needs to be deferred, otherwise godot will override
-		HorizontalSplit.Dragged += (long offset) => MalletConfigJSONManager.SerializeJSON(explorerH: (int)offset);
+		// HorizontalSplit.Dragged += (long offset) => MalletConfigJSONManager.SerializeJSON(explorerH: (int)offset);
 		Dragged += (long offset) => MalletConfigJSONManager.SerializeJSON(explorerV: (int)offset);
 	}
 	private void LoadSavedOffset()
@@ -18,7 +18,7 @@ public partial class SplitContainerSerializer : VSplitContainer
 		var json = MalletConfigJSONManager.DeserializeJSON();
 		try
 		{
-			HorizontalSplit.SplitOffset = (int)json.ProjectExplorerH; //TODO; split offset is depreciated but this works for now
+			// HorizontalSplit.SplitOffset = (int)json.ProjectExplorerH; //TODO; split offset is depreciated but this works for now
 			SplitOffset = (int)json.ProjectExplorerV;
 		}
 		catch (Exception ex)

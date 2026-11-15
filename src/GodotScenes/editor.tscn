@@ -775,9 +775,11 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="VSplitContainer" type="VSplitContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer" unique_id=1542453687]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 split_offsets = PackedInt32Array(-90)
+drag_nested_intersections = true
 split_offset = -90
 script = ExtResource("48_3drae")
 
@@ -894,6 +896,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="ProjectWindow" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer" unique_id=534763323]
+custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 theme_override_constants/separation = -1
 
