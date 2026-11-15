@@ -136,7 +136,7 @@ namespace Mallet.src.Classes.Tile
 				}
 			}
 			//Generic Elements that do not require special handling
-			LoadGroup<StormworksLightLogic>("lights_spot");
+			LoadGroup<StormworksSpotLight>("lights_spot");
 			LoadGroup<StormworksOmniLight>("lights_omni");
 			LoadGroup<StormworksTubeLight>("lights_tube");
 			LoadGroup<StormworksEditArea>("edit_areas");
