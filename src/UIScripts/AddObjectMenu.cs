@@ -16,6 +16,7 @@ public partial class AddObjectMenu : PopupMenu
 		public AddDialog(string[] Filter)
 		{
 			UseNativeDialog = true;
+			Transient = true;
 			Access = FileDialog.AccessEnum.Filesystem;
 			FileMode = FileDialog.FileModeEnum.OpenFile;
 			Title = "Select File to Add";
@@ -28,6 +29,7 @@ public partial class AddObjectMenu : PopupMenu
 	{
 		public MoveDialog(string rootDirectory, string fileName)
 		{
+			Transient = true;
 			UseNativeDialog = true;
 			Access = FileDialog.AccessEnum.Filesystem;
 			RootSubfolder = rootDirectory;
@@ -74,6 +76,8 @@ public partial class AddObjectMenu : PopupMenu
 		if (selectedType == AddType.Mesh || selectedType == AddType.PhysicsMesh)
 		{
 			FileBrowser = new AddDialog(["*.mesh"]);
+			AddChild(FileBrowser);
+			FileBrowser.Visible = true;
 			FileBrowser.FileSelected += CreatedDialogPathSelected;
 		}
 		else
@@ -89,6 +93,8 @@ public partial class AddObjectMenu : PopupMenu
 		{
 			var fileName = firstFilepath.GetFile();
 			var moveBrowser = new MoveDialog(Path.Combine(EditorPreferences.StormworksAppDataDirectory, "data", "mods", EditorState.ActiveProjectName), fileName);
+			AddChild(moveBrowser);
+			moveBrowser.Visible = true;
 			moveBrowser.FileSelected += (string newFilepath) =>
 			{
 				GD.Print("lambda");
