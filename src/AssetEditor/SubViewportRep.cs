@@ -10,15 +10,14 @@ public partial class SubViewportRep : Node3D //HACK: Potentially consolidate wit
 	[Export]
 	private Node3D ZoomElement;
 
-
 	public void RenderAsset(string assetPointerPath)
 	{
-		var representitiveAsset = MalletAsset.InitializeAsset(assetPointerPath);
+		DestroyAsset();
+		representitiveAsset = MalletAsset.InitializeAsset(assetPointerPath);
 		AddChild(representitiveAsset);
 		var bounds = ProjectResourceResolver.CalculateSpatialBounds(representitiveAsset);
-		var goalZoom = bounds.Size.X * 2; //HACK: find a better way to zoom
+		var goalZoom = bounds.Size.X * 2;  //HACK: find a better way to zoom
 		ZoomElement.Position = new Vector3(0, 0, goalZoom);
-
 	}
 
 	public void DestroyAsset()
@@ -27,6 +26,7 @@ public partial class SubViewportRep : Node3D //HACK: Potentially consolidate wit
 		{
 			RemoveChild(representitiveAsset);
 			representitiveAsset.QueueFree();
+			representitiveAsset = null;
 		}
 	}
 }

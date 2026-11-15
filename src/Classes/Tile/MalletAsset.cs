@@ -93,7 +93,7 @@ namespace Mallet.src.Classes.Tile
 		{
 			string id;
 
-			if (tile == null) { id = "none"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
+			if (tile == null) { id = $"asset_{System.Guid.NewGuid():N}";} else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
 
 			var newAsset = new MalletAsset(filePath, id);
 			newAsset.IsExposed = exposed;
@@ -109,7 +109,7 @@ namespace Mallet.src.Classes.Tile
 		public static MalletAsset FromExistingObjects(List<IStormworksLike> objects, string filePath, StormworksTileBase tile)
 		{
 			string id;
-			if (tile == null) { id = "generated_asset"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
+			if (tile == null) { id = $"asset_{System.Guid.NewGuid():N}"; } else { id = $"{tile.Name}_asset_{tile.AssetInstanceCounter}"; }
 			var newAsset = new MalletAsset(filePath, id);
 
 			newAsset.IsGenerated = true;
