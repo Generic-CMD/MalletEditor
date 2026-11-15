@@ -25,6 +25,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 		TreeItem PhysPathItem;
 		TreeItem PhysSettingsItem;
+		TreeItem PhysParentItem;
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
 			extensionRoot.SetText(0, "Mesh");
@@ -33,19 +34,24 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			MeshPather.SetText(0, "Mesh Filepath");
 			MeshPather.SetText(1, AttachedMesh.RomPath);
 			MeshPather.SetEditable(1, true);
-
+			StormworksPhys physMesh = AttachedMesh.GetAttachedPhys();
 			PhysSettingsItem = extensionRoot.CreateChild();
 			PhysSettingsItem.SetText(0, "Has Phys");
 			PhysSettingsItem.SetCellMode(1, TreeItem.TreeCellMode.Check);
-			PhysSettingsItem.SetChecked(1, AttachedMesh.GetAttachedPhys() is not null);
+			PhysSettingsItem.SetChecked(1, physMesh is not null);
 			PhysSettingsItem.SetEditable(1, true);
 
 			if (PhysSettingsItem.IsChecked(1))
 			{
 				PhysPathItem = PhysSettingsItem.CreateChild();
 				PhysPathItem.SetText(0, "Phys Filepath");
-				PhysPathItem.SetText(1, AttachedMesh.GetAttachedPhys().RomPath);
+				PhysPathItem.SetText(1,physMesh.RomPath);
 				PhysPathItem.SetEditable(1, true);
+
+				PhysParentItem = PhysSettingsItem.CreateChild();
+				PhysParentItem.SetText(0, "Phys Parent ID");
+				PhysParentItem.SetText(1, physMesh.ParentId);
+				PhysParentItem.SetEditable(1, true);
 
 			}
 
@@ -60,6 +66,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			PhysPathItem = PhysSettingsItem.CreateChild();
 			PhysPathItem.SetText(0, "Phys Filepath");
 			PhysPathItem.SetEditable(1, true);
+
+			PhysParentItem = PhysSettingsItem.CreateChild();
+			PhysParentItem.SetText(0, "Phys Parent ID");
+			PhysParentItem.SetEditable(1, true);
 			StormworksPhys phys;
 			try
 			{
@@ -100,6 +110,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 							AttachedMesh.RemoveChild(attachedPhys);
 							attachedPhys.QueueFree();
 							PhysSettingsItem.RemoveChild(PhysPathItem);
+							PhysSettingsItem.RemoveChild(PhysParentItem);
 							PhysPathItem = null;
 						}
 						break;
@@ -110,7 +121,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			}
 			else
 			{
-				AttachedMesh.GetAttachedPhys().LoadMesh(editedItem.GetText(1));	
+				if (index == 0)
+				{
+					AttachedMesh.GetAttachedPhys().LoadMesh(editedItem.GetText(1));	
+				}
+				else
+				{
+					AttachedMesh.GetAttachedPhys().ParentId = editedItem.GetText(1);
+				}
 			}
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }
