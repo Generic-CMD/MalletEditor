@@ -203,10 +203,12 @@ public partial class EditorCamera : Camera3D
 				if (mesh.IsTerrain && !EditorState.TerrainSelectable) { DeselectAllObjects(); return; }
 				if ((float)StormworksObject.Get("transparency") == 1.0f) { DeselectAllObjects(); return; }
 			}
+
 			if (StormworksObject.GetParent() is MalletAsset { IsExposed: false } packedAsset)
 			{
 				StormworksObject = packedAsset;
 			}
+
 			if (StormworksObject.GetParent() is not StormworksTileBase) return;
 
 			if (StormworksObject is ISelectable SelectableObject)
@@ -356,7 +358,15 @@ public partial class EditorCamera : Camera3D
 		}
 	}
 
-	public GodotCollections::Dictionary MouseRay()
+	public bool IsHiddenTarget(Node collider)
+	{
+		if (collider.GetParent() is not Node3D target) return false;
+		if (!target.IsVisibleInTree()) return true;
+		if (target is GeometryInstance3D geometry && geometry.Transparency >= 1.0f) return true;
+		return false;
+	}
+
+	public GodotCollections::Dictionary MouseRay(bool ignoreHidden = true)
 	{
 		var mousePos = GetViewport().GetMousePosition();
 		var rayLength = 100000;
@@ -366,11 +376,19 @@ public partial class EditorCamera : Camera3D
 		var rayQuery = new PhysicsRayQueryParameters3D();
 		rayQuery.From = from;
 		rayQuery.To = to;
-		var raycastResult = space.IntersectRay(rayQuery);
+		var exclude = new GodotCollections::Array<Rid>();
 
 		// todo: if there was no hit, try again against the water surface
 		// todo: or implement a sea floor for the ray to intersect with.
 
-		return raycastResult;
+		for (int i = 0; i < 32; i++)
+		{
+			rayQuery.Exclude = exclude;
+			var raycastResult = space.IntersectRay(rayQuery);
+			if (raycastResult.Count == 0 || !ignoreHidden) return raycastResult;
+			if (!IsHiddenTarget((Node)raycastResult["collider"])) return raycastResult;
+			exclude.Add((Rid)raycastResult["rid"]);
+		}
+		return new GodotCollections::Dictionary();
 	}
 }

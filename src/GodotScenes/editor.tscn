@@ -438,7 +438,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/HeaderBar" unique_id=81186674]
 layout_mode = 2
-size_flags_vertical = 4
 
 [node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer" unique_id=416442282]
 clip_contents = true
@@ -582,6 +581,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="EditorBar" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer" unique_id=1968263082]
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7py46")
 
@@ -1624,6 +1624,7 @@ expand_icon = true
 script = ExtResource("62_p4g4k")
 
 [node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=1262296134]
+visible = false
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_vertical = 4

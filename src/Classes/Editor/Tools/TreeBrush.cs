@@ -278,19 +278,23 @@ namespace Mallet.src.Classes.Editor
 		}
 		private Vector3? ShootDownwardRay(Vector3 origin)
 		{
-			RayCast3D RayNode = new RayCast3D();
-			AddChild(RayNode);
-
-			RayNode.GlobalPosition = origin;
-			RayNode.TargetPosition = new Vector3(0, -origin.Y - 1000, 0);
-
-			RayNode.ForceRaycastUpdate();
-			Vector3? point = RayNode.IsColliding() ? RayNode.GetCollisionPoint() : null;
-
-			RemoveChild(RayNode);
-			RayNode.QueueFree();
-
-			return point;
+			var camera = GetViewport().GetCamera3D() as EditorCamera;
+			var space = GetWorld3D().DirectSpaceState;
+			var query = new PhysicsRayQueryParameters3D
+			{
+				From = origin,
+				To = origin + new Vector3(0, -origin.Y - 1000, 0)
+			};
+			var exclude = new Godot.Collections.Array<Rid>();
+			for (int i = 0; i < 32; i++)
+			{
+				query.Exclude = exclude;
+				var result = space.IntersectRay(query);
+				if (result.Count == 0) return null;
+				if (!camera.IsHiddenTarget((Node)result["collider"])) return (Vector3)result["position"];
+				exclude.Add((Rid)result["rid"]);
+			}
+			return null;
 		}
 	}
 }
