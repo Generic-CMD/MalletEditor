@@ -69,7 +69,7 @@ namespace Mallet.src.Classes.Tile
 			var tileProperties = document.Element("definition");
 			tile.IsIsland = bool.Parse(tileProperties.Attribute("is_island")?.Value ?? "false");
 			tile.TileType = int.Parse(tileProperties.Attribute("tile_type")?.Value ?? "0");
-			tile.IsPurchaseable = bool.Parse(tileProperties.Attribute("is_purchaseable")?.Value ?? "false");
+			tile.IsPurchaseable = bool.Parse(tileProperties.Attribute("is_purchasable")?.Value ?? "false");
 			tile.PurchaseCost = int.Parse(tileProperties.Attribute("purchase_cost")?.Value ?? "0");
 			tile.SeaFloorHeight = int.Parse(tileProperties.Attribute("sea_floor_height")?.Value ?? "0");
 
@@ -85,7 +85,7 @@ namespace Mallet.src.Classes.Tile
 			definition.Add(
 				IsIsland != false ? new XAttribute("is_island", true) : null,
 				TileType != 0 ? new XAttribute("tile_type", TileType) : null,
-				IsPurchaseable != false ? new XAttribute("is_purchaseable", IsPurchaseable) : null,
+				IsPurchaseable != false ? new XAttribute("is_purchasable", IsPurchaseable) : null,
 				PurchaseCost != 0 ? new XAttribute("purchase_cost", PurchaseCost) : null,
 				SeaFloorHeight != 0 ? new XAttribute("sea_floor_height", SeaFloorHeight) : null
 			);

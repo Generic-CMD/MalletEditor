@@ -30,7 +30,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			tileType.SetRange(1, AttachedTile.TileType);
 
 			var purchaseable = extensionRoot.CreateChild();
-			purchaseable.SetText(0, "Is Purchaseable"); purchaseable.SetCellMode(1, TreeItem.TreeCellMode.Check); purchaseable.SetEditable(1, true);
+			purchaseable.SetText(0, "Is Purchasable"); purchaseable.SetCellMode(1, TreeItem.TreeCellMode.Check); purchaseable.SetEditable(1, true);
 			purchaseable.SetChecked(1,AttachedTile.IsPurchaseable);
 
 			if (AttachedTile.IsPurchaseable)
@@ -58,7 +58,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					AttachedTile.TileType = (int)editedItem.GetRange(1);
 					break;
 
-				case "Is Purchaseable":
+				case "Is Purchasable":
 					AttachedTile.IsPurchaseable = editedItem.IsChecked(1);
 					if (AttachedTile.IsPurchaseable)
 					{

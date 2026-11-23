@@ -19,3 +19,11 @@ mono_crash.*.json
 # Visual Studio ignores
 .vs/
 /GeneriAssets
+
+#jetbrains ignores
+.idea/modules.xml
+.idea/
+.idea/modules
+
+#Mallet Ignores
+Exports/

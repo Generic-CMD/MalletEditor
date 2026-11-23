@@ -52,7 +52,15 @@ namespace Mallet.src.Classes.ObjectModels
 		public int OreType { get; set; }
 		private void BuildRepresentation()
 		{
-			Mesh = CreateObjectRepresentitive(new Vector3(5, 5, 5), "res://src/EditorMaterials/MineralMaterial.tres");
+			var size = new Vector3(5, 5, 5);
+			Mesh = new CylinderMesh()
+			{
+				TopRadius = 4f,
+				Height = 2f,
+				BottomRadius = 4f,
+				RadialSegments = 8,
+				Material = GD.Load<Material>("res://src/EditorMaterials/MineralMaterial.tres"),
+			};
 		}
 		public static StormworksMineral CreateDefault()
 		{
