@@ -129,10 +129,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch ((PropertyChildren)index)
 				{
 					case PropertyChildren.AudioReverbGain:
-						AttachedElement.AudioReverbGain = float.Parse(editedItem.GetText(1));
+						AttachedElement.AudioReverbGain = NumericInput.ReadFloat(editedItem, AttachedElement.AudioReverbGain);
 						break;
 					case PropertyChildren.AudioReverbAmount:
-						AttachedElement.AudioReverbAmount = float.Parse(editedItem.GetText(1));
+						AttachedElement.AudioReverbAmount = NumericInput.ReadFloat(editedItem, AttachedElement.AudioReverbAmount);
 						break;
 				}
 			}
@@ -141,9 +141,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var s = AttachedElement.Scale;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.Scale = new Vector3(float.Parse(editedItem.GetText(1)), s.Y, s.Z); break;
-					case Vec3Children.Y: AttachedElement.Scale = new Vector3(s.X, float.Parse(editedItem.GetText(1)), s.Z); break;
-					case Vec3Children.Z: AttachedElement.Scale = new Vector3(s.X, s.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.Scale = new Vector3(NumericInput.ReadFloat(editedItem, s.X), s.Y, s.Z); break;
+					case Vec3Children.Y: AttachedElement.Scale = new Vector3(s.X, NumericInput.ReadFloat(editedItem, s.Y), s.Z); break;
+					case Vec3Children.Z: AttachedElement.Scale = new Vector3(s.X, s.Y, NumericInput.ReadFloat(editedItem, s.Z)); break;
 				}
 			}
 			else if (parentText == "Outer Scale")
@@ -151,9 +151,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var os = AttachedElement.OuterScale;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.OuterScale = new Vector3(float.Parse(editedItem.GetText(1)), os.Y, os.Z); break;
-					case Vec3Children.Y: AttachedElement.OuterScale = new Vector3(os.X, float.Parse(editedItem.GetText(1)), os.Z); break;
-					case Vec3Children.Z: AttachedElement.OuterScale = new Vector3(os.X, os.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.OuterScale = new Vector3(NumericInput.ReadFloat(editedItem, os.X), os.Y, os.Z); break;
+					case Vec3Children.Y: AttachedElement.OuterScale = new Vector3(os.X, NumericInput.ReadFloat(editedItem, os.Y), os.Z); break;
+					case Vec3Children.Z: AttachedElement.OuterScale = new Vector3(os.X, os.Y, NumericInput.ReadFloat(editedItem, os.Z)); break;
 				}
 			}
 			else if (parentText == "Outer Offset")
@@ -161,9 +161,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var oo = AttachedElement.OuterOffset;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.OuterOffset = new Vector3(float.Parse(editedItem.GetText(1)), oo.Y, oo.Z); break;
-					case Vec3Children.Y: AttachedElement.OuterOffset = new Vector3(oo.X, float.Parse(editedItem.GetText(1)), oo.Z); break;
-					case Vec3Children.Z: AttachedElement.OuterOffset = new Vector3(oo.X, oo.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.OuterOffset = new Vector3(NumericInput.ReadFloat(editedItem, oo.X), oo.Y, oo.Z); break;
+					case Vec3Children.Y: AttachedElement.OuterOffset = new Vector3(oo.X, NumericInput.ReadFloat(editedItem, oo.Y), oo.Z); break;
+					case Vec3Children.Z: AttachedElement.OuterOffset = new Vector3(oo.X, oo.Y, NumericInput.ReadFloat(editedItem, oo.Z)); break;
 				}
 			}
 		}

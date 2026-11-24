@@ -68,7 +68,6 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		}
 		public void HandleItemEdited(TreeItem editedItem)
 		{
-			var editedText = editedItem.GetText(1);
 			var editedBool = editedItem.IsChecked(1);
 			var TreeIndex = editedItem.GetIndex();
 			GD.Print(editedItem.GetText(0));
@@ -77,7 +76,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch (TreeIndex)
 				{
 					case (int)TreeTypes.gridsize:
-						AttachedEditArea.GridSize = int.Parse(editedText); break;
+						AttachedEditArea.GridSize = NumericInput.ReadInt(editedItem, AttachedEditArea.GridSize); break;
 					case (int)TreeTypes.isstatic:
 						AttachedEditArea.IsStatic = editedBool; break;
 					case (int)TreeTypes.isinvis:
@@ -89,13 +88,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch (TreeIndex)
 				{
 					case 0:
-						AttachedEditArea.Scale = new Vector3(float.Parse(editedText), AttachedEditArea.Scale.Y, AttachedEditArea.Scale.Z);
+						AttachedEditArea.Scale = new Vector3(NumericInput.ReadFloat(editedItem, AttachedEditArea.Scale.X), AttachedEditArea.Scale.Y, AttachedEditArea.Scale.Z);
 						break;
 					case 1:
-						AttachedEditArea.Scale = new Vector3(AttachedEditArea.Scale.X, float.Parse(editedText), AttachedEditArea.Scale.Z);
+						AttachedEditArea.Scale = new Vector3(AttachedEditArea.Scale.X, NumericInput.ReadFloat(editedItem, AttachedEditArea.Scale.Y), AttachedEditArea.Scale.Z);
 						break;
 					case 2:
-						AttachedEditArea.Scale = new Vector3(AttachedEditArea.Scale.X, AttachedEditArea.Scale.Y, float.Parse(editedText));
+						AttachedEditArea.Scale = new Vector3(AttachedEditArea.Scale.X, AttachedEditArea.Scale.Y, NumericInput.ReadFloat(editedItem, AttachedEditArea.Scale.Z));
 						break;
 				}
 			}

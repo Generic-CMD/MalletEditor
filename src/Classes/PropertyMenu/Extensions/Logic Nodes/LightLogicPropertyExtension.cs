@@ -110,13 +110,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						AttachedElement.IsFlashing = editedItem.IsChecked(1);
 						break;
 					case PropertyChildren.FlickerDuration:
-						AttachedElement.FlickerDuration = float.Parse(editedItem.GetText(1));
+						AttachedElement.FlickerDuration = NumericInput.ReadFloat(editedItem, AttachedElement.FlickerDuration);
 						break;
 					case PropertyChildren.FlashOnDuration:
-						AttachedElement.FlashOnDuration = float.Parse(editedItem.GetText(1));
+						AttachedElement.FlashOnDuration = NumericInput.ReadFloat(editedItem, AttachedElement.FlashOnDuration);
 						break;
 					case PropertyChildren.FlashOffDuration:
-						AttachedElement.FlashOffDuration = float.Parse(editedItem.GetText(1));
+						AttachedElement.FlashOffDuration = NumericInput.ReadFloat(editedItem, AttachedElement.FlashOffDuration);
 						break;
 				}
 			}

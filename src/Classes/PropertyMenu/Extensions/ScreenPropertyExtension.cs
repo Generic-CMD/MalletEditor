@@ -50,18 +50,16 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			switch ((PropertyChildren)index)
 			{
 				case PropertyChildren.Width:
-					AttachedScreen.Width = editedItem.GetText(1).ToFloat();
+					AttachedScreen.Width = NumericInput.ReadFloat(editedItem, AttachedScreen.Width);
 					break;
 				case PropertyChildren.Height:
-					AttachedScreen.Height = editedItem.GetText(1).ToFloat();
+					AttachedScreen.Height = NumericInput.ReadFloat(editedItem, AttachedScreen.Height);
 					break;
 				case PropertyChildren.ResolutionX:
-					AttachedScreen.ResolutionX = editedItem.GetText(1).ToInt();
-					editedItem.SetText(1, AttachedScreen.ResolutionX.ToString()); //I  am double setting here since theoretically the user could provide a float, but it will be rounded to a integer, and the tree needs to represent that
+					AttachedScreen.ResolutionX = NumericInput.ReadInt(editedItem, AttachedScreen.ResolutionX);
 					break;
 				case PropertyChildren.ResolutionY:
-					AttachedScreen.ResolutionY = editedItem.GetText(1).ToInt();
-					editedItem.SetText(1, AttachedScreen.ResolutionY.ToString()); // same as above
+					AttachedScreen.ResolutionY = NumericInput.ReadInt(editedItem, AttachedScreen.ResolutionY);
 					break;
 			}
 		}

@@ -118,13 +118,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch ((DeltaChildren)index)
 				{
 					case DeltaChildren.ChildX:
-						AttachedElement.RotationDelta = new Vector3(float.Parse(editedItem.GetText(1)), AttachedElement.RotationDelta.Y, AttachedElement.RotationDelta.Z);
+						AttachedElement.RotationDelta = new Vector3(NumericInput.ReadFloat(editedItem, AttachedElement.RotationDelta.X), AttachedElement.RotationDelta.Y, AttachedElement.RotationDelta.Z);
 						break;
 					case DeltaChildren.ChildY:
-						AttachedElement.RotationDelta = new Vector3(AttachedElement.RotationDelta.X, float.Parse(editedItem.GetText(1)), AttachedElement.RotationDelta.Z);
+						AttachedElement.RotationDelta = new Vector3(AttachedElement.RotationDelta.X, NumericInput.ReadFloat(editedItem, AttachedElement.RotationDelta.Y), AttachedElement.RotationDelta.Z);
 						break;
 					case DeltaChildren.ChildZ:
-						AttachedElement.RotationDelta = new Vector3(AttachedElement.RotationDelta.X, AttachedElement.RotationDelta.Y, float.Parse(editedItem.GetText(1)));
+						AttachedElement.RotationDelta = new Vector3(AttachedElement.RotationDelta.X, AttachedElement.RotationDelta.Y, NumericInput.ReadFloat(editedItem, AttachedElement.RotationDelta.Z));
 						break;
 				}
 			}

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
 
 namespace Mallet.src.Classes.PropertyMenu
@@ -172,13 +173,12 @@ namespace Mallet.src.Classes.PropertyMenu
 		private void HandlePositionItemListEdited(TreeItem editedItem)
 		{
 			int componentIndex = editedItem.GetIndex();
-			string newPositionString = editedItem.GetText(1);
-			bool parseResult = float.TryParse(newPositionString, out float newPositionComponent);
-			if (!parseResult)
-			{
-				editedItem.SetText(1, Selected.Transform.Origin[componentIndex].ToString());
-				return;
-			}
+			float newPositionComponent = NumericInput.ReadFloat(editedItem,  Selected.Transform.Origin[componentIndex]);
+			//if (!parseResult)
+			//{
+				//editedItem.SetText(1, Selected.Transform.Origin[componentIndex].ToString());
+				//return;
+			//}
 			Transform3D newPosition = Selected.Transform;
 			newPosition.Origin[componentIndex] = newPositionComponent;
 			Selected.Transform = newPosition;
@@ -186,16 +186,14 @@ namespace Mallet.src.Classes.PropertyMenu
 		private void HandleRotationItemListEdited(TreeItem editedItem)
 		{
 			int componentIndex = editedItem.GetIndex();
-			string newRotationString = editedItem.GetText(1);
-			bool parseResult = float.TryParse(newRotationString, out float newRotationDegrees);
-
 			Vector3 currentEuler = Selected.Transform.Basis.GetEuler();
-
-			if (!parseResult)
-			{
-				editedItem.SetText(1, (currentEuler[componentIndex] * 180f / float.Pi).ToString());
-				return;
-			}
+			float newRotationDegrees = NumericInput.ReadFloat(editedItem, (currentEuler[componentIndex] * 180f / float.Pi));
+			
+			//if (!parseResult)
+			//{
+				//editedItem.SetText(1, (currentEuler[componentIndex] * 180f / float.Pi).ToString());
+				//return;
+			//}
 
 			Vector3 newEuler = currentEuler;
 			newEuler[componentIndex] = newRotationDegrees * float.Pi / 180f;

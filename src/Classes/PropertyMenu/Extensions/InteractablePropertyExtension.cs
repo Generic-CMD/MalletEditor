@@ -100,13 +100,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch (TreeIndex) // 0 us x, 1 is y, 2 is z, little bit of magic numbers here but i really cant care to add another enum - working with these trees is = annoying.. 
 				{
 					case 0:
-						AttachedInteractable.Scale = new Vector3(float.Parse(editedText), AttachedInteractable.Scale.Y, AttachedInteractable.Scale.Z);
+						AttachedInteractable.Scale = new Vector3(NumericInput.ReadFloat(editedItem, AttachedInteractable.Scale.X), AttachedInteractable.Scale.Y, AttachedInteractable.Scale.Z);
 						break;
 					case 1:
-						AttachedInteractable.Scale = new Vector3(AttachedInteractable.Scale.X, float.Parse(editedText), AttachedInteractable.Scale.Z);
+						AttachedInteractable.Scale = new Vector3(AttachedInteractable.Scale.X, NumericInput.ReadFloat(editedItem, AttachedInteractable.Scale.Y), AttachedInteractable.Scale.Z);
 						break;
 					case 2:
-						AttachedInteractable.Scale = new Vector3(AttachedInteractable.Scale.X, AttachedInteractable.Scale.Y, float.Parse(editedText));
+						AttachedInteractable.Scale = new Vector3(AttachedInteractable.Scale.X, AttachedInteractable.Scale.Y, NumericInput.ReadFloat(editedItem, AttachedInteractable.Scale.Z));
 						break;
 				}
 			}

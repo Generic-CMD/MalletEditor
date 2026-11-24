@@ -37,10 +37,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			switch ((PropertyChildren)index)
 			{
 				case PropertyChildren.Magnitude:
-					AttachedFire.Magnitude = editedItem.GetText(1).ToFloat();
+					AttachedFire.Magnitude = NumericInput.ReadFloat(editedItem, AttachedFire.Magnitude);
 					break;
 				case PropertyChildren.Size:
-					AttachedFire.Size = editedItem.GetText(1).ToFloat();
+					AttachedFire.Size = NumericInput.ReadFloat(editedItem, AttachedFire.Size);
 					break;
 			}
 		}

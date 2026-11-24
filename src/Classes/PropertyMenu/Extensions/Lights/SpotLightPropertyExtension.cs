@@ -31,25 +31,14 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			int index = editedItem.GetIndex();
-			string editedText = editedItem.GetText(1);
 			switch ((TreeItems)index)
 			{
 				case TreeItems.Range:
-					float newRange;
-					if (!float.TryParse(editedText, out newRange))
-					{
-						editedItem.SetText(1, AttachedLight.LightRange.ToString());
-						break;
-					}
+					float newRange = NumericInput.ReadFloat(editedItem, AttachedLight.LightRange);
 					AttachedLight.FromRangeFov(newRange, AttachedLight.LightFOV);
 					break;
 				case TreeItems.FieldOfView:
-					float newFov;
-					if (!float.TryParse(editedText, out newFov))
-					{
-						editedItem.SetText(1, AttachedLight.LightFOV.ToString());
-						break;
-					}
+					float newFov = NumericInput.ReadFloat(editedItem, AttachedLight.LightFOV);
 					AttachedLight.FromRangeFov(AttachedLight.LightRange, newFov);
 					break;
 			}

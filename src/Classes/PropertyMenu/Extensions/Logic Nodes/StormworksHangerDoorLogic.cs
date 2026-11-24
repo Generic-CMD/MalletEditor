@@ -89,10 +89,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch ((PropertyChildren)index)
 				{
 					case PropertyChildren.TriggerOnDelay:
-						AttachedElement.TriggerOnDelay = int.Parse(editedItem.GetText(1));
+						AttachedElement.TriggerOnDelay = NumericInput.ReadInt(editedItem, AttachedElement.TriggerOnDelay);
 						break;
 					case PropertyChildren.CooldownTime:
-						AttachedElement.CooldownTime = int.Parse(editedItem.GetText(1));
+						AttachedElement.CooldownTime = NumericInput.ReadInt(editedItem, AttachedElement.CooldownTime);
 						break;
 				}
 			}

@@ -27,18 +27,10 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions.Lights
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			int index = editedItem.GetIndex();
-			string editedText = editedItem.GetText(1);
 			switch ((TreeItems)index)
 			{
 				case TreeItems.RadiusField:
-					float outRadius;
-					bool parseSuccess = float.TryParse(editedText, out outRadius);
-					if (!parseSuccess)
-					{
-						//Reset to the previous value if invalid.
-						editedItem.SetText(1, AttachedLight.Radius.ToString());
-						break;
-					}
+					float outRadius = NumericInput.ReadFloat(editedItem, AttachedLight.Radius);
 					AttachedLight.FromRadius(outRadius);
 					break;
 			}

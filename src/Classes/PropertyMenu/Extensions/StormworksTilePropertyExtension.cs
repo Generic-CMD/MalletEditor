@@ -73,13 +73,11 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					break;
 
 				case "Purchase Cost":
-					if (int.TryParse(editedItem.GetText(1), out int parsedCost)) AttachedTile.PurchaseCost = parsedCost;
-					else editedItem.SetText(1, AttachedTile.PurchaseCost.ToString());
+					AttachedTile.PurchaseCost = NumericInput.ReadInt(editedItem, AttachedTile.PurchaseCost);
 					break;
 
 				case "Sea Floor Height":
-					if (int.TryParse(editedItem.GetText(1), out int parsedHeight)) AttachedTile.SeaFloorHeight = parsedHeight;
-					else editedItem.SetText(1, AttachedTile.SeaFloorHeight.ToString());
+					AttachedTile.SeaFloorHeight = NumericInput.ReadInt(editedItem, AttachedTile.SeaFloorHeight);
 					break;
 			}
 		}

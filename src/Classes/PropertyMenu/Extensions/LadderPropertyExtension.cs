@@ -30,7 +30,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		public void HandleItemEdited(TreeItem editedItem)
 		{
 			var oldHeight = AttachedLadder.Height;
-			AttachedLadder.Height = editedItem.GetText(1).ToFloat();
+			AttachedLadder.Height = NumericInput.ReadFloat(editedItem, AttachedLadder.Height);
 			AttachedLadder.AdjustLadderPosition(oldHeight);
 		}
 		public void HandleButtonClicked(TreeItem clickedButton, long column, long id, long mouseButtonIndex) { }

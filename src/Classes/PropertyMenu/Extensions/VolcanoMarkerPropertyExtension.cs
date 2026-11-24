@@ -114,22 +114,22 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				switch ((PropertyChildren)index)
 				{
 					case PropertyChildren.Radius:
-						AttachedElement.Radius = float.Parse(editedItem.GetText(1));
+						AttachedElement.Radius = NumericInput.ReadFloat(editedItem, AttachedElement.Radius);
 						break;
 					case PropertyChildren.Height:
-						AttachedElement.Height = float.Parse(editedItem.GetText(1));
+						AttachedElement.Height = NumericInput.ReadFloat(editedItem, AttachedElement.Height);
 						break;
 					case PropertyChildren.HeightmapFilename:
 						AttachedElement.HeightmapFilename = editedItem.GetText(1);
 						break;
 					case PropertyChildren.EruptionRadius:
-						AttachedElement.EruptionRadius = float.Parse(editedItem.GetText(1));
+						AttachedElement.EruptionRadius = NumericInput.ReadFloat(editedItem, AttachedElement.EruptionRadius);
 						break;
 					case PropertyChildren.ParticleEffect:
 						AttachedElement.ParticleEffect = editedItem.GetText(1);
 						break;
 					case PropertyChildren.ParticleRadius:
-						AttachedElement.ParticleRadius = float.Parse(editedItem.GetText(1));
+						AttachedElement.ParticleRadius = NumericInput.ReadFloat(editedItem, AttachedElement.ParticleRadius);
 						break;
 				}
 			}
@@ -138,9 +138,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var v = AttachedElement.HeightmapSize;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.HeightmapSize = new Godot.Vector3(float.Parse(editedItem.GetText(1)), v.Y, v.Z); break;
-					case Vec3Children.Y: AttachedElement.HeightmapSize = new Godot.Vector3(v.X, float.Parse(editedItem.GetText(1)), v.Z); break;
-					case Vec3Children.Z: AttachedElement.HeightmapSize = new Godot.Vector3(v.X, v.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.HeightmapSize = new Godot.Vector3(NumericInput.ReadFloat(editedItem, v.X), v.Y, v.Z); break;
+					case Vec3Children.Y: AttachedElement.HeightmapSize = new Godot.Vector3(v.X, NumericInput.ReadFloat(editedItem, v.Y), v.Z); break;
+					case Vec3Children.Z: AttachedElement.HeightmapSize = new Godot.Vector3(v.X, v.Y, NumericInput.ReadFloat(editedItem, v.Z)); break;
 				}
 			}
 			else if (parentText == "Particle Offset")
@@ -148,9 +148,9 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				var v = AttachedElement.ParticleOffset;
 				switch ((Vec3Children)index)
 				{
-					case Vec3Children.X: AttachedElement.ParticleOffset = new Godot.Vector3(float.Parse(editedItem.GetText(1)), v.Y, v.Z); break;
-					case Vec3Children.Y: AttachedElement.ParticleOffset = new Godot.Vector3(v.X, float.Parse(editedItem.GetText(1)), v.Z); break;
-					case Vec3Children.Z: AttachedElement.ParticleOffset = new Godot.Vector3(v.X, v.Y, float.Parse(editedItem.GetText(1))); break;
+					case Vec3Children.X: AttachedElement.ParticleOffset = new Godot.Vector3(NumericInput.ReadFloat(editedItem, v.X), v.Y, v.Z); break;
+					case Vec3Children.Y: AttachedElement.ParticleOffset = new Godot.Vector3(v.X, NumericInput.ReadFloat(editedItem, v.Y), v.Z); break;
+					case Vec3Children.Z: AttachedElement.ParticleOffset = new Godot.Vector3(v.X, v.Y, NumericInput.ReadFloat(editedItem, v.Z)); break;
 				}
 			}
 		}

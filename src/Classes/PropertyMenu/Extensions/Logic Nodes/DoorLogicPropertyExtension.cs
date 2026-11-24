@@ -125,13 +125,13 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						AttachedElement.TargetMovable = editedItem.GetText(1);
 						break;
 					case PropertyChildren.AnimDuration:
-						AttachedElement.AnimDuration = int.Parse(editedItem.GetText(1));
+						AttachedElement.AnimDuration = NumericInput.ReadInt(editedItem, AttachedElement.AnimDuration);
 						break;
 					case PropertyChildren.AnimDelay:
-						AttachedElement.AnimDelay = int.Parse(editedItem.GetText(1));
+						AttachedElement.AnimDelay = NumericInput.ReadInt(editedItem, AttachedElement.AnimDelay);
 						break;
 					case PropertyChildren.AnimDelayBack:
-						AttachedElement.AnimDelayBack = int.Parse(editedItem.GetText(1));
+						AttachedElement.AnimDelayBack = NumericInput.ReadInt(editedItem, AttachedElement.AnimDelayBack);
 						break;
 					case PropertyChildren.IsOn:
 						AttachedElement.IsOn = editedItem.IsChecked(1);

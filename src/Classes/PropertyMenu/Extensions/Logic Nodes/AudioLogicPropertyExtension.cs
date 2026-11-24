@@ -94,19 +94,19 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 						AttachedElement.EndFilename = editedItem.GetText(1);
 						break;
 					case PropertyChildren.RangeInner:
-						AttachedElement.RangeInner = float.Parse(editedItem.GetText(1));
+						AttachedElement.RangeInner = NumericInput.ReadFloat(editedItem, AttachedElement.RangeInner);
 						break;
 					case PropertyChildren.RangeOuter:
-						AttachedElement.RangeOuter = float.Parse(editedItem.GetText(1));
+						AttachedElement.RangeOuter = NumericInput.ReadFloat(editedItem, AttachedElement.RangeOuter);
 						break;
 					case PropertyChildren.AudioGain:
-						AttachedElement.AudioGain = float.Parse(editedItem.GetText(1));
+						AttachedElement.AudioGain = NumericInput.ReadFloat(editedItem, AttachedElement.AudioGain);
 						break;
 					case PropertyChildren.UnderwaterAffected:
 						AttachedElement.AudioUnderwaterAffected = editedItem.IsChecked(1);
 						break;
 					case PropertyChildren.PlayDuration:
-						AttachedElement.PlayDuration = int.Parse(editedItem.GetText(1));
+						AttachedElement.PlayDuration = NumericInput.ReadInt(editedItem, AttachedElement.PlayDuration);
 						break;
 				}
 			}
