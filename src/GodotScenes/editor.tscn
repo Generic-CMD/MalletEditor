@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6mresfy7b6wo" path="res://src/EditorScripts/EditorSceneParameterController.cs" id="1_t3iq8"]
 [ext_resource type="Script" uid="uid://dj26n07jaqhcu" path="res://src/Classes/Editor/ActionManager.cs" id="2_67cks"]
+[ext_resource type="Script" uid="uid://bhheue8a60kua" path="res://src/Classes/Editor/MalletSaveManager.cs" id="3_5mm8q"]
 [ext_resource type="Script" uid="uid://cqcskock8m7ht" path="res://addons/Gizmo3DSharp/Gizmo3D.cs" id="3_ror7c"]
 [ext_resource type="Texture2D" uid="uid://c4ahcaga17d1o" path="res://icons/malletlogos/mallet_dark.png" id="4_gsutb"]
 [ext_resource type="Texture2D" uid="uid://5seoh277tlju" path="res://icons/save_icon.svg" id="6_3of2k"]
@@ -347,6 +348,8 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sn2a3"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vv61l"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rhqhk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bspc"]
@@ -405,6 +408,12 @@ Cursor = NodePath("../EditorCamera/TargetPointer")
 EditorScene = NodePath("../EditorRoot/StormworksScene")
 metadata/_custom_type_script = "uid://vk8myph8f0hs"
 
+[node name="MalletSaveManager" type="Node" parent="." unique_id=1647805887 node_paths=PackedStringArray("SavedLabel", "StormworksScene")]
+script = ExtResource("3_5mm8q")
+SavedLabel = NodePath("../MainEditorUI/RootLayout/FooterBar/HBoxContainer/Label2")
+StormworksScene = NodePath("../EditorRoot/StormworksScene")
+metadata/_custom_type_script = "uid://bhheue8a60kua"
+
 [node name="CopyPasteManager" type="Node" parent="." unique_id=2084915548 node_paths=PackedStringArray("Cursor", "MalletEditorServiceProvider", "StormworksScene")]
 script = ExtResource("72_4bspc")
 Cursor = NodePath("../EditorCamera/TargetPointer")
@@ -458,7 +467,7 @@ theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 12
 flat = true
 
-[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "Gizmo")]
+[node name="File" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=23516168 node_paths=PackedStringArray("stormworksScene", "SceneRoot", "SaveManager", "Gizmo")]
 oversampling_override = 1.0
 size = Vector2i(250, 143)
 theme_override_constants/icon_max_width = 17
@@ -483,6 +492,7 @@ item_4/id = 4
 script = ExtResource("10_gnk7o")
 stormworksScene = NodePath("../../../../../../EditorRoot/StormworksScene")
 SceneRoot = NodePath("../../../../../..")
+SaveManager = NodePath("../../../../../../MalletSaveManager")
 Gizmo = NodePath("../../../../../../Gizmo3D")
 
 [node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=988113261]
@@ -1613,7 +1623,19 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kwc7g")
 [node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/FooterBar" unique_id=1588960970]
 layout_mode = 2
 mouse_filter = 0
-alignment = 2
+
+[node name="VSeparator3" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=719024827]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_vv61l")
+
+[node name="Label2" type="Label" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=369558061]
+visible = false
+layout_mode = 2
+text = "Project Autosaved!"
+
+[node name="Control" type="Control" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=720487490]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Button" type="Button" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=1224893786]
 custom_minimum_size = Vector2(20, 27)

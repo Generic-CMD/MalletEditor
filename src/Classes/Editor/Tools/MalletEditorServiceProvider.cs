@@ -23,6 +23,8 @@ namespace Mallet.src.Classes.Editor
 			Cursor = Cursor ?? throw new MissingNodeReferenceException("Cursor");
 			EditorScene = EditorScene ?? throw new MissingNodeReferenceException("EditorScene");
 		}
+
+
 		public StormworksTile GetTileFromPosition(Vector2 position)
 		{
 			foreach (StormworksTile Tile in EditorScene.GetChildren())

@@ -34,4 +34,5 @@ public partial class EditorSceneParameterController : Node3D
 			UserActionDialog.Instance("Are you sure you want to close the editor? Any unsaved progress will be lost!", () => GetTree().Quit());
 		}
 	}
+
 }

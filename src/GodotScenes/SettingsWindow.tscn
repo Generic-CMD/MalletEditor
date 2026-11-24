@@ -160,7 +160,7 @@ theme_override_font_sizes/font_size = 14
 text = "Project"
 horizontal_alignment = 1
 
-[node name="editor" type="Button" parent="HBoxContainer/settings nav/VBoxContainer" unique_id=772893082 node_paths=PackedStringArray("TreeQuality", "BrightnessSlider")]
+[node name="editor" type="Button" parent="HBoxContainer/settings nav/VBoxContainer" unique_id=772893082 node_paths=PackedStringArray("TreeQuality", "BrightnessSlider", "AutosaveToggle", "AutosaveIntervalSlider")]
 layout_mode = 2
 theme_override_constants/icon_max_width = 22
 theme_override_fonts/font = ExtResource("9_iqfjn")
@@ -172,6 +172,8 @@ alignment = 0
 script = ExtResource("3_5c5fd")
 TreeQuality = NodePath("../../../settings container/editorsettings/container/trees/HBoxContainer/VBoxContainer/quality")
 BrightnessSlider = NodePath("../../../settings container/editorsettings/container/brightness/HBoxContainer/VBoxContainer/HBoxContainer/HSlider")
+AutosaveToggle = NodePath("../../../settings container/editorsettings/container/autosave/VBoxContainer2/asaveb")
+AutosaveIntervalSlider = NodePath("../../../settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer/HBoxContainer/asaveslider")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/settings nav" unique_id=925252871 node_paths=PackedStringArray("SaveButton", "Parent")]
 layout_mode = 2
@@ -459,7 +461,6 @@ layout_mode = 2
 alignment = 1
 
 [node name="editorsettings" type="HBoxContainer" parent="HBoxContainer/settings container" unique_id=1277462390]
-visible = false
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer/settings container/editorsettings" unique_id=1295913278]
@@ -570,3 +571,71 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("9_iqfjn")
 theme_override_font_sizes/font_size = 12
 text = "5"
+
+[node name="autosave" type="VBoxContainer" parent="HBoxContainer/settings container/editorsettings/container" unique_id=1434836313]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/settings container/editorsettings/container/autosave" unique_id=1457682429]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+text = "Autosave Settings"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/settings container/editorsettings/container/autosave" unique_id=334420977]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/settings container/editorsettings/container/autosave" unique_id=1639690443]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="HBoxContainer/settings container/editorsettings/container/autosave/VBoxContainer2" unique_id=863739063]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a6qm4")
+text = "Autosave"
+horizontal_alignment = 1
+
+[node name="asaveb" type="CheckButton" parent="HBoxContainer/settings container/editorsettings/container/autosave/VBoxContainer2" unique_id=1868632282]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/settings container/editorsettings/container/autosave" unique_id=881012430]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer" unique_id=828054200]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer" unique_id=1827618389]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a6qm4")
+text = "Interval (Minutes)"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer" unique_id=1658474065]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1789887352]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+theme_override_font_sizes/font_size = 12
+text = "0.5"
+
+[node name="asaveslider" type="HSlider" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=223879979]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 10.0
+step = 0.5
+value = 2.5
+tick_count = 20
+ticks_on_borders = true
+
+[node name="Label2" type="Label" parent="HBoxContainer/settings container/editorsettings/container/autosave/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1923081143]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_iqfjn")
+theme_override_font_sizes/font_size = 12
+text = "10"

@@ -16,16 +16,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		public void GetPropertyExtension(TreeItem extensionRoot)
 		{
 			extensionRoot.SetText(0, "Audio Logic");
-
-			TreeItem identifier = extensionRoot.CreateChild();
-			identifier.SetText(0, "ID");
-			identifier.SetText(1, AttachedElement.Id);
-			identifier.SetEditable(1, true);
-
-			TreeItem parent = extensionRoot.CreateChild();
-			parent.SetText(0, "Parent ID");
-			parent.SetText(1, AttachedElement.ParentId);
-			parent.SetEditable(1, true);
+			
 
 			TreeItem properties = extensionRoot.CreateChild();
 			properties.SetText(0, "Properties");
@@ -71,12 +62,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 			playDuration.SetText(1, AttachedElement.PlayDuration.ToString());
 			playDuration.SetEditable(1, true);
 		}
-
-		private enum ExtensionRootChildren
-		{
-			ID,
-			ParentID
-		}
+		
 
 		private enum PropertyChildren
 		{
@@ -94,21 +80,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 		{
 			var parentText = editedItem.GetParent().GetText(0);
 			int index = editedItem.GetIndex();
-
-			if (parentText == "Audio Logic")
-			{
-				switch ((ExtensionRootChildren)index)
-				{
-					case ExtensionRootChildren.ID:
-						AttachedElement.Name = editedItem.GetText(1);
-						editedItem.SetText(1, AttachedElement.Name);
-						break;
-					case ExtensionRootChildren.ParentID:
-						AttachedElement.ParentId = editedItem.GetText(1);
-						break;
-				}
-			}
-			else if (parentText == "Properties")
+			if (parentText == "Properties")
 			{
 				switch ((PropertyChildren)index)
 				{

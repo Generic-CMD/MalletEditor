@@ -3,6 +3,7 @@ using Gizmo3DPlugin;
 using Godot;
 using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
+using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
 using Mallet.src.Singletons;
 public partial class FileHander : PopupMenu
@@ -10,7 +11,7 @@ public partial class FileHander : PopupMenu
 	[Export]
 	private StormworksScene stormworksScene;
 	[Export] private Node3D SceneRoot;
-
+	[Export] private MalletSaveManager SaveManager;
 	[Export] private Gizmo3D Gizmo;
 	public override void _Ready()
 	{
@@ -24,20 +25,15 @@ public partial class FileHander : PopupMenu
 		ReloadTiles,
 		Settings
 	}
+
+
+
 	private void ItemWasPressed(long id)
 	{
 		switch ((FileMenuTabs)id)
 		{
 			case FileMenuTabs.Save:
-				try
-				{
-					stormworksScene.Save();
-					NotificationDialog.Instance("Project saved!");
-				}
-				catch (Exception ex)
-				{
-					ExceptionDialog.Instance("Failed to save project!", ex);
-				}
+				SaveManager.SaveCurrent();
 				return;
 			case FileMenuTabs.Discard:
 				return;
@@ -62,7 +58,6 @@ public partial class FileHander : PopupMenu
 				return;
 		}
 	}
-
 	private void OnConfirmReturn()
 	{
 		EditorState.LoadedTiles.Clear();

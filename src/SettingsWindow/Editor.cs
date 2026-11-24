@@ -5,8 +5,10 @@ public partial class Editor : Button
 {
 	[Export] private OptionButton TreeQuality;
 	[Export] private Slider BrightnessSlider;
+	[Export] private CheckButton AutosaveToggle;
+	[Export] private Slider AutosaveIntervalSlider;
 	 
-
+ 
 	public override void _Ready()
 	{
 
@@ -19,6 +21,8 @@ public partial class Editor : Button
 		var json = MalletProjectJSONManager.DeserializeJSON();
 		TreeQuality.Selected = (int)json.TreeQuality;
 		BrightnessSlider.Value = (float)json.EditorBrightness;
+		AutosaveIntervalSlider.Value = (float)json.AutosaveInterval;
+		AutosaveToggle.ButtonPressed = (bool)json.Autosave;
 		SettingsSaveHandler.RequestSaveSettings += OnSave;
 
 	}
@@ -30,5 +34,7 @@ public partial class Editor : Button
 	{
 		MalletProjectJSONManager.SerializeJSON(quality: (TreeQualityType)TreeQuality.Selected);
 		MalletProjectJSONManager.SerializeJSON(brightness: (float)BrightnessSlider.Value);
+		MalletProjectJSONManager.SerializeJSON(autosave: AutosaveToggle.ButtonPressed);
+		MalletProjectJSONManager.SerializeJSON(autosaveinterval: (float)AutosaveIntervalSlider.Value);
 	}
 }

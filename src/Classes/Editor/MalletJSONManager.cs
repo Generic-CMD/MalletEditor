@@ -29,6 +29,8 @@ namespace Mallet.src.Classes.Editor
 		public List<string>? TilesSelectedEver { get; set; }
 		public TreeQualityType? TreeQuality { get; set; }
 		public float? EditorBrightness { get; set; }
+		public bool? Autosave { get; set; }
+		public float? AutosaveInterval { get; set; }
 
 	}
 	public class ConfigJSON
@@ -104,7 +106,9 @@ namespace Mallet.src.Classes.Editor
 				LastSelectedTiles = new List<string>(),
 				TilesSelectedEver = new List<string>(),
 				TreeQuality = TreeQualityType.Medium,
-				EditorBrightness = 3.14f
+				EditorBrightness = 3.14f,
+				Autosave = true,
+				AutosaveInterval = 2.5f
 			};
 			string EmptyProjectJSON = JsonSerializer.Serialize(NewProjectJSON);
 			File.Create(jsonFilePath).Close();
@@ -115,7 +119,7 @@ namespace Mallet.src.Classes.Editor
 		/// To leave a parameter unedited, pass (Strings) "" or (Lists) new List<string>() or (floats) null
 		/// </summary>
 		///
-		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, TreeQualityType? quality = null, float? brightness = null)
+		public static void SerializeJSON(List<string>? currentTiles = null, List<string>? tilesHistory = null, TreeQualityType? quality = null, float? brightness = null, bool? autosave = null, float? autosaveinterval = null)
 		{
 			var jsonFilePath = ProjectSettings.GlobalizePath($"user://projects//{EditorState.ActiveProjectName}//project.json");
 			var EmptyList = new List<string>();
@@ -125,7 +129,9 @@ namespace Mallet.src.Classes.Editor
 				LastSelectedTiles = currentTiles ?? oldJSON.LastSelectedTiles,
 				TilesSelectedEver = tilesHistory ?? oldJSON.TilesSelectedEver,
 				TreeQuality = quality ?? oldJSON.TreeQuality,
-				EditorBrightness = brightness ?? oldJSON.EditorBrightness
+				EditorBrightness = brightness ?? oldJSON.EditorBrightness,
+				Autosave = autosave ?? oldJSON.Autosave,
+				AutosaveInterval = autosaveinterval ?? oldJSON.AutosaveInterval,
 			};
 			string GeneratedProjectJSON = JsonSerializer.Serialize(UpdatedProjectJSON);
 			File.WriteAllText(jsonFilePath, GeneratedProjectJSON);
