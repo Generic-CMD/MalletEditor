@@ -116,6 +116,7 @@ namespace Mallet.src.Classes.Editor
 			var camera = GetViewport().GetCamera3D() as EditorCamera;
 			var raycast = camera.MouseRay();
 			if (raycast.Count == 0) return;
+			
 			BrushObject.Position = (Vector3)raycast["position"];
 		}
 	

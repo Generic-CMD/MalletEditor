@@ -67,6 +67,15 @@ namespace Mallet.src.Classes.ObjectModels
 		private void BuildRepresentation()
 		{
 			Mesh = new EditAreaRepresentative();
+			
+			var arrow = new MeshInstance3D();
+			arrow.Mesh = GD.Load<Mesh>("res://objects/newarrow.tres");
+			AddChild(arrow);
+			arrow.Scale = new Vector3(2f, 0.5f, 0.1f);
+			arrow.RotationDegrees = new Vector3(90f, 90f, 90f);
+			arrow.Position = new Vector3(0 ,0f,0.2f);
+			// arrow.Scale = new Vector3(1f, 1f, 1f);
+			arrow.MaterialOverride = GD.Load<Material>("res://src/EditorMaterials/EditMaterial.tres");
 		}
 		public static StormworksEditArea CreateDefault()
 		{

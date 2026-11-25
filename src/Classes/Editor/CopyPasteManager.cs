@@ -54,7 +54,14 @@ namespace Mallet.src.Classes.Editor
 					{
 						physData = mesh.GetAttachedPhys()?.SerializeToXML();
 					}
-					Clipboard.Add(new ClipboardEntry(stormworksObject.GetType(), stormworksObject.SerializeToXML(),physData));
+
+					var data = stormworksObject.SerializeToXML();
+					if (stormworksObject.DefaultTransformSerialization) 
+					{
+						stormworksObject.TileContainer.SerializeObjectTransform(data,stormworksObject);
+					}
+					
+					Clipboard.Add(new ClipboardEntry(stormworksObject.GetType(),data ,physData));
 					CheckTruncateClipboard();
 				}
 				else

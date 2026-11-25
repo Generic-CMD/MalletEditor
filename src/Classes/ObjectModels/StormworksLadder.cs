@@ -41,6 +41,12 @@ namespace Mallet.src.Classes.ObjectModels
 		private void BuildRepresentation()
 		{
 			Mesh = CreateObjectRepresentitive(new Vector3(1, Height, 0.5f), "res://src/EditorMaterials/LadderMaterial.tres");
+			var arrow = new MeshInstance3D();
+			arrow.Mesh = GD.Load<Mesh>("res://objects/newarrow.tres");
+			AddChild(arrow);
+			arrow.Position = new Vector3(0,Height/2 + 0.5f ,0f);
+			// arrow.Scale = new Vector3(1f, 1f, 1f);
+			arrow.MaterialOverride = GD.Load<Material>("res://src/EditorMaterials/LadderMaterial.tres");
 		}
 		public static StormworksLadder CreateDefault()
 		{

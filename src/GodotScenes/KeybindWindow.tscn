@@ -346,6 +346,24 @@ layout_mode = 2
 theme = SubResource("Theme_c3eyp")
 text = "- Select Object"
 
+[node name="HBoxContainer6" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=859535666]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer6" unique_id=811088112]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer6" unique_id=1419019333]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Deselect All Objects"
+
 [node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=1681183985]
 layout_mode = 2
 

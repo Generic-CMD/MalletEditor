@@ -1,11 +1,16 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
 using Mallet.src.Classes.PropertyMenu;
 using Mallet.src.Classes.PropertyMenu.Extensions;
 using Mallet.src.Classes.Tile;
+using Mallet.src.Converters;
 using Mallet.src.Enum;
+using Mallet.src.Singletons;
+
 namespace Mallet.src.Classes.ObjectModels
 {
 	public enum OreTypes
@@ -49,18 +54,29 @@ namespace Mallet.src.Classes.ObjectModels
 		{
 			AddToGroup(ElementGroup);
 		}
+
+
+		public List<string> MineralFileNames = new List<string>
+		{
+			"deposits_coal_full","deposits_iron_high","deposits_aluminium_high","deposits_gold_full","deposits_gold_impure_full","deposits_uranium_high"
+		};
 		public int OreType { get; set; }
 		private void BuildRepresentation()
 		{
-			var size = new Vector3(5, 5, 5);
-			Mesh = new CylinderMesh()
-			{
-				TopRadius = 4f,
-				Height = 2f,
-				BottomRadius = 4f,
-				RadialSegments = 8,
-				Material = GD.Load<Material>("res://src/EditorMaterials/MineralMaterial.tres"),
-			};
+			// var size = new Vector3(5, 5, 5);
+			// Mesh = new CylinderMesh()
+			// {
+			// 	TopRadius = 4f,
+			// 	Height = 2f,
+			// 	BottomRadius = 4f,
+			// 	RadialSegments = 8,
+			// 	Material = GD.Load<Material>("res://src/EditorMaterials/MineralMaterial.tres"),
+			// };
+			SetMineralMesh();
+		}
+		public void SetMineralMesh()
+		{
+			Mesh = StormworksMeshConverter.FromFile(Path.Join(EditorPreferences.StormworksSteamDirectory, "/rom/meshes/", $"{MineralFileNames[OreType]}.mesh"));
 		}
 		public static StormworksMineral CreateDefault()
 		{

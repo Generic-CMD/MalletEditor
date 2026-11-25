@@ -66,6 +66,13 @@ public partial class EditorCamera : Camera3D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		#region camera snap to axis
+
+		if (Input.IsActionJustPressed("camera_orient_z"))
+		{
+				
+		}
+		#endregion
 		#region camera movement and panning
 		if (@event is InputEventMouseButton mousePress)
 		{
@@ -137,6 +144,10 @@ public partial class EditorCamera : Camera3D
 
 		#endregion
 		#region Selecting & Deleting objects
+		if (Input.IsActionJustPressed("deselect"))
+		{
+			DeselectAllObjects();
+		}
 		if (Input.IsActionJustPressed("delete"))
 		{
 			if (SelectedObjects.Count == 0)
@@ -303,11 +314,13 @@ public partial class EditorCamera : Camera3D
 		VerticalInvert = (bool)json.VerticalInvert;
 		ZoomSpeed = (float)json.CameraZoom;
 	}
+
+	private Node3D ParentNode;
 	public override void _Ready()
 	{
 		LoadPreferences();
 		SettingsSaveHandler.OnSettingsSaved += LoadPreferences;
-
+		ParentNode = GetParent<Node3D>();
 		SelectedObjects = new List<Node3D>();
 
 		targetSphere = (MeshInstance3D)cameraMain.GetNode("TargetPointer");
@@ -336,6 +349,9 @@ public partial class EditorCamera : Camera3D
 		UpdateCamera(delta);
 	}
 
+	private bool doneX = true;
+	private bool doneY = true;
+	private bool doneZ = true;
 	private void UpdateCamera(double delta)
 	{
 		var fDelta = (float)delta;
@@ -356,13 +372,58 @@ public partial class EditorCamera : Camera3D
 				cameraMain.Position += difference * clampedDelta * HoldDownCameraMoveSpeed;
 			}
 		}
+		
+		// if (Input.IsActionJustPressed("camera_orient_x") || !doneX)
+		// {
+		// 	doneX = false; 
+		// 	var r = ParentNode.Rotation;
+		// 	var deg = ParentNode.RotationDegrees;
+		// 	ParentNode.Rotation = new Vector3(
+		// 		(float)Mathf.LerpAngle((double)r.X,-90d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Y,0d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Z,0d,0.065d)
+		// 		);
+		// 	if (deg.X >= -91 && deg.X <= -89)
+		// 	{
+		// 		doneX = true;
+		// 	}
+		// }
+		// if (Input.IsActionJustPressed("camera_orient_y") || !doneY)
+		// {
+		// 	doneY = false; 
+		// 	var r = ParentNode.Rotation;
+		// 	var deg = ParentNode.RotationDegrees;
+		// 	ParentNode.Rotation = new Vector3(
+		// 		(float)Mathf.LerpAngle((double)r.X,0d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Y,-90d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Z,0d,0.065d)
+		// 	);
+		// 	if (deg.Y >= -91 && deg.Y <= -89)
+		// 	{
+		// 		doneY = true;
+		// 	}
+		// }
+		// if (Input.IsActionJustPressed("camera_orient_z") || !doneZ)
+		// {
+		// 	doneZ = false; 
+		// 	var r = ParentNode.Rotation;
+		// 	var deg = ParentNode.RotationDegrees;
+		// 	ParentNode.Rotation = new Vector3(
+		// 		(float)Mathf.LerpAngle((double)r.X,0d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Y,0d,0.065d),
+		// 		(float)Mathf.LerpAngle((double)r.Z,-90d,0.065d)
+		// 	);
+		// 	if (deg.Z >= -91 && deg.Z <= -89)
+		// 	{
+		// 		doneZ = true;
+		// 	}
+		// }
 	}
 
 	public bool IsHiddenTarget(Node collider)
 	{
 		if (collider.GetParent() is not Node3D target) return false;
-		if (!target.IsVisibleInTree()) return true;
-		if (target is GeometryInstance3D geometry && geometry.Transparency >= 1.0f) return true;
+		if (target is not StormworksMesh or StormworksPhys) return true;
 		return false;
 	}
 

@@ -166,7 +166,7 @@ namespace Mallet.src.Classes.Tile
 				asset.BuildCollider();
 			}
 		}
-		private void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
+		public void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
 		{
 
 			Transform3D localizedTransform = stormworksObject.GlobalTransform.LocalizeTransformPositionTo(GlobalTransform);

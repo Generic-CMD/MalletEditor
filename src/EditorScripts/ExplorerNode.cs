@@ -49,7 +49,7 @@ public partial class ExplorerNode : PanelContainer
 			button.ToggleMode = true;
 		}
 		label.Text = fileName;
-
+		button.TooltipText = fileName;
 	}
 
 }
