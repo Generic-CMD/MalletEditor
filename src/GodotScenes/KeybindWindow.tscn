@@ -436,6 +436,42 @@ layout_mode = 2
 theme = SubResource("Theme_c3eyp")
 text = "- Redo"
 
+[node name="HBoxContainer7" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=692717339]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer7" unique_id=950766112]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Control+]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer7" unique_id=1009430242]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Increase Brush Size"
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer" unique_id=2060136031]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer8" unique_id=1336173378]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_c3eyp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tdyu1")
+text = "Control+["
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/tools/VBoxContainer/HBoxContainer8" unique_id=467932600]
+layout_mode = 2
+theme = SubResource("Theme_c3eyp")
+text = "- Decrease Brush Size"
+
 [node name="HSeparator3" type="HSeparator" parent="PanelContainer/HBoxContainer" unique_id=1466904085]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
