@@ -1,6 +1,6 @@
 
 
-![Alt][icons/malletlogos/boot_splash.png]
+[https://github.com/Generic-CMD/MalletEditor/blob/main/images/screenshot.png]
 
 # Mallet Editor
 
