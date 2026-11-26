@@ -221,7 +221,7 @@ public partial class MalletTileSelectController : Control
 	}
 	private void AddTextureToTile(Node Node, ImageTexture texture)
 	{
-		Node.GetNode<TextureRect>("tilesvg").Texture = texture;
+		((MalletSelectorTileObject)Node).ApplySVG(texture);
 	}
 	public static string CheckStoredTilePositions(string File)
 	{

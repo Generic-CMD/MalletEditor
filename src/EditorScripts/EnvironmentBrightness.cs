@@ -15,4 +15,9 @@ public partial class EnvironmentBrightness : WorldEnvironment
 
 		};
 	}
+
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+	}
 }

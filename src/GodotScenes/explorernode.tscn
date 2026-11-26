@@ -22,7 +22,7 @@ bg_color = Color(0, 0, 0, 0.301961)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7cc0"]
 
-[node name="ExplorerNode" type="PanelContainer" unique_id=708213240 node_paths=PackedStringArray("iconRect", "label", "button")]
+[node name="ExplorerNode" type="PanelContainer" unique_id=708213240 node_paths=PackedStringArray("iconRect", "label", "button", "filetypeLabel")]
 custom_minimum_size = Vector2(110, 110)
 anchors_preset = -1
 anchor_right = 0.057000004
@@ -34,6 +34,7 @@ script = ExtResource("1_uhdxn")
 iconRect = NodePath("VBoxContainer/TextureRect")
 label = NodePath("VBoxContainer/Label")
 button = NodePath("Button")
+filetypeLabel = NodePath("filetype")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1340183658]
 visible = false
@@ -76,3 +77,8 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_v1ji2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v1ji2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_a7cc0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_a7cc0")
+
+[node name="filetype" type="Label" parent="." unique_id=918026660]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "filetype"

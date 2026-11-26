@@ -1,6 +1,8 @@
+using System;
 using System.IO;
 using Godot;
 using Mallet.src.AssetEditor;
+using Mallet.src.Classes.Dialogues;
 using Mallet.src.Singletons;
 
 internal partial class ConfirmDeletion : ConfirmationDialog
@@ -37,7 +39,7 @@ public partial class AssetObjectController : PanelContainer
 	private Node3D AssetHolderViewport;
 
 	private Button DeleteAssetFromProject;
-	private Button EditAsset;
+	public Button EditAsset;
 	public Button SaveAsset;
 	private PanelContainer ViewportContainer;
 	private SubViewport AssetSubViewport;
@@ -64,7 +66,18 @@ public partial class AssetObjectController : PanelContainer
 		EditAsset.Disabled = !inAssetEditor;
 		AddAssetToProject.Disabled = inAssetEditor;
 		ProjectState.ArtificalSceneChanged += SceneChanged;
+		EditAsset.ButtonGroup = GD.Load<ButtonGroup>("res://buttonsave.tres");
 
+	}
+
+	public override void _ExitTree()
+	{
+		AddAssetToProject.Pressed -= AddAssetPressed;
+		DeleteAssetFromProject.Pressed -= DeleteThisAsset;
+		Preview.Toggled -= PreviewToggle;
+		SaveAsset.Pressed -= SaveAssetPressed;
+		EditAsset.Toggled -= EditAssetToggle;
+		ProjectState.ArtificalSceneChanged -= SceneChanged;
 	}
 
 	private void AddAssetPressed()
@@ -74,15 +87,18 @@ public partial class AssetObjectController : PanelContainer
 
 	private void SaveAssetPressed()
 	{
-		GD.Print(AssetEditorState.CurrentAsset.Name);
-		GD.Print(AssetNameObject.Text);
-		if (AssetNameObject.Text != AssetEditorState.CurrentAsset.Name) //HACK:: interesting thing going on here
+		// GD.Print(AssetEditorState.CurrentAsset.Name);
+		// GD.Print(AssetNameObject.Text);
+		try
 		{
-			var _cannotSave = new CannotSave();
-			AddChild(_cannotSave);
-			return;
+			AssetEditorState.CurrentAsset.SerializeAsset();
+			AssetEditorState.NotifyAssetSaved(AssetEditorState.CurrentAsset.AssetName, AssetEditorState.CurrentAsset.AssetFilePath);
 		}
-		AssetEditorState.CurrentAsset.SerializeAsset();
+		catch (Exception ex)
+		{
+			ExceptionDialog.Instance("Could not save asset!", ex);
+		}
+
 	}
 
 	private void EditAssetToggle(bool toggledOn)
@@ -141,6 +157,10 @@ public partial class AssetObjectController : PanelContainer
 	private void DeleteConfirmed()
 	{
 		File.Delete(AssetSaveFilePath);
+		if (AssetEditorState.SelectedAsset == this)
+		{
+			AssetEditorState.NotifyTargetAssetChanged(null);
+		}
 		QueueFree();
 	}
 

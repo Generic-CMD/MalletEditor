@@ -156,15 +156,18 @@ namespace Mallet.src.Classes.Tile
 			LoadGroup<StormworksMissionZone>("mission_zones");
 			LoadGroup<StormworksVolcanoMarker>("volcano_markers");
 		}
-		public void ReconstructAssets()
+		public void ReconstructAssets(XDocument tileXml)
 		{
+			var assetNames = tileXml.Root?.Element("mallet_asset_names")?.Elements("asset").ToDictionary(x => (int)x.Attribute("id"), x => (string)x.Attribute("name")) ?? new Dictionary<int, string>();
 			foreach (var (assetId, group) in AssetGroups)
 			{
-				AssetInstanceCounter++;
-				var asset = MalletAsset.FromExistingObjects(group, string.Empty, this);
+				var asset = MalletAsset.FromExistingObjects(group, string.Empty, this, assetId);
+
+				if (assetNames.TryGetValue(assetId, out var name))
+					asset.AssetName = name;
 
 				asset.BuildCollider();
-			}
+			}	
 		}
 		public void SerializeObjectTransform(XElement objectRoot, IStormworksLike stormworksObject)
 		{
@@ -176,10 +179,13 @@ namespace Mallet.src.Classes.Tile
 		}
 		public virtual XDocument SerializeToXML()
 		{
+			List<string> assets = new List<string>();
 			XDocument tileXml = CreateEmptyTileDefinition();
 			XElement definition = tileXml.Element("definition");
+			XElement assetNames = definition.Element("mallet_asset_names");
 			foreach (IStormworksLike stormworksObject in GetTree().GetNodesInGroup(SerializationIdentifier))
 			{
+				stormworksObject.TileContainer = this;
 				XElement stormworksObjectXML = stormworksObject.SerializeToXML();
 				if (stormworksObject.DefaultTransformSerialization)
 				{
@@ -198,13 +204,35 @@ namespace Mallet.src.Classes.Tile
 					throw new TileSerializationException($"ElementType \"{stormworksObject.ElementGroup}\" is not valid!");
 				}
 				rootForObject.Add(stormworksObjectXML);
+				if (stormworksObject.AssetId != 0) //HACK: This feels patchworky
+				{ 
+					Node currentNode = (Node)stormworksObject;
+				
+					while (currentNode != null && currentNode is not MalletAsset)
+					{
+						currentNode = currentNode.GetParent();
+					}
+				
+					if (currentNode is MalletAsset asset)
+					{
+						if (!assetNames.Elements("asset")
+							    .Any(x => (int)x.Attribute("id") == stormworksObject.AssetId))
+						{
+							assetNames.Add(new XElement("asset",
+								new XAttribute("id", stormworksObject.AssetId),
+								new XAttribute("name", asset.AssetName)
+							));
+						}
+					}
+				}
 			}
+
 			return tileXml;
 		}
 		public static XDocument CreateEmptyTileDefinition()
 		{
 			return new(
-				new XDeclaration("1.0", "utf-8", "yes"),
+				new XDeclaration("1.0", "utf-	8", "yes"),
 				new XElement("definition",
 					new XElement("meshes"),
 
@@ -236,7 +264,8 @@ namespace Mallet.src.Classes.Tile
 
 					new XElement("train_tracks"),
 					new XElement("volcano_markers"),
-					new XElement("mineral_rocks")
+					new XElement("mineral_rocks"), 
+					new XElement("mallet_asset_names")
 				)
 			);
 		}

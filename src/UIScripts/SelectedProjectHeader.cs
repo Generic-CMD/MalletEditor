@@ -13,10 +13,16 @@ public partial class SelectedProjectHeader : RichTextLabel
 		AssetEditorState.TargetAssetChanged += NewAssetSelected;
 	}
 
+	public override void _ExitTree()
+	{
+		ProjectState.ArtificalSceneChanged -= ChangedScene;
+		AssetEditorState.TargetAssetChanged -= NewAssetSelected;
+	}
+
 	private void NewAssetSelected(AssetObjectController asset)
 	{
 		var newName = "None";
-		if (ProjectState.CurrentArtificalScene is AssetEditorRoot)
+		if (ProjectState.CurrentArtificalScene is AssetEditorRoot  && asset != null )
 		{
 			newName = asset.Name;
 		}

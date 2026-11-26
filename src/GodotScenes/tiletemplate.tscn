@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bli0db5p64yop"]
+[gd_scene format=3 uid="uid://bli0db5p64yop"]
 
 [ext_resource type="Script" uid="uid://vxxi53a8dix7" path="res://src/TileSelectorScripts/MalletSelectorTileObject.cs" id="1_hsdnf"]
 
@@ -16,7 +16,14 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="ImageTexture" id="ImageTexture_3gmuj"]
 
-[node name="PanelContainer" type="PanelContainer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6aya3"]
+bg_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1098967546 node_paths=PackedStringArray("label")]
 custom_minimum_size = Vector2(60, 60)
 offset_right = 60.0
 offset_bottom = 60.0
@@ -24,14 +31,15 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hsdnf")
 script = ExtResource("1_hsdnf")
+label = NodePath("tilename")
 
-[node name="tilesvg" type="TextureRect" parent="."]
+[node name="tilesvg" type="TextureRect" parent="." unique_id=374417528]
 layout_mode = 2
 texture = SubResource("ImageTexture_3gmuj")
 expand_mode = 2
 stretch_mode = 3
 
-[node name="checkbutton" type="CheckButton" parent="."]
+[node name="checkbutton" type="CheckButton" parent="." unique_id=1161119437]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -40,16 +48,23 @@ action_mode = 0
 alignment = 1
 icon_alignment = 1
 
-[node name="selectedrect" type="ColorRect" parent="."]
+[node name="selectedrect" type="ColorRect" parent="." unique_id=506058947]
 visible = false
 layout_mode = 2
 mouse_filter = 2
 color = Color(0, 1, 0, 0.160784)
 
-[node name="tilename" type="Label" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1608544382]
+custom_minimum_size = Vector2(50, 15)
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_6aya3")
+
+[node name="tilename" type="Label" parent="." unique_id=42254926]
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 10
 text = "TileName"
 horizontal_alignment = 1

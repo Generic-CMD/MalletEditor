@@ -48,14 +48,21 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			AssetEditorState.RequestToAddAsset += AddNewAssetToTargetTile;
 			EditorState.TileSelectionChanged += ToggleTileColliders;
+			AssetEditorState.AssetSaved += ReplaceAssetInstances;
 		}
 		private void ToggleTileColliders(bool state)
 		{
-			foreach (StormworksTile tile in GetChildren())
+			foreach (StormworksTile tile in GetChildren().OfType<StormworksTile>())
 			{
 				if (tile.GetCollider() == null) return;
 				tile.GetCollider().Disabled = !state;
 			}
+		} 
+		public override void _ExitTree()
+		{
+			AssetEditorState.RequestToAddAsset -= AddNewAssetToTargetTile;
+			EditorState.TileSelectionChanged -= ToggleTileColliders;
+			AssetEditorState.AssetSaved -= ReplaceAssetInstances;
 		}
 		private void AddNewAssetToTargetTile(AssetObjectController controller)
 		{
@@ -67,11 +74,88 @@ namespace Mallet.src.Classes.ObjectModels
 				return;
 			}
 			parentTile.AssetInstanceCounter++;
-			var newAsset = MalletAsset.InitializeAsset(controller.AssetSaveFilePath, parentTile);
-			parentTile.AddChild(newAsset);
-			newAsset.GroupChildren(parentTile);
+			var newAsset = SpawnAsset(parentTile, controller.AssetSaveFilePath, parentTile.AssetInstanceCounter);
 			newAsset.GlobalPosition = CameraTarget.GlobalPosition;
 		}
+		private MalletAsset SpawnAsset(StormworksTileBase tile, string filePath, int assetId)
+		{
+			var newAsset = MalletAsset.InitializeAsset(filePath, tile, assetId: assetId);
+			tile.AddChild(newAsset);
+			newAsset.GroupChildren(tile, assetId);
+			var suffix = $"_a{assetId}";
+			//TODO: Investigate more performant way?
+			foreach (IStormworksLike child in newAsset.GetChildren().OfType<IStormworksLike>())
+			{
+				if (child.Id is not null)
+				{
+					child.Id = $"{child.Id}{suffix}";
+				}
+
+				if (child.ParentId is not null)
+				{
+					child.ParentId = $"{child.ParentId}{suffix}";
+				}
+				if (child is StormworksInteractable interactable)
+				{
+					interactable.TargetObjectId = $"{interactable.TargetObjectId}{suffix}";
+				}
+				if (child is StormworksDoorLogic doorlogic)
+				{
+					doorlogic.TargetA = $"{doorlogic.TargetA}{suffix}";
+					doorlogic.TargetB = $"{doorlogic.TargetB}{suffix}";
+					doorlogic.TargetMovable = $"{doorlogic.TargetMovable}{suffix}";
+				}
+				if (child is StormworksHangarDoorLogic hangerdoorlogic) 
+				{
+					foreach (string id in hangerdoorlogic.TargetIds)
+					{
+						var index = Array.IndexOf(hangerdoorlogic.TargetIds, id);
+						hangerdoorlogic.TargetIds[index] = $"{id}{suffix}";
+					}
+				}
+				if (child is StormworksLightLogic lightlogic)
+				{
+					lightlogic.Target = $"{lightlogic.Target}{suffix}";
+				}
+
+				if (child is StormworksRotationLogic rotationlogic)
+				{
+					rotationlogic.Target = $"{rotationlogic.Target}{suffix}";
+				}
+			}
+			return newAsset;
+		}
+		private void ReplaceAssetInstances(string assetName, string filePath)
+		{
+			if (!File.Exists(filePath)) return;
+			var camera = GetViewport().GetCamera3D() as EditorCamera;
+			foreach (StormworksTile tile in GetChildren().OfType<StormworksTile>())
+			{
+				foreach (MalletAsset oldAsset in tile.GetChildren().OfType<MalletAsset>().Where(x => x.AssetName == assetName).ToList())
+				{
+					var assetId = oldAsset.AssetId;
+					var globalTransform = oldAsset.GlobalTransform;
+					if (EditorState.SelectedObjects != null && EditorState.SelectedObjects.Contains(oldAsset))
+					{
+						camera?.DeselectObject(oldAsset);
+					}
+
+					try
+					{
+						tile.RemoveChild(oldAsset);
+						oldAsset.QueueFree();
+						var newAsset = SpawnAsset(tile, filePath, assetId);
+						newAsset.GlobalTransform = globalTransform;
+					}
+					catch (Exception ex)
+					{
+						ExceptionDialog.Instance("Failed to spawn asset!", ex);
+					}
+
+				}
+			}
+		}
+		
 		private void LoadTile(string filename)
 		{
 			string path = ProjectResourceResolver.ResolveGlobalPath(@$"data/tiles/{filename}.xml");
@@ -81,7 +165,7 @@ namespace Mallet.src.Classes.ObjectModels
 			newTile.BuildColliders();
 			newTile.PositionByFilename();
 			newTile.InstanceOcean();
-			newTile.ReconstructAssets();
+			newTile.ReconstructAssets(IntermediateTileXMLConverter.FromStormworksRepresentation(path));
 		}
 		public void ReloadTiles()
 		{
@@ -91,7 +175,7 @@ namespace Mallet.src.Classes.ObjectModels
 			}
 			InitializedTiles = false;
 			List<StormworksTile> oldTiles = [];
-			foreach (StormworksTile child in GetChildren())
+			foreach (StormworksTile child in GetChildren().OfType<StormworksTile>())
 			{
 				oldTiles.Add(child);
 				RemoveChild(child);
@@ -103,7 +187,7 @@ namespace Mallet.src.Classes.ObjectModels
 			catch
 			{
 				//HACK: StormworksScene can be partially loaded
-				foreach (StormworksTile child in GetChildren())
+				foreach (StormworksTile child in GetChildren().OfType<StormworksTile>())
 				{
 					RemoveChild(child);
 				}

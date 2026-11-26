@@ -178,7 +178,7 @@ public partial class EditorCamera : Camera3D
 
 		if (SingleSelect || GroupSelect)
 		{
-			var rayCast = MouseRay();
+			var rayCast = MouseRay(select:true);
 			if (EditorState.ActiveTool != Mallet.src.Enum.ToolType.Transform) return;
 			
 			if (GizmoInstance.Hovering || GizmoInstance.Editing) return;
@@ -333,6 +333,12 @@ public partial class EditorCamera : Camera3D
 
 
 	}
+	public override void _ExitTree()
+	{
+		SettingsSaveHandler.OnSettingsSaved -= LoadPreferences;
+		GizmoInstance.TransformBegin -= HandleTransformBegin;
+		GizmoInstance.TransformEnd -= HandleTransformEnd;
+	}
 
 	private void HandleTransformBegin(int mode)
 	{
@@ -419,15 +425,18 @@ public partial class EditorCamera : Camera3D
 		// 	}
 		// }
 	}
-
-	public bool IsHiddenTarget(Node collider)
+	
+	public bool IsHiddenTarget(Node collider, bool select)
 	{
 		if (collider.GetParent() is not Node3D target) return false;
-		if (target is not StormworksMesh or StormworksPhys) return true;
+		if (!target.IsVisibleInTree()) return true;
+		if (target is GeometryInstance3D geometry && geometry.Transparency >= 1.0f) return true;
+		if ((target is not (StormworksMesh or StormworksPhys or MalletAsset)) && !select) return true;
 		return false;
 	}
 
-	public GodotCollections::Dictionary MouseRay(bool ignoreHidden = true)
+
+	public GodotCollections::Dictionary MouseRay(bool ignoreHidden = true, bool select = false)
 	{
 		var mousePos = GetViewport().GetMousePosition();
 		var rayLength = 100000;
@@ -438,16 +447,16 @@ public partial class EditorCamera : Camera3D
 		rayQuery.From = from;
 		rayQuery.To = to;
 		var exclude = new GodotCollections::Array<Rid>();
-
+ 
 		// todo: if there was no hit, try again against the water surface
 		// todo: or implement a sea floor for the ray to intersect with.
-
+ 
 		for (int i = 0; i < 32; i++)
 		{
 			rayQuery.Exclude = exclude;
 			var raycastResult = space.IntersectRay(rayQuery);
 			if (raycastResult.Count == 0 || !ignoreHidden) return raycastResult;
-			if (!IsHiddenTarget((Node)raycastResult["collider"])) return raycastResult;
+			if (!IsHiddenTarget((Node)raycastResult["collider"],select)) return raycastResult;
 			exclude.Add((Rid)raycastResult["rid"]);
 		}
 		return new GodotCollections::Dictionary();

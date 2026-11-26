@@ -83,8 +83,10 @@
 [ext_resource type="Script" uid="uid://g8gf8lbppxvu" path="res://src/GodotScenes/ToolWindows/TreeConfig.cs" id="68_5mm8q"]
 [ext_resource type="Script" uid="uid://b6r4sqn4u3fhe" path="res://src/Classes/Editor/Tools/ArrayTool.cs" id="68_8fjbt"]
 [ext_resource type="Script" uid="uid://d2uyygyigjmop" path="res://src/GodotScenes/ToolWindows/ArrayConfig.cs" id="69_al4mp"]
+[ext_resource type="Script" uid="uid://c610ldueefxwh" path="res://src/GodotScenes/ToolWindows/MineralConfig.cs" id="70_al4mp"]
 [ext_resource type="Script" uid="uid://bpbtju2t12ve4" path="res://src/Classes/Editor/CopyPasteManager.cs" id="72_4bspc"]
 [ext_resource type="Script" uid="uid://vk8myph8f0hs" path="res://src/Classes/Editor/Tools/MalletEditorServiceProvider.cs" id="73_8fjbt"]
+[ext_resource type="Script" uid="uid://bbverqltledgm" path="res://src/Classes/Editor/Tools/MineralBrush.cs" id="83_ntaat"]
 [ext_resource type="Script" uid="uid://d0gibqf4004i1" path="res://src/EditorScripts/EnvironmentBrightness.cs" id="84_m7dx3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
@@ -305,6 +307,8 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_5nnt3"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlrdv"]
 
@@ -799,7 +803,7 @@ size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "tree", "array", "gizmo", "TreeTool", "ArrayT", "track")]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "tree", "Mineral", "array", "gizmo", "TreeTool", "ArrayT", "MineralTool", "track")]
 custom_minimum_size = Vector2(60, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -811,10 +815,12 @@ rotate = NodePath("rotate")
 scale = NodePath("scale")
 raycast = NodePath("raycast")
 tree = NodePath("tree")
+Mineral = NodePath("mineral")
 array = NodePath("array")
 gizmo = NodePath("../../../../../../../../../Gizmo3D")
 TreeTool = NodePath("../../../../../../../../../Tools/TreeBrush")
 ArrayT = NodePath("../../../../../../../../../Tools/ArrayTool")
+MineralTool = NodePath("../../../../../../../../../Tools/MineralBrush")
 track = NodePath("tracks")
 
 [node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar" unique_id=104850567]
@@ -879,6 +885,17 @@ theme_override_styles/normal = ExtResource("37_mv7v1")
 toggle_mode = true
 button_group = ExtResource("38_xr4ja")
 icon = ExtResource("42_a7vw1")
+icon_alignment = 1
+expand_icon = true
+
+[node name="mineral" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar" unique_id=1838030441]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+tooltip_text = "Mineral Brush"
+theme_override_styles/normal = ExtResource("37_mv7v1")
+toggle_mode = true
+button_group = ExtResource("38_xr4ja")
+icon = ExtResource("32_5nnt3")
 icon_alignment = 1
 expand_icon = true
 
@@ -1159,6 +1176,7 @@ theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_w5ncp")
 toggle_mode = true
+button_pressed = true
 button_group = SubResource("ButtonGroup_ntaat")
 text = "Paint Trees"
 
@@ -1454,6 +1472,184 @@ text = "Array Object"
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_q6dyo")
 
+[node name="Mineral" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer" unique_id=836837187 node_paths=PackedStringArray("AddNodes", "EraseNodes", "Density", "BrushSize", "BrushStrength", "MineralList")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_sutvw")
+script = ExtResource("70_al4mp")
+AddNodes = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer2/Button")
+EraseNodes = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer2/Button2")
+Density = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer9/density")
+BrushSize = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer7/size")
+BrushStrength = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer8/strebng")
+MineralList = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer/ItemList")
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral" unique_id=1093137103]
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8" unique_id=1477577318]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8" unique_id=1539336182]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HSeparator2" type="HSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=1413610262]
+layout_mode = 2
+theme_override_constants/separation = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_n73yn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=387234288]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=2029050534]
+layout_mode = 2
+texture = ExtResource("32_5nnt3")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=354582412]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 18
+text = "Mineral Brush"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=1959042162]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer2" unique_id=1773386179]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_w5ncp")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_5nnt3")
+text = "Paint Nodes"
+
+[node name="Button2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer2" unique_id=1849456813]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_w5ncp")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5nnt3")
+text = "Erase Nodes
+"
+
+[node name="HSeparator" type="HSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=989649964]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=500834762]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer7" unique_id=9874155]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Brush Size"
+
+[node name="size" type="LineEdit" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer7" unique_id=883252081]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_ykp0h")
+text = "1"
+alignment = 1
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=1676784984]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer8" unique_id=858983542]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Brush Strength"
+
+[node name="strebng" type="LineEdit" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer8" unique_id=1564146925]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_ykp0h")
+text = "3"
+alignment = 1
+
+[node name="HBoxContainer9" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=607989486]
+layout_mode = 2
+theme_override_constants/separation = 11
+alignment = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer9" unique_id=1057523359]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Brush Density"
+
+[node name="density" type="LineEdit" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/HBoxContainer9" unique_id=292292276]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_ykp0h")
+text = "4"
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=190843821]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/VBoxContainer" unique_id=2103918928]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Mineral Types"
+
+[node name="ItemList" type="ItemList" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer/VBoxContainer" unique_id=737380317]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("17_yn301")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/panel = SubResource("StyleBoxFlat_ykp0h")
+select_mode = 1
+allow_reselect = true
+allow_search = false
+auto_height = true
+item_count = 6
+item_0/text = "Coal"
+item_1/text = "Iron"
+item_2/text = "Aluminum"
+item_3/text = "Gold"
+item_4/text = "GoldRichDirt"
+item_5/text = "Uranium"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8/VBoxContainer" unique_id=450341381]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral/HBoxContainer8" unique_id=455576201]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
+
 [node name="RightScreenPanel" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout" unique_id=1732817437 node_paths=PackedStringArray("button", "contentPanel")]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jlrdv")
@@ -1713,16 +1909,23 @@ surface_material_override/0 = SubResource("ShaderMaterial_8k32p")
 
 [node name="Tools" type="Node3D" parent="." unique_id=1950046464]
 
-[node name="TreeBrush" type="Node3D" parent="Tools" unique_id=960565735 node_paths=PackedStringArray("ToolWindow", "MalletEditorServiceProvider")]
+[node name="TreeBrush" type="Node3D" parent="Tools" unique_id=960565735 node_paths=PackedStringArray("EditorServiceProvider", "ToolWindow")]
 script = ExtResource("67_4bspc")
+EditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
 ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Tree")
-MalletEditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
 metadata/_custom_type_script = "uid://q1h7acuqee2r"
 
 [node name="ArrayTool" type="Node3D" parent="Tools" unique_id=1593567759 node_paths=PackedStringArray("ToolWindow")]
 script = ExtResource("68_8fjbt")
 ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Array")
 metadata/_custom_type_script = "uid://b6r4sqn4u3fhe"
+
+[node name="MineralBrush" type="Node3D" parent="Tools" unique_id=1807499404 node_paths=PackedStringArray("EditorServiceProvider", "actionManager", "ToolWindow")]
+script = ExtResource("83_ntaat")
+EditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
+actionManager = NodePath("../../ActionManager")
+ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral")
+metadata/_custom_type_script = "uid://bbverqltledgm"
 
 [node name="EditorRoot" type="Node3D" parent="." unique_id=1888594007]
 script = ExtResource("56_wuxpb")

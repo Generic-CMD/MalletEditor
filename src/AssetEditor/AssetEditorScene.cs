@@ -13,6 +13,10 @@ namespace Mallet.src.AssetEditor
 			AssetEditorState.TargetAssetChanged += NewAssetSelected;
 		}
 
+		public override void _ExitTree()
+		{
+			AssetEditorState.TargetAssetChanged -= NewAssetSelected;
+		}
 		private void NewAssetSelected(AssetObjectController controller)
 		{
 			if (prevAsset != null)
@@ -21,6 +25,7 @@ namespace Mallet.src.AssetEditor
 				prevAsset.QueueFree();
 				prevAsset = null;
 			}
+			AssetEditorState.CurrentAsset = null;
 			if (controller == null) return;
 			var assetHolder = MalletAsset.InitializeAsset(controller.AssetSaveFilePath, exposed: true);
 			AddChild(assetHolder);

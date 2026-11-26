@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Xml.Linq;
 using Godot;
@@ -44,6 +45,12 @@ public partial class AssetManager : VBoxContainer
 		//TODO: check if exists and throw error if not..
 	}
 
+	public override void _ExitTree()
+	{
+		AddAsset.Pressed -= RequestCreateAsset;
+		ImportAsset.Pressed -= ImportAssetButtonPressed;
+		ProjectState.ArtificalSceneChanged -= SceneChanged;
+	}
 
 	private void SceneChanged(Node3D Scene)
 	{
@@ -88,16 +95,32 @@ public partial class AssetManager : VBoxContainer
 	#endregion
 	public void PopulateAssetManager()
 	{
-		var AssetFiles = Directory.GetFiles(ProjectAssetDirectory);
-		//TODO: maybe thread this, depending on how long it takes
-		foreach (var AssetFile in AssetFiles)
-		{
-			//TODO: Upgrade this to check if it is an asset JSON, not just a json file
-			if (AssetFile.GetExtension().ToLower() != "malletasset") continue;
-			var AssetName = Path.GetFileNameWithoutExtension(AssetFile);
-			var AssetXDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFile);
-			CreateNewAssetObject(AssetXDocument, true);
+		string[] AssetFiles;
+		try
+		{ 
+			AssetFiles = Directory.GetFiles(ProjectAssetDirectory);
+			//TODO: maybe thread this, depending on how long it takes
+			foreach (var AssetFile in AssetFiles)
+			{
+				try
+				{
+					//TODO: Upgrade this to check if it is an asset JSON, not just a json file
+					if (AssetFile.GetExtension().ToLower() != "malletasset") continue;
+					var AssetName = Path.GetFileNameWithoutExtension(AssetFile);
+					var AssetXDocument = IntermediateTileXMLConverter.FromStormworksRepresentation(AssetFile);
+					CreateNewAssetObject(AssetXDocument, true);			
+				}
+				catch (Exception ex)
+				{
+					ExceptionDialog.Instance("Failed populate assets!", ex);
+				}
+			}
 		}
+		catch (Exception ex)
+		{
+			ExceptionDialog.Instance("Failed to find asset folder!", ex);
+		}
+		
 	}
 	public static XDocument CreateNewAssetXML(string AssetType, string AssetName)
 	{
@@ -112,7 +135,13 @@ public partial class AssetManager : VBoxContainer
 	{
 		var _AssetObject = AssetObject.Instantiate() as AssetObjectController;
 		AssetContainer.AddChild(_AssetObject);
+		
 		_AssetObject.InititiateAssetObject("MALLETASSET", xDoc.Root.Element("MalletAssetName").Value);
-		if (!isPopulated) AssetEditorState.NotifyTargetAssetChanged(_AssetObject);
+		if (!isPopulated)
+		{
+			// AssetEditorState.NotifyTargetAssetChanged(_AssetObject);
+			_AssetObject.EditAsset.ButtonPressed = true;
+		}
+		
 	}
 }

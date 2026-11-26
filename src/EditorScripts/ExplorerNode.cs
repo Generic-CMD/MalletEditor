@@ -10,6 +10,7 @@ public partial class ExplorerNode : PanelContainer
 	[Export] private TextureRect iconRect;
 	[Export] private Label label;
 	[Export] public Button button;
+	[Export] public Label filetypeLabel;
 
 
 	public event Action<ExplorerNode> ExplorerNodeClicked;
@@ -50,6 +51,7 @@ public partial class ExplorerNode : PanelContainer
 		}
 		label.Text = fileName;
 		button.TooltipText = fileName;
+		filetypeLabel.Text = fileName.GetExtension();
 	}
 
 }

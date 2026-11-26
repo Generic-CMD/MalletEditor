@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b25rmsic2n54n" path="res://icons/add_icon.svg" id="1_gtwk3"]
 [ext_resource type="Texture2D" uid="uid://viljxn3i8n6u" path="res://icons/delete_icon.svg" id="3_mxw2t"]
 [ext_resource type="Texture2D" uid="uid://cgjk4cfsnokik" path="res://icons/preview_icon.svg" id="3_wjxgp"]
+[ext_resource type="ButtonGroup" uid="uid://oq6fgdgoue7h" path="res://buttonsave.tres" id="5_6pfa6"]
 [ext_resource type="Texture2D" uid="uid://cf4iuxxf77xfb" path="res://icons/edit_icon.svg" id="5_m8ubw"]
 [ext_resource type="Script" uid="uid://hu320iil6g64" path="res://src/StartScripts/StartScreenOrbit.cs" id="5_mxw2t"]
 [ext_resource type="Shader" uid="uid://dg5r4a25suvp5" path="res://src/EditorMaterials/WorldGrid.gdshader" id="5_wjxgp"]
@@ -26,7 +27,7 @@ bg_color = Color(0.164706, 0.164706, 0.164706, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i8emt"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_616g6"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_fum50"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wjxgp"]
 
@@ -132,7 +133,7 @@ tooltip_text = "Edit Asset
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_616g6")
+button_group = ExtResource("5_6pfa6")
 icon = ExtResource("5_m8ubw")
 icon_alignment = 1
 
@@ -142,6 +143,7 @@ layout_mode = 2
 tooltip_text = "Save Asset"
 theme_override_constants/icon_max_width = 14
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i8emt")
+button_group = SubResource("ButtonGroup_fum50")
 icon = ExtResource("6_i8emt")
 icon_alignment = 1
 

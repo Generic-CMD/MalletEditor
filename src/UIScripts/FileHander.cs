@@ -44,8 +44,9 @@ public partial class FileHander : PopupMenu
 			case FileMenuTabs.ReloadTiles:
 				try
 				{
-					stormworksScene.ReloadTiles();
-					NotificationDialog.Instance("Tiles Reloaded!");
+					UserActionDialog.Instance(
+						"Are you sure you want to reload the editor? Any unsaved progress will be lost!",
+						() => { stormworksScene.ReloadTiles(); NotificationDialog.Instance("Tiles Reloaded!");});
 				}
 				catch (Exception ex)
 				{

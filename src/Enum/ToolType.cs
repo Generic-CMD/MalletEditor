@@ -6,6 +6,7 @@ namespace Mallet.src.Enum
 		Transform,
 		Raycast,
 		Tree,
+		Mineral,
 		Array,
 		Track,
 	}

@@ -37,7 +37,6 @@ public partial class AddObjectMenu : PopupMenu
 			CurrentFile = fileName;
 			Title = "Move File To Mod Rom Directory";
 			OkButtonText = "Select New Directory";
-			Visible = true;
 		}
 	}
 
@@ -48,7 +47,6 @@ public partial class AddObjectMenu : PopupMenu
 			DialogText = "Selected file was moved to mod directory!";
 			Size = new Vector2I(520, 100);
 			InitialPosition = WindowInitialPosition.CenterMainWindowScreen;
-			Visible = true;
 		}
 
 	}

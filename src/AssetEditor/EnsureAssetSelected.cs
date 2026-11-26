@@ -10,6 +10,12 @@ public partial class EnsureAssetSelected : PanelContainer
 		ProjectState.ArtificalSceneChanged += NewScene;
 	}
 
+	public override void _ExitTree()
+	{
+		AssetEditorState.TargetAssetChanged -= NewAssetSelected;
+		ProjectState.ArtificalSceneChanged -= NewScene;
+	}
+
 	private void NewScene(Node3D d)
 	{
 		CheckVisible();

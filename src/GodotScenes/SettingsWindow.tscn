@@ -461,6 +461,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="editorsettings" type="HBoxContainer" parent="HBoxContainer/settings container" unique_id=1277462390]
+visible = false
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer/settings container/editorsettings" unique_id=1295913278]

@@ -7,6 +7,7 @@ public partial class MalletSelectorTileObject : PanelContainer
 
 	Button button;
 	ColorRect selectedrect;
+	[Export] private Label label;
 
 	private List<string> tilesSelected;
 	public override void _Ready()
@@ -35,6 +36,11 @@ public partial class MalletSelectorTileObject : PanelContainer
 	{
 		TextureRect tileSVG = GetNode<TextureRect>("tilesvg");
 		tileSVG.Texture = texture;
+		// var color = texture.GetImage().GetPixel(30, 3);
+		// GD.Print(color);
+		// color.A = 1;
+		// label.RemoveThemeColorOverride("font_color");
+		// label.AddThemeColorOverride("font_color",color.Inverted());
 	}
 
 }

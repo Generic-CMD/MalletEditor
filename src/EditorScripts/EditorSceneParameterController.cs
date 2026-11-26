@@ -35,4 +35,11 @@ public partial class EditorSceneParameterController : Node3D
 		}
 	}
 
+	public override void _ExitTree()
+	{
+		AssetEditorState.SelectedAsset = null;
+		AssetEditorState.CurrentAsset = null;
+		ProjectState.CurrentArtificalScene = null;
+		EditorState.SelectedObjects = new List<Node3D>();
+	}
 }

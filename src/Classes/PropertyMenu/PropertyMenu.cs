@@ -199,7 +199,9 @@ namespace Mallet.src.Classes.PropertyMenu
 			newEuler[componentIndex] = newRotationDegrees * float.Pi / 180f;
 
 			Transform3D newTransform = Selected.Transform;
+			var oldScale = newTransform.Basis.Scale;
 			newTransform.Basis = Basis.FromEuler(newEuler);
+			newTransform.Basis = newTransform.Basis.Scaled(oldScale);
 			Selected.Transform = newTransform;
 		}
 		private void HandleTransformsEdited(TreeItem editedItem)

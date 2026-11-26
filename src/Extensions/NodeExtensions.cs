@@ -19,5 +19,16 @@ namespace Mallet.src.Extensions
 			}
 			return children;
 		}
+		public static List<Node> FindNodeDescendantsInGroup(Node node, string groupName)
+		{
+			var descendantsInGroup = new List<Node>();
+			foreach (var child in node.GetChildren())
+			{
+				if (child.IsInGroup(groupName))
+					descendantsInGroup.Add(child);
+				descendantsInGroup.AddRange(FindNodeDescendantsInGroup(child, groupName));
+			}
+			return descendantsInGroup;
+		}   
 	}
 }

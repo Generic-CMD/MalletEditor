@@ -37,6 +37,11 @@ public partial class MalletSaveManager : Node
 		
 	}
 
+	public override void _ExitTree()
+	{
+		SettingsSaveHandler.OnSettingsSaved -= UpdateTimerParameters;
+	}
+
 	private void UpdateTimerParameters()
 	{
 		var json = MalletProjectJSONManager.DeserializeJSON();

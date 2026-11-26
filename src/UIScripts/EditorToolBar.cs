@@ -13,11 +13,13 @@ public partial class EditorToolBar : VFlowContainer
 	[Export] private Button scale;
 	[Export] private Button raycast;
 	[Export] private Button tree;
+	[Export] private Button Mineral;
 	[Export] private Button array;
 	[Export] private Gizmo3D gizmo;
 
 	[Export] private TreeBrush TreeTool;
 	[Export] private ArrayTool ArrayT;
+	[Export] private MineralBrush MineralTool;
 	[Export] private Button track;
 
 	public Node3D CurrentTool;
@@ -30,6 +32,7 @@ public partial class EditorToolBar : VFlowContainer
 		rotate.Pressed += ToolChanged;
 		scale.Pressed += ToolChanged;
 		tree.Pressed += ToolChanged;
+		Mineral.Pressed += ToolChanged;
 		array.Pressed += ToolChanged;
 		raycast.Pressed += ToolChanged;
 
@@ -39,12 +42,35 @@ public partial class EditorToolBar : VFlowContainer
 		scale.Pressed += ScaleSelected;
 		raycast.Pressed += RaycastSelected;
 		tree.Pressed += TreeSelected;
+		Mineral.Pressed += MineralSelected;
 		array.Pressed += ArraySelected;
 
 		ProjectState.ArtificalSceneChanged += DisableEditorTools;
 
 		gizmo.Mode = Gizmo3D.ToolMode.Move;
 
+	}
+
+	public override void _ExitTree()
+	{
+		move.Pressed -= ToolChanged;
+		rotate.Pressed -= ToolChanged;
+		scale.Pressed -= ToolChanged;
+		tree.Pressed -= ToolChanged;
+		Mineral.Pressed -= ToolChanged;
+		array.Pressed -= ToolChanged;
+		raycast.Pressed -= ToolChanged;
+
+
+		move.Pressed -= MoveSelected;
+		rotate.Pressed -= RotateSelected;
+		scale.Pressed -= ScaleSelected;
+		raycast.Pressed -= RaycastSelected;
+		tree.Pressed -= TreeSelected;
+		Mineral.Pressed -= MineralSelected;
+		array.Pressed -= ArraySelected;
+
+		ProjectState.ArtificalSceneChanged -= DisableEditorTools;
 	}
 
 	private void DisableEditorTools(Node3D node)
@@ -103,6 +129,18 @@ public partial class EditorToolBar : VFlowContainer
 		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Tree;
 		TreeTool.SelectTool();
 	}
+	private void MineralSelected()
+	{
+		if (EditorState.ActiveTool == Mallet.src.Enum.ToolType.Mineral)
+		{
+			return;
+		}
+
+		CurrentTool = MineralTool;
+		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Mineral;
+		MineralTool.SelectTool();
+	}
+
 
 	private void ArraySelected()
 	{

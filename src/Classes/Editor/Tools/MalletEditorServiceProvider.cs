@@ -69,10 +69,18 @@ namespace Mallet.src.Classes.Editor
 			var mesh = obj as Mesh;
 			tile.SetSerializationData(physObj);
 		}
-		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = "", string firstPath = "")
+		public IStormworksLike SpawnObjectInActiveTile(AddType selectedObject, string romPath = "", string firstPath = "", StormworksTileBase tileoverride = null)
 		{
 			IStormworksLike obj;
-			var tile = GetActiveTile();
+			StormworksTileBase tile;
+			if (tileoverride is not null)//HACK: bleh
+			{
+				tile = tileoverride;
+			}
+			else
+			{
+				tile = GetActiveTile();
+			}
 			switch (selectedObject)
 			{
 				case AddType.Mesh:
