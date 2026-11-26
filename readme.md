@@ -1,6 +1,5 @@
 
-
-![test](https://github.com/Generic-CMD/MalletEditor/blob/main/images/screenshot.png)
+![Mallet Editor](https://github.com/Generic-CMD/MalletEditor/blob/main/icons/malletlogos/boot_splash.png)
 
 # Mallet Editor
 
