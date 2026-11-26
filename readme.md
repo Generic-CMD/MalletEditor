@@ -5,7 +5,7 @@
 
 Mallet is a 3D map editor for Stormworks: Build and Rescue. It includes the ability to add, place, and modify all types of objects in tiles.
 
-![[images/screenshot.png]]
+![editor](https://github.com/Generic-CMD/MalletEditor/blob/main/images/screenshot.png)
 
 # Installation
 
@@ -15,7 +15,7 @@ Download the zip file for your architecture and operating system from the [relea
 
 All relevant editor controls can be found in the editor scene by navigating to ``Help > Keybinds``
 
-![alt][images/keybinds.png]
+![keybinds](https://github.com/Generic-CMD/MalletEditor/blob/main/images/keybinds.png)
 
 # Starting your First Project
 
