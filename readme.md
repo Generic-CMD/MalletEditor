@@ -1,6 +1,6 @@
 
 
-[https://github.com/Generic-CMD/MalletEditor/blob/main/images/screenshot.png]
+![[https://github.com/Generic-CMD/MalletEditor/blob/main/images/screenshot.png]]
 
 # Mallet Editor
 
