@@ -48,3 +48,11 @@ You can change editor preferences in ``File > Editor Preferences``. However, you
 # Tools
 
 Mallet includes tools like the ``Tree Brush`` and the ``Mineral Brush``. Future tools will include some convenient way of modifying train nodes, and potentially an ``Array`` tool.
+
+# Issues
+
+If you want to report any issues, need assistance, or want suggest features, use the [discord](https://discord.com/invite/rvcGcRMQdV). 
+
+# License 
+
+GNU General Public License
