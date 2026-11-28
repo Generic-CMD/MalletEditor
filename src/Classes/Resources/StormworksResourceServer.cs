@@ -50,6 +50,13 @@ namespace Mallet.src.Classes.Resources
 			}
 		}
 		/// <summary>
+		/// Clears the internal cache of the resource server, useful for reloading meshes.
+		/// </summary>
+		public static void ClearCache()
+		{
+			cache.Clear();
+		}
+		/// <summary>
 		/// Culls null references from the internal cache.<br/>
 		/// Should be called a bit after an editor unload event when many references are likely to become invalid (due to the GC doing its thing).
 		/// </summary>

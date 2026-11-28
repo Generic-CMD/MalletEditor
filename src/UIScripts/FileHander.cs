@@ -5,6 +5,7 @@ using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.ObjectModels;
+using Mallet.src.Classes.Resources;
 using Mallet.src.Singletons;
 public partial class FileHander : PopupMenu
 {
@@ -46,7 +47,11 @@ public partial class FileHander : PopupMenu
 				{
 					UserActionDialog.Instance(
 						"Are you sure you want to reload the editor? Any unsaved progress will be lost!",
-						() => { stormworksScene.ReloadTiles(); NotificationDialog.Instance("Tiles Reloaded!");});
+						() =>
+						{
+							StormworksResourceServer.ClearCache();
+							stormworksScene.ReloadTiles(); NotificationDialog.Instance("Tiles Reloaded!");
+						});
 				}
 				catch (Exception ex)
 				{
