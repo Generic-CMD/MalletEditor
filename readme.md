@@ -1,4 +1,4 @@
-[![demo](https://img.shields.io/discord/1472072882724143271?logo=discord)](https://discord.gg/rvcGcRMQdV)
+[![discord](https://dcbadge.vercel.app/api/server/INVITEID)](https://discord.gg/rvcGcRMQdV))]
 
 ![Mallet Editor](https://github.com/Generic-CMD/MalletEditor/blob/main/icons/malletlogos/boot_splash.png)
 
