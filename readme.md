@@ -13,7 +13,7 @@ Download the zip file for your architecture and operating system from the [relea
 
 # Controls
 
-All relevant editor controls can be found in the editor scene by navigating to ``Help > Keybinds``
+All relevant editor controls can be found in the editor scene by navigating to ``Help > Keybinds.`` If you'd like to hide any UI elements, navigate to ``Help > View.`` To edit tile properties, such as ``purchase_cost,`` navigate to ``Edit > Select Tiles``. 
 
 ![keybinds](https://github.com/Generic-CMD/MalletEditor/blob/main/images/keybinds.png)
 
