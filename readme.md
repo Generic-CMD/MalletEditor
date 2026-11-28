@@ -1,3 +1,4 @@
+[![DISCORD](https://img.shields.io/discord/YOUR_SERVER_ID?logo=discord)](https://discord.gg/rvcGcRMQdV)
 
 ![Mallet Editor](https://github.com/Generic-CMD/MalletEditor/blob/main/icons/malletlogos/boot_splash.png)
 
