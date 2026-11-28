@@ -47,7 +47,7 @@ You can change editor preferences in ``File > Editor Preferences``. However, you
 
 # Tools
 
-Mallet includes tools like the ``Tree Brush`` and the ``Mineral Brush``. Future tools will include some convenient way of modifying train nodes, and potentially an ``Array`` tool.
+Mallet includes tools like the ``Tree Brush`` and the ``Mineral Brush``. Also, the editor allows you to import train lines derived from a .OBJ file. Future plans include the addition of an ``Array`` tool.
 
 # Issues
 

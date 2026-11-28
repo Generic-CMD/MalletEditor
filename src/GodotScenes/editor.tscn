@@ -926,6 +926,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="tracks" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar" unique_id=1415632350]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
@@ -1336,7 +1337,6 @@ layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
 
 [node name="Train" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer" unique_id=57754705 node_paths=PackedStringArray("Import", "FileButton", "Path", "Tile")]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -1993,7 +1993,6 @@ expand_icon = true
 script = ExtResource("62_p4g4k")
 
 [node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=1262296134]
-visible = false
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_vertical = 4
@@ -2004,7 +2003,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_fonts/font = ExtResource("7_vc3dm")
 theme_override_font_sizes/font_size = 12
-text = "0.3.0"
+text = "1.0.0"
 
 [node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/FooterBar/HBoxContainer" unique_id=281947910]
 custom_minimum_size = Vector2(6, 25)

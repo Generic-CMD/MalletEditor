@@ -397,7 +397,7 @@ theme_override_styles/separator = SubResource("StyleBoxFlat_71136")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.807843, 0.831373, 0.854902, 1)
 theme_override_font_sizes/font_size = 12
-text = "0.3.0"
+text = "1.0.0"
 
 [node name="VSeparator2" type="VSeparator" parent="CanvasLayer/PanelContainer2/HBoxContainer" unique_id=120343930]
 custom_minimum_size = Vector2(6, 25)
