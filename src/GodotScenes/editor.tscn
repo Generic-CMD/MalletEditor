@@ -1337,6 +1337,7 @@ layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
 
 [node name="Train" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer" unique_id=57754705 node_paths=PackedStringArray("Import", "FileButton", "Path", "Tile")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
