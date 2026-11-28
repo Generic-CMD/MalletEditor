@@ -119,6 +119,8 @@ namespace Mallet.src.Classes.Tile
 					//can only find one match
 					break;
 				}
+
+				if (this is MalletAsset) mesh.IsTerrain = false; //HACK: this is silly  (sue me) but easiest way
 			}
 			foreach (XElement element in allPhysicsElements)
 			{

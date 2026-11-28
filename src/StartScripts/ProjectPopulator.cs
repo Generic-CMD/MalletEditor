@@ -31,7 +31,7 @@ public partial class ProjectPopulator : VBoxContainer
 			if (!File.Exists(project.PathJoin("project.json"))) continue;
 			var projectNode = ProjectNode.Instantiate();
 			var projectProperties = projectNode as ProjectNode;
-			var projectName = Path.GetFileNameWithoutExtension(project);
+			var projectName = Path.GetFileName(project);
 			projectProperties.Name = projectName;
 			projectProperties.NameLabel.Text = projectName;
 			projectProperties.CreatedLabel.Text = File.GetCreationTime(project).ToString("dd/MM/yyyy");

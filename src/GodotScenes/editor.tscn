@@ -83,11 +83,13 @@
 [ext_resource type="Script" uid="uid://g8gf8lbppxvu" path="res://src/GodotScenes/ToolWindows/TreeConfig.cs" id="68_5mm8q"]
 [ext_resource type="Script" uid="uid://b6r4sqn4u3fhe" path="res://src/Classes/Editor/Tools/ArrayTool.cs" id="68_8fjbt"]
 [ext_resource type="Script" uid="uid://d2uyygyigjmop" path="res://src/GodotScenes/ToolWindows/ArrayConfig.cs" id="69_al4mp"]
+[ext_resource type="Script" uid="uid://brip4jnx1c7hd" path="res://src/GodotScenes/ToolWindows/TrainConfig.cs" id="69_q6dyo"]
 [ext_resource type="Script" uid="uid://c610ldueefxwh" path="res://src/GodotScenes/ToolWindows/MineralConfig.cs" id="70_al4mp"]
 [ext_resource type="Script" uid="uid://bpbtju2t12ve4" path="res://src/Classes/Editor/CopyPasteManager.cs" id="72_4bspc"]
 [ext_resource type="Script" uid="uid://vk8myph8f0hs" path="res://src/Classes/Editor/Tools/MalletEditorServiceProvider.cs" id="73_8fjbt"]
 [ext_resource type="Script" uid="uid://bbverqltledgm" path="res://src/Classes/Editor/Tools/MineralBrush.cs" id="83_ntaat"]
 [ext_resource type="Script" uid="uid://d0gibqf4004i1" path="res://src/EditorScripts/EnvironmentBrightness.cs" id="84_m7dx3"]
+[ext_resource type="Script" uid="uid://c3wxgpst4kc1t" path="res://src/Classes/Editor/Tools/TrainImportTool.cs" id="86_camm7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwc7g"]
 bg_color = Color(0.129412, 0.145098, 0.160784, 1)
@@ -264,6 +266,16 @@ corner_radius_top_right = 5
 bg_color = Color(0.203922, 0.227451, 0.25098, 1)
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vv61l"]
+bg_color = Color(0.20392157, 0.22745098, 0.2509804, 1)
+corner_radius_top_left = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mv7v1"]
+bg_color = Color(0.20392157, 0.22745098, 0.2509804, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nnt3"]
 bg_color = Color(0.129412, 0.145098, 0.160784, 1)
@@ -803,7 +815,7 @@ size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ror7c")
 
-[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "tree", "Mineral", "array", "gizmo", "TreeTool", "ArrayT", "MineralTool", "track")]
+[node name="Toolbar" type="VFlowContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen" unique_id=1405813686 node_paths=PackedStringArray("move", "rotate", "scale", "raycast", "tree", "Mineral", "array", "train", "gizmo", "TreeTool", "ArrayT", "MineralTool", "TrainImport", "track")]
 custom_minimum_size = Vector2(60, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -817,10 +829,12 @@ raycast = NodePath("raycast")
 tree = NodePath("tree")
 Mineral = NodePath("mineral")
 array = NodePath("array")
+train = NodePath("tracks")
 gizmo = NodePath("../../../../../../../../../Gizmo3D")
 TreeTool = NodePath("../../../../../../../../../Tools/TreeBrush")
 ArrayT = NodePath("../../../../../../../../../Tools/ArrayTool")
 MineralTool = NodePath("../../../../../../../../../Tools/MineralBrush")
+TrainImport = NodePath("../../../../../../../../../Tools/TrainImportTool")
 track = NodePath("tracks")
 
 [node name="move" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/VSplitContainer/EditorScreen/Toolbar" unique_id=104850567]
@@ -915,7 +929,6 @@ expand_icon = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_styles/normal = ExtResource("37_mv7v1")
-disabled = true
 toggle_mode = true
 button_group = ExtResource("38_xr4ja")
 icon = ExtResource("31_ntaat")
@@ -1319,6 +1332,144 @@ text = "3"
 alignment = 1
 
 [node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Tree/HBoxContainer8" unique_id=134814907]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
+
+[node name="Train" type="PanelContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer" unique_id=57754705 node_paths=PackedStringArray("Import", "FileButton", "Path", "Tile")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_sutvw")
+script = ExtResource("69_q6dyo")
+Import = NodePath("HBoxContainer8/VBoxContainer/HBoxContainer2/Button2")
+FileButton = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer3/HBoxContainer/filebut")
+Path = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer3/HBoxContainer/str")
+Tile = NodePath("HBoxContainer8/VBoxContainer/VBoxContainer2/Label2")
+
+[node name="HBoxContainer8" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train" unique_id=97207658]
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8" unique_id=639941296]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8" unique_id=2072180507]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HSeparator2" type="HSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=2060550890]
+layout_mode = 2
+theme_override_constants/separation = 3
+theme_override_styles/separator = SubResource("StyleBoxFlat_n73yn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=1050672358]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=762049162]
+layout_mode = 2
+texture = ExtResource("31_ntaat")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/HBoxContainer" unique_id=587579372]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 18
+text = "Train Importer"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=875690760]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button2" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/HBoxContainer2" unique_id=913398953]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_w5ncp")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ntaat")
+text = "Import"
+
+[node name="HSeparator" type="HSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=697955219]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=314160575]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=224772451]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer3" unique_id=770342620]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Path to Track .obj"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer3" unique_id=1651263294]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="str" type="LineEdit" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer3/HBoxContainer" unique_id=1096318076]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_vv61l")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_vv61l")
+placeholder_text = "Filepath"
+alignment = 1
+editable = false
+
+[node name="filebut" type="Button" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer3/HBoxContainer" unique_id=729098833]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mv7v1")
+icon = ExtResource("48_jpycn")
+icon_alignment = 1
+expand_icon = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=1519242554]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer2" unique_id=753040350]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "Tile Selected:"
+
+[node name="Label2" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer/VBoxContainer2" unique_id=1302347551]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 14
+text = "tile"
+
+[node name="HSeparator3" type="HSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=1046862143]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Label" type="Label" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8/VBoxContainer" unique_id=770809203]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_vc3dm")
+theme_override_font_sizes/font_size = 10
+text = "For this tool to work, you must export a curve (as an obj) from blender. The origin of this mesh MUST be at the center of the desired tile."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train/HBoxContainer8" unique_id=1512586995]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_w5ncp")
 
@@ -1926,6 +2077,12 @@ EditorServiceProvider = NodePath("../../MalletEditorServiceProvider")
 actionManager = NodePath("../../ActionManager")
 ToolWindow = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Mineral")
 metadata/_custom_type_script = "uid://bbverqltledgm"
+
+[node name="TrainImportTool" type="Node3D" parent="Tools" unique_id=1620828252 node_paths=PackedStringArray("config", "serviceProvider")]
+script = ExtResource("86_camm7")
+config = NodePath("../../MainEditorUI/RootLayout/ViewportLayout/VBoxContainer/Remaining Viewport/HBoxContainer/ToolContainer/Train")
+serviceProvider = NodePath("../../MalletEditorServiceProvider")
+metadata/_custom_type_script = "uid://c3wxgpst4kc1t"
 
 [node name="EditorRoot" type="Node3D" parent="." unique_id=1888594007]
 script = ExtResource("56_wuxpb")

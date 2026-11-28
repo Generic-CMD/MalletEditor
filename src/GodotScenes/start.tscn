@@ -362,16 +362,6 @@ layout_mode = 2
 theme_override_constants/separation = 18
 theme_override_styles/separator = SubResource("StyleBoxEmpty_bgotp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1441165187]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -24.0
-offset_right = 416.0
-grow_vertical = 0
-bbcode_enabled = true
-text = "[color=#FF0000]FOR TESTING USE ONLY - NOT FOR PUBLIC RELEASE[/color]"
-
 [node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer" unique_id=48637099]
 anchors_preset = 3
 anchor_left = 1.0

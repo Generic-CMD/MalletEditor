@@ -5,6 +5,7 @@ using System.Linq;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
+using Mallet.src.Classes.Dialogs;
 using Mallet.src.Classes.Dialogues;
 using Mallet.src.Classes.Editor;
 using Mallet.src.Classes.Tile;
@@ -69,8 +70,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var parentTile = EditorServiceProvider.GetActiveTile();
 			if (parentTile == null)
 			{
-				var warning = new DeriveFailed();
-				AddChild(warning);
+				NotificationDialog.Instance("Could not find a tile to place the asset in. Make sure you're pointer is placed on a tile!");
 				return;
 			}
 			parentTile.AssetInstanceCounter++;
@@ -142,16 +142,16 @@ namespace Mallet.src.Classes.ObjectModels
 
 					try
 					{
-						tile.RemoveChild(oldAsset);
-						oldAsset.QueueFree();
 						var newAsset = SpawnAsset(tile, filePath, assetId);
 						newAsset.GlobalTransform = globalTransform;
+						tile.RemoveChild(oldAsset);
+						oldAsset.QueueFree();
 					}
 					catch (Exception ex)
 					{
 						ExceptionDialog.Instance("Failed to spawn asset!", ex);
 					}
-
+	
 				}
 			}
 		}

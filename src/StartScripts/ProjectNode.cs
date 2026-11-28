@@ -21,15 +21,21 @@ public partial class ProjectNode : PanelContainer
 		Delete.Pressed += RequestDeleteAsset;
 	}
 
+	public override void _ExitTree()
+	{
+		Button.Toggled -= ProjectToggled;
+		Delete.Pressed -= RequestDeleteAsset;
+	}
+
 	private void RequestDeleteAsset()
 	{
-		UserActionDialog.Instance($"Are you sure you want to delete the project ({Name})? You can only recover the project through the recycle bin!", () => DeleteAsset());
+		UserActionDialog.Instance($"Are you sure you want to delete the project ({NameLabel.Text})? You can only recover the project through the recycle bin!", () => DeleteAsset());
 	}
 
 	private void DeleteAsset()
 	{
-		var projectDirectory = ProjectSettings.GlobalizePath("user://projects//").PathJoin(Name);
-		var modDirectory = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}//data//mods//").PathJoin(Name);
+		var projectDirectory = ProjectSettings.GlobalizePath("user://projects//").PathJoin(NameLabel.Text);
+		var modDirectory = ProjectSettings.GlobalizePath($@"{EditorPreferences.StormworksAppDataDirectory}//data//mods//").PathJoin(NameLabel.Text);
 		if (!(Directory.Exists(projectDirectory) && Directory.Exists(modDirectory)))
 		{
 			ExceptionDialog.Instance($"The project directory could not be found!", new FileNotFoundException(projectDirectory));

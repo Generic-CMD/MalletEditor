@@ -72,16 +72,25 @@ public partial class MalletStartScreen : Control
 		TileOrbitObject.SelectRandomTile();
 	}
 
+	public override void _ExitTree()
+	{
+		SelectProjectButton.Pressed -= ProjectSelected;
+		NewProjectButton.Pressed -= RequestCreateNewProject;
+		OpenRepositoryButton.Pressed -= OpenRepository;
+		OpenPreferencesButton.Pressed -= OpenPreferences;//TOdo: same exact thing is called in editor settings, static is in play for later
+		ImportProjectButton.Pressed -= RequestImportProject;
+	}
+
 	private void RequestImportProject()
 	{
 		var dialog = new ImportProjectDialog();
 		AddChild(dialog);
 		dialog.DirSelected += ImportProject;
 	}
-
+	
 	private void ImportProject(string dir)
 	{
-		var modName = Path.GetFileNameWithoutExtension(dir);
+		var modName = Path.GetFileName(dir);
 		if (Exists(ProjectsDir.PathJoin(modName)))
 		{
 			NotificationDialog.Instance("There is already a project with this name! Please rename the mod you are attempting to import.");

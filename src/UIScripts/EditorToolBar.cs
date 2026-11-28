@@ -15,11 +15,13 @@ public partial class EditorToolBar : VFlowContainer
 	[Export] private Button tree;
 	[Export] private Button Mineral;
 	[Export] private Button array;
+	[Export] private Button train;
 	[Export] private Gizmo3D gizmo;
 
 	[Export] private TreeBrush TreeTool;
 	[Export] private ArrayTool ArrayT;
 	[Export] private MineralBrush MineralTool;
+	[Export] private TrainImportTool TrainImport;
 	[Export] private Button track;
 
 	public Node3D CurrentTool;
@@ -35,7 +37,7 @@ public partial class EditorToolBar : VFlowContainer
 		Mineral.Pressed += ToolChanged;
 		array.Pressed += ToolChanged;
 		raycast.Pressed += ToolChanged;
-
+		train.Pressed += ToolChanged;
 
 		move.Pressed += MoveSelected;
 		rotate.Pressed += RotateSelected;
@@ -44,12 +46,14 @@ public partial class EditorToolBar : VFlowContainer
 		tree.Pressed += TreeSelected;
 		Mineral.Pressed += MineralSelected;
 		array.Pressed += ArraySelected;
-
+		train.Pressed += TrainSelected;
 		ProjectState.ArtificalSceneChanged += DisableEditorTools;
 
 		gizmo.Mode = Gizmo3D.ToolMode.Move;
 
 	}
+
+
 
 	public override void _ExitTree()
 	{
@@ -60,6 +64,7 @@ public partial class EditorToolBar : VFlowContainer
 		Mineral.Pressed -= ToolChanged;
 		array.Pressed -= ToolChanged;
 		raycast.Pressed -= ToolChanged;
+		train.Pressed -= ToolChanged;
 
 
 		move.Pressed -= MoveSelected;
@@ -69,7 +74,7 @@ public partial class EditorToolBar : VFlowContainer
 		tree.Pressed -= TreeSelected;
 		Mineral.Pressed -= MineralSelected;
 		array.Pressed -= ArraySelected;
-
+		train.Pressed -= TrainSelected;
 		ProjectState.ArtificalSceneChanged -= DisableEditorTools;
 	}
 
@@ -128,6 +133,17 @@ public partial class EditorToolBar : VFlowContainer
 		CurrentTool = TreeTool;
 		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Tree;
 		TreeTool.SelectTool();
+	}
+	private void TrainSelected()
+	{
+		if (EditorState.ActiveTool == Mallet.src.Enum.ToolType.Track)
+		{
+			return;
+		}
+
+		CurrentTool = TrainImport;
+		EditorState.ActiveTool = Mallet.src.Enum.ToolType.Track;
+		TrainImport.SelectTool();
 	}
 	private void MineralSelected()
 	{
