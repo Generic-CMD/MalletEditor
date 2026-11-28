@@ -514,7 +514,7 @@ Gizmo = NodePath("../../../../../../Gizmo3D")
 [node name="Edit" type="PopupMenu" parent="MainEditorUI/RootLayout/HeaderBar/HBoxContainer/MenuBar" unique_id=988113261]
 auto_translate_mode = 1
 oversampling_override = 1.0
-size = Vector2i(148, 116)
+size = Vector2i(148, 143)
 theme_override_constants/icon_max_width = 17
 hide_on_checkable_item_selection = false
 item_count = 5
