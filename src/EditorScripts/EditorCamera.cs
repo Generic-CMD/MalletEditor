@@ -322,7 +322,7 @@ public partial class EditorCamera : Camera3D
 		SettingsSaveHandler.OnSettingsSaved += LoadPreferences;
 		ParentNode = GetParent<Node3D>();
 		SelectedObjects = new List<Node3D>();
-
+		
 		targetSphere = (MeshInstance3D)cameraMain.GetNode("TargetPointer");
 
 		PropertyMenu = PropertyMenu ?? throw new MissingNodeReferenceException("PropertyMenu");
