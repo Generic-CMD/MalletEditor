@@ -77,6 +77,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				{
 					case ExtensionRootChildren.ID:
 						AttachedElement.Name = editedItem.GetText(1);
+						AttachedElement.Id = editedItem.GetText(1);
 						editedItem.SetText(1, AttachedElement.Name);
 						break;
 					case ExtensionRootChildren.ParentID:

@@ -26,6 +26,7 @@ corner_radius_bottom_left = 5
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qrn0y"]
 
 [node name="Root" type="Control" unique_id=1025908921 node_paths=PackedStringArray("TabContainer")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

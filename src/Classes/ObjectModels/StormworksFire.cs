@@ -38,7 +38,7 @@ namespace Mallet.src.Classes.ObjectModels
 		#endregion
 		public float Magnitude { get; set; }
 		public float Size { get; set; }
-		private void BuildRepresentation()
+		internal void BuildRepresentation()
 		{
 			Mesh = CreateObjectRepresentitive(new Vector3(Size, Magnitude, Size), "res://src/EditorMaterials/FireMaterial.tres");
 		}
@@ -58,7 +58,7 @@ namespace Mallet.src.Classes.ObjectModels
 			var fireElement = new XElement("fire");
 			fireElement.Add(
 				Magnitude != 0 ? new XAttribute("magnitude", Magnitude) : null,
-				Size != 0 ? new XAttribute("Size", Size) : null
+				Size != 0 ? new XAttribute("size", Size) : null
 			);
 			return fireElement;
 		}
@@ -70,6 +70,7 @@ namespace Mallet.src.Classes.ObjectModels
 				Size = (float?)xml.Attribute("size") ?? 0f,
 			};
 			newFire.BuildRepresentation();
+			newFire.PositionObject(xml.Element("transform"));
 			return newFire;
 		}
 		public PropertyExtensionGroup GetMenuExtension()

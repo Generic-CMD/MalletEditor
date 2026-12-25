@@ -41,6 +41,8 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 					break;
 				case PropertyChildren.Size:
 					AttachedFire.Size = NumericInput.ReadFloat(editedItem, AttachedFire.Size);
+					AttachedFire.BuildRepresentation();
+					if (AttachedFire.ColliderBody != null) AttachedFire.BuildCollider();
 					break;
 			}
 		}

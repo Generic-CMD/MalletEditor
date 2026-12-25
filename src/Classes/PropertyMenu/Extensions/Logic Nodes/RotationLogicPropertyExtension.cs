@@ -89,6 +89,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 				{
 					case ExtensionRootChildren.ID:
 						AttachedElement.Name = editedItem.GetText(1);//HACK: technically if there is already another object with the name, it would set the name in the godot tree to whatever the id is WITH a number. The issue is the tree item's text wont actually update. This is maybe resolved by double setting that tree item like i have here?
+						AttachedElement.Id = editedItem.GetText(1);
 						editedItem.SetText(1, AttachedElement.Name);
 						break;
 					case ExtensionRootChildren.ParentID:

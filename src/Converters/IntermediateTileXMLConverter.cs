@@ -1,5 +1,6 @@
 using System.IO;
 using System.Xml.Linq;
+using Godot;
 
 namespace Mallet.src.Converters
 {
@@ -23,7 +24,8 @@ namespace Mallet.src.Converters
 			rawXml = rawXml.Replace("21=", "m21=");
 			rawXml = rawXml.Replace("22=", "m22=");
 
-			XDocument Xdoc = XDocument.Parse(rawXml);
+			XDocument Xdoc = XDocument.Parse(rawXml, LoadOptions.SetLineInfo);
+			Xdoc.AddAnnotation(filepath.GetFile()); // adding this so that its easier to get the filename of the xdocument when error reporting
 			return Xdoc;
 		}
 		public static string CreateTemplateModXML(string ProjectName)

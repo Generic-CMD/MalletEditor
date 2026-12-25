@@ -9,8 +9,7 @@ namespace Mallet.src.Classes.PropertyMenu.Extensions
 	{
 		private enum TreeTypes
 		{
-			id,
-			parentid,
+			size,
 			gridsize,
 			isstatic,
 			isinvis

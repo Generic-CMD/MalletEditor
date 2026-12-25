@@ -1,4 +1,5 @@
 using System;
+using System.Xml;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -64,9 +65,17 @@ namespace Mallet.src.Classes.ObjectModels
 			StaticBody3D.AddChild(MeshCollider);
 			return MeshCollider;
 		}
-		private static string GetGlobalPath(string path)
+		private static string GetGlobalPath(string path,XElement element = null) //HACK:  StormworksMesh has the exact same function
 		{
-			return ProjectResourceResolver.ResolveGlobalPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+			GD.Print(path);
+			var fileinfo = $"Not Found";
+			if (element is not null)
+			{
+				var file = element.Document?.Annotation<string>();
+				int line = ((IXmlLineInfo)element).LineNumber;
+				fileinfo = $"{file} @ Line {line}";
+			}
+			return ProjectResourceResolver.ResolveGlobalPath(path) ?? throw new LoadMeshException($"Mesh path points to an invalid resource!\nPath: ({path}) in {fileinfo}");
 		}
 		/// <summary>
 		/// Loads a physics mesh using the specified <paramref name="romPath"/>
@@ -125,7 +134,7 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = xml.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath,xml));
 
 			var stormworksPhys = new StormworksPhys(romPath, mesh)
 			{

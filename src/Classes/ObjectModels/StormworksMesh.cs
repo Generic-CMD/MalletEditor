@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Xml;
 using System.Xml.Linq;
 using Godot;
 using Mallet.src.Abstract;
@@ -71,10 +72,17 @@ namespace Mallet.src.Classes.ObjectModels
 				new XAttribute("file_name", RomPath)
 			);
 		}
-		private static string GetGlobalPath(string path)
+		private static string GetGlobalPath(string path,XElement element = null) //HACK: i guess this is a bit messy but i'd like to implement the convenience of knowing what tile a broken mesh path is in. sue me..- waflfr
 		{
 			GD.Print(path);
-			return ProjectResourceResolver.ResolveGlobalPath(path) ?? throw new LoadMeshException("Mesh path points to an invalid resource!");
+			var fileinfo = $"Not Found";
+			if (element is not null)
+			{
+				var file = element.Document?.Annotation<string>();
+				int line = ((IXmlLineInfo)element).LineNumber;
+				fileinfo = $"{file} @ Line {line}";
+			}
+			return ProjectResourceResolver.ResolveGlobalPath(path) ?? throw new LoadMeshException($"Mesh path points to an invalid resource!\nPath: ({path}) in {fileinfo}");
 		}
 		/// <summary>
 		/// Loads a mesh using the specified <paramref name="romPath"/>
@@ -103,7 +111,7 @@ namespace Mallet.src.Classes.ObjectModels
 			XElement transformElement = meshXML.Element("transform");
 			var transform = StormworksTransformConverter.FromTransformElement(transformElement);
 
-			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath));
+			var mesh = StormworksResourceServer.GetMesh(GetGlobalPath(romPath, meshXML));
 
 			var stormworksMesh = new StormworksMesh(romPath, mesh)
 			{
